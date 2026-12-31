@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Retrieves a user contact by its external identifier; this endpoint does not retrieve leads. Use
     /// `include_merge_history` to request merge history for the contact. If the user has been merged, the response
     /// includes a `Link` header pointing to the canonical contact.
@@ -21,7 +21,7 @@ extension ContactsMethods {
     ///   - externalId: The external ID of the user that you want to retrieve
     ///   - includeMergeHistory: Pass `true` to include the contact's merge history in
     ///     the response. Only returned for contacts with a `user` role.
-    public static func showContactByExternalId(
+    static func showContactByExternalId(
         config: ClientConfig,
         externalId: String,
         includeMergeHistory: Bool? = nil,
@@ -36,7 +36,8 @@ extension ContactsMethods {
                 SdkQueryParameter("include_merge_history", value: includeMergeHistory),
             ], decoder: .json, operationId: "ShowContactByExternalId", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "410": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "410": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

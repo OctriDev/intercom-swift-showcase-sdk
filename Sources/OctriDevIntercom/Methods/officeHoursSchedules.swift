@@ -9,7 +9,7 @@ import Foundation
 
 public enum OfficeHoursMethods {}
 
-extension OfficeHoursMethods {
+public extension OfficeHoursMethods {
     /// Retrieves a specific office hours exception from an office hours schedule. Use `office_hours_schedule_id` and
     /// `id` to identify the schedule and exception. The response includes the exception date, type, and any replacement
     /// time intervals.
@@ -20,7 +20,7 @@ extension OfficeHoursMethods {
     ///   - officeHoursScheduleId: The unique identifier for the office hours
     ///     schedule.
     ///   - id: The unique identifier for the office hours exception.
-    public static func getOfficeHoursException(
+    static func getOfficeHoursException(
         config: ClientConfig,
         officeHoursScheduleId: String,
         id: String,
@@ -33,14 +33,15 @@ extension OfficeHoursMethods {
                 "/office_hours_schedules/",
                 sdkPathParameter("office_hours_schedule_id", officeHoursScheduleId),
                 "/office_hours_exceptions/",
-                sdkPathParameter("id", id)
+                sdkPathParameter("id", id),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "getOfficeHoursException",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

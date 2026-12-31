@@ -25,7 +25,8 @@ public enum AwayStatusReasonsMethods {
             operationId: "listAwayStatusReasons",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -20,10 +20,10 @@ public struct BulkDeleteContactsRequestContactsItem: Codable {
     }
 }
 
-extension BulkDeleteContactsRequestContactsItem {
-    public init(from decoder: Decoder) throws {
+public extension BulkDeleteContactsRequestContactsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -42,16 +42,16 @@ public struct BulkDeleteContactsRequest: Codable {
     public init(contacts: [BulkDeleteContactsRequestContactsItem], job: BulkDeleteContactsRequestJob? = nil) throws {
         self.contacts = contacts
         self.job = job
-            try validateItems("contacts", self.contacts, min: nil, max: 100)
+        try validateItems("contacts", self.contacts, min: nil, max: 100)
     }
 }
 
-extension BulkDeleteContactsRequest {
-    public init(from decoder: Decoder) throws {
+public extension BulkDeleteContactsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contacts = try container.sdkDecodeRequired(.contacts)
-        self.job = try container.sdkDecodeIfPresent(.job)
-            try validateItems("contacts", self.contacts, min: nil, max: 100)
+        contacts = try container.sdkDecodeRequired(.contacts)
+        job = try container.sdkDecodeIfPresent(.job)
+        try validateItems("contacts", contacts, min: nil, max: 100)
     }
 }
 
@@ -70,9 +70,9 @@ public struct BulkDeleteContactsRequestJob: Codable {
     }
 }
 
-extension BulkDeleteContactsRequestJob {
-    public init(from decoder: Decoder) throws {
+public extension BulkDeleteContactsRequestJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }

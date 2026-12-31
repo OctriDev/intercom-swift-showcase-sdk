@@ -9,7 +9,7 @@ import Foundation
 
 public enum DynamicContentMethods {}
 
-extension DynamicContentMethods {
+public extension DynamicContentMethods {
     /// Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page`
     /// and `per_page` to paginate the results.
     ///
@@ -19,7 +19,7 @@ extension DynamicContentMethods {
     /// - Parameters:
     ///   - page: The page of results to fetch.
     ///   - perPage: The number of results to return per page. Max value of 50.
-    public static func listDynamicContents(
+    static func listDynamicContents(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -35,7 +35,8 @@ extension DynamicContentMethods {
                 SdkQueryParameter("per_page", value: perPage),
             ], decoder: .json, operationId: "listDynamicContents", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -48,7 +49,7 @@ extension DynamicContentMethods {
     /// - Parameters:
     ///   - page: The page of results to fetch.
     ///   - perPage: The number of results to return per page. Max value of 50.
-    public static func listDynamicContentsPaginated(
+    static func listDynamicContentsPaginated(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -66,20 +67,20 @@ extension DynamicContentMethods {
         ) { $0.items }
     }
 
-    public struct ListDynamicContentsPage {
+    struct ListDynamicContentsPage {
         public let data: DynamicContentList
         public let items: [DynamicContent]
         public let hasMore: Bool
     }
 
-    public static func listDynamicContentsPages(
+    static func listDynamicContentsPages(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListDynamicContentsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await listDynamicContents(
@@ -90,10 +91,14 @@ extension DynamicContentMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.totalPages == nil || pageNumber + 1 <= pageResponse.totalPages!
                 pageContinuation.yield(ListDynamicContentsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

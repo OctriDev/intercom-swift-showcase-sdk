@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createOfficeHoursException")
         let actual = try await client.officeHours.createException(
-                    officeHoursScheduleId: "123",
-                    exceptionDate: "2026-12-25",
-                    exceptionType: example.argument("exceptionType"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    name: "Christmas Day",
-                    timeIntervals: example.argument("timeIntervals"),
-                    recurringAnnually: true
-                )
+            officeHoursScheduleId: "123",
+            exceptionDate: "2026-12-25",
+            exceptionType: example.argument("exceptionType"),
+            intercomVersion: example.argument("intercomVersion"),
+            name: "Christmas Day",
+            timeIntervals: example.argument("timeIntervals"),
+            recurringAnnually: true
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createOfficeHoursException", "401")
         await example.expectError(401) {
-        try await client.officeHours.createException(
-                    officeHoursScheduleId: "123",
-                    exceptionDate: "2026-12-25",
-                    exceptionType: example.argument("exceptionType"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    name: "Christmas Day",
-                    timeIntervals: example.argument("timeIntervals"),
-                    recurringAnnually: true
-                )
+            try await client.officeHours.createException(
+                officeHoursScheduleId: "123",
+                exceptionDate: "2026-12-25",
+                exceptionType: example.argument("exceptionType"),
+                intercomVersion: example.argument("intercomVersion"),
+                name: "Christmas Day",
+                timeIntervals: example.argument("timeIntervals"),
+                recurringAnnually: true
+            )
         }
     }
 
@@ -41,11 +41,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createOfficeHoursSchedule")
         let actual = try await client.officeHours.createSchedule(
-                    name: "Standard Support Hours",
-                    timeZoneName: "America/New_York",
-                    timeIntervals: example.argument("timeIntervals"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            name: "Standard Support Hours",
+            timeZoneName: "America/New_York",
+            timeIntervals: example.argument("timeIntervals"),
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -53,12 +53,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createOfficeHoursSchedule", "401")
         await example.expectError(401) {
-        try await client.officeHours.createSchedule(
-                    name: "Standard Support Hours",
-                    timeZoneName: "America/New_York",
-                    timeIntervals: example.argument("timeIntervals"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.officeHours.createSchedule(
+                name: "Standard Support Hours",
+                timeZoneName: "America/New_York",
+                timeIntervals: example.argument("timeIntervals"),
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -66,10 +66,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteOfficeHoursException")
         let actual = try await client.officeHours.deleteException(
-                    officeHoursScheduleId: "123",
-                    id: "456",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            officeHoursScheduleId: "123",
+            id: "456",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -77,11 +77,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteOfficeHoursException", "401")
         await example.expectError(401) {
-        try await client.officeHours.deleteException(
-                    officeHoursScheduleId: "123",
-                    id: "456",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.officeHours.deleteException(
+                officeHoursScheduleId: "123",
+                id: "456",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -89,9 +89,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteOfficeHoursSchedule")
         let actual = try await client.officeHours.deleteSchedule(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -99,10 +99,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteOfficeHoursSchedule", "401")
         await example.expectError(401) {
-        try await client.officeHours.deleteSchedule(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.officeHours.deleteSchedule(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -110,10 +110,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getOfficeHoursException")
         let actual = try await client.officeHours.getException(
-                    officeHoursScheduleId: "123",
-                    id: "456",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            officeHoursScheduleId: "123",
+            id: "456",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -121,11 +121,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getOfficeHoursException", "401")
         await example.expectError(401) {
-        try await client.officeHours.getException(
-                    officeHoursScheduleId: "123",
-                    id: "456",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.officeHours.getException(
+                officeHoursScheduleId: "123",
+                id: "456",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -133,9 +133,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getOfficeHoursSchedule")
         let actual = try await client.officeHours.getSchedule(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -143,10 +143,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getOfficeHoursSchedule", "401")
         await example.expectError(401) {
-        try await client.officeHours.getSchedule(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.officeHours.getSchedule(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -154,9 +154,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOfficeHoursExceptions")
         let actual = try await client.officeHours.listExceptions(
-                    officeHoursScheduleId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            officeHoursScheduleId: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -164,10 +164,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listOfficeHoursExceptions", "401")
         await example.expectError(401) {
-        try await client.officeHours.listExceptions(
-                    officeHoursScheduleId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.officeHours.listExceptions(
+                officeHoursScheduleId: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -175,8 +175,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOfficeHoursSchedules")
         let actual = try await client.officeHours.listSchedules(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -184,9 +184,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listOfficeHoursSchedules", "401")
         await example.expectError(401) {
-        try await client.officeHours.listSchedules(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.officeHours.listSchedules(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -194,17 +194,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateOfficeHoursException")
         let actual = try await client.officeHours.updateException(
-                    options: OfficeHoursMethods.UpdateOfficeHoursExceptionOptions(
-                        officeHoursScheduleId: "123",
-                        id: "456",
-                        intercomVersion: example.argument("intercomVersion"),
-                        exceptionDate: example.argument("exceptionDate"),
-                        exceptionType: example.argument("exceptionType"),
-                        name: "Christmas Day (reduced hours)",
-                        timeIntervals: example.argument("timeIntervals"),
-                        recurringAnnually: true
-                    )
-                )
+            options: OfficeHoursMethods.UpdateOfficeHoursExceptionOptions(
+                officeHoursScheduleId: "123",
+                id: "456",
+                intercomVersion: example.argument("intercomVersion"),
+                exceptionDate: example.argument("exceptionDate"),
+                exceptionType: example.argument("exceptionType"),
+                name: "Christmas Day (reduced hours)",
+                timeIntervals: example.argument("timeIntervals"),
+                recurringAnnually: true
+            )
+        )
         try example.expect(actual)
     }
 
@@ -212,18 +212,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateOfficeHoursException", "401")
         await example.expectError(401) {
-        try await client.officeHours.updateException(
-                    options: OfficeHoursMethods.UpdateOfficeHoursExceptionOptions(
-                        officeHoursScheduleId: "123",
-                        id: "456",
-                        intercomVersion: example.argument("intercomVersion"),
-                        exceptionDate: example.argument("exceptionDate"),
-                        exceptionType: example.argument("exceptionType"),
-                        name: "Christmas Day (reduced hours)",
-                        timeIntervals: example.argument("timeIntervals"),
-                        recurringAnnually: true
-                    )
+            try await client.officeHours.updateException(
+                options: OfficeHoursMethods.UpdateOfficeHoursExceptionOptions(
+                    officeHoursScheduleId: "123",
+                    id: "456",
+                    intercomVersion: example.argument("intercomVersion"),
+                    exceptionDate: example.argument("exceptionDate"),
+                    exceptionType: example.argument("exceptionType"),
+                    name: "Christmas Day (reduced hours)",
+                    timeIntervals: example.argument("timeIntervals"),
+                    recurringAnnually: true
                 )
+            )
         }
     }
 
@@ -231,12 +231,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateOfficeHoursSchedule")
         let actual = try await client.officeHours.updateSchedule(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion"),
-                    name: "Extended Support Hours",
-                    timeZoneName: example.argument("timeZoneName"),
-                    timeIntervals: example.argument("timeIntervals")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion"),
+            name: "Extended Support Hours",
+            timeZoneName: example.argument("timeZoneName"),
+            timeIntervals: example.argument("timeIntervals")
+        )
         try example.expect(actual)
     }
 
@@ -244,13 +244,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateOfficeHoursSchedule", "401")
         await example.expectError(401) {
-        try await client.officeHours.updateSchedule(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion"),
-                    name: "Extended Support Hours",
-                    timeZoneName: example.argument("timeZoneName"),
-                    timeIntervals: example.argument("timeIntervals")
-                )
+            try await client.officeHours.updateSchedule(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion"),
+                name: "Extended Support Hours",
+                timeZoneName: example.argument("timeZoneName"),
+                timeIntervals: example.argument("timeIntervals")
+            )
         }
     }
 }

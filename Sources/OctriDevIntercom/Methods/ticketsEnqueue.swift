@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TicketsMethods {
-    public struct EnqueueCreateTicketOptions: Codable {
+public extension TicketsMethods {
+    struct EnqueueCreateTicketOptions: Codable {
         public var ticketTypeId: String
         public var contacts: [CreateTicketRequestContactsItem]
         public var intercomVersion: IntercomVersion?
@@ -80,7 +80,7 @@ extension TicketsMethods {
     ///     types. Defaults to messenger if not provided.
     ///   - skipNotifications: Option to disable notifications when a Ticket is
     ///     created.
-    public static func enqueueCreateTicket(
+    static func enqueueCreateTicket(
         config: ClientConfig,
         options: EnqueueCreateTicketOptions,
         requestOptions: RequestOptions? = nil
@@ -96,7 +96,8 @@ extension TicketsMethods {
             operationId: "enqueueCreateTicket",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -123,26 +124,26 @@ struct EnqueueCreateTicketRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.ticketTypeId, forKey: SdkCodingKey("ticket_type_id"))
-        try keyedContainer.encode(self.contacts, forKey: SdkCodingKey("contacts"))
-        try keyedContainer.encodeIfPresent(self.conversationToLinkId, forKey: SdkCodingKey("conversation_to_link_id"))
-        try keyedContainer.encodeIfPresent(self.companyId, forKey: SdkCodingKey("company_id"))
-        try keyedContainer.encodeIfPresent(self.createdAt, forKey: SdkCodingKey("created_at"))
-        try keyedContainer.encodeIfPresent(self.ticketAttributes, forKey: SdkCodingKey("ticket_attributes"))
-        try keyedContainer.encodeIfPresent(self.assignment, forKey: SdkCodingKey("assignment"))
-        try keyedContainer.encodeIfPresent(self.channel, forKey: SdkCodingKey("channel"))
-        try keyedContainer.encodeIfPresent(self.skipNotifications, forKey: SdkCodingKey("skip_notifications"))
+        try keyedContainer.encode(ticketTypeId, forKey: SdkCodingKey("ticket_type_id"))
+        try keyedContainer.encode(contacts, forKey: SdkCodingKey("contacts"))
+        try keyedContainer.encodeIfPresent(conversationToLinkId, forKey: SdkCodingKey("conversation_to_link_id"))
+        try keyedContainer.encodeIfPresent(companyId, forKey: SdkCodingKey("company_id"))
+        try keyedContainer.encodeIfPresent(createdAt, forKey: SdkCodingKey("created_at"))
+        try keyedContainer.encodeIfPresent(ticketAttributes, forKey: SdkCodingKey("ticket_attributes"))
+        try keyedContainer.encodeIfPresent(assignment, forKey: SdkCodingKey("assignment"))
+        try keyedContainer.encodeIfPresent(channel, forKey: SdkCodingKey("channel"))
+        try keyedContainer.encodeIfPresent(skipNotifications, forKey: SdkCodingKey("skip_notifications"))
     }
 
     init(options: TicketsMethods.EnqueueCreateTicketOptions) {
-        self.ticketTypeId = options.ticketTypeId
-        self.contacts = options.contacts
-        self.conversationToLinkId = options.conversationToLinkId
-        self.companyId = options.companyId
-        self.createdAt = options.createdAt
-        self.ticketAttributes = options.ticketAttributes
-        self.assignment = options.assignment
-        self.channel = options.channel
-        self.skipNotifications = options.skipNotifications
+        ticketTypeId = options.ticketTypeId
+        contacts = options.contacts
+        conversationToLinkId = options.conversationToLinkId
+        companyId = options.companyId
+        createdAt = options.createdAt
+        ticketAttributes = options.ticketAttributes
+        assignment = options.assignment
+        channel = options.channel
+        skipNotifications = options.skipNotifications
     }
 }

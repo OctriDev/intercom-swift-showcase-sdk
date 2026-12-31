@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataEventsMethods {
+public extension DataEventsMethods {
     /// Lists data events associated with a user or lead, identified by `user_id`, `email`, or `intercom_user_id`. Set
     /// `type` to `user` and use `summary` to request a summary response. You can list individual events only when they
     /// are less than 90 days old; summaries can include older events.
@@ -26,7 +26,7 @@ extension DataEventsMethods {
     /// - Parameters:
     ///   - type: The value must be user
     ///   - summary: summary flag
-    public static func listDataEvents(
+    static func listDataEvents(
         config: ClientConfig,
         filter: ListDataEventsFilter,
         type: String,
@@ -44,7 +44,8 @@ extension DataEventsMethods {
                 SdkQueryParameter("summary", value: summary),
             ], decoder: .json, operationId: "listDataEvents", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -13,9 +13,11 @@ public class BannersNamespace {
         self.config = config
     }
 
-/// Lists the banners that a contact currently matches so you can display them outside the Messenger. Call this endpoint
-/// when you are about to show the banners, because requesting them records an impression for each returned banner. Use
-/// each banner's `view_id` with the dismiss endpoint to record a dismissal.
+    /// Lists the banners that a contact currently matches so you can display them outside the Messenger. Call this
+    /// endpoint
+    /// when you are about to show the banners, because requesting them records an impression for each returned banner.
+    /// Use
+    /// each banner's `view_id` with the dismiss endpoint to record a dismissal.
     ///
     /// Returns the banners a contact currently matches, so you can display them on surfaces outside the Messenger
     /// (native mobile apps, kiosks, embedded tools). Each banner in the response includes a `view_id`. Use it to record
@@ -27,7 +29,7 @@ public class BannersNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BannerList {
-        return try await BannersMethods.listContactBanners(
+        try await BannersMethods.listContactBanners(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -35,9 +37,10 @@ public class BannersNamespace {
         )
     }
 
-/// Records that a contact has dismissed a banner, with dismissals shared across surfaces for that contact. Supply the
-/// banner's `view_id` from the list banners response. Dismissing a banner that is already dismissed succeeds and
-/// returns the same response.
+    /// Records that a contact has dismissed a banner, with dismissals shared across surfaces for that contact. Supply
+    /// the
+    /// banner's `view_id` from the list banners response. Dismissing a banner that is already dismissed succeeds and
+    /// returns the same response.
     ///
     /// Records that a contact has dismissed a banner. Dismissals are shared across surfaces, so a banner dismissed
     /// through this endpoint will also stop appearing in the web Messenger for that contact, and vice versa. The
@@ -48,7 +51,7 @@ public class BannersNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BannerDismiss {
-        return try await BannersMethods.dismissContactBanner(
+        try await BannersMethods.dismissContactBanner(
             config: config,
             id: id,
             viewId: viewId,

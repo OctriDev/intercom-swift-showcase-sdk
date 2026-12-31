@@ -39,20 +39,20 @@ public struct DynamicContentCreateRequest: Codable {
         self.contentType = contentType
         self.defaultLocale = defaultLocale
         self.variations = variations
-            try validateLength("name", self.name, min: nil, max: 255)
-            try validateItems("variations", self.variations, min: 1, max: nil)
+        try validateLength("name", self.name, min: nil, max: 255)
+        try validateItems("variations", self.variations, min: 1, max: nil)
     }
 }
 
-extension DynamicContentCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DynamicContentCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.contentType = try container.sdkDecodeRequired(.contentType)
-        self.defaultLocale = try container.sdkDecodeRequired(.defaultLocale)
-        self.variations = try container.sdkDecodeRequired(.variations)
-            try validateLength("name", self.name, min: nil, max: 255)
-            try validateItems("variations", self.variations, min: 1, max: nil)
+        name = try container.sdkDecodeRequired(.name)
+        contentType = try container.sdkDecodeRequired(.contentType)
+        defaultLocale = try container.sdkDecodeRequired(.defaultLocale)
+        variations = try container.sdkDecodeRequired(.variations)
+        try validateLength("name", name, min: nil, max: 255)
+        try validateItems("variations", variations, min: 1, max: nil)
     }
 }
 
@@ -103,15 +103,15 @@ public struct DynamicContentList: Codable, SdkResource {
     }
 }
 
-extension DynamicContentList {
-    public init(from decoder: Decoder) throws {
+public extension DynamicContentList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.totalPages = try container.sdkDecodeIfPresent(.totalPages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        page = try container.sdkDecodeIfPresent(.page)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        totalPages = try container.sdkDecodeIfPresent(.totalPages)
     }
 }
 
@@ -167,19 +167,19 @@ public struct DynamicContentVariationRequest: Codable {
     }
 }
 
-extension DynamicContentVariationRequest {
-    public init(from decoder: Decoder) throws {
+public extension DynamicContentVariationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.locale = try container.sdkDecodeRequired(.locale)
-        self.brandId = try container.sdkDecodeIfPresent(.brandId)
-        self.textContent = try container.sdkDecodeIfPresent(.textContent)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.intentionallyEmpty = try container.sdkDecodeIfPresent(.intentionallyEmpty)
+        locale = try container.sdkDecodeRequired(.locale)
+        brandId = try container.sdkDecodeIfPresent(.brandId)
+        textContent = try container.sdkDecodeIfPresent(.textContent)
+        body = try container.sdkDecodeIfPresent(.body)
+        intentionallyEmpty = try container.sdkDecodeIfPresent(.intentionallyEmpty)
     }
 }
 
-extension DynamicContentVariationRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension DynamicContentVariationRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(locale, forKey: .locale)
         try container.encodeIfPresent(brandId, forKey: .brandId)
@@ -225,16 +225,16 @@ public struct DynamicContentUpdateRequest: Codable {
     }
 }
 
-extension DynamicContentUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DynamicContentUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.defaultLocale = try container.sdkDecodeIfPresent(.defaultLocale)
-        self.variations = try container.sdkDecodeIfPresent(.variations)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        defaultLocale = try container.sdkDecodeIfPresent(.defaultLocale)
+        variations = try container.sdkDecodeIfPresent(.variations)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 255)
         }
-        if let value = self.variations {
+        if let value = variations {
             try validateItems("variations", value, min: 1, max: nil)
         }
     }

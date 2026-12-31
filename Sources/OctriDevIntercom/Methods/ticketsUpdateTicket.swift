@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TicketsMethods {
-    public struct UpdateTicketOptions: Codable {
+public extension TicketsMethods {
+    struct UpdateTicketOptions: Codable {
         public var ticketId: String
         public var intercomVersion: IntercomVersion?
         public var ticketAttributes: [String: JSONValue]?
@@ -75,7 +75,7 @@ extension TicketsMethods {
     ///     Set this 0 to unassign it.
     ///   - skipNotifications: Option to disable notifications when a Ticket is
     ///     updated.
-    public static func updateTicket(
+    static func updateTicket(
         config: ClientConfig,
         options: UpdateTicketOptions,
         requestOptions: RequestOptions? = nil
@@ -91,7 +91,8 @@ extension TicketsMethods {
             operationId: "updateTicket",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -109,26 +110,26 @@ struct UpdateTicketRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.ticketAttributes, forKey: SdkCodingKey("ticket_attributes"))
-        try keyedContainer.encodeIfPresent(self.ticketStateId, forKey: SdkCodingKey("ticket_state_id"))
-        try keyedContainer.encodeIfPresent(self.companyId, forKey: SdkCodingKey("company_id"))
-        try keyedContainer.encodeIfPresent(self.open, forKey: SdkCodingKey("open"))
-        try keyedContainer.encodeIfPresent(self.isShared, forKey: SdkCodingKey("is_shared"))
-        try keyedContainer.encodeIfPresent(self.snoozedUntil, forKey: SdkCodingKey("snoozed_until"))
-        try keyedContainer.encodeIfPresent(self.adminId, forKey: SdkCodingKey("admin_id"))
-        try keyedContainer.encodeIfPresent(self.assigneeId, forKey: SdkCodingKey("assignee_id"))
-        try keyedContainer.encodeIfPresent(self.skipNotifications, forKey: SdkCodingKey("skip_notifications"))
+        try keyedContainer.encodeIfPresent(ticketAttributes, forKey: SdkCodingKey("ticket_attributes"))
+        try keyedContainer.encodeIfPresent(ticketStateId, forKey: SdkCodingKey("ticket_state_id"))
+        try keyedContainer.encodeIfPresent(companyId, forKey: SdkCodingKey("company_id"))
+        try keyedContainer.encodeIfPresent(open, forKey: SdkCodingKey("open"))
+        try keyedContainer.encodeIfPresent(isShared, forKey: SdkCodingKey("is_shared"))
+        try keyedContainer.encodeIfPresent(snoozedUntil, forKey: SdkCodingKey("snoozed_until"))
+        try keyedContainer.encodeIfPresent(adminId, forKey: SdkCodingKey("admin_id"))
+        try keyedContainer.encodeIfPresent(assigneeId, forKey: SdkCodingKey("assignee_id"))
+        try keyedContainer.encodeIfPresent(skipNotifications, forKey: SdkCodingKey("skip_notifications"))
     }
 
     init(options: TicketsMethods.UpdateTicketOptions) {
-        self.ticketAttributes = options.ticketAttributes
-        self.ticketStateId = options.ticketStateId
-        self.companyId = options.companyId
-        self.open = options.open
-        self.isShared = options.isShared
-        self.snoozedUntil = options.snoozedUntil
-        self.adminId = options.adminId
-        self.assigneeId = options.assigneeId
-        self.skipNotifications = options.skipNotifications
+        ticketAttributes = options.ticketAttributes
+        ticketStateId = options.ticketStateId
+        companyId = options.companyId
+        open = options.open
+        isShared = options.isShared
+        snoozedUntil = options.snoozedUntil
+        adminId = options.adminId
+        assigneeId = options.assigneeId
+        skipNotifications = options.skipNotifications
     }
 }

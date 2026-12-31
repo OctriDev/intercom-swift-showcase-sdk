@@ -25,9 +25,11 @@ extension CompaniesMethods {
     /// limit of max 15 filters for each AND or OR group ### Accepted Fields Most keys listed as part of the Companies
     /// Model are searchable. The value you search for has to match the accepted type, otherwise the query will fail
     /// (ie. as `created_at` accepts a date, the `value` cannot be a string such as `"foobar"`). | Field | Type | |
-    /// ---------------------------------- | ------------------------------ | | company_id | String | | name | String | |
+    /// ---------------------------------- | ------------------------------ | | company_id | String | | name | String |
+    /// |
     /// created_at | Date (UNIX Timestamp) | | updated_at | Date (UNIX Timestamp) | | remote_created_at | Date (UNIX
-    /// Timestamp) | | last_request_at | Date (UNIX Timestamp) | | monthly_spend | Integer | | session_count | Integer | |
+    /// Timestamp) | | last_request_at | Date (UNIX Timestamp) | | monthly_spend | Integer | | session_count | Integer |
+    /// |
     /// user_count | Integer | | tag_id | String | | custom_attributes.{attribute_name} | String | The…
     ///
     /// - Parameters:
@@ -54,7 +56,8 @@ extension CompaniesMethods {
             operationId: "searchCompanies",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -69,9 +72,9 @@ extension CompaniesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.query, forKey: SdkCodingKey("query"))
-            try keyedContainer.encodeIfPresent(self.pagination, forKey: SdkCodingKey("pagination"))
-            try keyedContainer.encodeIfPresent(self.sort, forKey: SdkCodingKey("sort"))
+            try keyedContainer.encode(query, forKey: SdkCodingKey("query"))
+            try keyedContainer.encodeIfPresent(pagination, forKey: SdkCodingKey("pagination"))
+            try keyedContainer.encodeIfPresent(sort, forKey: SdkCodingKey("sort"))
         }
     }
 }

@@ -60,16 +60,16 @@ public struct ConversationScorecardEvaluatorResult: Codable {
     }
 }
 
-extension ConversationScorecardEvaluatorResult {
-    public init(from decoder: Decoder) throws {
+public extension ConversationScorecardEvaluatorResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.valueLabel = try container.sdkDecodeIfPresent(.valueLabel)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.reasonIds = try container.sdkDecodeIfPresent(.reasonIds)
-        self.reasons = try container.sdkDecodeIfPresent(.reasons)
-        self.otherText = try container.sdkDecodeIfPresent(.otherText)
+        value = try container.sdkDecodeIfPresent(.value)
+        valueLabel = try container.sdkDecodeIfPresent(.valueLabel)
+        source = try container.sdkDecodeIfPresent(.source)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        reasonIds = try container.sdkDecodeIfPresent(.reasonIds)
+        reasons = try container.sdkDecodeIfPresent(.reasons)
+        otherText = try container.sdkDecodeIfPresent(.otherText)
     }
 }
 
@@ -94,11 +94,11 @@ public struct ConversationScorecardReviewer: Codable {
     }
 }
 
-extension ConversationScorecardReviewer {
-    public init(from decoder: Decoder) throws {
+public extension ConversationScorecardReviewer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.adminId = try container.sdkDecodeIfPresent(.adminId)
+        type = try container.sdkDecodeIfPresent(.type)
+        adminId = try container.sdkDecodeIfPresent(.adminId)
     }
 }
 
@@ -122,11 +122,11 @@ public struct ConversationScorecardNoteAuthor: Codable {
     }
 }
 
-extension ConversationScorecardNoteAuthor {
-    public init(from decoder: Decoder) throws {
+public extension ConversationScorecardNoteAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.adminId = try container.sdkDecodeIfPresent(.adminId)
+        type = try container.sdkDecodeIfPresent(.type)
+        adminId = try container.sdkDecodeIfPresent(.adminId)
     }
 }
 
@@ -152,11 +152,11 @@ public struct ConversationScorecardRevisedBy: Codable {
     }
 }
 
-extension ConversationScorecardRevisedBy {
-    public init(from decoder: Decoder) throws {
+public extension ConversationScorecardRevisedBy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.adminId = try container.sdkDecodeIfPresent(.adminId)
+        type = try container.sdkDecodeIfPresent(.type)
+        adminId = try container.sdkDecodeIfPresent(.adminId)
     }
 }
 
@@ -200,14 +200,14 @@ public struct ConversationScorecardNote: Codable {
     }
 }
 
-extension ConversationScorecardNote {
-    public init(from decoder: Decoder) throws {
+public extension ConversationScorecardNote {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.body = try container.sdkDecodeIfPresent(.body)
+        id = try container.sdkDecodeIfPresent(.id)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        author = try container.sdkDecodeIfPresent(.author)
+        body = try container.sdkDecodeIfPresent(.body)
     }
 }
 
@@ -320,24 +320,24 @@ public struct ConversationScorecard: Codable {
     }
 }
 
-extension ConversationScorecard {
-    public init(from decoder: Decoder) throws {
+public extension ConversationScorecard {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scorecardId = try container.sdkDecodeIfPresent(.scorecardId)
-        self.scorecardVersionId = try container.sdkDecodeIfPresent(.scorecardVersionId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.scorecardType = try container.sdkDecodeIfPresent(.scorecardType)
-        self.passed = try container.sdkDecodeIfPresent(.passed)
-        self.score = try container.sdkDecodeIfPresent(.score)
-        self.aiScore = try container.sdkDecodeIfPresent(.aiScore)
-        self.evaluatedAt = try container.sdkDecodeIfPresent(.evaluatedAt)
-        self.reviewedTeammate = try container.sdkDecodeIfPresent(.reviewedTeammate)
-        self.reviewer = try container.sdkDecodeIfPresent(.reviewer)
-        self.reviewStatus = try container.sdkDecodeIfPresent(.reviewStatus)
-        self.submittedBy = try container.sdkDecodeIfPresent(.submittedBy)
-        self.revisedBy = try container.sdkDecodeIfPresent(.revisedBy)
-        self.notes = try container.sdkDecodeIfPresent(.notes)
-        self.evaluators = try container.sdkDecodeIfPresent(.evaluators)
+        scorecardId = try container.sdkDecodeIfPresent(.scorecardId)
+        scorecardVersionId = try container.sdkDecodeIfPresent(.scorecardVersionId)
+        name = try container.sdkDecodeIfPresent(.name)
+        scorecardType = try container.sdkDecodeIfPresent(.scorecardType)
+        passed = try container.sdkDecodeIfPresent(.passed)
+        score = try container.sdkDecodeIfPresent(.score)
+        aiScore = try container.sdkDecodeIfPresent(.aiScore)
+        evaluatedAt = try container.sdkDecodeIfPresent(.evaluatedAt)
+        reviewedTeammate = try container.sdkDecodeIfPresent(.reviewedTeammate)
+        reviewer = try container.sdkDecodeIfPresent(.reviewer)
+        reviewStatus = try container.sdkDecodeIfPresent(.reviewStatus)
+        submittedBy = try container.sdkDecodeIfPresent(.submittedBy)
+        revisedBy = try container.sdkDecodeIfPresent(.revisedBy)
+        notes = try container.sdkDecodeIfPresent(.notes)
+        evaluators = try container.sdkDecodeIfPresent(.evaluators)
     }
 }
 
@@ -362,11 +362,11 @@ public struct ConversationScorecardReviewedTeammate: Codable {
     }
 }
 
-extension ConversationScorecardReviewedTeammate {
-    public init(from decoder: Decoder) throws {
+public extension ConversationScorecardReviewedTeammate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.adminId = try container.sdkDecodeIfPresent(.adminId)
+        type = try container.sdkDecodeIfPresent(.type)
+        adminId = try container.sdkDecodeIfPresent(.adminId)
     }
 }
 
@@ -394,12 +394,12 @@ public struct ConversationScorecardEvaluator: Codable {
     }
 }
 
-extension ConversationScorecardEvaluator {
-    public init(from decoder: Decoder) throws {
+public extension ConversationScorecardEvaluator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evaluatorId = try container.sdkDecodeIfPresent(.evaluatorId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.result = try container.sdkDecodeIfPresent(.result)
+        evaluatorId = try container.sdkDecodeIfPresent(.evaluatorId)
+        name = try container.sdkDecodeIfPresent(.name)
+        result = try container.sdkDecodeIfPresent(.result)
     }
 }
 
@@ -418,10 +418,10 @@ public struct ConversationScorecardEvaluatorReason: Codable {
     }
 }
 
-extension ConversationScorecardEvaluatorReason {
-    public init(from decoder: Decoder) throws {
+public extension ConversationScorecardEvaluatorReason {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -474,14 +474,14 @@ public struct ConversationMonitorEvaluation: Codable {
     }
 }
 
-extension ConversationMonitorEvaluation {
-    public init(from decoder: Decoder) throws {
+public extension ConversationMonitorEvaluation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.monitorId = try container.sdkDecodeIfPresent(.monitorId)
-        self.monitorName = try container.sdkDecodeIfPresent(.monitorName)
-        self.monitorType = try container.sdkDecodeIfPresent(.monitorType)
-        self.result = try container.sdkDecodeIfPresent(.result)
-        self.explanation = try container.sdkDecodeIfPresent(.explanation)
-        self.evaluatedAt = try container.sdkDecodeIfPresent(.evaluatedAt)
+        monitorId = try container.sdkDecodeIfPresent(.monitorId)
+        monitorName = try container.sdkDecodeIfPresent(.monitorName)
+        monitorType = try container.sdkDecodeIfPresent(.monitorType)
+        result = try container.sdkDecodeIfPresent(.result)
+        explanation = try container.sdkDecodeIfPresent(.explanation)
+        evaluatedAt = try container.sdkDecodeIfPresent(.evaluatedAt)
     }
 }

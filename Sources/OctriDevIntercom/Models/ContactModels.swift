@@ -42,14 +42,14 @@ public struct ContactSubscriptionTypes: Codable {
     }
 }
 
-extension ContactSubscriptionTypes {
-    public init(from decoder: Decoder) throws {
+public extension ContactSubscriptionTypes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        if let value = self.url {
+        data = try container.sdkDecodeIfPresent(.data)
+        url = try container.sdkDecodeIfPresent(.url)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -70,16 +70,16 @@ public struct ContactReplyBaseRequestReplyOptionsItem: Codable {
     public init(text: String, uuid: String) throws {
         self.text = text
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension ContactReplyBaseRequestReplyOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyBaseRequestReplyOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        text = try container.sdkDecodeRequired(.text)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -129,16 +129,16 @@ public struct ContactReplyBaseRequest: Codable {
     }
 }
 
-extension ContactReplyBaseRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyBaseRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
-        self.replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
-        if let value = self.attachmentUrls {
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        body = try container.sdkDecodeRequired(.body)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
+        replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
+        if let value = attachmentUrls {
             try validateItems("attachment_urls", value, min: nil, max: 10)
         }
     }

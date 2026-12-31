@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContentSnippetsMethods {
+public extension ContentSnippetsMethods {
     /// Applies an existing tag to a content snippet and returns the tag. The tag must already exist in the workspace,
     /// and the authenticated user must have the `manage_knowledge_base_content` permission and
     /// `read_write_content_snippets` OAuth scope.
@@ -21,7 +21,7 @@ extension ContentSnippetsMethods {
     ///   - id: The unique identifier of the tag to apply, as given by Intercom.
     ///   - adminId: Optional id of the teammate to attribute the tagging to. Defaults
     ///     to the authenticating teammate. Does not affect authorization.
-    public static func attachContentSnippetsTag(
+    static func attachContentSnippetsTag(
         config: ClientConfig,
         contentSnippetId: String,
         id: String,
@@ -40,7 +40,8 @@ extension ContentSnippetsMethods {
             operationId: "attachContentSnippetsTag",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -54,8 +55,8 @@ extension ContentSnippetsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
-            try keyedContainer.encodeIfPresent(self.adminId, forKey: SdkCodingKey("admin_id"))
+            try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
+            try keyedContainer.encodeIfPresent(adminId, forKey: SdkCodingKey("admin_id"))
         }
     }
 
@@ -69,7 +70,7 @@ extension ContentSnippetsMethods {
     /// - Parameters:
     ///   - contentSnippetId: The unique identifier for the content snippet.
     ///   - id: The unique identifier of the tag to remove, as given by Intercom.
-    public static func detachContentSnippetsTag(
+    static func detachContentSnippetsTag(
         config: ClientConfig,
         contentSnippetId: String,
         id: String,
@@ -82,14 +83,15 @@ extension ContentSnippetsMethods {
                 "/content_snippets/",
                 sdkPathParameter("content_snippet_id", contentSnippetId),
                 "/tags/",
-                sdkPathParameter("id", id)
+                sdkPathParameter("id", id),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "detachContentSnippetsTag",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

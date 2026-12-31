@@ -31,18 +31,18 @@ public struct HandlingEvent: Codable {
         self.type = type
         self.timestamp = timestamp
         self.reason = reason
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
     }
 }
 
-extension HandlingEvent {
-    public init(from decoder: Decoder) throws {
+public extension HandlingEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.teammate = try container.sdkDecodeRequired(.teammate)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        teammate = try container.sdkDecodeRequired(.teammate)
+        type = try container.sdkDecodeRequired(.type)
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
     }
 }
 
@@ -79,14 +79,14 @@ public struct TeammateReference: Codable {
     }
 }
 
-extension TeammateReference {
-    public init(from decoder: Decoder) throws {
+public extension TeammateReference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        if let value = self.email {
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
     }
@@ -107,10 +107,10 @@ public struct HandlingEventList: Codable, SdkResource {
     }
 }
 
-extension HandlingEventList {
-    public init(from decoder: Decoder) throws {
+public extension HandlingEventList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.handlingEvents = try container.sdkDecodeIfPresent(.handlingEvents)
+        handlingEvents = try container.sdkDecodeIfPresent(.handlingEvents)
     }
 }
 

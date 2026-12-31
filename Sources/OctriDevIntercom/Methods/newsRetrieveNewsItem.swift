@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NewsMethods {
+public extension NewsMethods {
     /// Retrieves the details of a single news item by its unique identifier. Use this operation to fetch the item's
     /// content, state, and newsfeed assignments. The response includes the item's metadata and timestamps.
     ///
@@ -16,7 +16,7 @@ extension NewsMethods {
     /// - Parameters:
     ///   - newsItemId: The unique identifier for the news item which is given by
     ///     Intercom.
-    public static func retrieveNewsItem(
+    static func retrieveNewsItem(
         config: ClientConfig,
         newsItemId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension NewsMethods {
             operationId: "retrieveNewsItem",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

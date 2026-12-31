@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InternalArticlesMethods {
+public extension InternalArticlesMethods {
     /// Removes a tag from a specific internal article. Use `internal_article_id` to identify the article and `id` to
     /// identify the tag to remove. The authenticated teammate must have the `manage_knowledge_base_content` permission,
     /// and the token must include the `read_write_articles_scope` OAuth scope.
@@ -20,7 +20,7 @@ extension InternalArticlesMethods {
     ///   - internalArticleId: The unique identifier for the internal article which is
     ///     given by Intercom.
     ///   - id: The unique identifier of the tag to remove, as given by Intercom.
-    public static func detachInternalArticlesTag(
+    static func detachInternalArticlesTag(
         config: ClientConfig,
         internalArticleId: Int,
         id: String,
@@ -33,14 +33,15 @@ extension InternalArticlesMethods {
                 "/internal_articles/",
                 sdkPathParameter("internal_article_id", internalArticleId),
                 "/tags/",
-                sdkPathParameter("id", id)
+                sdkPathParameter("id", id),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "detachInternalArticlesTag",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

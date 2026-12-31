@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArticlesMethods {
+public extension ArticlesMethods {
     /// Searches articles by phrase, with optional filters for article state and Help Center. Use `highlight` to request
     /// highlighted matching content; results include pagination details and the total number of matching articles.
     ///
@@ -20,7 +20,7 @@ extension ArticlesMethods {
     ///   - helpCenterId: The ID of the Help Center to search in.
     ///   - highlight: Return a highlighted version of the matching content within
     ///     your articles. Refer to the response schema for more details.
-    public static func searchArticles(
+    static func searchArticles(
         config: ClientConfig,
         phrase: String? = nil,
         state: String? = nil,
@@ -40,7 +40,8 @@ extension ArticlesMethods {
                 SdkQueryParameter("highlight", value: highlight),
             ], decoder: .json, operationId: "searchArticles", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

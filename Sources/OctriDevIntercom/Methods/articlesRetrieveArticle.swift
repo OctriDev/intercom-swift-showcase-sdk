@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArticlesMethods {
+public extension ArticlesMethods {
     /// Retrieves a single article from the help center. Use `article_id` to identify the article whose details you
     /// need. The response includes article data and its statistics.
     ///
@@ -17,7 +17,7 @@ extension ArticlesMethods {
     /// - Parameters:
     ///   - articleId: The unique identifier for the article which is given by
     ///     Intercom.
-    public static func retrieveArticle(
+    static func retrieveArticle(
         config: ClientConfig,
         articleId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension ArticlesMethods {
             operationId: "retrieveArticle",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

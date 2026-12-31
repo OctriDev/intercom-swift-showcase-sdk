@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataConnectorsMethods {
+public extension DataConnectorsMethods {
     /// Retrieves the full details of a data connector by its identifier. Use `state_version` to select the `draft` or
     /// `live` configuration; it defaults to `live` when omitted. The response includes configuration, data inputs,
     /// response fields, and object mappings.
@@ -19,7 +19,7 @@ extension DataConnectorsMethods {
     ///   - id: The unique identifier of the data connector.
     ///   - stateVersion: Which version of the data connector to return. Defaults to
     ///     live.
-    public static func retrieveDataConnector(
+    static func retrieveDataConnector(
         config: ClientConfig,
         id: String,
         stateVersion: RetrieveDataConnectorStateVersion? = nil,
@@ -34,7 +34,8 @@ extension DataConnectorsMethods {
                 SdkQueryParameter("state_version", value: stateVersion),
             ], decoder: .json, operationId: "RetrieveDataConnector", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -46,7 +47,7 @@ extension DataConnectorsMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier of the data connector
-    public static func deleteDataConnector(
+    static func deleteDataConnector(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -60,7 +61,8 @@ extension DataConnectorsMethods {
             operationId: "deleteDataConnector",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "409": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "409": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsAttributesMethods {
-    public struct UpdateConversationAttributeOptions: Codable {
+public extension ConversationsAttributesMethods {
+    struct UpdateConversationAttributeOptions: Codable {
         public var id: Int
         public var intercomVersion: IntercomVersion?
         public var name: String?
@@ -55,7 +55,7 @@ extension ConversationsAttributesMethods {
     ///     all teams.
     ///   - reference: (Relationship data type only) Reference configuration for
     ///     related objects.
-    public static func updateConversationAttribute(
+    static func updateConversationAttribute(
         config: ClientConfig,
         options: UpdateConversationAttributeOptions,
         requestOptions: RequestOptions? = nil
@@ -71,7 +71,8 @@ extension ConversationsAttributesMethods {
             operationId: "updateConversationAttribute",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -86,20 +87,20 @@ struct UpdateConversationAttributeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.multiline, forKey: SdkCodingKey("multiline"))
-        try keyedContainer.encodeIfPresent(self.required, forKey: SdkCodingKey("required"))
-        try keyedContainer.encodeIfPresent(self.visibleToTeamIds, forKey: SdkCodingKey("visible_to_team_ids"))
-        try keyedContainer.encodeIfPresent(self.reference, forKey: SdkCodingKey("reference"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(multiline, forKey: SdkCodingKey("multiline"))
+        try keyedContainer.encodeIfPresent(required, forKey: SdkCodingKey("required"))
+        try keyedContainer.encodeIfPresent(visibleToTeamIds, forKey: SdkCodingKey("visible_to_team_ids"))
+        try keyedContainer.encodeIfPresent(reference, forKey: SdkCodingKey("reference"))
     }
 
     init(options: ConversationsAttributesMethods.UpdateConversationAttributeOptions) {
-        self.name = options.name
-        self.description = options.description
-        self.multiline = options.multiline
-        self.required = options.required
-        self.visibleToTeamIds = options.visibleToTeamIds
-        self.reference = options.reference
+        name = options.name
+        description = options.description
+        multiline = options.multiline
+        required = options.required
+        visibleToTeamIds = options.visibleToTeamIds
+        reference = options.reference
     }
 }

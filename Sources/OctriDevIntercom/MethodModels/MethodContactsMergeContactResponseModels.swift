@@ -211,65 +211,65 @@ extension MergeContactResponse {
     }
 }
 
-extension MergeContactResponse {
+public extension MergeContactResponse {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(sdkDefaults: ())
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.emailDomain = try container.sdkDecodeIfPresent(.emailDomain)
-        self.emailVerified = try container.sdkDecodeIfPresent(.emailVerified)
-        self.phone = try container.sdkDecodeIfPresent(.phone)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.hasHardBounced = try container.sdkDecodeIfPresent(.hasHardBounced)
-        self.markedEmailAsSpam = try container.sdkDecodeIfPresent(.markedEmailAsSpam)
-        self.unsubscribedFromEmails = try container.sdkDecodeIfPresent(.unsubscribedFromEmails)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.signedUpAt = try container.sdkDecodeIfPresent(.signedUpAt)
-        self.lastSeenAt = try container.sdkDecodeIfPresent(.lastSeenAt)
-        self.lastRepliedAt = try container.sdkDecodeIfPresent(.lastRepliedAt)
-        self.lastContactedAt = try container.sdkDecodeIfPresent(.lastContactedAt)
-        self.lastEmailOpenedAt = try container.sdkDecodeIfPresent(.lastEmailOpenedAt)
-        self.lastEmailClickedAt = try container.sdkDecodeIfPresent(.lastEmailClickedAt)
-        self.languageOverride = try container.sdkDecodeIfPresent(.languageOverride)
-        self.browser = try container.sdkDecodeIfPresent(.browser)
-        self.browserVersion = try container.sdkDecodeIfPresent(.browserVersion)
-        self.browserLanguage = try container.sdkDecodeIfPresent(.browserLanguage)
-        self.os = try container.sdkDecodeIfPresent(.os)
-        self.androidAppName = try container.sdkDecodeIfPresent(.androidAppName)
-        self.androidAppVersion = try container.sdkDecodeIfPresent(.androidAppVersion)
-        self.androidDevice = try container.sdkDecodeIfPresent(.androidDevice)
-        self.androidOsVersion = try container.sdkDecodeIfPresent(.androidOsVersion)
-        self.androidSdkVersion = try container.sdkDecodeIfPresent(.androidSdkVersion)
-        self.androidLastSeenAt = try container.sdkDecodeIfPresent(.androidLastSeenAt)
-        self.iosAppName = try container.sdkDecodeIfPresent(.iosAppName)
-        self.iosAppVersion = try container.sdkDecodeIfPresent(.iosAppVersion)
-        self.iosDevice = try container.sdkDecodeIfPresent(.iosDevice)
-        self.iosOsVersion = try container.sdkDecodeIfPresent(.iosOsVersion)
-        self.iosSdkVersion = try container.sdkDecodeIfPresent(.iosSdkVersion)
-        self.iosLastSeenAt = try container.sdkDecodeIfPresent(.iosLastSeenAt)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.notes = try container.sdkDecodeIfPresent(.notes)
-        self.companies = try container.sdkDecodeIfPresent(.companies)
-        self.location = try container.sdkDecodeIfPresent(.location)
-        self.socialProfiles = try container.sdkDecodeIfPresent(.socialProfiles)
-        self.mergeHistory = try container.sdkDecodeIfPresent(.mergeHistory)
-        self.enabledPushMessaging = try container.sdkDecodeIfPresent(.enabledPushMessaging)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        role = try container.sdkDecodeIfPresent(.role)
+        email = try container.sdkDecodeIfPresent(.email)
+        emailDomain = try container.sdkDecodeIfPresent(.emailDomain)
+        emailVerified = try container.sdkDecodeIfPresent(.emailVerified)
+        phone = try container.sdkDecodeIfPresent(.phone)
+        name = try container.sdkDecodeIfPresent(.name)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        hasHardBounced = try container.sdkDecodeIfPresent(.hasHardBounced)
+        markedEmailAsSpam = try container.sdkDecodeIfPresent(.markedEmailAsSpam)
+        unsubscribedFromEmails = try container.sdkDecodeIfPresent(.unsubscribedFromEmails)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        signedUpAt = try container.sdkDecodeIfPresent(.signedUpAt)
+        lastSeenAt = try container.sdkDecodeIfPresent(.lastSeenAt)
+        lastRepliedAt = try container.sdkDecodeIfPresent(.lastRepliedAt)
+        lastContactedAt = try container.sdkDecodeIfPresent(.lastContactedAt)
+        lastEmailOpenedAt = try container.sdkDecodeIfPresent(.lastEmailOpenedAt)
+        lastEmailClickedAt = try container.sdkDecodeIfPresent(.lastEmailClickedAt)
+        languageOverride = try container.sdkDecodeIfPresent(.languageOverride)
+        browser = try container.sdkDecodeIfPresent(.browser)
+        browserVersion = try container.sdkDecodeIfPresent(.browserVersion)
+        browserLanguage = try container.sdkDecodeIfPresent(.browserLanguage)
+        os = try container.sdkDecodeIfPresent(.os)
+        androidAppName = try container.sdkDecodeIfPresent(.androidAppName)
+        androidAppVersion = try container.sdkDecodeIfPresent(.androidAppVersion)
+        androidDevice = try container.sdkDecodeIfPresent(.androidDevice)
+        androidOsVersion = try container.sdkDecodeIfPresent(.androidOsVersion)
+        androidSdkVersion = try container.sdkDecodeIfPresent(.androidSdkVersion)
+        androidLastSeenAt = try container.sdkDecodeIfPresent(.androidLastSeenAt)
+        iosAppName = try container.sdkDecodeIfPresent(.iosAppName)
+        iosAppVersion = try container.sdkDecodeIfPresent(.iosAppVersion)
+        iosDevice = try container.sdkDecodeIfPresent(.iosDevice)
+        iosOsVersion = try container.sdkDecodeIfPresent(.iosOsVersion)
+        iosSdkVersion = try container.sdkDecodeIfPresent(.iosSdkVersion)
+        iosLastSeenAt = try container.sdkDecodeIfPresent(.iosLastSeenAt)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        notes = try container.sdkDecodeIfPresent(.notes)
+        companies = try container.sdkDecodeIfPresent(.companies)
+        location = try container.sdkDecodeIfPresent(.location)
+        socialProfiles = try container.sdkDecodeIfPresent(.socialProfiles)
+        mergeHistory = try container.sdkDecodeIfPresent(.mergeHistory)
+        enabledPushMessaging = try container.sdkDecodeIfPresent(.enabledPushMessaging)
     }
 }
 
-extension MergeContactResponse {
+public extension MergeContactResponse {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         type: String? = nil,
         id: String? = nil,
         externalId: String? = nil,
@@ -394,12 +394,12 @@ public struct CreateContactResponseAvatar: Codable {
     }
 }
 
-extension CreateContactResponseAvatar {
-    public init(from decoder: Decoder) throws {
+public extension CreateContactResponseAvatar {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        if let value = self.imageUrl {
+        type = try container.sdkDecodeIfPresent(.type)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        if let value = imageUrl {
             try sdkValidateUri("image_url", value)
         }
     }
@@ -428,12 +428,12 @@ public struct ShowContactByExternalIdResponseAvatar: Codable {
     }
 }
 
-extension ShowContactByExternalIdResponseAvatar {
-    public init(from decoder: Decoder) throws {
+public extension ShowContactByExternalIdResponseAvatar {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        if let value = self.imageUrl {
+        type = try container.sdkDecodeIfPresent(.type)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        if let value = imageUrl {
             try sdkValidateUri("image_url", value)
         }
     }
@@ -462,12 +462,12 @@ public struct UpdateContactResponseAvatar: Codable {
     }
 }
 
-extension UpdateContactResponseAvatar {
-    public init(from decoder: Decoder) throws {
+public extension UpdateContactResponseAvatar {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        if let value = self.imageUrl {
+        type = try container.sdkDecodeIfPresent(.type)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        if let value = imageUrl {
             try sdkValidateUri("image_url", value)
         }
     }

@@ -13,9 +13,10 @@ public class SubscriptionTypesNamespace {
         self.config = config
     }
 
-/// Adds a subscription type preference to a contact. Provide the subscription type `id` and `consent_type` to opt the
-/// contact in or out of messages for that subscription. The response contains the subscription type added to the
-/// contact.
+    /// Adds a subscription type preference to a contact. Provide the subscription type `id` and `consent_type` to opt
+    /// the
+    /// contact in or out of messages for that subscription. The response contains the subscription type added to the
+    /// contact.
     ///
     /// You can add a specific subscription to a contact. In Intercom, we have two different subscription types based on
     /// user consent - opt-out and opt-in: 1.Attaching a contact to an opt-out subscription type will opt that user out
@@ -29,7 +30,7 @@ public class SubscriptionTypesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionType {
-        return try await SubscriptionTypesMethods.attachSubscriptionTypeToContact(
+        try await SubscriptionTypesMethods.attachSubscriptionTypeToContact(
             config: config,
             contactId: contactId,
             id: id,
@@ -39,8 +40,8 @@ public class SubscriptionTypesNamespace {
         )
     }
 
-/// Removes a subscription type preference from a contact. Use `contact_id` and `subscription_id` to identify the
-/// contact and subscription to detach. The response contains the subscription type that was removed.
+    /// Removes a subscription type preference from a contact. Use `contact_id` and `subscription_id` to identify the
+    /// contact and subscription to detach. The response contains the subscription type that was removed.
     ///
     /// You can remove a specific subscription from a contact. This will return a subscription type model for the
     /// subscription type that was removed from the contact.
@@ -50,7 +51,7 @@ public class SubscriptionTypesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionType {
-        return try await SubscriptionTypesMethods.detachSubscriptionTypeToContact(
+        try await SubscriptionTypesMethods.detachSubscriptionTypeToContact(
             config: config,
             contactId: contactId,
             subscriptionId: subscriptionId,
@@ -59,15 +60,15 @@ public class SubscriptionTypesNamespace {
         )
     }
 
-/// Lists the subscription types associated with your workspace. Use this endpoint to retrieve the available
-/// communication consent types and their translations.
+    /// Lists the subscription types associated with your workspace. Use this endpoint to retrieve the available
+    /// communication consent types and their translations.
     ///
     /// You can list all subscription types. A list of subscription type objects will be returned.
     public func list(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionTypeList {
-        return try await SubscriptionTypesMethods.listSubscriptionTypes(
+        try await SubscriptionTypesMethods.listSubscriptionTypes(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions

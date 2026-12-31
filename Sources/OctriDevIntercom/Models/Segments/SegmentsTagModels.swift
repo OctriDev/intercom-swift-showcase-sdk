@@ -59,16 +59,16 @@ public struct Segment: Codable, SdkResource {
     }
 }
 
-extension Segment {
-    public init(from decoder: Decoder) throws {
+public extension Segment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.personType = try container.sdkDecodeIfPresent(.personType)
-        self.count = try container.sdkDecodeIfPresent(.count)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        personType = try container.sdkDecodeIfPresent(.personType)
+        count = try container.sdkDecodeIfPresent(.count)
     }
 }
 

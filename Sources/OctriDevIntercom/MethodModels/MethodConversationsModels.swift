@@ -59,16 +59,16 @@ public struct CreateConversationResponse: Codable {
     }
 }
 
-extension CreateConversationResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.conversationId = try container.sdkDecodeRequired(.conversationId)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        body = try container.sdkDecodeRequired(.body)
+        messageType = try container.sdkDecodeRequired(.messageType)
+        conversationId = try container.sdkDecodeRequired(.conversationId)
+        subject = try container.sdkDecodeIfPresent(.subject)
     }
 }
 
@@ -94,7 +94,6 @@ public indirect enum ManageConversationRequestBody {
 }
 
 extension ManageConversationRequestBody: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "message_type"
     }
@@ -124,11 +123,11 @@ extension ManageConversationRequestBody: Codable {
 extension ManageConversationRequestBody {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "close": return .closeConversationRequest(try CloseConversationRequest(from: decoder))
-        case "snoozed": return .snoozeConversationRequest(try SnoozeConversationRequest(from: decoder))
-        case "open": return .openConversationRequest(try OpenConversationRequest(from: decoder))
-        case "assignment": return .assignConversationRequest(try AssignConversationRequest(from: decoder))
-        default: return nil
+        case "close": try .closeConversationRequest(CloseConversationRequest(from: decoder))
+        case "snoozed": try .snoozeConversationRequest(SnoozeConversationRequest(from: decoder))
+        case "open": try .openConversationRequest(OpenConversationRequest(from: decoder))
+        case "assignment": try .assignConversationRequest(AssignConversationRequest(from: decoder))
+        default: nil
         }
     }
 }

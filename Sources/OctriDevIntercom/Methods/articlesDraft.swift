@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArticlesMethods {
+public extension ArticlesMethods {
     /// Retrieves the staged draft content for a published article without changing the live article. Use this operation
     /// to inspect unpublished changes before publishing them. A staged draft exists only when unpublished changes have
     /// been saved for a published article.
@@ -20,7 +20,7 @@ extension ArticlesMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the article which is given by Intercom.
-    public static func retrieveArticleDraft(
+    static func retrieveArticleDraft(
         config: ClientConfig,
         id: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -34,7 +34,8 @@ extension ArticlesMethods {
             operationId: "retrieveArticleDraft",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

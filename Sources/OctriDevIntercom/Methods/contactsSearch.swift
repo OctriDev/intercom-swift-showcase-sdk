@@ -18,7 +18,8 @@ extension ContactsMethods {
     /// type="warning" name="Optimizing search queries" %} Search queries can be complex, so optimizing them can help
     /// the performance of your search. Use the `AND` and `OR` operators to combine multiple filters to get the exact
     /// results you need and utilize pagination to limit the number of results returned. The default is `50` results per
-    /// page. See the pagination section for more details on how to use the `starting_after` param. {% /admonition %} ###
+    /// page. See the pagination section for more details on how to use the `starting_after` param. {% /admonition %}
+    /// ###
     /// Merged Contacts Contacts that have been merged (via POST /contacts/merge) are excluded from search results. If a
     /// contact was recently merged into another, it will no longer appear in queries filtered by `updated_at` or any
     /// other field. Only the target contact from the merge remains searchable. ### Contact Creation Delay If a contact
@@ -56,7 +57,8 @@ extension ContactsMethods {
                 SdkQueryParameter("include_merge_history", value: includeMergeHistory),
             ], body: requestBody, decoder: .json, operationId: "SearchContacts", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -71,9 +73,9 @@ extension ContactsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.query, forKey: SdkCodingKey("query"))
-            try keyedContainer.encodeIfPresent(self.pagination, forKey: SdkCodingKey("pagination"))
-            try keyedContainer.encodeIfPresent(self.sort, forKey: SdkCodingKey("sort"))
+            try keyedContainer.encode(query, forKey: SdkCodingKey("query"))
+            try keyedContainer.encodeIfPresent(pagination, forKey: SdkCodingKey("pagination"))
+            try keyedContainer.encodeIfPresent(sort, forKey: SdkCodingKey("sort"))
         }
     }
 }

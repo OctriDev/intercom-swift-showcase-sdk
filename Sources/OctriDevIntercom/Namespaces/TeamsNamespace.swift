@@ -13,21 +13,21 @@ public class TeamsNamespace {
         self.config = config
     }
 
-/// Lists the teams in the workspace. Use this endpoint to retrieve team objects and their available team details.
+    /// Lists the teams in the workspace. Use this endpoint to retrieve team objects and their available team details.
     ///
     /// This will return a list of team objects for the App.
     public func list(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamList {
-        return try await TeamsMethods.listTeams(
+        try await TeamsMethods.listTeams(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a team and the admins who belong to it. Use the `team_id` to identify the team whose details you need.
+    /// Retrieves a team and the admins who belong to it. Use the `team_id` to identify the team whose details you need.
     ///
     /// You can fetch the details of a single team, containing an array of admins that belong to this team.
     public func retrieve(
@@ -35,7 +35,7 @@ public class TeamsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Team {
-        return try await TeamsMethods.retrieveTeam(
+        try await TeamsMethods.retrieveTeam(
             config: config,
             teamId: teamId,
             intercomVersion: intercomVersion,
@@ -43,9 +43,9 @@ public class TeamsNamespace {
         )
     }
 
-/// Lists real-time activity metrics for admins in a specified team, including counts of open, idle, and snoozed
-/// conversations. Use `idle_threshold` to set how many seconds must pass before an open conversation is considered
-/// idle; this feature requires `realtime_monitoring` to be enabled for the workspace.
+    /// Lists real-time activity metrics for admins in a specified team, including counts of open, idle, and snoozed
+    /// conversations. Use `idle_threshold` to set how many seconds must pass before an open conversation is considered
+    /// idle; this feature requires `realtime_monitoring` to be enabled for the workspace.
     ///
     /// Returns real-time activity metrics for admins in the specified team. For each admin, the response includes
     /// counts of open, idle, and snoozed conversations. This endpoint requires the `realtime_monitoring` feature to be
@@ -56,7 +56,7 @@ public class TeamsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamMetricList {
-        return try await TeamsMethods.getTeamMetrics(
+        try await TeamsMethods.getTeamMetrics(
             config: config,
             teamId: teamId,
             idleThreshold: idleThreshold,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsMethods {
+public extension CallsMethods {
     /// Retrieves the transcript for a call as a downloadable text file. Use `call_id` to identify the call whose
     /// transcript you need.
     ///
@@ -15,7 +15,7 @@ extension CallsMethods {
     ///
     /// - Parameters:
     ///   - callId: The id of the call
-    public static func showCallTranscript(
+    static func showCallTranscript(
         config: ClientConfig,
         callId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension CallsMethods {
             operationId: "showCallTranscript",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

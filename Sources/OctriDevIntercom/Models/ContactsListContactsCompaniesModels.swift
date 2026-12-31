@@ -42,13 +42,13 @@ public struct ContactAttachedCompanies: Codable, SdkResource {
     }
 }
 
-extension ContactAttachedCompanies {
-    public init(from decoder: Decoder) throws {
+public extension ContactAttachedCompanies {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.companies = try container.sdkDecodeIfPresent(.companies)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        companies = try container.sdkDecodeIfPresent(.companies)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 

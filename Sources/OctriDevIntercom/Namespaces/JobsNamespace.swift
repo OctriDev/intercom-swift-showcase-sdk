@@ -13,8 +13,9 @@ public class JobsNamespace {
         self.config = config
     }
 
-/// Retrieves the execution status of a specific job. Use `job_id` to identify the job and check whether it is pending,
-/// successful, or failed.
+    /// Retrieves the execution status of a specific job. Use `job_id` to identify the job and check whether it is
+    /// pending,
+    /// successful, or failed.
     ///
     /// Retrieve the status of job execution.
     public func status(
@@ -22,7 +23,7 @@ public class JobsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Jobs {
-        return try await JobsMethods.jobsStatus(
+        try await JobsMethods.jobsStatus(
             config: config,
             jobId: jobId,
             intercomVersion: intercomVersion,

@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("bulkContentActions")
         let actual = try await client.content.bulkActions(
-                    action: example.argument("action"),
-                    contentIds: example.argument("contentIds"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    availability: example.argument("availability"),
-                    audience: example.argument("availability"),
-                    tags: example.argument("availability")
-                )
+            action: example.argument("action"),
+            contentIds: example.argument("contentIds"),
+            intercomVersion: example.argument("intercomVersion"),
+            availability: example.argument("availability"),
+            audience: example.argument("availability"),
+            tags: example.argument("availability")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("bulkContentActions", "401")
         await example.expectError(401) {
-        try await client.content.bulkActions(
-                    action: example.argument("action"),
-                    contentIds: example.argument("contentIds"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    availability: example.argument("availability"),
-                    audience: example.argument("availability"),
-                    tags: example.argument("availability")
-                )
+            try await client.content.bulkActions(
+                action: example.argument("action"),
+                contentIds: example.argument("contentIds"),
+                intercomVersion: example.argument("intercomVersion"),
+                availability: example.argument("availability"),
+                audience: example.argument("availability"),
+                tags: example.argument("availability")
+            )
         }
     }
 
@@ -39,30 +39,30 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchContent")
         let actual = try await client.content.search(
-                    options: ContentMethods.SearchContentOptions(
-                        query: "billing",
-                        page: 1,
-                        perPage: 10,
-                        states: example.argument("states"),
-                        locales: ["locales"],
-                        tagIds: [1],
-                        tagOperator: example.argument("tagOperator"),
-                        anyTagIds: [1],
-                        folderIds: [1],
-                        folderEntityType: example.argument("folderEntityType"),
-                        contentTypes: example.argument("contentTypes"),
-                        copilotState: example.argument("copilotState"),
-                        finServiceState: example.argument("copilotState"),
-                        finSalesState: example.argument("copilotState"),
-                        createdByIds: [1],
-                        lastUpdatedByIds: [1],
-                        createdAtAfter: 1677253093,
-                        createdAtBefore: 1677861493,
-                        updatedAtAfter: 1677253093,
-                        updatedAtBefore: 1677861493,
-                        intercomVersion: example.argument("intercomVersion")
-                    )
-                )
+            options: ContentMethods.SearchContentOptions(
+                query: "billing",
+                page: 1,
+                perPage: 10,
+                states: example.argument("states"),
+                locales: ["locales"],
+                tagIds: [1],
+                tagOperator: example.argument("tagOperator"),
+                anyTagIds: [1],
+                folderIds: [1],
+                folderEntityType: example.argument("folderEntityType"),
+                contentTypes: example.argument("contentTypes"),
+                copilotState: example.argument("copilotState"),
+                finServiceState: example.argument("copilotState"),
+                finSalesState: example.argument("copilotState"),
+                createdByIds: [1],
+                lastUpdatedByIds: [1],
+                createdAtAfter: 1_677_253_093,
+                createdAtBefore: 1_677_861_493,
+                updatedAtAfter: 1_677_253_093,
+                updatedAtBefore: 1_677_861_493,
+                intercomVersion: example.argument("intercomVersion")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -70,31 +70,31 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("searchContent", "401")
         await example.expectError(401) {
-        try await client.content.search(
-                    options: ContentMethods.SearchContentOptions(
-                        query: "billing",
-                        page: 1,
-                        perPage: 10,
-                        states: example.argument("states"),
-                        locales: ["locales"],
-                        tagIds: [1],
-                        tagOperator: example.argument("tagOperator"),
-                        anyTagIds: [1],
-                        folderIds: [1],
-                        folderEntityType: example.argument("folderEntityType"),
-                        contentTypes: example.argument("contentTypes"),
-                        copilotState: example.argument("copilotState"),
-                        finServiceState: example.argument("copilotState"),
-                        finSalesState: example.argument("copilotState"),
-                        createdByIds: [1],
-                        lastUpdatedByIds: [1],
-                        createdAtAfter: 1677253093,
-                        createdAtBefore: 1677861493,
-                        updatedAtAfter: 1677253093,
-                        updatedAtBefore: 1677861493,
-                        intercomVersion: example.argument("intercomVersion")
-                    )
+            try await client.content.search(
+                options: ContentMethods.SearchContentOptions(
+                    query: "billing",
+                    page: 1,
+                    perPage: 10,
+                    states: example.argument("states"),
+                    locales: ["locales"],
+                    tagIds: [1],
+                    tagOperator: example.argument("tagOperator"),
+                    anyTagIds: [1],
+                    folderIds: [1],
+                    folderEntityType: example.argument("folderEntityType"),
+                    contentTypes: example.argument("contentTypes"),
+                    copilotState: example.argument("copilotState"),
+                    finServiceState: example.argument("copilotState"),
+                    finSalesState: example.argument("copilotState"),
+                    createdByIds: [1],
+                    lastUpdatedByIds: [1],
+                    createdAtAfter: 1_677_253_093,
+                    createdAtBefore: 1_677_861_493,
+                    updatedAtAfter: 1_677_253_093,
+                    updatedAtBefore: 1_677_861_493,
+                    intercomVersion: example.argument("intercomVersion")
                 )
+            )
         }
     }
 }

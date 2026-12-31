@@ -31,12 +31,12 @@ public struct DeletedArticleObject: Codable, SdkResource {
     }
 }
 
-extension DeletedArticleObject {
-    public init(from decoder: Decoder) throws {
+public extension DeletedArticleObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 

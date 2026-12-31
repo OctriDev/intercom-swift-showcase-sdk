@@ -13,8 +13,9 @@ public class TagsNamespace {
         self.config = config
     }
 
-/// Attaches a tag to a specific contact. Provide the tag's `id` in the request body and use `contact_id` to identify
-/// the contact. The response contains the tag that was added.
+    /// Attaches a tag to a specific contact. Provide the tag's `id` in the request body and use `contact_id` to
+    /// identify
+    /// the contact. The response contains the tag that was added.
     ///
     /// You can tag a specific contact. This will return a tag object for the tag that was added to the contact.
     public func attachToContact(
@@ -23,7 +24,7 @@ public class TagsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.attachTagToContact(
+        try await TagsMethods.attachTagToContact(
             config: config,
             contactId: contactId,
             id: id,
@@ -32,8 +33,9 @@ public class TagsNamespace {
         )
     }
 
-/// Removes a tag from a specific contact. Use `contact_id` and `tag_id` to identify the contact and the tag to detach.
-/// The response contains the tag that was removed.
+    /// Removes a tag from a specific contact. Use `contact_id` and `tag_id` to identify the contact and the tag to
+    /// detach.
+    /// The response contains the tag that was removed.
     ///
     /// You can remove tag from a specific contact. This will return a tag object for the tag that was removed from the
     /// contact.
@@ -43,7 +45,7 @@ public class TagsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.detachTagFromContact(
+        try await TagsMethods.detachTagFromContact(
             config: config,
             contactId: contactId,
             tagId: tagId,
@@ -52,8 +54,9 @@ public class TagsNamespace {
         )
     }
 
-/// Attaches a tag to a conversation and returns the tag that was added. Provide the tag identifier and the identifier
-/// of the admin performing the operation in the request body.
+    /// Attaches a tag to a conversation and returns the tag that was added. Provide the tag identifier and the
+    /// identifier
+    /// of the admin performing the operation in the request body.
     ///
     /// You can tag a specific conversation. This will return a tag object for the tag that was added to the
     /// conversation.
@@ -64,7 +67,7 @@ public class TagsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.attachTagToConversation(
+        try await TagsMethods.attachTagToConversation(
             config: config,
             conversationId: conversationId,
             id: id,
@@ -74,8 +77,9 @@ public class TagsNamespace {
         )
     }
 
-/// Removes a tag from a specific conversation and returns the tag that was removed. Provide the conversation and tag
-/// identifiers, and include the admin identifier in the request body when sending one.
+    /// Removes a tag from a specific conversation and returns the tag that was removed. Provide the conversation and
+    /// tag
+    /// identifiers, and include the admin identifier in the request body when sending one.
     ///
     /// You can remove tag from a specific conversation. This will return a tag object for the tag that was removed from
     /// the conversation.
@@ -86,7 +90,7 @@ public class TagsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.detachTagFromConversation(
+        try await TagsMethods.detachTagFromConversation(
             config: config,
             conversationId: conversationId,
             tagId: tagId,
@@ -96,24 +100,27 @@ public class TagsNamespace {
         )
     }
 
-/// Lists tags in the workspace. Use this endpoint to retrieve the tags available for labeling contacts, companies, and
-/// conversations.
+    /// Lists tags in the workspace. Use this endpoint to retrieve the tags available for labeling contacts, companies,
+    /// and
+    /// conversations.
     ///
     /// You can fetch a list of all tags for a given workspace.
     public func list(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TagList {
-        return try await TagsMethods.listTags(
+        try await TagsMethods.listTags(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Creates or updates a tag, or applies or removes tags from companies and users. Supply `name` to create or update a
-/// tag, and include the relevant company details to tag or untag companies. Each operation returns a tag object with
-/// the affected entities when applicable.
+    /// Creates or updates a tag, or applies or removes tags from companies and users. Supply `name` to create or update
+    /// a
+    /// tag, and include the relevant company details to tag or untag companies. Each operation returns a tag object
+    /// with
+    /// the affected entities when applicable.
     ///
     /// You can use this endpoint to perform the following operations: **1. Create a new tag:** You can create a new tag
     /// by passing in the tag name as specified in "Create or Update Tag Request Payload" described below. **2. Update
@@ -130,7 +137,7 @@ public class TagsNamespace {
         body: CreateTagRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TagCreateResponse {
-        return try await TagsMethods.createTag(
+        try await TagsMethods.createTag(
             config: config,
             intercomVersion: intercomVersion,
             body: body,
@@ -138,8 +145,9 @@ public class TagsNamespace {
         )
     }
 
-/// Retrieves a tag from the workspace by its identifier. Use this operation to fetch the tag's details, including its
-/// name and identifier.
+    /// Retrieves a tag from the workspace by its identifier. Use this operation to fetch the tag's details, including
+    /// its
+    /// name and identifier.
     ///
     /// You can fetch the details of tags that are on the workspace by their id. This will return a tag object.
     public func find(
@@ -147,7 +155,7 @@ public class TagsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TagBasic {
-        return try await TagsMethods.findTag(
+        try await TagsMethods.findTag(
             config: config,
             tagId: tagId,
             intercomVersion: intercomVersion,
@@ -155,8 +163,9 @@ public class TagsNamespace {
         )
     }
 
-/// Deletes a tag from the workspace using its identifier. Use this operation to remove a tag that is no longer needed;
-/// tags with dependent objects cannot be deleted.
+    /// Deletes a tag from the workspace using its identifier. Use this operation to remove a tag that is no longer
+    /// needed;
+    /// tags with dependent objects cannot be deleted.
     ///
     /// You can delete the details of tags that are on the workspace by passing in the id.
     @discardableResult
@@ -165,7 +174,7 @@ public class TagsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TagsMethods.deleteTag(
+        try await TagsMethods.deleteTag(
             config: config,
             tagId: tagId,
             intercomVersion: intercomVersion,
@@ -174,19 +183,20 @@ public class TagsNamespace {
     }
 }
 
-extension TagsNamespace {
-/// Adds a tag to a specific ticket and returns the tag that was applied. Supply the tag and admin identifiers in the
-/// body, and use the ticket's internal API identifier in the path.
+public extension TagsNamespace {
+    /// Adds a tag to a specific ticket and returns the tag that was applied. Supply the tag and admin identifiers in
+    /// the
+    /// body, and use the ticket's internal API identifier in the path.
     ///
     /// You can tag a specific ticket. This will return a tag object for the tag that was added to the ticket.
-    public func attachToTicket(
+    func attachToTicket(
         ticketId: String,
         id: String,
         adminId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.attachTagToTicket(
+        try await TagsMethods.attachTagToTicket(
             config: config,
             ticketId: ticketId,
             id: id,
@@ -196,19 +206,20 @@ extension TagsNamespace {
         )
     }
 
-/// Removes a tag from a specific ticket and returns the tag that was removed. Provide the ticket and tag identifiers in
-/// the path, and identify the admin performing the removal in the body.
+    /// Removes a tag from a specific ticket and returns the tag that was removed. Provide the ticket and tag
+    /// identifiers in
+    /// the path, and identify the admin performing the removal in the body.
     ///
     /// You can remove tag from a specific ticket. This will return a tag object for the tag that was removed from the
     /// ticket.
-    public func detachFromTicket(
+    func detachFromTicket(
         ticketId: String,
         tagId: String,
         adminId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.detachTagFromTicket(
+        try await TagsMethods.detachTagFromTicket(
             config: config,
             ticketId: ticketId,
             tagId: tagId,

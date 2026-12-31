@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiContentMethods {
-    public struct CreateExternalPageOptions: Codable {
+public extension AiContentMethods {
+    struct CreateExternalPageOptions: Codable {
         public var title: String
         public var html: String
         public var locale: CreateExternalPageRequestLocale
@@ -78,7 +78,7 @@ extension AiContentMethods {
     ///     inherited ones. If an external page already exists with the specified
     ///     source_id and external_id, omitting the field leaves its audience
     ///     memberships unchanged. Unknown audience IDs return a `404` error.
-    public static func createExternalPage(
+    static func createExternalPage(
         config: ClientConfig,
         options: CreateExternalPageOptions,
         requestOptions: RequestOptions? = nil
@@ -94,7 +94,8 @@ extension AiContentMethods {
             operationId: "createExternalPage",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -115,30 +116,30 @@ extension AiContentMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.title, forKey: SdkCodingKey("title"))
-            try keyedContainer.encode(self.html, forKey: SdkCodingKey("html"))
-            try keyedContainer.encode(self.locale, forKey: SdkCodingKey("locale"))
-            try keyedContainer.encode(self.sourceId, forKey: SdkCodingKey("source_id"))
-            try keyedContainer.encode(self.externalId, forKey: SdkCodingKey("external_id"))
-            try keyedContainer.encodeIfPresent(self.url, forKey: SdkCodingKey("url"))
-            try keyedContainer.encodeIfPresent(self.aiAgentAvailability, forKey: SdkCodingKey("ai_agent_availability"))
+            try keyedContainer.encode(title, forKey: SdkCodingKey("title"))
+            try keyedContainer.encode(html, forKey: SdkCodingKey("html"))
+            try keyedContainer.encode(locale, forKey: SdkCodingKey("locale"))
+            try keyedContainer.encode(sourceId, forKey: SdkCodingKey("source_id"))
+            try keyedContainer.encode(externalId, forKey: SdkCodingKey("external_id"))
+            try keyedContainer.encodeIfPresent(url, forKey: SdkCodingKey("url"))
+            try keyedContainer.encodeIfPresent(aiAgentAvailability, forKey: SdkCodingKey("ai_agent_availability"))
             try keyedContainer.encodeIfPresent(
-                self.aiCopilotAvailability,
+                aiCopilotAvailability,
                 forKey: SdkCodingKey("ai_copilot_availability")
             )
-            try keyedContainer.encodeIfPresent(self.audienceIds, forKey: SdkCodingKey("audience_ids"))
+            try keyedContainer.encodeIfPresent(audienceIds, forKey: SdkCodingKey("audience_ids"))
         }
 
         init(options: CreateExternalPageOptions) {
-            self.title = options.title
-            self.html = options.html
-            self.locale = options.locale
-            self.sourceId = options.sourceId
-            self.externalId = options.externalId
-            self.url = options.url
-            self.aiAgentAvailability = options.aiAgentAvailability
-            self.aiCopilotAvailability = options.aiCopilotAvailability
-            self.audienceIds = options.audienceIds
+            title = options.title
+            html = options.html
+            locale = options.locale
+            sourceId = options.sourceId
+            externalId = options.externalId
+            url = options.url
+            aiAgentAvailability = options.aiAgentAvailability
+            aiCopilotAvailability = options.aiCopilotAvailability
+            audienceIds = options.audienceIds
         }
     }
 }

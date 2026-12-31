@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudiencesMethods {
+public extension AudiencesMethods {
     /// Replaces the supplied details of an existing audience while leaving omitted fields unchanged. Use `id` to select
     /// the audience, and provide any combination of `name`, `predicates`, and `role_predicates` to update.
     ///
@@ -21,7 +21,7 @@ extension AudiencesMethods {
     ///     audience.
     ///   - rolePredicates: Role-based predicates that further filter audience
     ///     membership by contact role.
-    public static func updateAudience(
+    static func updateAudience(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -41,7 +41,8 @@ extension AudiencesMethods {
             operationId: "updateAudience",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension AudiencesMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the audience.
-    public static func deleteAudience(
+    static func deleteAudience(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -66,7 +67,8 @@ extension AudiencesMethods {
             operationId: "deleteAudience",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -78,8 +80,8 @@ struct UpdateAudienceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.predicates, forKey: SdkCodingKey("predicates"))
-        try keyedContainer.encodeIfPresent(self.rolePredicates, forKey: SdkCodingKey("role_predicates"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(predicates, forKey: SdkCodingKey("predicates"))
+        try keyedContainer.encodeIfPresent(rolePredicates, forKey: SdkCodingKey("role_predicates"))
     }
 }

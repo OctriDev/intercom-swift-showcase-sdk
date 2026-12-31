@@ -29,12 +29,12 @@ public struct CreateOfficeHoursScheduleRequest: Codable {
     }
 }
 
-extension CreateOfficeHoursScheduleRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateOfficeHoursScheduleRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.timeZoneName = try container.sdkDecodeRequired(.timeZoneName)
-        self.timeIntervals = try container.sdkDecodeRequired(.timeIntervals)
+        name = try container.sdkDecodeRequired(.name)
+        timeZoneName = try container.sdkDecodeRequired(.timeZoneName)
+        timeIntervals = try container.sdkDecodeRequired(.timeIntervals)
     }
 }
 
@@ -76,19 +76,19 @@ public struct CreateOfficeHoursExceptionRequest: Codable {
         self.name = name
         self.timeIntervals = timeIntervals
         self.recurringAnnually = recurringAnnually
-            try sdkValidateDate("exception_date", self.exceptionDate)
+        try sdkValidateDate("exception_date", self.exceptionDate)
     }
 }
 
-extension CreateOfficeHoursExceptionRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateOfficeHoursExceptionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exceptionDate = try container.sdkDecodeRequired(.exceptionDate)
-        self.exceptionType = try container.sdkDecodeRequired(.exceptionType)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
-        self.recurringAnnually = try container.sdkDecodeIfPresent(.recurringAnnually)
-            try sdkValidateDate("exception_date", self.exceptionDate)
+        exceptionDate = try container.sdkDecodeRequired(.exceptionDate)
+        exceptionType = try container.sdkDecodeRequired(.exceptionType)
+        name = try container.sdkDecodeIfPresent(.name)
+        timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
+        recurringAnnually = try container.sdkDecodeIfPresent(.recurringAnnually)
+        try sdkValidateDate("exception_date", exceptionDate)
     }
 }
 

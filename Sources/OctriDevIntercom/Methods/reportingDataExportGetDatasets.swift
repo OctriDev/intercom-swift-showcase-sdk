@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReportingDataExportMethods {
+public extension ReportingDataExportMethods {
     /// Lists the datasets and attributes available for reporting data exports. Use the returned dataset identifiers and
     /// attribute details to determine which data you can include in an export.
-    public static func listGetDatasets(
+    static func listGetDatasets(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -23,7 +23,8 @@ extension ReportingDataExportMethods {
             operationId: "listGetDatasets",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesMethods {
+public extension MessagesMethods {
     /// Retrieves the delivery status and related details for a specific WhatsApp message. Use `message_id` to identify
     /// the message; failed deliveries include error information.
     ///
@@ -16,7 +16,7 @@ extension MessagesMethods {
     ///
     /// - Parameters:
     ///   - messageId: The WhatsApp message ID to check status for
-    public static func retrieveWhatsAppMessageStatus(
+    static func retrieveWhatsAppMessageStatus(
         config: ClientConfig,
         messageId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension MessagesMethods {
                 SdkQueryParameter("message_id", value: messageId),
             ], decoder: .json, operationId: "RetrieveWhatsAppMessageStatus", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CustomObjectInstancesMethods {
+public extension CustomObjectInstancesMethods {
     /// Deletes a custom object instance using its external identifier. Supply the custom object type identifier and the
     /// instance's `external_id` to select the instance. The response confirms whether the instance was deleted.
     ///
@@ -16,7 +16,7 @@ extension CustomObjectInstancesMethods {
     /// - Parameters:
     ///   - customObjectTypeIdentifier: The unique identifier of the custom object
     ///     type that defines the structure of the custom object instance.
-    public static func deleteCustomObjectInstancesById(
+    static func deleteCustomObjectInstancesById(
         config: ClientConfig,
         customObjectTypeIdentifier: String,
         externalId: String,
@@ -27,14 +27,15 @@ extension CustomObjectInstancesMethods {
             "DELETE",
             [
                 "/custom_object_instances/",
-                sdkPathParameter("custom_object_type_identifier", customObjectTypeIdentifier)
+                sdkPathParameter("custom_object_type_identifier", customObjectTypeIdentifier),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("external_id", value: externalId),
             ], decoder: .json, operationId: "deleteCustomObjectInstancesById", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -48,7 +49,7 @@ extension CustomObjectInstancesMethods {
     ///     type that defines the structure of the custom object instance.
     ///   - customObjectInstanceId: The id or external_id of the custom object
     ///     instance
-    public static func getCustomObjectInstancesById(
+    static func getCustomObjectInstancesById(
         config: ClientConfig,
         customObjectTypeIdentifier: String,
         customObjectInstanceId: String,
@@ -61,14 +62,15 @@ extension CustomObjectInstancesMethods {
                 "/custom_object_instances/",
                 sdkPathParameter("custom_object_type_identifier", customObjectTypeIdentifier),
                 "/",
-                sdkPathParameter("custom_object_instance_id", customObjectInstanceId)
+                sdkPathParameter("custom_object_instance_id", customObjectInstanceId),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "getCustomObjectInstancesById",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

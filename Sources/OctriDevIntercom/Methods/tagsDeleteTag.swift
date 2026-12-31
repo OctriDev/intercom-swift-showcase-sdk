@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TagsMethods {
+public extension TagsMethods {
     /// Deletes a tag from the workspace using its identifier. Use this operation to remove a tag that is no longer
     /// needed; tags with dependent objects cannot be deleted.
     ///
@@ -15,7 +15,7 @@ extension TagsMethods {
     ///
     /// - Parameters:
     ///   - tagId: The unique identifier of a given tag
-    public static func deleteTag(
+    static func deleteTag(
         config: ClientConfig,
         tagId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension TagsMethods {
             operationId: "deleteTag",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -42,7 +43,7 @@ extension TagsMethods {
     ///   - ticketId: ticket_id
     ///   - id: The unique identifier for the tag which is given by Intercom
     ///   - adminId: The unique identifier for the admin which is given by Intercom.
-    public static func attachTagToTicket(
+    static func attachTagToTicket(
         config: ClientConfig,
         ticketId: String,
         id: String,
@@ -61,7 +62,8 @@ extension TagsMethods {
             operationId: "attachTagToTicket",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -72,7 +74,7 @@ struct AttachTagToTicketRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
-        try keyedContainer.encode(self.adminId, forKey: SdkCodingKey("admin_id"))
+        try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encode(adminId, forKey: SdkCodingKey("admin_id"))
     }
 }

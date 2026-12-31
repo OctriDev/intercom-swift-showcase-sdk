@@ -7,17 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
-/// Lists the tags attached to a specific contact. Use the `contact_id` path parameter to retrieve the tags associated
-/// with that contact.
+public extension ContactsNamespace {
+    /// Lists the tags attached to a specific contact. Use the `contact_id` path parameter to retrieve the tags
+    /// associated
+    /// with that contact.
     ///
     /// You can fetch a list of all tags that are attached to a specific contact.
-    public func listTags(
+    func listTags(
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TagList {
-        return try await ContactsMethods.listContactsTags(
+        try await ContactsMethods.listContactsTags(
             config: config,
             contactId: contactId,
             intercomVersion: intercomVersion,

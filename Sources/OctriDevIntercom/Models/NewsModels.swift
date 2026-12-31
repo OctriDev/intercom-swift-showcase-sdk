@@ -11,14 +11,11 @@ public indirect enum PaginatedResponseDataItem {
 }
 
 extension PaginatedResponseDataItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,8 +47,12 @@ extension PaginatedResponseDataItem {
 
 extension PaginatedResponseDataItem {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(NewsItem.self) { return .newsItem(value) }
-        if let value = try? container.decode(Newsfeed.self) { return .newsfeed(value) }
+        if let value = try? container.decode(NewsItem.self) {
+            return .newsItem(value)
+        }
+        if let value = try? container.decode(Newsfeed.self) {
+            return .newsfeed(value)
+        }
         return nil
     }
 }
@@ -116,17 +117,17 @@ public struct NewsItemRequest: Codable {
     }
 }
 
-extension NewsItemRequest {
-    public init(from decoder: Decoder) throws {
+public extension NewsItemRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.senderId = try container.sdkDecodeRequired(.senderId)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.deliverSilently = try container.sdkDecodeIfPresent(.deliverSilently)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        self.reactions = try container.sdkDecodeIfPresent(.reactions)
-        self.newsfeedAssignments = try container.sdkDecodeIfPresent(.newsfeedAssignments)
+        title = try container.sdkDecodeRequired(.title)
+        senderId = try container.sdkDecodeRequired(.senderId)
+        body = try container.sdkDecodeIfPresent(.body)
+        state = try container.sdkDecodeIfPresent(.state)
+        deliverSilently = try container.sdkDecodeIfPresent(.deliverSilently)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        reactions = try container.sdkDecodeIfPresent(.reactions)
+        newsfeedAssignments = try container.sdkDecodeIfPresent(.newsfeedAssignments)
     }
 }
 
@@ -166,13 +167,13 @@ public struct PaginatedResponse: Codable, SdkResource {
     }
 }
 
-extension PaginatedResponse {
-    public init(from decoder: Decoder) throws {
+public extension PaginatedResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -202,12 +203,12 @@ public struct DeletedObject: Codable, SdkResource {
     }
 }
 
-extension DeletedObject {
-    public init(from decoder: Decoder) throws {
+public extension DeletedObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 

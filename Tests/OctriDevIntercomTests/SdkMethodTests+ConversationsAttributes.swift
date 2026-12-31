@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createConversationAttribute")
         let actual = try await client.conversationsAttributes.create(
-                    body: example.argument("body"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            body: example.argument("body"),
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createConversationAttribute", "401")
         await example.expectError(401) {
-        try await client.conversationsAttributes.create(
-                    body: example.argument("body"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.conversationsAttributes.create(
+                body: example.argument("body"),
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -31,10 +31,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createConversationAttributeOption")
         let actual = try await client.conversationsAttributes.createOption(
-                    id: 2,
-                    label: "High",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: 2,
+            label: "High",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -42,11 +42,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createConversationAttributeOption", "401")
         await example.expectError(401) {
-        try await client.conversationsAttributes.createOption(
-                    id: 2,
-                    label: "High",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.conversationsAttributes.createOption(
+                id: 2,
+                label: "High",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -54,9 +54,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteConversationAttribute")
         let actual = try await client.conversationsAttributes.delete(
-                    id: 8,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: 8,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -64,10 +64,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteConversationAttribute", "401")
         await example.expectError(401) {
-        try await client.conversationsAttributes.delete(
-                    id: 8,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.conversationsAttributes.delete(
+                id: 8,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -75,10 +75,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteConversationAttributeOption")
         let actual = try await client.conversationsAttributes.deleteOption(
-                    id: 2,
-                    optionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: 2,
+            optionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -86,11 +86,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteConversationAttributeOption", "401")
         await example.expectError(401) {
-        try await client.conversationsAttributes.deleteOption(
-                    id: 2,
-                    optionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.conversationsAttributes.deleteOption(
+                id: 2,
+                optionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -98,9 +98,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConversationAttribute")
         let actual = try await client.conversationsAttributes.get(
-                    id: 3,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: 3,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -108,10 +108,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getConversationAttribute", "401")
         await example.expectError(401) {
-        try await client.conversationsAttributes.get(
-                    id: 3,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.conversationsAttributes.get(
+                id: 3,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -119,9 +119,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listConversationAttributes")
         let actual = try await client.conversationsAttributes.list(
-                    includeArchived: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            includeArchived: false,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -129,10 +129,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listConversationAttributes", "401")
         await example.expectError(401) {
-        try await client.conversationsAttributes.list(
-                    includeArchived: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.conversationsAttributes.list(
+                includeArchived: false,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -140,17 +140,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateConversationAttribute")
         let actual = try await client.conversationsAttributes.update(
-                    options: ConversationsAttributesMethods.UpdateConversationAttributeOptions(
-                        id: 8,
-                        intercomVersion: example.argument("intercomVersion"),
-                        name: "api_test_renamed",
-                        description: "Updated via API",
-                        multiline: example.argument("multiline"),
-                        required: example.argument("multiline"),
-                        visibleToTeamIds: example.argument("multiline"),
-                        reference: example.argument("multiline")
-                    )
-                )
+            options: ConversationsAttributesMethods.UpdateConversationAttributeOptions(
+                id: 8,
+                intercomVersion: example.argument("intercomVersion"),
+                name: "api_test_renamed",
+                description: "Updated via API",
+                multiline: example.argument("multiline"),
+                required: example.argument("multiline"),
+                visibleToTeamIds: example.argument("multiline"),
+                reference: example.argument("multiline")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -158,18 +158,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateConversationAttribute", "401")
         await example.expectError(401) {
-        try await client.conversationsAttributes.update(
-                    options: ConversationsAttributesMethods.UpdateConversationAttributeOptions(
-                        id: 8,
-                        intercomVersion: example.argument("intercomVersion"),
-                        name: "api_test_renamed",
-                        description: "Updated via API",
-                        multiline: example.argument("multiline"),
-                        required: example.argument("multiline"),
-                        visibleToTeamIds: example.argument("multiline"),
-                        reference: example.argument("multiline")
-                    )
+            try await client.conversationsAttributes.update(
+                options: ConversationsAttributesMethods.UpdateConversationAttributeOptions(
+                    id: 8,
+                    intercomVersion: example.argument("intercomVersion"),
+                    name: "api_test_renamed",
+                    description: "Updated via API",
+                    multiline: example.argument("multiline"),
+                    required: example.argument("multiline"),
+                    visibleToTeamIds: example.argument("multiline"),
+                    reference: example.argument("multiline")
                 )
+            )
         }
     }
 
@@ -177,11 +177,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateConversationAttributeOption")
         let actual = try await client.conversationsAttributes.updateOption(
-                    id: 2,
-                    optionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    label: "Renamed",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: 2,
+            optionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            label: "Renamed",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -189,12 +189,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateConversationAttributeOption", "401")
         await example.expectError(401) {
-        try await client.conversationsAttributes.updateOption(
-                    id: 2,
-                    optionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    label: "Renamed",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.conversationsAttributes.updateOption(
+                id: 2,
+                optionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                label: "Renamed",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

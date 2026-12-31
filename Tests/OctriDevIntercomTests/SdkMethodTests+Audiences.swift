@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAudience")
         let actual = try await client.audiences.create(
-                    name: "VIP Customers",
-                    intercomVersion: example.argument("intercomVersion"),
-                    predicates: example.argument("predicates"),
-                    rolePredicates: example.argument("rolePredicates")
-                )
+            name: "VIP Customers",
+            intercomVersion: example.argument("intercomVersion"),
+            predicates: example.argument("predicates"),
+            rolePredicates: example.argument("rolePredicates")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createAudience", "401")
         await example.expectError(401) {
-        try await client.audiences.create(
-                    name: "VIP Customers",
-                    intercomVersion: example.argument("intercomVersion"),
-                    predicates: example.argument("predicates"),
-                    rolePredicates: example.argument("rolePredicates")
-                )
+            try await client.audiences.create(
+                name: "VIP Customers",
+                intercomVersion: example.argument("intercomVersion"),
+                predicates: example.argument("predicates"),
+                rolePredicates: example.argument("rolePredicates")
+            )
         }
     }
 
@@ -35,19 +35,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteAudience")
         _ = try await client.audiences.delete(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
     }
 
     func testDeleteAudience401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteAudience", "401")
         await example.expectError(401) {
-        try await client.audiences.delete(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.audiences.delete(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -55,10 +55,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAudiences")
         let actual = try await client.audiences.list(
-                    page: 1,
-                    perPage: 50,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            page: 1,
+            perPage: 50,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -66,11 +66,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listAudiences", "401")
         await example.expectError(401) {
-        try await client.audiences.list(
-                    page: 1,
-                    perPage: 50,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.audiences.list(
+                page: 1,
+                perPage: 50,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -78,9 +78,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveAudience")
         let actual = try await client.audiences.retrieve(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -88,10 +88,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveAudience", "401")
         await example.expectError(401) {
-        try await client.audiences.retrieve(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.audiences.retrieve(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -99,12 +99,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAudience")
         let actual = try await client.audiences.update(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion"),
-                    name: "Enterprise Accounts",
-                    predicates: example.argument("predicates"),
-                    rolePredicates: example.argument("rolePredicates")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion"),
+            name: "Enterprise Accounts",
+            predicates: example.argument("predicates"),
+            rolePredicates: example.argument("rolePredicates")
+        )
         try example.expect(actual)
     }
 
@@ -112,13 +112,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateAudience", "401")
         await example.expectError(401) {
-        try await client.audiences.update(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion"),
-                    name: "Enterprise Accounts",
-                    predicates: example.argument("predicates"),
-                    rolePredicates: example.argument("rolePredicates")
-                )
+            try await client.audiences.update(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion"),
+                name: "Enterprise Accounts",
+                predicates: example.argument("predicates"),
+                rolePredicates: example.argument("rolePredicates")
+            )
         }
     }
 }

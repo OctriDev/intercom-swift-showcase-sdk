@@ -52,24 +52,24 @@ public struct CreateOfficeHoursExceptionRequestRequest: Codable {
         self.timeIntervals = timeIntervals
         self.recurringAnnually = recurringAnnually
         self.clear = clear
-            try sdkValidateDate("exception_date", self.exceptionDate)
+        try sdkValidateDate("exception_date", self.exceptionDate)
     }
 }
 
-extension CreateOfficeHoursExceptionRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateOfficeHoursExceptionRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exceptionDate = try container.sdkDecodeRequired(.exceptionDate)
-        self.exceptionType = try container.sdkDecodeRequired(.exceptionType)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
-        self.recurringAnnually = try container.sdkDecodeIfPresent(.recurringAnnually)
-            try sdkValidateDate("exception_date", self.exceptionDate)
+        exceptionDate = try container.sdkDecodeRequired(.exceptionDate)
+        exceptionType = try container.sdkDecodeRequired(.exceptionType)
+        name = try container.sdkDecodeIfPresent(.name)
+        timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
+        recurringAnnually = try container.sdkDecodeIfPresent(.recurringAnnually)
+        try sdkValidateDate("exception_date", exceptionDate)
     }
 }
 
-extension CreateOfficeHoursExceptionRequestRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateOfficeHoursExceptionRequestRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(exceptionDate, forKey: .exceptionDate)
         try container.encode(exceptionType, forKey: .exceptionType)
@@ -100,11 +100,11 @@ public struct OfficeHoursExceptionList: Codable, SdkResource {
     }
 }
 
-extension OfficeHoursExceptionList {
-    public init(from decoder: Decoder) throws {
+public extension OfficeHoursExceptionList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -136,12 +136,12 @@ public struct UpdateOfficeHoursScheduleRequestRequest: Codable {
     }
 }
 
-extension UpdateOfficeHoursScheduleRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateOfficeHoursScheduleRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.timeZoneName = try container.sdkDecodeIfPresent(.timeZoneName)
-        self.timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
+        name = try container.sdkDecodeIfPresent(.name)
+        timeZoneName = try container.sdkDecodeIfPresent(.timeZoneName)
+        timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
     }
 }
 
@@ -169,12 +169,12 @@ public struct CreateOfficeHoursScheduleRequestRequest: Codable {
     }
 }
 
-extension CreateOfficeHoursScheduleRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateOfficeHoursScheduleRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.timeZoneName = try container.sdkDecodeRequired(.timeZoneName)
-        self.timeIntervals = try container.sdkDecodeRequired(.timeIntervals)
+        name = try container.sdkDecodeRequired(.name)
+        timeZoneName = try container.sdkDecodeRequired(.timeZoneName)
+        timeIntervals = try container.sdkDecodeRequired(.timeIntervals)
     }
 }
 
@@ -198,11 +198,11 @@ public struct OfficeHoursScheduleList: Codable, SdkResource {
     }
 }
 
-extension OfficeHoursScheduleList {
-    public init(from decoder: Decoder) throws {
+public extension OfficeHoursScheduleList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -258,22 +258,22 @@ public struct UpdateOfficeHoursExceptionRequestRequest: Codable {
     }
 }
 
-extension UpdateOfficeHoursExceptionRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateOfficeHoursExceptionRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exceptionDate = try container.sdkDecodeIfPresent(.exceptionDate)
-        self.exceptionType = try container.sdkDecodeIfPresent(.exceptionType)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
-        self.recurringAnnually = try container.sdkDecodeIfPresent(.recurringAnnually)
-        if let value = self.exceptionDate {
+        exceptionDate = try container.sdkDecodeIfPresent(.exceptionDate)
+        exceptionType = try container.sdkDecodeIfPresent(.exceptionType)
+        name = try container.sdkDecodeIfPresent(.name)
+        timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
+        recurringAnnually = try container.sdkDecodeIfPresent(.recurringAnnually)
+        if let value = exceptionDate {
             try sdkValidateDate("exception_date", value)
         }
     }
 }
 
-extension UpdateOfficeHoursExceptionRequestRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateOfficeHoursExceptionRequestRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(exceptionDate, forKey: .exceptionDate)
         try container.encodeIfPresent(exceptionType, forKey: .exceptionType)

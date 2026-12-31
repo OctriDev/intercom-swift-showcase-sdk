@@ -28,11 +28,11 @@ public struct DataEventListPages: Codable {
     }
 }
 
-extension DataEventListPages {
-    public init(from decoder: Decoder) throws {
+public extension DataEventListPages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.since = try container.sdkDecodeIfPresent(.since)
+        next = try container.sdkDecodeIfPresent(.next)
+        since = try container.sdkDecodeIfPresent(.since)
     }
 }
 
@@ -59,12 +59,12 @@ public struct DataEventList: Codable {
     }
 }
 
-extension DataEventList {
-    public init(from decoder: Decoder) throws {
+public extension DataEventList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.events = try container.sdkDecodeIfPresent(.events)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        events = try container.sdkDecodeIfPresent(.events)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 

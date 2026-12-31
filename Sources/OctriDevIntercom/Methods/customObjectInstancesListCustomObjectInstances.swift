@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CustomObjectInstancesMethods {
+public extension CustomObjectInstancesMethods {
     /// Lists instances of a custom object type, with optional filtering by contact or conversation. Supply
     /// `references_contact_id` or `references_conversation_id` to return associated instances, or `external_id` to
     /// retrieve one matching instance instead of a list. Use `page` and `per_page` to paginate the results.
@@ -28,7 +28,7 @@ extension CustomObjectInstancesMethods {
     ///     provided, the response is a single object rather than a list.
     ///   - page: Page number of results to fetch.
     ///   - perPage: Number of results per page. Maximum 150.
-    public static func listCustomObjectInstances(
+    static func listCustomObjectInstances(
         config: ClientConfig,
         customObjectTypeIdentifier: String,
         referencesContactId: String? = nil,
@@ -39,7 +39,7 @@ extension CustomObjectInstancesMethods {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstancesPaginatedList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), max: 150)
         }
 
@@ -47,7 +47,7 @@ extension CustomObjectInstancesMethods {
             "GET",
             [
                 "/custom_object_instances/",
-                sdkPathParameter("custom_object_type_identifier", customObjectTypeIdentifier)
+                sdkPathParameter("custom_object_type_identifier", customObjectTypeIdentifier),
             ].joined(),
             config: config,
             query: [
@@ -58,7 +58,8 @@ extension CustomObjectInstancesMethods {
                 SdkQueryParameter("per_page", value: perPage),
             ], decoder: .json, operationId: "listCustomObjectInstances", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

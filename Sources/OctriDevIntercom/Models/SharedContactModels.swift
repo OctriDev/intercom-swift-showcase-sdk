@@ -43,14 +43,14 @@ public struct ContactNotes: Codable {
     }
 }
 
-extension ContactNotes {
-    public init(from decoder: Decoder) throws {
+public extension ContactNotes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        if let value = self.url {
+        data = try container.sdkDecodeIfPresent(.data)
+        url = try container.sdkDecodeIfPresent(.url)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -94,14 +94,14 @@ public struct ContactTags: Codable {
     }
 }
 
-extension ContactTags {
-    public init(from decoder: Decoder) throws {
+public extension ContactTags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        if let value = self.url {
+        data = try container.sdkDecodeIfPresent(.data)
+        url = try container.sdkDecodeIfPresent(.url)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -132,12 +132,12 @@ public struct ContactReference: Codable {
     }
 }
 
-extension ContactReference {
-    public init(from decoder: Decoder) throws {
+public extension ContactReference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
     }
 }
 
@@ -171,13 +171,13 @@ public struct ContactLocation: Codable {
     }
 }
 
-extension ContactLocation {
-    public init(from decoder: Decoder) throws {
+public extension ContactLocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.country = try container.sdkDecodeIfPresent(.country)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.city = try container.sdkDecodeIfPresent(.city)
+        type = try container.sdkDecodeIfPresent(.type)
+        country = try container.sdkDecodeIfPresent(.country)
+        region = try container.sdkDecodeIfPresent(.region)
+        city = try container.sdkDecodeIfPresent(.city)
     }
 }
 
@@ -214,14 +214,14 @@ public struct ContactCompanies: Codable {
     }
 }
 
-extension ContactCompanies {
-    public init(from decoder: Decoder) throws {
+public extension ContactCompanies {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        if let value = self.url {
+        data = try container.sdkDecodeIfPresent(.data)
+        url = try container.sdkDecodeIfPresent(.url)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -241,10 +241,10 @@ public struct ContactSocialProfiles: Codable {
     }
 }
 
-extension ContactSocialProfiles {
-    public init(from decoder: Decoder) throws {
+public extension ContactSocialProfiles {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 

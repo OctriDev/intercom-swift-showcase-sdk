@@ -12,14 +12,11 @@ public indirect enum CreateTicketRequestContactsItem {
 }
 
 extension CreateTicketRequestContactsItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -44,11 +41,11 @@ extension CreateTicketRequestContactsItem {
             return .createTicketRequestContactsItemId(value)
         }
         if let value = try? container.decode(CreateTicketRequestContactsItemExternalID.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .createTicketRequestContactsItemExternalId(value)
         }
         if let value = try? container.decode(CreateTicketRequestContactsItemEmail.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .createTicketRequestContactsItemEmail(value)
         }
         return nil
@@ -63,12 +60,12 @@ extension CreateTicketRequestContactsItem {
         if let value = try? container.decode(
             CreateTicketRequestContactsItemExternalID.self
         ) {
-            return             .createTicketRequestContactsItemExternalId(value)
+            return .createTicketRequestContactsItemExternalId(value)
         }
         if let value = try? container.decode(
             CreateTicketRequestContactsItemEmail.self
         ) {
-            return             .createTicketRequestContactsItemEmail(value)
+            return .createTicketRequestContactsItemEmail(value)
         }
         return nil
     }
@@ -88,10 +85,10 @@ public struct CreateTicketRequestContactsItemId: Codable {
     }
 }
 
-extension CreateTicketRequestContactsItemId {
-    public init(from decoder: Decoder) throws {
+public extension CreateTicketRequestContactsItemId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -109,10 +106,10 @@ public struct CreateTicketRequestContactsItemExternalID: Codable {
     }
 }
 
-extension CreateTicketRequestContactsItemExternalID {
-    public init(from decoder: Decoder) throws {
+public extension CreateTicketRequestContactsItemExternalID {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.externalId = try container.sdkDecodeRequired(.externalId)
+        externalId = try container.sdkDecodeRequired(.externalId)
     }
 }
 
@@ -131,9 +128,9 @@ public struct CreateTicketRequestContactsItemEmail: Codable {
     }
 }
 
-extension CreateTicketRequestContactsItemEmail {
-    public init(from decoder: Decoder) throws {
+public extension CreateTicketRequestContactsItemEmail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
+        email = try container.sdkDecodeRequired(.email)
     }
 }

@@ -254,52 +254,52 @@ public struct ArticleTranslatedContentRequest: Codable {
     }
 }
 
-extension ArticleTranslatedContentRequest {
-    public init(from decoder: Decoder) throws {
+public extension ArticleTranslatedContentRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.ar = try container.sdkDecodeIfPresent(.ar)
-        self.bg = try container.sdkDecodeIfPresent(.bg)
-        self.bs = try container.sdkDecodeIfPresent(.bs)
-        self.ca = try container.sdkDecodeIfPresent(.ca)
-        self.cs = try container.sdkDecodeIfPresent(.cs)
-        self.da = try container.sdkDecodeIfPresent(.da)
-        self.de = try container.sdkDecodeIfPresent(.de)
-        self.el = try container.sdkDecodeIfPresent(.el)
-        self.en = try container.sdkDecodeIfPresent(.en)
-        self.es = try container.sdkDecodeIfPresent(.es)
-        self.et = try container.sdkDecodeIfPresent(.et)
-        self.fi = try container.sdkDecodeIfPresent(.fi)
-        self.fr = try container.sdkDecodeIfPresent(.fr)
-        self.he = try container.sdkDecodeIfPresent(.he)
-        self.hr = try container.sdkDecodeIfPresent(.hr)
-        self.hu = try container.sdkDecodeIfPresent(.hu)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.it = try container.sdkDecodeIfPresent(.it)
-        self.ja = try container.sdkDecodeIfPresent(.ja)
-        self.ko = try container.sdkDecodeIfPresent(.ko)
-        self.lt = try container.sdkDecodeIfPresent(.lt)
-        self.lv = try container.sdkDecodeIfPresent(.lv)
-        self.mn = try container.sdkDecodeIfPresent(.mn)
-        self.nb = try container.sdkDecodeIfPresent(.nb)
-        self.nl = try container.sdkDecodeIfPresent(.nl)
-        self.pl = try container.sdkDecodeIfPresent(.pl)
-        self.pt = try container.sdkDecodeIfPresent(.pt)
-        self.ro = try container.sdkDecodeIfPresent(.ro)
-        self.ru = try container.sdkDecodeIfPresent(.ru)
-        self.sl = try container.sdkDecodeIfPresent(.sl)
-        self.sr = try container.sdkDecodeIfPresent(.sr)
-        self.sv = try container.sdkDecodeIfPresent(.sv)
-        self.tr = try container.sdkDecodeIfPresent(.tr)
-        self.vi = try container.sdkDecodeIfPresent(.vi)
-        self.ptBr = try container.sdkDecodeIfPresent(.ptBr)
-        self.zhCn = try container.sdkDecodeIfPresent(.zhCn)
-        self.zhTw = try container.sdkDecodeIfPresent(.zhTw)
+        type = try container.sdkDecodeIfPresent(.type)
+        ar = try container.sdkDecodeIfPresent(.ar)
+        bg = try container.sdkDecodeIfPresent(.bg)
+        bs = try container.sdkDecodeIfPresent(.bs)
+        ca = try container.sdkDecodeIfPresent(.ca)
+        cs = try container.sdkDecodeIfPresent(.cs)
+        da = try container.sdkDecodeIfPresent(.da)
+        de = try container.sdkDecodeIfPresent(.de)
+        el = try container.sdkDecodeIfPresent(.el)
+        en = try container.sdkDecodeIfPresent(.en)
+        es = try container.sdkDecodeIfPresent(.es)
+        et = try container.sdkDecodeIfPresent(.et)
+        fi = try container.sdkDecodeIfPresent(.fi)
+        fr = try container.sdkDecodeIfPresent(.fr)
+        he = try container.sdkDecodeIfPresent(.he)
+        hr = try container.sdkDecodeIfPresent(.hr)
+        hu = try container.sdkDecodeIfPresent(.hu)
+        id = try container.sdkDecodeIfPresent(.id)
+        it = try container.sdkDecodeIfPresent(.it)
+        ja = try container.sdkDecodeIfPresent(.ja)
+        ko = try container.sdkDecodeIfPresent(.ko)
+        lt = try container.sdkDecodeIfPresent(.lt)
+        lv = try container.sdkDecodeIfPresent(.lv)
+        mn = try container.sdkDecodeIfPresent(.mn)
+        nb = try container.sdkDecodeIfPresent(.nb)
+        nl = try container.sdkDecodeIfPresent(.nl)
+        pl = try container.sdkDecodeIfPresent(.pl)
+        pt = try container.sdkDecodeIfPresent(.pt)
+        ro = try container.sdkDecodeIfPresent(.ro)
+        ru = try container.sdkDecodeIfPresent(.ru)
+        sl = try container.sdkDecodeIfPresent(.sl)
+        sr = try container.sdkDecodeIfPresent(.sr)
+        sv = try container.sdkDecodeIfPresent(.sv)
+        tr = try container.sdkDecodeIfPresent(.tr)
+        vi = try container.sdkDecodeIfPresent(.vi)
+        ptBr = try container.sdkDecodeIfPresent(.ptBr)
+        zhCn = try container.sdkDecodeIfPresent(.zhCn)
+        zhTw = try container.sdkDecodeIfPresent(.zhTw)
     }
 }
 
-extension ArticleTranslatedContentRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ArticleTranslatedContentRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(ar, forKey: .ar)
@@ -464,30 +464,30 @@ public struct ArticleContentRequest: Codable {
     }
 }
 
-extension ArticleContentRequest {
-    public init(from decoder: Decoder) throws {
+public extension ArticleContentRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
-        self.authorId = try container.sdkDecodeIfPresent(.authorId)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.hasUnpublishedChanges = try container.sdkDecodeIfPresent(.hasUnpublishedChanges)
-        self.draftUpdatedAt = try container.sdkDecodeIfPresent(.draftUpdatedAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
-        self.aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
-        self.aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
-        self.aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
+        type = try container.sdkDecodeIfPresent(.type)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        body = try container.sdkDecodeIfPresent(.body)
+        bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
+        authorId = try container.sdkDecodeIfPresent(.authorId)
+        state = try container.sdkDecodeIfPresent(.state)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        hasUnpublishedChanges = try container.sdkDecodeIfPresent(.hasUnpublishedChanges)
+        draftUpdatedAt = try container.sdkDecodeIfPresent(.draftUpdatedAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
+        aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
+        aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
     }
 }
 
-extension ArticleContentRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ArticleContentRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(title, forKey: .title)

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OfficeHoursMethods {
+public extension OfficeHoursMethods {
     /// Deletes an office hours schedule. Use this operation when the schedule is no longer needed for the workspace.
     /// The response indicates whether the schedule was deleted and identifies the deleted object.
     ///
@@ -15,7 +15,7 @@ extension OfficeHoursMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the office hours schedule.
-    public static func deleteOfficeHoursSchedule(
+    static func deleteOfficeHoursSchedule(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension OfficeHoursMethods {
             operationId: "deleteOfficeHoursSchedule",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -37,7 +38,7 @@ extension OfficeHoursMethods {
     /// and their weekly hours.
     ///
     /// You can fetch a list of all office hours schedules for the workspace.
-    public static func listOfficeHoursSchedules(
+    static func listOfficeHoursSchedules(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -50,7 +51,8 @@ extension OfficeHoursMethods {
             operationId: "listOfficeHoursSchedules",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

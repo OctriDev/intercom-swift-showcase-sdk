@@ -9,7 +9,7 @@ import Foundation
 
 public enum HelpCenterMethods {}
 
-extension HelpCenterMethods {
+public extension HelpCenterMethods {
     /// Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in descending order. Use
     /// `page` and `per_page` to paginate the results. Access requires the `read_help_center_redirects_scope` OAuth
     /// scope.
@@ -23,7 +23,7 @@ extension HelpCenterMethods {
     ///   - page: The page of results to fetch. Defaults to the first page.
     ///   - perPage: The number of results to return per page. Defaults to 50, maximum
     ///     250.
-    public static func listHelpCenterRedirects(
+    static func listHelpCenterRedirects(
         config: ClientConfig,
         helpCenterId: String,
         page: Int? = nil,
@@ -40,7 +40,8 @@ extension HelpCenterMethods {
                 SdkQueryParameter("per_page", value: perPage),
             ], decoder: .json, operationId: "listHelpCenterRedirects", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

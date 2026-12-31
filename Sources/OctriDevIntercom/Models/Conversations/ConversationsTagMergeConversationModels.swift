@@ -20,9 +20,9 @@ public struct MergeConversationsRequest: Codable {
     }
 }
 
-extension MergeConversationsRequest {
-    public init(from decoder: Decoder) throws {
+public extension MergeConversationsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mergeIntoConversationId = try container.sdkDecodeRequired(.mergeIntoConversationId)
+        mergeIntoConversationId = try container.sdkDecodeRequired(.mergeIntoConversationId)
     }
 }

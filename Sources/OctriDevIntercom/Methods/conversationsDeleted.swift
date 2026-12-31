@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained. Use `page` and
     /// `per_page` to paginate the results; `order` controls the sort direction and defaults to descending.
     ///
@@ -20,7 +20,7 @@ extension ConversationsMethods {
     ///   - perPage: How many results per page
     ///   - order: `asc` or `desc`. Returns the conversation IDs in ascending or
     ///     descending order. Defaults to desc
-    public static func listDeletedConversationIds(
+    static func listDeletedConversationIds(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -28,7 +28,7 @@ extension ConversationsMethods {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedConversationList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), max: 60)
         }
 
@@ -42,7 +42,8 @@ extension ConversationsMethods {
                 SdkQueryParameter("order", value: order),
             ], decoder: .json, operationId: "listDeletedConversationIds", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

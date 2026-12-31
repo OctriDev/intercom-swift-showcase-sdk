@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Lists contact activity events for the workspace, including contact creation, role updates, merges, and
     /// deletions. Results are ordered from oldest to newest. Use `starting_after` to continue from a previous page and
     /// `per_page` to control the page size, from 1 to 150.
@@ -23,14 +23,14 @@ extension ContactsMethods {
     ///     1, maximum 150.
     ///   - startingAfter: The cursor value from `pages.next.starting_after` in a
     ///     previous response. Used to paginate through results.
-    public static func listContactActivities(
+    static func listContactActivities(
         config: ClientConfig,
         perPage: Int? = nil,
         startingAfter: String? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactActivityList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 150)
         }
 
@@ -43,7 +43,8 @@ extension ContactsMethods {
                 SdkQueryParameter("starting_after", value: startingAfter),
             ], decoder: .json, operationId: "ListContactActivities", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

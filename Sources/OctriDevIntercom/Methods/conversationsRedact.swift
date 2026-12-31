@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Redacts a conversation part or the source message of a conversation. Choose the resource with `type` and provide
     /// the corresponding conversation and resource identifiers. A conversation part must have a body to be redactable,
     /// and a source message must have been created by a contact.
@@ -16,7 +16,7 @@ extension ConversationsMethods {
     /// admonition type="info" name="Redacting parts and messages" %} If you are redacting a conversation part, it must
     /// have a `body`. If you are redacting a source message, it must have been created by a contact. We will return a
     /// `conversation_part_not_redactable` error if these criteria are not met. {% /admonition %}
-    public static func redactConversation(
+    static func redactConversation(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         body: RedactConversationRequest? = nil,
@@ -26,12 +26,13 @@ extension ConversationsMethods {
             "POST",
             "/conversations/redact",
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "redactConversation",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

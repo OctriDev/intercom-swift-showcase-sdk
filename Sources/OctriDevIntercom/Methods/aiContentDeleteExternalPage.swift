@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiContentMethods {
+public extension AiContentMethods {
     /// Deletes an external page from your Fin Content Library and removes it from use in AI answers. Use the page
     /// identifier to select the external page to remove.
     ///
@@ -17,7 +17,7 @@ extension AiContentMethods {
     /// - Parameters:
     ///   - pageId: The unique identifier for the external page which is given by
     ///     Intercom.
-    public static func deleteExternalPage(
+    static func deleteExternalPage(
         config: ClientConfig,
         pageId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension AiContentMethods {
             operationId: "deleteExternalPage",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -43,7 +44,7 @@ extension AiContentMethods {
     /// - Parameters:
     ///   - pageId: The unique identifier for the external page which is given by
     ///     Intercom.
-    public static func getExternalPage(
+    static func getExternalPage(
         config: ClientConfig,
         pageId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -57,7 +58,8 @@ extension AiContentMethods {
             operationId: "getExternalPage",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

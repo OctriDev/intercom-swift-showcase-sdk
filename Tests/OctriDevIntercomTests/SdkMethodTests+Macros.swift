@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getMacro")
         let actual = try await client.macros.get(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getMacro", "401")
         await example.expectError(401) {
-        try await client.macros.get(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.macros.get(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -31,11 +31,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listMacros")
         let actual = try await client.macros.list(
-                    perPage: 50,
-                    startingAfter: "WzE3MTk0OTM3NTcuMCwgIjEyMyJd",
-                    updatedSince: 1719474966,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            perPage: 50,
+            startingAfter: "WzE3MTk0OTM3NTcuMCwgIjEyMyJd",
+            updatedSince: 1_719_474_966,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -43,12 +43,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listMacros", "400")
         await example.expectError(400) {
-        try await client.macros.list(
-                    perPage: 50,
-                    startingAfter: "WzE3MTk0OTM3NTcuMCwgIjEyMyJd",
-                    updatedSince: 1719474966,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.macros.list(
+                perPage: 50,
+                startingAfter: "WzE3MTk0OTM3NTcuMCwgIjEyMyJd",
+                updatedSince: 1_719_474_966,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

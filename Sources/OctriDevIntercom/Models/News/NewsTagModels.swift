@@ -28,11 +28,11 @@ public struct NewsfeedAssignment: Codable {
     }
 }
 
-extension NewsfeedAssignment {
-    public init(from decoder: Decoder) throws {
+public extension NewsfeedAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.newsfeedId = try container.sdkDecodeIfPresent(.newsfeedId)
-        self.publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
+        newsfeedId = try container.sdkDecodeIfPresent(.newsfeedId)
+        publishedAt = try container.sdkDecodeIfPresent(.publishedAt)
     }
 }
 
@@ -82,15 +82,15 @@ public struct Newsfeed: Codable, SdkResource {
     }
 }
 
-extension Newsfeed {
-    public init(from decoder: Decoder) throws {
+public extension Newsfeed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.type {
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = type {
             try sdkValidateRawEnum("type", value, NewsfeedType.allCases.map(\.rawValue))
         }
     }
@@ -197,27 +197,27 @@ public struct NewsItem: Codable, SdkResource {
     }
 }
 
-extension NewsItem {
-    public init(from decoder: Decoder) throws {
+public extension NewsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.senderId = try container.sdkDecodeIfPresent(.senderId)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.newsfeedAssignments = try container.sdkDecodeIfPresent(.newsfeedAssignments)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        self.coverImageUrl = try container.sdkDecodeIfPresent(.coverImageUrl)
-        self.reactions = try container.sdkDecodeIfPresent(.reactions)
-        self.deliverSilently = try container.sdkDecodeIfPresent(.deliverSilently)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.type {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        title = try container.sdkDecodeIfPresent(.title)
+        body = try container.sdkDecodeIfPresent(.body)
+        senderId = try container.sdkDecodeIfPresent(.senderId)
+        state = try container.sdkDecodeIfPresent(.state)
+        newsfeedAssignments = try container.sdkDecodeIfPresent(.newsfeedAssignments)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        coverImageUrl = try container.sdkDecodeIfPresent(.coverImageUrl)
+        reactions = try container.sdkDecodeIfPresent(.reactions)
+        deliverSilently = try container.sdkDecodeIfPresent(.deliverSilently)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = type {
             try sdkValidateRawEnum("type", value, NewsItemType.allCases.map(\.rawValue))
         }
-        if let value = self.coverImageUrl {
+        if let value = coverImageUrl {
             try sdkValidateUri("cover_image_url", value)
         }
     }

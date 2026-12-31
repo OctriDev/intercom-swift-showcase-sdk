@@ -53,7 +53,8 @@ extension TicketsMethods {
             operationId: "searchTickets",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -67,8 +68,8 @@ extension TicketsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.query, forKey: SdkCodingKey("query"))
-            try keyedContainer.encodeIfPresent(self.pagination, forKey: SdkCodingKey("pagination"))
+            try keyedContainer.encode(query, forKey: SdkCodingKey("query"))
+            try keyedContainer.encodeIfPresent(pagination, forKey: SdkCodingKey("pagination"))
         }
     }
 }

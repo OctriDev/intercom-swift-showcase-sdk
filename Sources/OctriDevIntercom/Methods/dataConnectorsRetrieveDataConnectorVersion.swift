@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataConnectorsMethods {
+public extension DataConnectorsMethods {
     /// Retrieves a point-in-time snapshot of a data connector's configuration, including the version's current status
     /// and optional note. Use `version_id` from the connector's version history to select the snapshot. You need the
     /// `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope to access this operation.
@@ -19,7 +19,7 @@ extension DataConnectorsMethods {
     ///   - id: The unique identifier for the data connector.
     ///   - versionId: The `entity_version_id` of the version, as returned by List
     ///     versions of a data connector.
-    public static func retrieveDataConnectorVersion(
+    static func retrieveDataConnectorVersion(
         config: ClientConfig,
         id: String,
         versionId: Int,
@@ -32,14 +32,15 @@ extension DataConnectorsMethods {
                 "/data_connectors/",
                 sdkPathParameter("id", id),
                 "/versions/",
-                sdkPathParameter("version_id", versionId)
+                sdkPathParameter("version_id", versionId),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "retrieveDataConnectorVersion",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -57,7 +58,7 @@ extension DataConnectorsMethods {
     ///     versions of a data connector.
     ///   - note: The new note for the version. Sending `null`, an empty string, or a
     ///     whitespace-only string clears the note.
-    public static func updateDataConnectorVersion(
+    static func updateDataConnectorVersion(
         config: ClientConfig,
         id: String,
         versionId: Int,
@@ -73,7 +74,7 @@ extension DataConnectorsMethods {
                 "/data_connectors/",
                 sdkPathParameter("id", id),
                 "/versions/",
-                sdkPathParameter("version_id", versionId)
+                sdkPathParameter("version_id", versionId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -81,7 +82,8 @@ extension DataConnectorsMethods {
             operationId: "updateDataConnectorVersion",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -91,6 +93,6 @@ struct UpdateDataConnectorVersionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.note, forKey: SdkCodingKey("note"))
+        try keyedContainer.encode(note, forKey: SdkCodingKey("note"))
     }
 }

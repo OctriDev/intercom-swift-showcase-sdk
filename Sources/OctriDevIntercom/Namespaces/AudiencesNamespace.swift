@@ -13,8 +13,8 @@ public class AudiencesNamespace {
         self.config = config
     }
 
-/// Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
-/// represents a group of contacts that can be targeted by Fin.
+    /// Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
+    /// represents a group of contacts that can be targeted by Fin.
     ///
     /// You can fetch a list of all audiences for the workspace.
     public func list(
@@ -23,7 +23,7 @@ public class AudiencesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AudienceList {
-        return try await AudiencesMethods.listAudiences(
+        try await AudiencesMethods.listAudiences(
             config: config,
             page: page,
             perPage: perPage,
@@ -32,8 +32,8 @@ public class AudiencesNamespace {
         )
     }
 
-/// Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
-/// represents a group of contacts that can be targeted by Fin.
+    /// Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
+    /// represents a group of contacts that can be targeted by Fin.
     ///
     /// You can fetch a list of all audiences for the workspace.
     public func listPaginated(
@@ -42,7 +42,7 @@ public class AudiencesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Audience, Swift.Error> {
-        return AudiencesMethods.listAudiencesPaginated(
+        AudiencesMethods.listAudiencesPaginated(
             config: config,
             page: page,
             perPage: perPage,
@@ -51,9 +51,10 @@ public class AudiencesNamespace {
         )
     }
 
-/// Creates an audience for targeting contacts. Supply `name` and, optionally, predicates that define audience
-/// membership and role-based predicates that further filter membership. The response includes the created audience and
-/// its generated identifier.
+    /// Creates an audience for targeting contacts. Supply `name` and, optionally, predicates that define audience
+    /// membership and role-based predicates that further filter membership. The response includes the created audience
+    /// and
+    /// its generated identifier.
     ///
     /// You can create a new audience by making a POST request to `https://api.intercom.io/audiences`.
     public func create(
@@ -63,7 +64,7 @@ public class AudiencesNamespace {
         rolePredicates: [Predicate]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Audience {
-        return try await AudiencesMethods.createAudience(
+        try await AudiencesMethods.createAudience(
             config: config,
             name: name,
             intercomVersion: intercomVersion,
@@ -73,8 +74,8 @@ public class AudiencesNamespace {
         )
     }
 
-/// Retrieves the details of a single audience. Use `id` to select the audience and inspect its name, membership
-/// predicates, and timestamps.
+    /// Retrieves the details of a single audience. Use `id` to select the audience and inspect its name, membership
+    /// predicates, and timestamps.
     ///
     /// You can fetch the details of a single audience by making a GET request to
     /// `https://api.intercom.io/audiences/{id}`.
@@ -83,7 +84,7 @@ public class AudiencesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Audience {
-        return try await AudiencesMethods.retrieveAudience(
+        try await AudiencesMethods.retrieveAudience(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -91,8 +92,9 @@ public class AudiencesNamespace {
         )
     }
 
-/// Replaces the supplied details of an existing audience while leaving omitted fields unchanged. Use `id` to select the
-/// audience, and provide any combination of `name`, `predicates`, and `role_predicates` to update.
+    /// Replaces the supplied details of an existing audience while leaving omitted fields unchanged. Use `id` to select
+    /// the
+    /// audience, and provide any combination of `name`, `predicates`, and `role_predicates` to update.
     ///
     /// You can update the details of a single audience by making a PUT request to
     /// `https://api.intercom.io/audiences/{id}`.
@@ -104,7 +106,7 @@ public class AudiencesNamespace {
         rolePredicates: [Predicate]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Audience {
-        return try await AudiencesMethods.updateAudience(
+        try await AudiencesMethods.updateAudience(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -115,8 +117,8 @@ public class AudiencesNamespace {
         )
     }
 
-/// Deletes a single audience from the workspace. Use `id` to select the audience to remove. The operation does not
-/// return an audience representation.
+    /// Deletes a single audience from the workspace. Use `id` to select the audience to remove. The operation does not
+    /// return an audience representation.
     ///
     /// You can delete a single audience by making a DELETE request to `https://api.intercom.io/audiences/{id}`.
     @discardableResult
@@ -125,7 +127,7 @@ public class AudiencesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AudiencesMethods.deleteAudience(
+        try await AudiencesMethods.deleteAudience(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

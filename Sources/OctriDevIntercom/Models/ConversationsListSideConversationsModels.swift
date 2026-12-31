@@ -40,13 +40,13 @@ public struct SideConversationListPages: Codable {
     }
 }
 
-extension SideConversationListPages {
-    public init(from decoder: Decoder) throws {
+public extension SideConversationListPages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.totalPages = try container.sdkDecodeIfPresent(.totalPages)
+        type = try container.sdkDecodeIfPresent(.type)
+        page = try container.sdkDecodeIfPresent(.page)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        totalPages = try container.sdkDecodeIfPresent(.totalPages)
     }
 }
 
@@ -84,13 +84,13 @@ public struct SideConversationList: Codable, SdkResource {
     }
 }
 
-extension SideConversationList {
-    public init(from decoder: Decoder) throws {
+public extension SideConversationList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.sideConversations = try container.sdkDecodeIfPresent(.sideConversations)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        sideConversations = try container.sdkDecodeIfPresent(.sideConversations)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -122,12 +122,12 @@ public struct SideConversationSummary: Codable {
     }
 }
 
-extension SideConversationSummary {
-    public init(from decoder: Decoder) throws {
+public extension SideConversationSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sideConversationId = try container.sdkDecodeIfPresent(.sideConversationId)
-        self.conversationParts = try container.sdkDecodeIfPresent(.conversationParts)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        sideConversationId = try container.sdkDecodeIfPresent(.sideConversationId)
+        conversationParts = try container.sdkDecodeIfPresent(.conversationParts)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
     }
 }
 

@@ -35,13 +35,13 @@ public struct CallList: Codable, SdkResource {
     }
 }
 
-extension CallList {
-    public init(from decoder: Decoder) throws {
+public extension CallList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -124,20 +124,20 @@ public struct AiCallResponse: Codable, SdkResource {
     }
 }
 
-extension AiCallResponse {
-    public init(from decoder: Decoder) throws {
+public extension AiCallResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
-        self.userPhoneNumber = try container.sdkDecodeIfPresent(.userPhoneNumber)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.intercomCallId = try container.sdkDecodeIfPresent(.intercomCallId)
-        self.externalCallId = try container.sdkDecodeIfPresent(.externalCallId)
-        self.intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
-        self.callTranscript = try container.sdkDecodeIfPresent(.callTranscript)
-        self.callSummary = try container.sdkDecodeIfPresent(.callSummary)
-        self.intent = try container.sdkDecodeIfPresent(.intent)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        id = try container.sdkDecodeIfPresent(.id)
+        appId = try container.sdkDecodeIfPresent(.appId)
+        userPhoneNumber = try container.sdkDecodeIfPresent(.userPhoneNumber)
+        status = try container.sdkDecodeIfPresent(.status)
+        intercomCallId = try container.sdkDecodeIfPresent(.intercomCallId)
+        externalCallId = try container.sdkDecodeIfPresent(.externalCallId)
+        intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
+        callTranscript = try container.sdkDecodeIfPresent(.callTranscript)
+        callSummary = try container.sdkDecodeIfPresent(.callSummary)
+        intent = try container.sdkDecodeIfPresent(.intent)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -185,18 +185,18 @@ public struct RegisterFinVoiceCallRequest: Codable {
     }
 }
 
-extension RegisterFinVoiceCallRequest {
-    public init(from decoder: Decoder) throws {
+public extension RegisterFinVoiceCallRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.phoneNumber = try container.sdkDecodeRequired(.phoneNumber)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        phoneNumber = try container.sdkDecodeRequired(.phoneNumber)
+        callId = try container.sdkDecodeRequired(.callId)
+        source = try container.sdkDecodeIfPresent(.source)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
-extension RegisterFinVoiceCallRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension RegisterFinVoiceCallRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(phoneNumber, forKey: .phoneNumber)
         try container.encode(callId, forKey: .callId)

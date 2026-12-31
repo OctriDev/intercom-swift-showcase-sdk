@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContentSnippetsMethods {
+public extension ContentSnippetsMethods {
     /// Deletes a content snippet by its unique identifier. Use this operation when you no longer need the snippet;
     /// deletion is blocked if the snippet has procedure dependencies.
     ///
@@ -15,7 +15,7 @@ extension ContentSnippetsMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the content snippet.
-    public static func deleteContentSnippet(
+    static func deleteContentSnippet(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension ContentSnippetsMethods {
             operationId: "deleteContentSnippet",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

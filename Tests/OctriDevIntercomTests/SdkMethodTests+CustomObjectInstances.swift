@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCustomObjectInstances")
         let actual = try await client.customObjectInstances.create(
-                    customObjectTypeIdentifier: "Order",
-                    intercomVersion: example.argument("intercomVersion"),
-                    externalId: "123",
-                    externalCreatedAt: 1392036272,
-                    externalUpdatedAt: 1392036272,
-                    customAttributes: example.argument("customAttributes")
-                )
+            customObjectTypeIdentifier: "Order",
+            intercomVersion: example.argument("intercomVersion"),
+            externalId: "123",
+            externalCreatedAt: 1_392_036_272,
+            externalUpdatedAt: 1_392_036_272,
+            customAttributes: example.argument("customAttributes")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createCustomObjectInstances", "401")
         await example.expectError(401) {
-        try await client.customObjectInstances.create(
-                    customObjectTypeIdentifier: "Order",
-                    intercomVersion: example.argument("intercomVersion"),
-                    externalId: "123",
-                    externalCreatedAt: 1392036272,
-                    externalUpdatedAt: 1392036272,
-                    customAttributes: example.argument("customAttributes")
-                )
+            try await client.customObjectInstances.create(
+                customObjectTypeIdentifier: "Order",
+                intercomVersion: example.argument("intercomVersion"),
+                externalId: "123",
+                externalCreatedAt: 1_392_036_272,
+                externalUpdatedAt: 1_392_036_272,
+                customAttributes: example.argument("customAttributes")
+            )
         }
     }
 
@@ -39,10 +39,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteCustomObjectInstancesByExternalId")
         let actual = try await client.customObjectInstances.deleteByExternalId(
-                    customObjectTypeIdentifier: "Order",
-                    customObjectInstanceId: "custom_object_instance-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            customObjectTypeIdentifier: "Order",
+            customObjectInstanceId: "custom_object_instance-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -50,11 +50,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteCustomObjectInstancesByExternalId", "401")
         await example.expectError(401) {
-        try await client.customObjectInstances.deleteByExternalId(
-                    customObjectTypeIdentifier: "Order",
-                    customObjectInstanceId: "custom_object_instance-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.customObjectInstances.deleteByExternalId(
+                customObjectTypeIdentifier: "Order",
+                customObjectInstanceId: "custom_object_instance-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -62,10 +62,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteCustomObjectInstancesById")
         let actual = try await client.customObjectInstances.deleteById(
-                    customObjectTypeIdentifier: "Order",
-                    externalId: "external-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            customObjectTypeIdentifier: "Order",
+            externalId: "external-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -73,11 +73,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteCustomObjectInstancesById", "401")
         await example.expectError(401) {
-        try await client.customObjectInstances.deleteById(
-                    customObjectTypeIdentifier: "Order",
-                    externalId: "external-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.customObjectInstances.deleteById(
+                customObjectTypeIdentifier: "Order",
+                externalId: "external-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -85,10 +85,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getCustomObjectInstancesById")
         let actual = try await client.customObjectInstances.getById(
-                    customObjectTypeIdentifier: "Order",
-                    customObjectInstanceId: "custom_object_instance-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            customObjectTypeIdentifier: "Order",
+            customObjectInstanceId: "custom_object_instance-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -96,11 +96,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getCustomObjectInstancesById", "401")
         await example.expectError(401) {
-        try await client.customObjectInstances.getById(
-                    customObjectTypeIdentifier: "Order",
-                    customObjectInstanceId: "custom_object_instance-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.customObjectInstances.getById(
+                customObjectTypeIdentifier: "Order",
+                customObjectInstanceId: "custom_object_instance-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -108,14 +108,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listCustomObjectInstances")
         let actual = try await client.customObjectInstances.list(
-                    customObjectTypeIdentifier: "Order",
-                    referencesContactId: "references_contact-1",
-                    referencesConversationId: "references_conversation-1",
-                    externalId: "external-1",
-                    page: 30,
-                    perPage: 30,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            customObjectTypeIdentifier: "Order",
+            referencesContactId: "references_contact-1",
+            referencesConversationId: "references_conversation-1",
+            externalId: "external-1",
+            page: 30,
+            perPage: 30,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -123,15 +123,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listCustomObjectInstances", "401")
         await example.expectError(401) {
-        try await client.customObjectInstances.list(
-                    customObjectTypeIdentifier: "Order",
-                    referencesContactId: "references_contact-1",
-                    referencesConversationId: "references_conversation-1",
-                    externalId: "external-1",
-                    page: 30,
-                    perPage: 30,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.customObjectInstances.list(
+                customObjectTypeIdentifier: "Order",
+                referencesContactId: "references_contact-1",
+                referencesConversationId: "references_conversation-1",
+                externalId: "external-1",
+                page: 30,
+                perPage: 30,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

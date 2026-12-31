@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataConnectorsMethods {
+public extension DataConnectorsMethods {
     /// Lists a data connector's version history, with the newest snapshots first. Use `starting_after` to continue
     /// through the paginated results; a connector that has never been published returns an empty `data` list. You need
     /// the `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope to access this operation.
@@ -24,7 +24,7 @@ extension DataConnectorsMethods {
     ///     value falls back to the default of 20.
     ///   - startingAfter: Cursor for pagination. Use the value from
     ///     `pages.next.starting_after` in a previous response.
-    public static func listDataConnectorVersions(
+    static func listDataConnectorVersions(
         config: ClientConfig,
         id: String,
         perPage: Int? = nil,
@@ -32,7 +32,7 @@ extension DataConnectorsMethods {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorVersionList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 50)
         }
 
@@ -45,7 +45,8 @@ extension DataConnectorsMethods {
                 SdkQueryParameter("starting_after", value: startingAfter),
             ], decoder: .json, operationId: "listDataConnectorVersions", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

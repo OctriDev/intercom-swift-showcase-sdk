@@ -44,14 +44,14 @@ public struct DataConnectorDetailDataInputsItem: Codable {
     }
 }
 
-extension DataConnectorDetailDataInputsItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorDetailDataInputsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
     }
 }
 
@@ -232,41 +232,41 @@ public struct DataConnectorDetail: Codable, SdkResource {
     }
 }
 
-extension DataConnectorDetail {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorDetail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
-        self.directFinUsage = try container.sdkDecodeIfPresent(.directFinUsage)
-        self.audiences = try container.sdkDecodeIfPresent(.audiences)
-        self.executionType = try container.sdkDecodeIfPresent(.executionType)
-        self.configurationResponseType = try container.sdkDecodeIfPresent(.configurationResponseType)
-        self.dataTransformationType = try container.sdkDecodeIfPresent(.dataTransformationType)
-        self.clientFunctionName = try container.sdkDecodeIfPresent(.clientFunctionName)
-        self.clientFunctionTimeoutMs = try container.sdkDecodeIfPresent(.clientFunctionTimeoutMs)
-        self.dataInputs = try container.sdkDecodeIfPresent(.dataInputs)
-        self.responseFields = try container.sdkDecodeIfPresent(.responseFields)
-        self.objectMappings = try container.sdkDecodeIfPresent(.objectMappings)
-        self.tokenIds = try container.sdkDecodeIfPresent(.tokenIds)
-        self.customerAuthentication = try container.sdkDecodeIfPresent(.customerAuthentication)
-        self.bypassAuthentication = try container.sdkDecodeIfPresent(.bypassAuthentication)
-        self.validateMissingAttributes = try container.sdkDecodeIfPresent(.validateMissingAttributes)
-        self.createdByAdminId = try container.sdkDecodeIfPresent(.createdByAdminId)
-        self.updatedByAdminId = try container.sdkDecodeIfPresent(.updatedByAdminId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.executionResultsUrl = try container.sdkDecodeIfPresent(.executionResultsUrl)
-        if let value = self.createdAt {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        state = try container.sdkDecodeIfPresent(.state)
+        url = try container.sdkDecodeIfPresent(.url)
+        body = try container.sdkDecodeIfPresent(.body)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
+        directFinUsage = try container.sdkDecodeIfPresent(.directFinUsage)
+        audiences = try container.sdkDecodeIfPresent(.audiences)
+        executionType = try container.sdkDecodeIfPresent(.executionType)
+        configurationResponseType = try container.sdkDecodeIfPresent(.configurationResponseType)
+        dataTransformationType = try container.sdkDecodeIfPresent(.dataTransformationType)
+        clientFunctionName = try container.sdkDecodeIfPresent(.clientFunctionName)
+        clientFunctionTimeoutMs = try container.sdkDecodeIfPresent(.clientFunctionTimeoutMs)
+        dataInputs = try container.sdkDecodeIfPresent(.dataInputs)
+        responseFields = try container.sdkDecodeIfPresent(.responseFields)
+        objectMappings = try container.sdkDecodeIfPresent(.objectMappings)
+        tokenIds = try container.sdkDecodeIfPresent(.tokenIds)
+        customerAuthentication = try container.sdkDecodeIfPresent(.customerAuthentication)
+        bypassAuthentication = try container.sdkDecodeIfPresent(.bypassAuthentication)
+        validateMissingAttributes = try container.sdkDecodeIfPresent(.validateMissingAttributes)
+        createdByAdminId = try container.sdkDecodeIfPresent(.createdByAdminId)
+        updatedByAdminId = try container.sdkDecodeIfPresent(.updatedByAdminId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        executionResultsUrl = try container.sdkDecodeIfPresent(.executionResultsUrl)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -389,27 +389,27 @@ public struct DataConnectorExecutionResult: Codable, SdkResource {
     }
 }
 
-extension DataConnectorExecutionResult {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorExecutionResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.dataConnectorId = try container.sdkDecodeIfPresent(.dataConnectorId)
-        self.success = try container.sdkDecodeIfPresent(.success)
-        self.httpStatus = try container.sdkDecodeIfPresent(.httpStatus)
-        self.httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
-        self.errorType = try container.sdkDecodeIfPresent(.errorType)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        self.executionTimeMs = try container.sdkDecodeIfPresent(.executionTimeMs)
-        self.sourceType = try container.sdkDecodeIfPresent(.sourceType)
-        self.sourceId = try container.sdkDecodeIfPresent(.sourceId)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.requestUrl = try container.sdkDecodeIfPresent(.requestUrl)
-        self.requestBody = try container.sdkDecodeIfPresent(.requestBody)
-        self.responseBody = try container.sdkDecodeIfPresent(.responseBody)
-        self.rawResponseBody = try container.sdkDecodeIfPresent(.rawResponseBody)
-        if let value = self.createdAt {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        dataConnectorId = try container.sdkDecodeIfPresent(.dataConnectorId)
+        success = try container.sdkDecodeIfPresent(.success)
+        httpStatus = try container.sdkDecodeIfPresent(.httpStatus)
+        httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
+        errorType = try container.sdkDecodeIfPresent(.errorType)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        executionTimeMs = try container.sdkDecodeIfPresent(.executionTimeMs)
+        sourceType = try container.sdkDecodeIfPresent(.sourceType)
+        sourceId = try container.sdkDecodeIfPresent(.sourceId)
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        requestUrl = try container.sdkDecodeIfPresent(.requestUrl)
+        requestBody = try container.sdkDecodeIfPresent(.requestBody)
+        responseBody = try container.sdkDecodeIfPresent(.responseBody)
+        rawResponseBody = try container.sdkDecodeIfPresent(.rawResponseBody)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -472,17 +472,17 @@ public struct DataConnectorVersion: Codable, SdkResource {
     }
 }
 
-extension DataConnectorVersion {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.note = try container.sdkDecodeIfPresent(.note)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.entityVersionId = try container.sdkDecodeIfPresent(.entityVersionId)
-        self.definition = try container.sdkDecodeIfPresent(.definition)
-        if let value = self.createdAt {
+        type = try container.sdkDecodeIfPresent(.type)
+        status = try container.sdkDecodeIfPresent(.status)
+        note = try container.sdkDecodeIfPresent(.note)
+        author = try container.sdkDecodeIfPresent(.author)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        entityVersionId = try container.sdkDecodeIfPresent(.entityVersionId)
+        definition = try container.sdkDecodeIfPresent(.definition)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }

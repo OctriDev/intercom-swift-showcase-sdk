@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Lists the internal side conversations created by teammates within a conversation, including their conversation
     /// parts. Use `page` and `per_page` to paginate the results. Your access token must include the
     /// `read_conversations` OAuth scope.
@@ -20,7 +20,7 @@ extension ConversationsMethods {
     ///   - id: The identifier for the conversation as given by Intercom.
     ///   - page: The page number of results to return (starting from 1).
     ///   - perPage: The number of side conversations to return per page (max 50).
-    public static func listSideConversations(
+    static func listSideConversations(
         config: ClientConfig,
         id: String,
         page: Int? = nil,
@@ -28,7 +28,7 @@ extension ConversationsMethods {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SideConversationList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), max: 50)
         }
 
@@ -41,7 +41,8 @@ extension ConversationsMethods {
                 SdkQueryParameter("per_page", value: perPage),
             ], decoder: .json, operationId: "listSideConversations", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -18,7 +18,6 @@ public indirect enum TicketCustomAttributesValue {
 }
 
 extension TicketCustomAttributesValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -149,7 +148,7 @@ public struct TicketTypeAttribute: Codable {
         requiredToCreateForContacts: Bool? = nil,
         visibleOnCreate: Bool? = nil,
         visibleToContacts: Bool? = nil,
-        `default`: Bool? = nil,
+        default: Bool? = nil,
         ticketTypeId: Int? = nil,
         archived: Bool? = nil,
         createdAt: Int? = nil,
@@ -167,7 +166,7 @@ public struct TicketTypeAttribute: Codable {
         self.requiredToCreateForContacts = requiredToCreateForContacts
         self.visibleOnCreate = visibleOnCreate
         self.visibleToContacts = visibleToContacts
-        self.`default` = `default`
+        self.default = `default`
         self.ticketTypeId = ticketTypeId
         self.archived = archived
         self.createdAt = createdAt
@@ -175,26 +174,26 @@ public struct TicketTypeAttribute: Codable {
     }
 }
 
-extension TicketTypeAttribute {
-    public init(from decoder: Decoder) throws {
+public extension TicketTypeAttribute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.dataType = try container.sdkDecodeIfPresent(.dataType)
-        self.inputOptions = try container.sdkDecodeIfPresent(.inputOptions)
-        self.order = try container.sdkDecodeIfPresent(.order)
-        self.requiredToCreate = try container.sdkDecodeIfPresent(.requiredToCreate)
-        self.requiredToCreateForContacts = try container.sdkDecodeIfPresent(.requiredToCreateForContacts)
-        self.visibleOnCreate = try container.sdkDecodeIfPresent(.visibleOnCreate)
-        self.visibleToContacts = try container.sdkDecodeIfPresent(.visibleToContacts)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.ticketTypeId = try container.sdkDecodeIfPresent(.ticketTypeId)
-        self.archived = try container.sdkDecodeIfPresent(.archived)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        dataType = try container.sdkDecodeIfPresent(.dataType)
+        inputOptions = try container.sdkDecodeIfPresent(.inputOptions)
+        order = try container.sdkDecodeIfPresent(.order)
+        requiredToCreate = try container.sdkDecodeIfPresent(.requiredToCreate)
+        requiredToCreateForContacts = try container.sdkDecodeIfPresent(.requiredToCreateForContacts)
+        visibleOnCreate = try container.sdkDecodeIfPresent(.visibleOnCreate)
+        visibleToContacts = try container.sdkDecodeIfPresent(.visibleToContacts)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        ticketTypeId = try container.sdkDecodeIfPresent(.ticketTypeId)
+        archived = try container.sdkDecodeIfPresent(.archived)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -216,11 +215,11 @@ public struct TicketTypeAttributeList: Codable {
     }
 }
 
-extension TicketTypeAttributeList {
-    public init(from decoder: Decoder) throws {
+public extension TicketTypeAttributeList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.ticketTypeAttributes = try container.sdkDecodeIfPresent(.ticketTypeAttributes)
+        type = try container.sdkDecodeIfPresent(.type)
+        ticketTypeAttributes = try container.sdkDecodeIfPresent(.ticketTypeAttributes)
     }
 }
 
@@ -248,12 +247,12 @@ public struct TicketParts: Codable {
     }
 }
 
-extension TicketParts {
-    public init(from decoder: Decoder) throws {
+public extension TicketParts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.ticketParts = try container.sdkDecodeIfPresent(.ticketParts)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        type = try container.sdkDecodeIfPresent(.type)
+        ticketParts = try container.sdkDecodeIfPresent(.ticketParts)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
     }
 }
 
@@ -265,7 +264,6 @@ public indirect enum TicketRequestCustomAttributesValue {
 }
 
 extension TicketRequestCustomAttributesValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -349,14 +347,14 @@ public struct TicketPartAuthor: Codable {
     }
 }
 
-extension TicketPartAuthor {
-    public init(from decoder: Decoder) throws {
+public extension TicketPartAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        if let value = self.email {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
     }

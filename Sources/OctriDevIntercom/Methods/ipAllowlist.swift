@@ -25,9 +25,11 @@ public enum IpAllowlistMethods {
             operationId: "getIpAllowlist",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
+
     /// Updates the workspace's IP allowlist configuration. Set `enabled` to control whether the allowlist is active and
     /// provide allowed addresses or ranges in `ip_allowlist` using CIDR notation where needed. Include the caller's
     /// current IP address before enabling the feature to avoid being locked out.
@@ -62,7 +64,8 @@ public enum IpAllowlistMethods {
             operationId: "updateIpAllowlist",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -74,8 +77,8 @@ struct UpdateIpAllowlistRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.ipAllowlist, forKey: SdkCodingKey("ip_allowlist"))
+        try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(ipAllowlist, forKey: SdkCodingKey("ip_allowlist"))
     }
 }

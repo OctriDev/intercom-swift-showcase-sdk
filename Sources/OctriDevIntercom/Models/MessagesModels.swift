@@ -25,11 +25,11 @@ public struct Recipient: Codable {
     }
 }
 
-extension Recipient {
-    public init(from decoder: Decoder) throws {
+public extension Recipient {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -47,10 +47,10 @@ public struct WhatsappMessageStatusListPagesNext: Codable {
     }
 }
 
-extension WhatsappMessageStatusListPagesNext {
-    public init(from decoder: Decoder) throws {
+public extension WhatsappMessageStatusListPagesNext {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startingAfter = try container.sdkDecodeIfPresent(.startingAfter)
+        startingAfter = try container.sdkDecodeIfPresent(.startingAfter)
     }
 }
 
@@ -72,11 +72,11 @@ public struct WhatsappMessageStatusError: Codable {
     }
 }
 
-extension WhatsappMessageStatusError {
-    public init(from decoder: Decoder) throws {
+public extension WhatsappMessageStatusError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.details = try container.sdkDecodeIfPresent(.details)
+        message = try container.sdkDecodeIfPresent(.message)
+        details = try container.sdkDecodeIfPresent(.details)
     }
 }
 
@@ -148,19 +148,19 @@ public struct CreateMessageRequest: Codable {
     }
 }
 
-extension CreateMessageRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateMessageRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeIfPresent(.messageType)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.template = try container.sdkDecodeIfPresent(.template)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        self.cc = try container.sdkDecodeIfPresent(.cc)
-        self.bcc = try container.sdkDecodeIfPresent(.bcc)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createConversationWithoutContactReply =
+        messageType = try container.sdkDecodeIfPresent(.messageType)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        body = try container.sdkDecodeIfPresent(.body)
+        template = try container.sdkDecodeIfPresent(.template)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
+        cc = try container.sdkDecodeIfPresent(.cc)
+        bcc = try container.sdkDecodeIfPresent(.bcc)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createConversationWithoutContactReply =
             try container.sdkDecodeIfPresent(.createConversationWithoutContactReply)
     }
 }
@@ -171,7 +171,6 @@ public indirect enum CreateMessageRequestTo {
 }
 
 extension CreateMessageRequestTo: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Recipient.self) {
@@ -253,16 +252,16 @@ public struct WhatsappMessageStatus: Codable, SdkResource {
     }
 }
 
-extension WhatsappMessageStatus {
-    public init(from decoder: Decoder) throws {
+public extension WhatsappMessageStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.templateName = try container.sdkDecodeIfPresent(.templateName)
-        self.messageId = try container.sdkDecodeIfPresent(.messageId)
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        status = try container.sdkDecodeIfPresent(.status)
+        type = try container.sdkDecodeIfPresent(.type)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        templateName = try container.sdkDecodeIfPresent(.templateName)
+        messageId = try container.sdkDecodeIfPresent(.messageId)
         self.error = try container.sdkDecodeIfPresent(.error)
     }
 }
@@ -273,7 +272,6 @@ public indirect enum CreateMessageRequestBcc {
 }
 
 extension CreateMessageRequestBcc: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Recipient.self) {
@@ -347,17 +345,17 @@ public struct WhatsappMessageStatusListEventsItem: Codable {
     }
 }
 
-extension WhatsappMessageStatusListEventsItem {
-    public init(from decoder: Decoder) throws {
+public extension WhatsappMessageStatusListEventsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.conversationId = try container.sdkDecodeRequired(.conversationId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.whatsappMessageId = try container.sdkDecodeRequired(.whatsappMessageId)
-        self.templateName = try container.sdkDecodeIfPresent(.templateName)
+        id = try container.sdkDecodeRequired(.id)
+        conversationId = try container.sdkDecodeRequired(.conversationId)
+        status = try container.sdkDecodeRequired(.status)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        whatsappMessageId = try container.sdkDecodeRequired(.whatsappMessageId)
+        templateName = try container.sdkDecodeIfPresent(.templateName)
     }
 }
 
@@ -367,7 +365,6 @@ public indirect enum CreateMessageRequestCc {
 }
 
 extension CreateMessageRequestCc: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Recipient.self) {
@@ -427,14 +424,14 @@ public struct WhatsappMessageStatusList: Codable, SdkResource {
     }
 }
 
-extension WhatsappMessageStatusList {
-    public init(from decoder: Decoder) throws {
+public extension WhatsappMessageStatusList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.rulesetId = try container.sdkDecodeRequired(.rulesetId)
-        self.pages = try container.sdkDecodeRequired(.pages)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
-        self.events = try container.sdkDecodeRequired(.events)
+        type = try container.sdkDecodeRequired(.type)
+        rulesetId = try container.sdkDecodeRequired(.rulesetId)
+        pages = try container.sdkDecodeRequired(.pages)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
+        events = try container.sdkDecodeRequired(.events)
     }
 }
 
@@ -458,11 +455,11 @@ public struct CreateMessageRequestFrom: Codable {
     }
 }
 
-extension CreateMessageRequestFrom {
-    public init(from decoder: Decoder) throws {
+public extension CreateMessageRequestFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -497,13 +494,13 @@ public struct WhatsappMessageStatusListPages: Codable {
     }
 }
 
-extension WhatsappMessageStatusListPages {
-    public init(from decoder: Decoder) throws {
+public extension WhatsappMessageStatusListPages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.perPage = try container.sdkDecodeRequired(.perPage)
-        self.totalPages = try container.sdkDecodeRequired(.totalPages)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        type = try container.sdkDecodeRequired(.type)
+        perPage = try container.sdkDecodeRequired(.perPage)
+        totalPages = try container.sdkDecodeRequired(.totalPages)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 

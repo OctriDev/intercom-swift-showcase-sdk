@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArticlesMethods {
+public extension ArticlesMethods {
     /// Deletes a specific article from the help center. Use the article's unique `article_id` to identify the article
     /// to remove. A successful response confirms whether the article was deleted.
     ///
@@ -16,7 +16,7 @@ extension ArticlesMethods {
     /// - Parameters:
     ///   - articleId: The unique identifier for the article which is given by
     ///     Intercom.
-    public static func deleteArticle(
+    static func deleteArticle(
         config: ClientConfig,
         articleId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension ArticlesMethods {
             operationId: "deleteArticle",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

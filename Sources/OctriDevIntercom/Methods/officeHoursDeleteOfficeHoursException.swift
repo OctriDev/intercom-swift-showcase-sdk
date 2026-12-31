@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OfficeHoursMethods {
+public extension OfficeHoursMethods {
     /// Deletes a specific office hours exception from an office hours schedule. Use `office_hours_schedule_id` and `id`
     /// to identify the schedule and exception to remove. The response confirms whether the exception was deleted.
     ///
@@ -17,7 +17,7 @@ extension OfficeHoursMethods {
     ///   - officeHoursScheduleId: The unique identifier for the office hours
     ///     schedule.
     ///   - id: The unique identifier for the office hours exception.
-    public static func deleteOfficeHoursException(
+    static func deleteOfficeHoursException(
         config: ClientConfig,
         officeHoursScheduleId: String,
         id: String,
@@ -30,14 +30,15 @@ extension OfficeHoursMethods {
                 "/office_hours_schedules/",
                 sdkPathParameter("office_hours_schedule_id", officeHoursScheduleId),
                 "/office_hours_exceptions/",
-                sdkPathParameter("id", id)
+                sdkPathParameter("id", id),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "deleteOfficeHoursException",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension OfficeHoursMethods {
     /// - Parameters:
     ///   - officeHoursScheduleId: The unique identifier for the office hours
     ///     schedule.
-    public static func listOfficeHoursExceptions(
+    static func listOfficeHoursExceptions(
         config: ClientConfig,
         officeHoursScheduleId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -61,14 +62,15 @@ extension OfficeHoursMethods {
             [
                 "/office_hours_schedules/",
                 sdkPathParameter("office_hours_schedule_id", officeHoursScheduleId),
-                "/office_hours_exceptions"
+                "/office_hours_exceptions",
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "listOfficeHoursExceptions",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

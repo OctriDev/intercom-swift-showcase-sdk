@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getTeamMetrics")
         let actual = try await client.teams.getMetrics(
-                    teamId: "42",
-                    idleThreshold: 1800,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            teamId: "42",
+            idleThreshold: 1800,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getTeamMetrics", "401")
         await example.expectError(401) {
-        try await client.teams.getMetrics(
-                    teamId: "42",
-                    idleThreshold: 1800,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.teams.getMetrics(
+                teamId: "42",
+                idleThreshold: 1800,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -33,8 +33,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listTeams")
         let actual = try await client.teams.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -42,9 +42,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listTeams", "401")
         await example.expectError(401) {
-        try await client.teams.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.teams.list(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -52,9 +52,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveTeam")
         let actual = try await client.teams.retrieve(
-                    teamId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            teamId: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -62,10 +62,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveTeam", "401")
         await example.expectError(401) {
-        try await client.teams.retrieve(
-                    teamId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.teams.retrieve(
+                teamId: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

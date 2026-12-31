@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("attachInternalArticlesTag")
         let actual = try await client.internalArticles.attachTag(
-                    internalArticleId: 123,
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion"),
-                    adminId: example.argument("adminId")
-                )
+            internalArticleId: 123,
+            id: "7522907",
+            intercomVersion: example.argument("intercomVersion"),
+            adminId: example.argument("adminId")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("attachInternalArticlesTag", "401")
         await example.expectError(401) {
-        try await client.internalArticles.attachTag(
-                    internalArticleId: 123,
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion"),
-                    adminId: example.argument("adminId")
-                )
+            try await client.internalArticles.attachTag(
+                internalArticleId: 123,
+                id: "7522907",
+                intercomVersion: example.argument("intercomVersion"),
+                adminId: example.argument("adminId")
+            )
         }
     }
 
@@ -35,20 +35,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createInternalArticle")
         let actual = try await client.internalArticles.create(
-                    options: InternalArticlesMethods.CreateInternalArticleOptions(
-                        title: "Thanks for everything",
-                        authorId: 991266252,
-                        ownerId: 991266252,
-                        intercomVersion: example.argument("intercomVersion"),
-                        body: "Body of the Article",
-                        bodyMarkdown: example.argument("bodyMarkdown"),
-                        folderId: example.argument("bodyMarkdown"),
-                        audienceIds: example.argument("bodyMarkdown"),
-                        aiChatbotAvailability: example.argument("bodyMarkdown"),
-                        aiCopilotAvailability: example.argument("bodyMarkdown"),
-                        aiSalesAgentAvailability: example.argument("bodyMarkdown")
-                    )
-                )
+            options: InternalArticlesMethods.CreateInternalArticleOptions(
+                title: "Thanks for everything",
+                authorId: 991_266_252,
+                ownerId: 991_266_252,
+                intercomVersion: example.argument("intercomVersion"),
+                body: "Body of the Article",
+                bodyMarkdown: example.argument("bodyMarkdown"),
+                folderId: example.argument("bodyMarkdown"),
+                audienceIds: example.argument("bodyMarkdown"),
+                aiChatbotAvailability: example.argument("bodyMarkdown"),
+                aiCopilotAvailability: example.argument("bodyMarkdown"),
+                aiSalesAgentAvailability: example.argument("bodyMarkdown")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -56,21 +56,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createInternalArticle", "400")
         await example.expectError(400) {
-        try await client.internalArticles.create(
-                    options: InternalArticlesMethods.CreateInternalArticleOptions(
-                        title: "Thanks for everything",
-                        authorId: 991266252,
-                        ownerId: 991266252,
-                        intercomVersion: example.argument("intercomVersion"),
-                        body: "Body of the Article",
-                        bodyMarkdown: example.argument("bodyMarkdown"),
-                        folderId: example.argument("bodyMarkdown"),
-                        audienceIds: example.argument("bodyMarkdown"),
-                        aiChatbotAvailability: example.argument("bodyMarkdown"),
-                        aiCopilotAvailability: example.argument("bodyMarkdown"),
-                        aiSalesAgentAvailability: example.argument("bodyMarkdown")
-                    )
+            try await client.internalArticles.create(
+                options: InternalArticlesMethods.CreateInternalArticleOptions(
+                    title: "Thanks for everything",
+                    authorId: 991_266_252,
+                    ownerId: 991_266_252,
+                    intercomVersion: example.argument("intercomVersion"),
+                    body: "Body of the Article",
+                    bodyMarkdown: example.argument("bodyMarkdown"),
+                    folderId: example.argument("bodyMarkdown"),
+                    audienceIds: example.argument("bodyMarkdown"),
+                    aiChatbotAvailability: example.argument("bodyMarkdown"),
+                    aiCopilotAvailability: example.argument("bodyMarkdown"),
+                    aiSalesAgentAvailability: example.argument("bodyMarkdown")
                 )
+            )
         }
     }
 
@@ -78,9 +78,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteInternalArticle")
         let actual = try await client.internalArticles.delete(
-                    internalArticleId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            internalArticleId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -88,10 +88,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteInternalArticle", "401")
         await example.expectError(401) {
-        try await client.internalArticles.delete(
-                    internalArticleId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.internalArticles.delete(
+                internalArticleId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -99,10 +99,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("detachInternalArticlesTag")
         let actual = try await client.internalArticles.detachTag(
-                    internalArticleId: 123,
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            internalArticleId: 123,
+            id: "7522907",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -110,11 +110,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("detachInternalArticlesTag", "401")
         await example.expectError(401) {
-        try await client.internalArticles.detachTag(
-                    internalArticleId: 123,
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.internalArticles.detachTag(
+                internalArticleId: 123,
+                id: "7522907",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -122,8 +122,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listInternalArticles")
         let actual = try await client.internalArticles.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -131,9 +131,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listInternalArticles", "401")
         await example.expectError(401) {
-        try await client.internalArticles.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.internalArticles.list(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -141,9 +141,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveInternalArticle")
         let actual = try await client.internalArticles.retrieve(
-                    internalArticleId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            internalArticleId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -151,10 +151,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveInternalArticle", "401")
         await example.expectError(401) {
-        try await client.internalArticles.retrieve(
-                    internalArticleId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.internalArticles.retrieve(
+                internalArticleId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -162,9 +162,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchInternalArticles")
         let actual = try await client.internalArticles.search(
-                    folderId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            folderId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -172,10 +172,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("searchInternalArticles", "401")
         await example.expectError(401) {
-        try await client.internalArticles.search(
-                    folderId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.internalArticles.search(
+                folderId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -183,21 +183,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateInternalArticle")
         let actual = try await client.internalArticles.update(
-                    options: InternalArticlesMethods.UpdateInternalArticleOptions(
-                        internalArticleId: 123,
-                        intercomVersion: example.argument("intercomVersion"),
-                        title: "Christmas is here!",
-                        body: "<p>New gifts in store for the jolly season</p>",
-                        bodyMarkdown: example.argument("bodyMarkdown"),
-                        authorId: example.argument("bodyMarkdown"),
-                        ownerId: example.argument("bodyMarkdown"),
-                        folderId: example.argument("bodyMarkdown"),
-                        audienceIds: example.argument("bodyMarkdown"),
-                        aiChatbotAvailability: example.argument("bodyMarkdown"),
-                        aiCopilotAvailability: example.argument("bodyMarkdown"),
-                        aiSalesAgentAvailability: example.argument("bodyMarkdown")
-                    )
-                )
+            options: InternalArticlesMethods.UpdateInternalArticleOptions(
+                internalArticleId: 123,
+                intercomVersion: example.argument("intercomVersion"),
+                title: "Christmas is here!",
+                body: "<p>New gifts in store for the jolly season</p>",
+                bodyMarkdown: example.argument("bodyMarkdown"),
+                authorId: example.argument("bodyMarkdown"),
+                ownerId: example.argument("bodyMarkdown"),
+                folderId: example.argument("bodyMarkdown"),
+                audienceIds: example.argument("bodyMarkdown"),
+                aiChatbotAvailability: example.argument("bodyMarkdown"),
+                aiCopilotAvailability: example.argument("bodyMarkdown"),
+                aiSalesAgentAvailability: example.argument("bodyMarkdown")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -205,22 +205,22 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateInternalArticle", "401")
         await example.expectError(401) {
-        try await client.internalArticles.update(
-                    options: InternalArticlesMethods.UpdateInternalArticleOptions(
-                        internalArticleId: 123,
-                        intercomVersion: example.argument("intercomVersion"),
-                        title: "Christmas is here!",
-                        body: "<p>New gifts in store for the jolly season</p>",
-                        bodyMarkdown: example.argument("bodyMarkdown"),
-                        authorId: example.argument("bodyMarkdown"),
-                        ownerId: example.argument("bodyMarkdown"),
-                        folderId: example.argument("bodyMarkdown"),
-                        audienceIds: example.argument("bodyMarkdown"),
-                        aiChatbotAvailability: example.argument("bodyMarkdown"),
-                        aiCopilotAvailability: example.argument("bodyMarkdown"),
-                        aiSalesAgentAvailability: example.argument("bodyMarkdown")
-                    )
+            try await client.internalArticles.update(
+                options: InternalArticlesMethods.UpdateInternalArticleOptions(
+                    internalArticleId: 123,
+                    intercomVersion: example.argument("intercomVersion"),
+                    title: "Christmas is here!",
+                    body: "<p>New gifts in store for the jolly season</p>",
+                    bodyMarkdown: example.argument("bodyMarkdown"),
+                    authorId: example.argument("bodyMarkdown"),
+                    ownerId: example.argument("bodyMarkdown"),
+                    folderId: example.argument("bodyMarkdown"),
+                    audienceIds: example.argument("bodyMarkdown"),
+                    aiChatbotAvailability: example.argument("bodyMarkdown"),
+                    aiCopilotAvailability: example.argument("bodyMarkdown"),
+                    aiSalesAgentAvailability: example.argument("bodyMarkdown")
                 )
+            )
         }
     }
 }

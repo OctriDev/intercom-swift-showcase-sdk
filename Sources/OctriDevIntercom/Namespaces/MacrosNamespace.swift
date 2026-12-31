@@ -13,8 +13,9 @@ public class MacrosNamespace {
         self.config = config
     }
 
-/// Retrieves a macro (saved reply) by its ID. The macro is visible only when its `visible_to` setting permits access to
-/// the authenticated user, and placeholders in `body` are transformed to an XML-like format.
+    /// Retrieves a macro (saved reply) by its ID. The macro is visible only when its `visible_to` setting permits
+    /// access to
+    /// the authenticated user, and placeholders in `body` are transformed to an XML-like format.
     ///
     /// You can fetch a single macro (saved reply) by its ID. The macro will only be returned if it is visible to the
     /// authenticated user based on its visibility settings. **Visibility Rules** A macro is returned based on its
@@ -29,7 +30,7 @@ public class MacrosNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Macro {
-        return try await MacrosMethods.getMacro(
+        try await MacrosMethods.getMacro(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -37,9 +38,11 @@ public class MacrosNamespace {
         )
     }
 
-/// Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest. Use `starting_after`
-/// with the cursor from the previous page to continue through the results, and use `updated_since` to filter by update
-/// time.
+    /// Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest. Use
+    /// `starting_after`
+    /// with the cursor from the previous page to continue through the results, and use `updated_since` to filter by
+    /// update
+    /// time.
     ///
     /// You can fetch a list of all macros (saved replies) in your workspace for use in automating responses. The macros
     /// are returned in descending order by updated_at. **Pagination** This endpoint uses cursor-based pagination via
@@ -54,7 +57,7 @@ public class MacrosNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MacroList {
-        return try await MacrosMethods.listMacros(
+        try await MacrosMethods.listMacros(
             config: config,
             perPage: perPage,
             startingAfter: startingAfter,

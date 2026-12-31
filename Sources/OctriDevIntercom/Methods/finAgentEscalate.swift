@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FinAgentMethods {
+public extension FinAgentMethods {
     /// Escalates an existing Fin conversation or requests a handoff on behalf of a user to a human teammate. Supply
     /// either `conversation_id` or `user`, and optionally provide `context` for the receiving teammate; on Fin for
     /// Platforms, use `conversation_id` because `user` is not supported. Fin reports the escalation asynchronously with
@@ -45,7 +45,7 @@ extension FinAgentMethods {
     ///     and is never shown to the end user. Not surfaced on Fin for Platforms. Avoid
     ///     including credentials or unnecessary personal data — it is visible to any
     ///     teammate with access to the conversation.
-    public static func escalateFinConversation(
+    static func escalateFinConversation(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         conversationId: String? = nil,
@@ -53,7 +53,7 @@ extension FinAgentMethods {
         context: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EscalateFinConversationResponse {
-        if let context = context {
+        if let context {
             try validateLength("context", context, max: 10000)
         }
 
@@ -72,7 +72,8 @@ extension FinAgentMethods {
             operationId: "escalateFinConversation",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -84,8 +85,8 @@ struct EscalateFinConversationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.conversationId, forKey: SdkCodingKey("conversation_id"))
-        try keyedContainer.encodeIfPresent(self.user, forKey: SdkCodingKey("user"))
-        try keyedContainer.encodeIfPresent(self.context, forKey: SdkCodingKey("context"))
+        try keyedContainer.encodeIfPresent(conversationId, forKey: SdkCodingKey("conversation_id"))
+        try keyedContainer.encodeIfPresent(user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encodeIfPresent(context, forKey: SdkCodingKey("context"))
     }
 }

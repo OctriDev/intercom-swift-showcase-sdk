@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Adds a contact as a participant in a conversation on behalf of an admin or another contact. Provide a contact
     /// identifier in `customer` to select the participant; if you identify the contact by email and no matching user or
     /// lead exists, the API creates a lead. The response lists the conversation participants after the change.
@@ -21,7 +21,7 @@ extension ConversationsMethods {
     ///   - conversationId: The identifier for the conversation as given by Intercom.
     ///   - adminId: The `id` of the admin who is adding the new participant.
     ///   - customer: Optional object value serialized in the `customer` wire field.
-    public static func attachConversationsContact(
+    static func attachConversationsContact(
         config: ClientConfig,
         conversationId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -40,7 +40,8 @@ extension ConversationsMethods {
             operationId: "attachConversationsContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -56,7 +57,7 @@ extension ConversationsMethods {
     ///   - conversationId: The identifier for the conversation as given by Intercom.
     ///   - contactId: The identifier for the contact as given by Intercom.
     ///   - adminId: The `id` of the admin who is performing the action.
-    public static func detachConversationsContact(
+    static func detachConversationsContact(
         config: ClientConfig,
         conversationId: String,
         contactId: String,
@@ -72,7 +73,7 @@ extension ConversationsMethods {
                 "/conversations/",
                 sdkPathParameter("conversation_id", conversationId),
                 "/customers/",
-                sdkPathParameter("contact_id", contactId)
+                sdkPathParameter("contact_id", contactId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -82,7 +83,8 @@ extension ConversationsMethods {
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -93,8 +95,8 @@ struct AttachConversationsContactRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.adminId, forKey: SdkCodingKey("admin_id"))
-        try keyedContainer.encodeIfPresent(self.customer, forKey: SdkCodingKey("customer"))
+        try keyedContainer.encodeIfPresent(adminId, forKey: SdkCodingKey("admin_id"))
+        try keyedContainer.encodeIfPresent(customer, forKey: SdkCodingKey("customer"))
     }
 }
 
@@ -103,6 +105,6 @@ struct DetachConversationsContactRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.adminId, forKey: SdkCodingKey("admin_id"))
+        try keyedContainer.encode(adminId, forKey: SdkCodingKey("admin_id"))
     }
 }

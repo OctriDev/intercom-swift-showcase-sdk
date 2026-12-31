@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArticlesMethods {
-    public struct StageArticleDraftOptions: Codable {
+public extension ArticlesMethods {
+    struct StageArticleDraftOptions: Codable {
         public var id: Int
         public var intercomVersion: IntercomVersion?
         public var title: String?
@@ -144,7 +144,7 @@ extension ArticlesMethods {
     ///     published. Sending in the same request as `scheduled_publish_at` returns 400
     ///     — only one pending schedule per article. Empty string returns 400
     ///     `parameter_invalid`.
-    public static func stageArticleDraft(
+    static func stageArticleDraft(
         config: ClientConfig,
         options: StageArticleDraftOptions,
         requestOptions: RequestOptions? = nil
@@ -168,7 +168,8 @@ extension ArticlesMethods {
             operationId: "stageArticleDraft",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -200,53 +201,53 @@ extension ArticlesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.title, forKey: SdkCodingKey("title"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-            try keyedContainer.encodeIfPresent(self.bodyMarkdown, forKey: SdkCodingKey("body_markdown"))
-            try keyedContainer.encodeIfPresent(self.authorId, forKey: SdkCodingKey("author_id"))
-            try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-            try keyedContainer.encodeIfPresent(self.parentId, forKey: SdkCodingKey("parent_id"))
-            try keyedContainer.encodeIfPresent(self.parentType, forKey: SdkCodingKey("parent_type"))
-            try keyedContainer.encodeIfPresent(self.translatedContent, forKey: SdkCodingKey("translated_content"))
-            try keyedContainer.encodeIfPresent(self.folderId, forKey: SdkCodingKey("folder_id"))
-            try keyedContainer.encodeIfPresent(self.audienceIds, forKey: SdkCodingKey("audience_ids"))
+            try keyedContainer.encodeIfPresent(title, forKey: SdkCodingKey("title"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+            try keyedContainer.encodeIfPresent(bodyMarkdown, forKey: SdkCodingKey("body_markdown"))
+            try keyedContainer.encodeIfPresent(authorId, forKey: SdkCodingKey("author_id"))
+            try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+            try keyedContainer.encodeIfPresent(parentId, forKey: SdkCodingKey("parent_id"))
+            try keyedContainer.encodeIfPresent(parentType, forKey: SdkCodingKey("parent_type"))
+            try keyedContainer.encodeIfPresent(translatedContent, forKey: SdkCodingKey("translated_content"))
+            try keyedContainer.encodeIfPresent(folderId, forKey: SdkCodingKey("folder_id"))
+            try keyedContainer.encodeIfPresent(audienceIds, forKey: SdkCodingKey("audience_ids"))
             try keyedContainer.encodeIfPresent(
-                self.aiChatbotAvailability,
+                aiChatbotAvailability,
                 forKey: SdkCodingKey("ai_chatbot_availability")
             )
             try keyedContainer.encodeIfPresent(
-                self.aiCopilotAvailability,
+                aiCopilotAvailability,
                 forKey: SdkCodingKey("ai_copilot_availability")
             )
             try keyedContainer.encodeIfPresent(
-                self.aiSalesAgentAvailability,
+                aiSalesAgentAvailability,
                 forKey: SdkCodingKey("ai_sales_agent_availability")
             )
-            try keyedContainer.encodeIfPresent(self.scheduledPublishAt, forKey: SdkCodingKey("scheduled_publish_at"))
+            try keyedContainer.encodeIfPresent(scheduledPublishAt, forKey: SdkCodingKey("scheduled_publish_at"))
             try keyedContainer.encodeIfPresent(
-                self.scheduledUnpublishAt,
+                scheduledUnpublishAt,
                 forKey: SdkCodingKey("scheduled_unpublish_at")
             )
         }
 
         init(options: StageArticleDraftOptions) {
-            self.title = options.title
-            self.description = options.description
-            self.body = options.body
-            self.bodyMarkdown = options.bodyMarkdown
-            self.authorId = options.authorId
-            self.state = options.state
-            self.parentId = options.parentId
-            self.parentType = options.parentType
-            self.translatedContent = options.translatedContent
-            self.folderId = options.folderId
-            self.audienceIds = options.audienceIds
-            self.aiChatbotAvailability = options.aiChatbotAvailability
-            self.aiCopilotAvailability = options.aiCopilotAvailability
-            self.aiSalesAgentAvailability = options.aiSalesAgentAvailability
-            self.scheduledPublishAt = options.scheduledPublishAt
-            self.scheduledUnpublishAt = options.scheduledUnpublishAt
+            title = options.title
+            description = options.description
+            body = options.body
+            bodyMarkdown = options.bodyMarkdown
+            authorId = options.authorId
+            state = options.state
+            parentId = options.parentId
+            parentType = options.parentType
+            translatedContent = options.translatedContent
+            folderId = options.folderId
+            audienceIds = options.audienceIds
+            aiChatbotAvailability = options.aiChatbotAvailability
+            aiCopilotAvailability = options.aiCopilotAvailability
+            aiSalesAgentAvailability = options.aiSalesAgentAvailability
+            scheduledPublishAt = options.scheduledPublishAt
+            scheduledUnpublishAt = options.scheduledUnpublishAt
         }
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum DataEventsMethods {}
 
-extension DataEventsMethods {
+public extension DataEventsMethods {
     /// Submits an event associated with a user, lead, or visitor for tracking. Include `event_name`, `created_at`, and
     /// one contact identifier: `id`, `user_id`, or `email`; event metadata supports up to 10 flat keys. Use an access
     /// token with write permissions and send the request as JSON.
@@ -24,7 +24,8 @@ extension DataEventsMethods {
     /// pass a hash describing the event to `Intercom::Event.create`, or call the `track_user` method directly on the
     /// current user object (e.g. `user.track_event`). **NB: For the JSON object types, please note that we do not
     /// currently support nested JSON structure.** | Type | Description | Example | | :-------------- |
-    /// :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+    /// :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    /// |
     /// :-------------------------------------------------------------------------------- | | String | The value is a
     /// JSON String | `"source":"desktop"` | | Number | The value is a JSON Number | `"load": 3.67` | | Date | The key
     /// ends with the String `_date` and the value is a [Unix timestamp](http://en.wikipedia.org/wiki/Unix_time),
@@ -44,7 +45,7 @@ extension DataEventsMethods {
     ///   - email: An email address for your user. An email should only be used where
     ///     your application uses email to uniquely identify users.
     ///   - metadata: Optional metadata about the event.
-    public static func createDataEvent(
+    static func createDataEvent(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         eventName: String? = nil,
@@ -73,7 +74,8 @@ extension DataEventsMethods {
             operationId: "createDataEvent",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -88,11 +90,11 @@ struct CreateDataEventRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.eventName, forKey: SdkCodingKey("event_name"))
-        try keyedContainer.encodeIfPresent(self.createdAt, forKey: SdkCodingKey("created_at"))
-        try keyedContainer.encodeIfPresent(self.userId, forKey: SdkCodingKey("user_id"))
-        try keyedContainer.encodeIfPresent(self.id, forKey: SdkCodingKey("id"))
-        try keyedContainer.encodeIfPresent(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encodeIfPresent(eventName, forKey: SdkCodingKey("event_name"))
+        try keyedContainer.encodeIfPresent(createdAt, forKey: SdkCodingKey("created_at"))
+        try keyedContainer.encodeIfPresent(userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encodeIfPresent(id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encodeIfPresent(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
     }
 }

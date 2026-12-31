@@ -70,18 +70,18 @@ public struct AiAgent: Codable {
     }
 }
 
-extension AiAgent {
-    public init(from decoder: Decoder) throws {
+public extension AiAgent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sourceType = try container.sdkDecodeIfPresent(.sourceType)
-        self.sourceTitle = try container.sdkDecodeIfPresent(.sourceTitle)
-        self.lastAnswerType = try container.sdkDecodeIfPresent(.lastAnswerType)
-        self.resolutionState = try container.sdkDecodeIfPresent(.resolutionState)
-        self.rating = try container.sdkDecodeIfPresent(.rating)
-        self.ratingRemark = try container.sdkDecodeIfPresent(.ratingRemark)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.contentSources = try container.sdkDecodeIfPresent(.contentSources)
+        sourceType = try container.sdkDecodeIfPresent(.sourceType)
+        sourceTitle = try container.sdkDecodeIfPresent(.sourceTitle)
+        lastAnswerType = try container.sdkDecodeIfPresent(.lastAnswerType)
+        resolutionState = try container.sdkDecodeIfPresent(.resolutionState)
+        rating = try container.sdkDecodeIfPresent(.rating)
+        ratingRemark = try container.sdkDecodeIfPresent(.ratingRemark)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        contentSources = try container.sdkDecodeIfPresent(.contentSources)
     }
 }
 

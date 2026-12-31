@@ -52,7 +52,8 @@ extension HelpCenterMethods {
             operationId: "createCollection",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -71,11 +72,11 @@ extension HelpCenterMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.translatedContent, forKey: SdkCodingKey("translated_content"))
-            try keyedContainer.encodeIfPresent(self.parentId, forKey: SdkCodingKey("parent_id"))
-            try keyedContainer.encodeIfPresent(self.helpCenterId, forKey: SdkCodingKey("help_center_id"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(translatedContent, forKey: SdkCodingKey("translated_content"))
+            try keyedContainer.encodeIfPresent(parentId, forKey: SdkCodingKey("parent_id"))
+            try keyedContainer.encodeIfPresent(helpCenterId, forKey: SdkCodingKey("help_center_id"))
         }
     }
 }

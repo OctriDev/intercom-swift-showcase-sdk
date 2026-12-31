@@ -55,20 +55,20 @@ public struct FinAgentStatusUpdatedEvent: Codable {
         self.status = status
         self.createdAtMs = createdAtMs
         self.reason = reason
-            try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
+        try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
     }
 }
 
-extension FinAgentStatusUpdatedEvent {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentStatusUpdatedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventName = try container.sdkDecodeRequired(.eventName)
-        self.conversationId = try container.sdkDecodeRequired(.conversationId)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAtMs = try container.sdkDecodeRequired(.createdAtMs)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-            try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
+        eventName = try container.sdkDecodeRequired(.eventName)
+        conversationId = try container.sdkDecodeRequired(.conversationId)
+        userId = try container.sdkDecodeRequired(.userId)
+        status = try container.sdkDecodeRequired(.status)
+        createdAtMs = try container.sdkDecodeRequired(.createdAtMs)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        try sdkValidateDateTime("created_at_ms", sdkWireString(createdAtMs))
     }
 }
 

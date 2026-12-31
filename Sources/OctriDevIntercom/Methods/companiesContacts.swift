@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CompaniesMethods {
+public extension CompaniesMethods {
     /// Lists the contacts associated with a company identified by `company_id`. Use this endpoint to retrieve the
     /// company's attached contacts; the response includes contact records and cursor-based page metadata.
     ///
@@ -16,7 +16,7 @@ extension CompaniesMethods {
     /// - Parameters:
     ///   - companyId: The unique identifier for the company which is given by
     ///     Intercom
-    public static func listAttachedContacts(
+    static func listAttachedContacts(
         config: ClientConfig,
         companyId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension CompaniesMethods {
             operationId: "ListAttachedContacts",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

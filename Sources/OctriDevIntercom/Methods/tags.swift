@@ -9,7 +9,7 @@ import Foundation
 
 public enum TagsMethods {}
 
-extension TagsMethods {
+public extension TagsMethods {
     /// Attaches a tag to a specific contact. Provide the tag's `id` in the request body and use `contact_id` to
     /// identify the contact. The response contains the tag that was added.
     ///
@@ -19,7 +19,7 @@ extension TagsMethods {
     ///   - contactId: The unique identifier for the contact which is given by
     ///     Intercom
     ///   - id: The unique identifier for the tag which is given by Intercom
-    public static func attachTagToContact(
+    static func attachTagToContact(
         config: ClientConfig,
         contactId: String,
         id: String,
@@ -37,7 +37,8 @@ extension TagsMethods {
             operationId: "attachTagToContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -51,7 +52,7 @@ extension TagsMethods {
     ///   - contactId: The unique identifier for the contact which is given by
     ///     Intercom
     ///   - tagId: The unique identifier for the tag which is given by Intercom
-    public static func detachTagFromContact(
+    static func detachTagFromContact(
         config: ClientConfig,
         contactId: String,
         tagId: String,
@@ -64,14 +65,15 @@ extension TagsMethods {
                 "/contacts/",
                 sdkPathParameter("contact_id", contactId),
                 "/tags/",
-                sdkPathParameter("tag_id", tagId)
+                sdkPathParameter("tag_id", tagId),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "detachTagFromContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -81,6 +83,6 @@ struct AttachTagToContactRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
     }
 }

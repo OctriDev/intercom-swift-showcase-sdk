@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TicketsMethods {
+public extension TicketsMethods {
     /// Links a conversation or customer ticket to an existing tracker ticket. Use this when a related conversation
     /// surfaces after the tracker ticket has been created, and provide its identifier in `conversation_id`. A tracker
     /// ticket can have up to 2,500 linked conversations, and the request requires the `write_tickets` OAuth scope.
@@ -24,7 +24,7 @@ extension TicketsMethods {
     ///     Intercom.
     ///   - conversationId: The unique identifier (given by Intercom) for the
     ///     conversation or customer ticket to link to the tracker ticket.
-    public static func linkTicketsConversation(
+    static func linkTicketsConversation(
         config: ClientConfig,
         ticketId: String,
         conversationId: String,
@@ -42,7 +42,8 @@ extension TicketsMethods {
             operationId: "linkTicketsConversation",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -59,7 +60,7 @@ extension TicketsMethods {
     ///     Intercom.
     ///   - id: The unique identifier (given by Intercom) for the linked conversation
     ///     or customer ticket to unlink.
-    public static func unlinkTicketConversation(
+    static func unlinkTicketConversation(
         config: ClientConfig,
         ticketId: String,
         id: String,
@@ -72,14 +73,15 @@ extension TicketsMethods {
                 "/tickets/",
                 sdkPathParameter("ticket_id", ticketId),
                 "/linked_conversations/",
-                sdkPathParameter("id", id)
+                sdkPathParameter("id", id),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "unlinkTicketConversation",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -89,6 +91,6 @@ struct LinkTicketsConversationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.conversationId, forKey: SdkCodingKey("conversation_id"))
+        try keyedContainer.encode(conversationId, forKey: SdkCodingKey("conversation_id"))
     }
 }

@@ -25,11 +25,11 @@ public struct ArticleSearchHighlightsHighlightedSummaryItemItem: Codable {
     }
 }
 
-extension ArticleSearchHighlightsHighlightedSummaryItemItem {
-    public init(from decoder: Decoder) throws {
+public extension ArticleSearchHighlightsHighlightedSummaryItemItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        type = try container.sdkDecodeIfPresent(.type)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
@@ -69,13 +69,13 @@ public struct ArticleSearchResponse: Codable, SdkResource {
     }
 }
 
-extension ArticleSearchResponse {
-    public init(from decoder: Decoder) throws {
+public extension ArticleSearchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        data = try container.sdkDecodeIfPresent(.data)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -99,11 +99,11 @@ public struct ArticleSearchHighlightsHighlightedTitleItem: Codable {
     }
 }
 
-extension ArticleSearchHighlightsHighlightedTitleItem {
-    public init(from decoder: Decoder) throws {
+public extension ArticleSearchHighlightsHighlightedTitleItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        type = try container.sdkDecodeIfPresent(.type)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
@@ -134,12 +134,12 @@ public struct ArticleSearchHighlights: Codable {
     }
 }
 
-extension ArticleSearchHighlights {
-    public init(from decoder: Decoder) throws {
+public extension ArticleSearchHighlights {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.articleId = try container.sdkDecodeIfPresent(.articleId)
-        self.highlightedTitle = try container.sdkDecodeIfPresent(.highlightedTitle)
-        self.highlightedSummary = try container.sdkDecodeIfPresent(.highlightedSummary)
+        articleId = try container.sdkDecodeIfPresent(.articleId)
+        highlightedTitle = try container.sdkDecodeIfPresent(.highlightedTitle)
+        highlightedSummary = try container.sdkDecodeIfPresent(.highlightedSummary)
     }
 }
 
@@ -161,11 +161,11 @@ public struct ArticleSearchResponseData: Codable {
     }
 }
 
-extension ArticleSearchResponseData {
-    public init(from decoder: Decoder) throws {
+public extension ArticleSearchResponseData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.articles = try container.sdkDecodeIfPresent(.articles)
-        self.highlights = try container.sdkDecodeIfPresent(.highlights)
+        articles = try container.sdkDecodeIfPresent(.articles)
+        highlights = try container.sdkDecodeIfPresent(.highlights)
     }
 }
 

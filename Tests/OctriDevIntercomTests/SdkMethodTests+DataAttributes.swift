@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createDataAttribute")
         let actual = try await client.dataAttributes.create(
-                    name: "Mithril Shirt",
-                    model: example.argument("model"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    description: example.argument("description"),
-                    messengerWritable: example.argument("description")
-                )
+            name: "Mithril Shirt",
+            model: example.argument("model"),
+            intercomVersion: example.argument("intercomVersion"),
+            description: example.argument("description"),
+            messengerWritable: example.argument("description")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createDataAttribute", "400")
         await example.expectError(400) {
-        try await client.dataAttributes.create(
-                    name: "Mithril Shirt",
-                    model: example.argument("model"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    description: example.argument("description"),
-                    messengerWritable: example.argument("description")
-                )
+            try await client.dataAttributes.create(
+                name: "Mithril Shirt",
+                model: example.argument("model"),
+                intercomVersion: example.argument("intercomVersion"),
+                description: example.argument("description"),
+                messengerWritable: example.argument("description")
+            )
         }
     }
 
@@ -37,10 +37,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listDataAttributes")
         let actual = try await client.dataAttributes.list(
-                    model: example.argument("model"),
-                    includeArchived: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            model: example.argument("model"),
+            includeArchived: false,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -48,11 +48,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listDataAttributes", "401")
         await example.expectError(401) {
-        try await client.dataAttributes.list(
-                    model: example.argument("model"),
-                    includeArchived: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.dataAttributes.list(
+                model: example.argument("model"),
+                includeArchived: false,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -60,12 +60,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateDataAttribute")
         let actual = try await client.dataAttributes.update(
-                    dataAttributeId: 1,
-                    intercomVersion: example.argument("intercomVersion"),
-                    archived: false,
-                    description: "Just a plain old ring",
-                    messengerWritable: example.argument("messengerWritable")
-                )
+            dataAttributeId: 1,
+            intercomVersion: example.argument("intercomVersion"),
+            archived: false,
+            description: "Just a plain old ring",
+            messengerWritable: example.argument("messengerWritable")
+        )
         try example.expect(actual)
     }
 
@@ -73,13 +73,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateDataAttribute", "400")
         await example.expectError(400) {
-        try await client.dataAttributes.update(
-                    dataAttributeId: 1,
-                    intercomVersion: example.argument("intercomVersion"),
-                    archived: false,
-                    description: "Just a plain old ring",
-                    messengerWritable: example.argument("messengerWritable")
-                )
+            try await client.dataAttributes.update(
+                dataAttributeId: 1,
+                intercomVersion: example.argument("intercomVersion"),
+                archived: false,
+                description: "Just a plain old ring",
+                messengerWritable: example.argument("messengerWritable")
+            )
         }
     }
 }

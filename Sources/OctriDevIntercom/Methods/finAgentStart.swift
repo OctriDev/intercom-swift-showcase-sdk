@@ -9,7 +9,7 @@ import Foundation
 
 public enum FinAgentMethods {}
 
-extension FinAgentMethods {
+public extension FinAgentMethods {
     /// Starts a Fin conversation with a user's message and optional conversation history, metadata, attachments, and
     /// user details. Supply `conversation_id`, `message`, and `user`; Fin then processes the conversation
     /// asynchronously and sends status updates through the configured webhook or event channel. Wait for the `complete`
@@ -38,7 +38,7 @@ extension FinAgentMethods {
     ///     as `messenger_environment` in your Messenger installation. Defaults to the
     ///     workspace's default environment; an identifier that matches no environment
     ///     is rejected.
-    public static func startFinConversation(
+    static func startFinConversation(
         config: ClientConfig,
         conversationId: String,
         message: FinAgentMessage,
@@ -49,7 +49,7 @@ extension FinAgentMethods {
         environment: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> StartFinConversationResponse {
-        if let attachments = attachments {
+        if let attachments {
             try validateItems("attachments", attachments, max: 10)
         }
 
@@ -71,7 +71,8 @@ extension FinAgentMethods {
             operationId: "startFinConversation",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -86,11 +87,11 @@ struct StartFinConversationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.conversationId, forKey: SdkCodingKey("conversation_id"))
-        try keyedContainer.encode(self.message, forKey: SdkCodingKey("message"))
-        try keyedContainer.encode(self.user, forKey: SdkCodingKey("user"))
-        try keyedContainer.encodeIfPresent(self.attachments, forKey: SdkCodingKey("attachments"))
-        try keyedContainer.encodeIfPresent(self.conversationMetadata, forKey: SdkCodingKey("conversation_metadata"))
-        try keyedContainer.encodeIfPresent(self.environment, forKey: SdkCodingKey("environment"))
+        try keyedContainer.encode(conversationId, forKey: SdkCodingKey("conversation_id"))
+        try keyedContainer.encode(message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encode(user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encodeIfPresent(attachments, forKey: SdkCodingKey("attachments"))
+        try keyedContainer.encodeIfPresent(conversationMetadata, forKey: SdkCodingKey("conversation_metadata"))
+        try keyedContainer.encodeIfPresent(environment, forKey: SdkCodingKey("environment"))
     }
 }

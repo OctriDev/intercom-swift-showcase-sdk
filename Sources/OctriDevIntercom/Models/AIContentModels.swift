@@ -50,18 +50,18 @@ public struct CreateContentImportSourceRequest: Codable {
     }
 }
 
-extension CreateContentImportSourceRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateContentImportSourceRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.syncBehavior = try container.sdkDecodeRequired(.syncBehavior)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        syncBehavior = try container.sdkDecodeRequired(.syncBehavior)
+        url = try container.sdkDecodeRequired(.url)
+        status = try container.sdkDecodeIfPresent(.status)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
     }
 }
 
-extension CreateContentImportSourceRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateContentImportSourceRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(syncBehavior, forKey: .syncBehavior)
         try container.encode(url, forKey: .url)
@@ -124,19 +124,19 @@ public struct UpdateContentImportSourceRequest: Codable {
     }
 }
 
-extension UpdateContentImportSourceRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateContentImportSourceRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.syncBehavior = try container.sdkDecodeRequired(.syncBehavior)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
-        self.applyAudienceToExistingContent = try container.sdkDecodeIfPresent(.applyAudienceToExistingContent)
+        syncBehavior = try container.sdkDecodeRequired(.syncBehavior)
+        url = try container.sdkDecodeRequired(.url)
+        status = try container.sdkDecodeIfPresent(.status)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        applyAudienceToExistingContent = try container.sdkDecodeIfPresent(.applyAudienceToExistingContent)
     }
 }
 
-extension UpdateContentImportSourceRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateContentImportSourceRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(syncBehavior, forKey: .syncBehavior)
         try container.encode(url, forKey: .url)
@@ -153,7 +153,6 @@ public indirect enum CreateContentImportSourceRequestAudienceIds {
 }
 
 extension CreateContentImportSourceRequestAudienceIds: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -195,7 +194,6 @@ public indirect enum UpdateContentImportSourceRequestAudienceIds {
 }
 
 extension UpdateContentImportSourceRequestAudienceIds: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -314,23 +312,23 @@ public struct CreateExternalPageRequest: Codable {
     }
 }
 
-extension CreateExternalPageRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateExternalPageRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.locale = try container.sdkDecodeRequired(.locale)
-        self.sourceId = try container.sdkDecodeRequired(.sourceId)
-        self.externalId = try container.sdkDecodeRequired(.externalId)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.aiAgentAvailability = try container.sdkDecodeIfPresent(.aiAgentAvailability)
-        self.aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        title = try container.sdkDecodeRequired(.title)
+        html = try container.sdkDecodeRequired(.html)
+        locale = try container.sdkDecodeRequired(.locale)
+        sourceId = try container.sdkDecodeRequired(.sourceId)
+        externalId = try container.sdkDecodeRequired(.externalId)
+        url = try container.sdkDecodeIfPresent(.url)
+        aiAgentAvailability = try container.sdkDecodeIfPresent(.aiAgentAvailability)
+        aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
     }
 }
 
-extension CreateExternalPageRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateExternalPageRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(title, forKey: .title)
         try container.encode(html, forKey: .html)
@@ -418,22 +416,22 @@ public struct UpdateExternalPageRequest: Codable {
     }
 }
 
-extension UpdateExternalPageRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateExternalPageRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.locale = try container.sdkDecodeRequired(.locale)
-        self.sourceId = try container.sdkDecodeRequired(.sourceId)
-        self.finAvailability = try container.sdkDecodeIfPresent(.finAvailability)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        title = try container.sdkDecodeRequired(.title)
+        html = try container.sdkDecodeRequired(.html)
+        url = try container.sdkDecodeRequired(.url)
+        locale = try container.sdkDecodeRequired(.locale)
+        sourceId = try container.sdkDecodeRequired(.sourceId)
+        finAvailability = try container.sdkDecodeIfPresent(.finAvailability)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
     }
 }
 
-extension UpdateExternalPageRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateExternalPageRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(title, forKey: .title)
         try container.encode(html, forKey: .html)

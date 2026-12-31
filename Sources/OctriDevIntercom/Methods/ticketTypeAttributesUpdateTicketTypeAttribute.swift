@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TicketTypeAttributesMethods {
-    public struct UpdateTicketTypeAttributeOptions: Codable {
+public extension TicketTypeAttributesMethods {
+    struct UpdateTicketTypeAttributeOptions: Codable {
         public var ticketTypeId: String
         public var attributeId: String
         public var intercomVersion: IntercomVersion?
@@ -84,7 +84,7 @@ extension TicketTypeAttributesMethods {
     ///   - archived: Whether the attribute should be archived and not shown during
     ///     creation of the ticket (it will still be present on previously created
     ///     tickets)
-    public static func updateTicketTypeAttribute(
+    static func updateTicketTypeAttribute(
         config: ClientConfig,
         options: UpdateTicketTypeAttributeOptions,
         requestOptions: RequestOptions? = nil
@@ -97,7 +97,7 @@ extension TicketTypeAttributesMethods {
                 "/ticket_types/",
                 sdkPathParameter("ticket_type_id", options.ticketTypeId),
                 "/attributes/",
-                sdkPathParameter("attribute_id", options.attributeId)
+                sdkPathParameter("attribute_id", options.attributeId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -105,7 +105,8 @@ extension TicketTypeAttributesMethods {
             operationId: "updateTicketTypeAttribute",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -124,31 +125,31 @@ struct UpdateTicketTypeAttributeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.requiredToCreate, forKey: SdkCodingKey("required_to_create"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(requiredToCreate, forKey: SdkCodingKey("required_to_create"))
         try keyedContainer.encodeIfPresent(
-            self.requiredToCreateForContacts,
+            requiredToCreateForContacts,
             forKey: SdkCodingKey("required_to_create_for_contacts")
         )
-        try keyedContainer.encodeIfPresent(self.visibleOnCreate, forKey: SdkCodingKey("visible_on_create"))
-        try keyedContainer.encodeIfPresent(self.visibleToContacts, forKey: SdkCodingKey("visible_to_contacts"))
-        try keyedContainer.encodeIfPresent(self.multiline, forKey: SdkCodingKey("multiline"))
-        try keyedContainer.encodeIfPresent(self.listItems, forKey: SdkCodingKey("list_items"))
-        try keyedContainer.encodeIfPresent(self.allowMultipleValues, forKey: SdkCodingKey("allow_multiple_values"))
-        try keyedContainer.encodeIfPresent(self.archived, forKey: SdkCodingKey("archived"))
+        try keyedContainer.encodeIfPresent(visibleOnCreate, forKey: SdkCodingKey("visible_on_create"))
+        try keyedContainer.encodeIfPresent(visibleToContacts, forKey: SdkCodingKey("visible_to_contacts"))
+        try keyedContainer.encodeIfPresent(multiline, forKey: SdkCodingKey("multiline"))
+        try keyedContainer.encodeIfPresent(listItems, forKey: SdkCodingKey("list_items"))
+        try keyedContainer.encodeIfPresent(allowMultipleValues, forKey: SdkCodingKey("allow_multiple_values"))
+        try keyedContainer.encodeIfPresent(archived, forKey: SdkCodingKey("archived"))
     }
 
     init(options: TicketTypeAttributesMethods.UpdateTicketTypeAttributeOptions) {
-        self.name = options.name
-        self.description = options.description
-        self.requiredToCreate = options.requiredToCreate
-        self.requiredToCreateForContacts = options.requiredToCreateForContacts
-        self.visibleOnCreate = options.visibleOnCreate
-        self.visibleToContacts = options.visibleToContacts
-        self.multiline = options.multiline
-        self.listItems = options.listItems
-        self.allowMultipleValues = options.allowMultipleValues
-        self.archived = options.archived
+        name = options.name
+        description = options.description
+        requiredToCreate = options.requiredToCreate
+        requiredToCreateForContacts = options.requiredToCreateForContacts
+        visibleOnCreate = options.visibleOnCreate
+        visibleToContacts = options.visibleToContacts
+        multiline = options.multiline
+        listItems = options.listItems
+        allowMultipleValues = options.allowMultipleValues
+        archived = options.archived
     }
 }

@@ -11,14 +11,11 @@ public indirect enum SearchRequestQuery {
 }
 
 extension SearchRequestQuery: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -86,16 +83,16 @@ public struct SearchRequest: Codable {
     }
 }
 
-extension SearchRequest {
-    public init(from decoder: Decoder) throws {
+public extension SearchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        query = try container.sdkDecodeRequired(.query)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
-extension SearchRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension SearchRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(query, forKey: .query)
         try container.encodeIfPresent(pagination, forKey: .pagination)

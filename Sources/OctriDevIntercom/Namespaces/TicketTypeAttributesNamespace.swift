@@ -13,31 +13,33 @@ public class TicketTypeAttributesNamespace {
         self.config = config
     }
 
-/// Creates an attribute for a ticket type to define a data field captured on tickets. Supply `name`, `description`, and
-/// `data_type`; `data_type` must be one of the supported values. Use the remaining fields to configure the attribute's
-/// visibility and input options.
+    /// Creates an attribute for a ticket type to define a data field captured on tickets. Supply `name`, `description`,
+    /// and
+    /// `data_type`; `data_type` must be one of the supported values. Use the remaining fields to configure the
+    /// attribute's
+    /// visibility and input options.
     ///
     /// You can create a new attribute for a ticket type.
     public func create(
         options: TicketTypeAttributesMethods.CreateTicketTypeAttributeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketTypeAttribute {
-        return try await TicketTypeAttributesMethods.createTicketTypeAttribute(
+        try await TicketTypeAttributesMethods.createTicketTypeAttribute(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the configuration of an existing ticket type attribute. Use the `ticket_type_id` and `attribute_id` path
-/// parameters to identify the attribute; provide only the fields you want to change.
+    /// Updates the configuration of an existing ticket type attribute. Use the `ticket_type_id` and `attribute_id` path
+    /// parameters to identify the attribute; provide only the fields you want to change.
     ///
     /// You can update an existing attribute for a ticket type.
     public func update(
         options: TicketTypeAttributesMethods.UpdateTicketTypeAttributeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketTypeAttribute {
-        return try await TicketTypeAttributesMethods.updateTicketTypeAttribute(
+        try await TicketTypeAttributesMethods.updateTicketTypeAttribute(
             config: config,
             options: options,
             requestOptions: requestOptions

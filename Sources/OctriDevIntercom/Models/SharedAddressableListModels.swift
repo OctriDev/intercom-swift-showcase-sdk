@@ -36,16 +36,16 @@ public struct AddressableList: Codable {
     }
 }
 
-extension AddressableList {
-    public init(from decoder: Decoder) throws {
+public extension AddressableList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.type {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = type {
             try sdkValidateUri("type", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -59,7 +59,6 @@ public indirect enum SingleFilterSearchRequestValue {
 }
 
 extension SingleFilterSearchRequestValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -134,12 +133,12 @@ public struct Translation: Codable {
     }
 }
 
-extension Translation {
-    public init(from decoder: Decoder) throws {
+public extension Translation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        locale = try container.sdkDecodeIfPresent(.locale)
     }
 }
 
@@ -173,12 +172,12 @@ public struct SlaApplied: Codable {
     }
 }
 
-extension SlaApplied {
-    public init(from decoder: Decoder) throws {
+public extension SlaApplied {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.slaName = try container.sdkDecodeIfPresent(.slaName)
-        self.slaStatus = try container.sdkDecodeIfPresent(.slaStatus)
+        type = try container.sdkDecodeIfPresent(.type)
+        slaName = try container.sdkDecodeIfPresent(.slaName)
+        slaStatus = try container.sdkDecodeIfPresent(.slaStatus)
     }
 }
 

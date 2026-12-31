@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OfficeHoursMethods {
+public extension OfficeHoursMethods {
     /// Creates a new office hours schedule for the workspace. Provide its `name`, `time_zone_name`, and weekly
     /// `time_intervals`; interval start and end values must fall on 15-minute boundaries. The response contains the
     /// created schedule and its generated identifier.
@@ -19,7 +19,7 @@ extension OfficeHoursMethods {
     ///   - timeZoneName: The IANA time zone the schedule's hours are evaluated in.
     ///   - timeIntervals: The open intervals for the schedule. `start_minute` and
     ///     `end_minute` must be on a 15-minute boundary.
-    public static func createOfficeHoursSchedule(
+    static func createOfficeHoursSchedule(
         config: ClientConfig,
         name: String,
         timeZoneName: String,
@@ -42,7 +42,8 @@ extension OfficeHoursMethods {
             operationId: "createOfficeHoursSchedule",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -54,8 +55,8 @@ struct CreateOfficeHoursScheduleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.timeZoneName, forKey: SdkCodingKey("time_zone_name"))
-        try keyedContainer.encode(self.timeIntervals, forKey: SdkCodingKey("time_intervals"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(timeZoneName, forKey: SdkCodingKey("time_zone_name"))
+        try keyedContainer.encode(timeIntervals, forKey: SdkCodingKey("time_intervals"))
     }
 }

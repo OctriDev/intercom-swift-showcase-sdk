@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DynamicContentMethods {
+public extension DynamicContentMethods {
     /// Deletes one dynamic content item by its identifier. You cannot delete dynamic content that is still used in an
     /// article, and the operation requires the `read_write_dynamic_content` scope.
     ///
@@ -16,7 +16,7 @@ extension DynamicContentMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the dynamic content.
-    public static func deleteDynamicContent(
+    static func deleteDynamicContent(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -32,7 +32,8 @@ extension DynamicContentMethods {
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

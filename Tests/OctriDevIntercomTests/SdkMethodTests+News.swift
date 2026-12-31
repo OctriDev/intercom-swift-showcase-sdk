@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createNewsItem")
         let actual = try await client.news.createItem(
-                    options: NewsMethods.CreateNewsItemOptions(
-                        title: "Halloween is here!",
-                        senderId: 991267834,
-                        intercomVersion: example.argument("intercomVersion"),
-                        body: "<p>New costumes in store for this spooky season</p>",
-                        state: example.argument("state"),
-                        deliverSilently: true,
-                        labels: ["Product", "Update", "New"],
-                        reactions: example.argument("reactions"),
-                        newsfeedAssignments: example.argument("newsfeedAssignments")
-                    )
-                )
+            options: NewsMethods.CreateNewsItemOptions(
+                title: "Halloween is here!",
+                senderId: 991_267_834,
+                intercomVersion: example.argument("intercomVersion"),
+                body: "<p>New costumes in store for this spooky season</p>",
+                state: example.argument("state"),
+                deliverSilently: true,
+                labels: ["Product", "Update", "New"],
+                reactions: example.argument("reactions"),
+                newsfeedAssignments: example.argument("newsfeedAssignments")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createNewsItem", "401")
         await example.expectError(401) {
-        try await client.news.createItem(
-                    options: NewsMethods.CreateNewsItemOptions(
-                        title: "Halloween is here!",
-                        senderId: 991267834,
-                        intercomVersion: example.argument("intercomVersion"),
-                        body: "<p>New costumes in store for this spooky season</p>",
-                        state: example.argument("state"),
-                        deliverSilently: true,
-                        labels: ["Product", "Update", "New"],
-                        reactions: example.argument("reactions"),
-                        newsfeedAssignments: example.argument("newsfeedAssignments")
-                    )
+            try await client.news.createItem(
+                options: NewsMethods.CreateNewsItemOptions(
+                    title: "Halloween is here!",
+                    senderId: 991_267_834,
+                    intercomVersion: example.argument("intercomVersion"),
+                    body: "<p>New costumes in store for this spooky season</p>",
+                    state: example.argument("state"),
+                    deliverSilently: true,
+                    labels: ["Product", "Update", "New"],
+                    reactions: example.argument("reactions"),
+                    newsfeedAssignments: example.argument("newsfeedAssignments")
                 )
+            )
         }
     }
 
@@ -49,9 +49,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteNewsItem")
         let actual = try await client.news.deleteItem(
-                    newsItemId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            newsItemId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -59,10 +59,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteNewsItem", "401")
         await example.expectError(401) {
-        try await client.news.deleteItem(
-                    newsItemId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.news.deleteItem(
+                newsItemId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -70,9 +70,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listLiveNewsfeedItems")
         let actual = try await client.news.listLiveNewsfeedItems(
-                    newsfeedId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            newsfeedId: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -80,10 +80,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listLiveNewsfeedItems", "401")
         await example.expectError(401) {
-        try await client.news.listLiveNewsfeedItems(
-                    newsfeedId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.news.listLiveNewsfeedItems(
+                newsfeedId: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -91,8 +91,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listNewsfeeds")
         let actual = try await client.news.listNewsfeeds(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -100,9 +100,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listNewsfeeds", "401")
         await example.expectError(401) {
-        try await client.news.listNewsfeeds(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.news.listNewsfeeds(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -110,8 +110,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listNewsItems")
         let actual = try await client.news.listItems(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -119,9 +119,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listNewsItems", "401")
         await example.expectError(401) {
-        try await client.news.listItems(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.news.listItems(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -129,9 +129,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveNewsfeed")
         let actual = try await client.news.retrieveNewsfeed(
-                    newsfeedId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            newsfeedId: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -139,10 +139,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveNewsfeed", "401")
         await example.expectError(401) {
-        try await client.news.retrieveNewsfeed(
-                    newsfeedId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.news.retrieveNewsfeed(
+                newsfeedId: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -150,9 +150,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveNewsItem")
         let actual = try await client.news.retrieveItem(
-                    newsItemId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            newsItemId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -160,10 +160,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveNewsItem", "401")
         await example.expectError(401) {
-        try await client.news.retrieveItem(
-                    newsItemId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.news.retrieveItem(
+                newsItemId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -171,19 +171,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateNewsItem")
         let actual = try await client.news.updateItem(
-                    options: NewsMethods.UpdateNewsItemOptions(
-                        newsItemId: 123,
-                        title: "Christmas is here!",
-                        senderId: 991267845,
-                        intercomVersion: example.argument("intercomVersion"),
-                        body: "<p>New gifts in store for the jolly season</p>",
-                        state: example.argument("state"),
-                        deliverSilently: example.argument("state"),
-                        labels: example.argument("state"),
-                        reactions: example.argument("reactions"),
-                        newsfeedAssignments: example.argument("state")
-                    )
-                )
+            options: NewsMethods.UpdateNewsItemOptions(
+                newsItemId: 123,
+                title: "Christmas is here!",
+                senderId: 991_267_845,
+                intercomVersion: example.argument("intercomVersion"),
+                body: "<p>New gifts in store for the jolly season</p>",
+                state: example.argument("state"),
+                deliverSilently: example.argument("state"),
+                labels: example.argument("state"),
+                reactions: example.argument("reactions"),
+                newsfeedAssignments: example.argument("state")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -191,20 +191,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateNewsItem", "401")
         await example.expectError(401) {
-        try await client.news.updateItem(
-                    options: NewsMethods.UpdateNewsItemOptions(
-                        newsItemId: 123,
-                        title: "Christmas is here!",
-                        senderId: 991267845,
-                        intercomVersion: example.argument("intercomVersion"),
-                        body: "<p>New gifts in store for the jolly season</p>",
-                        state: example.argument("state"),
-                        deliverSilently: example.argument("state"),
-                        labels: example.argument("state"),
-                        reactions: example.argument("reactions"),
-                        newsfeedAssignments: example.argument("state")
-                    )
+            try await client.news.updateItem(
+                options: NewsMethods.UpdateNewsItemOptions(
+                    newsItemId: 123,
+                    title: "Christmas is here!",
+                    senderId: 991_267_845,
+                    intercomVersion: example.argument("intercomVersion"),
+                    body: "<p>New gifts in store for the jolly season</p>",
+                    state: example.argument("state"),
+                    deliverSilently: example.argument("state"),
+                    labels: example.argument("state"),
+                    reactions: example.argument("reactions"),
+                    newsfeedAssignments: example.argument("state")
                 )
+            )
         }
     }
 }

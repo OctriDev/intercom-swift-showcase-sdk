@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AdminsMethods {
+public extension AdminsMethods {
     /// Retrieves details for the authenticated user and the embedded app workspace. Use this endpoint to identify the
     /// admin associated with the active API authorization; the response includes `email_verified` for custom sign-in
     /// flows. <Callout type="warning">Do not accept sign-ins from admins whose email address is unverified, because
@@ -17,7 +17,7 @@ extension AdminsMethods {
     /// terminology). > 🚧 Single Sign On > > If you are building a custom "Log in with Intercom" flow for your site,
     /// and you call the `/me` endpoint to identify the logged-in user, you should not accept any sign-ins from users
     /// with unverified email addresses as it poses a potential impersonation security risk.
-    public static func identifyAdmin(
+    static func identifyAdmin(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,8 @@ extension AdminsMethods {
             operationId: "identifyAdmin",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

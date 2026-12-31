@@ -9,11 +9,11 @@ extension SdkMethodTests {
     func testCreatePhoneSwitch() async throws {
         let client = try mockClient()
         let example = try MethodExample("createPhoneSwitch")
-        let actual = try await client.`switch`.createPhone(
-                    phone: "+353832345678",
-                    intercomVersion: example.argument("intercomVersion"),
-                    customAttributes: example.argument("customAttributes")
-                )
+        let actual = try await client.switch.createPhone(
+            phone: "+353832345678",
+            intercomVersion: example.argument("intercomVersion"),
+            customAttributes: example.argument("customAttributes")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createPhoneSwitch", "401")
         await example.expectError(401) {
-        try await client.`switch`.createPhone(
-                    phone: "+353832345678",
-                    intercomVersion: example.argument("intercomVersion"),
-                    customAttributes: example.argument("customAttributes")
-                )
+            try await client.switch.createPhone(
+                phone: "+353832345678",
+                intercomVersion: example.argument("intercomVersion"),
+                customAttributes: example.argument("customAttributes")
+            )
         }
     }
 }

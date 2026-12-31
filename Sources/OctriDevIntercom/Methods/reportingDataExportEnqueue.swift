@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReportingDataExportMethods {
+public extension ReportingDataExportMethods {
     /// Enqueues a reporting data export job for a selected dataset and time range. Supply `dataset_id`,
     /// `attribute_ids`, `start_time`, and `end_time` to define the export. For the conversation dataset, this API
     /// version includes conversations that never received a user reply.
@@ -15,7 +15,7 @@ extension ReportingDataExportMethods {
     /// For the conversation dataset, from this version onward this export returns all conversations, including those
     /// that never received a user reply. Earlier versions return only conversations that received at least one user
     /// reply. Other datasets are unaffected.
-    public static func createEnqueue(
+    static func createEnqueue(
         config: ClientConfig,
         datasetId: String,
         attributeIds: [String],
@@ -40,7 +40,8 @@ extension ReportingDataExportMethods {
             operationId: "createEnqueue",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "429": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "429": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -53,9 +54,9 @@ struct CreateEnqueueRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.datasetId, forKey: SdkCodingKey("dataset_id"))
-        try keyedContainer.encode(self.attributeIds, forKey: SdkCodingKey("attribute_ids"))
-        try keyedContainer.encode(self.startTime, forKey: SdkCodingKey("start_time"))
-        try keyedContainer.encode(self.endTime, forKey: SdkCodingKey("end_time"))
+        try keyedContainer.encode(datasetId, forKey: SdkCodingKey("dataset_id"))
+        try keyedContainer.encode(attributeIds, forKey: SdkCodingKey("attribute_ids"))
+        try keyedContainer.encode(startTime, forKey: SdkCodingKey("start_time"))
+        try keyedContainer.encode(endTime, forKey: SdkCodingKey("end_time"))
     }
 }

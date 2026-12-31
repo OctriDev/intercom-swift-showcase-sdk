@@ -13,35 +13,37 @@ public class NewsNamespace {
         self.config = config
     }
 
-/// Lists news items across the workspace in a paginated response. Use the cursor-based page metadata to navigate
-/// through the results. Each response includes a total count and an array of news item objects.
+    /// Lists news items across the workspace in a paginated response. Use the cursor-based page metadata to navigate
+    /// through the results. Each response includes a total count and an array of news item objects.
     ///
     /// You can fetch a list of all news items
     public func listItems(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedResponse {
-        return try await NewsMethods.listNewsItems(
+        try await NewsMethods.listNewsItems(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a news item for announcing product updates, company news, promotions, events, or other content to customers.
-/// Supply `title` and `sender_id`; set `state` to `live` for visibility in assigned newsfeeds, or leave it as `draft`.
-/// You can assign the item to newsfeeds and configure labels, reactions, and silent delivery.
+    /// Creates a news item for announcing product updates, company news, promotions, events, or other content to
+    /// customers.
+    /// Supply `title` and `sender_id`; set `state` to `live` for visibility in assigned newsfeeds, or leave it as
+    /// `draft`.
+    /// You can assign the item to newsfeeds and configure labels, reactions, and silent delivery.
     ///
     /// You can create a news item
     public func createItem(
         options: NewsMethods.CreateNewsItemOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> NewsItem {
-        return try await NewsMethods.createNewsItem(config: config, options: options, requestOptions: requestOptions)
+        try await NewsMethods.createNewsItem(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Retrieves the details of a single news item by its unique identifier. Use this operation to fetch the item's
-/// content, state, and newsfeed assignments. The response includes the item's metadata and timestamps.
+    /// Retrieves the details of a single news item by its unique identifier. Use this operation to fetch the item's
+    /// content, state, and newsfeed assignments. The response includes the item's metadata and timestamps.
     ///
     /// You can fetch the details of a single news item.
     public func retrieveItem(
@@ -49,7 +51,7 @@ public class NewsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NewsItem {
-        return try await NewsMethods.retrieveNewsItem(
+        try await NewsMethods.retrieveNewsItem(
             config: config,
             newsItemId: newsItemId,
             intercomVersion: intercomVersion,
@@ -57,18 +59,20 @@ public class NewsNamespace {
         )
     }
 
-/// Updates a news item identified by its unique identifier. Supply `title` and `sender_id`, and include any other
-/// fields you want to set, such as `body`, `state`, or newsfeed assignments. Set `state` to `live` for visibility in
-/// assigned newsfeeds.
+    /// Updates a news item identified by its unique identifier. Supply `title` and `sender_id`, and include any other
+    /// fields you want to set, such as `body`, `state`, or newsfeed assignments. Set `state` to `live` for visibility
+    /// in
+    /// assigned newsfeeds.
     public func updateItem(
         options: NewsMethods.UpdateNewsItemOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> NewsItem {
-        return try await NewsMethods.updateNewsItem(config: config, options: options, requestOptions: requestOptions)
+        try await NewsMethods.updateNewsItem(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Deletes a single news item by its unique identifier. Use this operation when you want to remove a news item from the
-/// workspace. The response indicates whether deletion succeeded and includes the identifier of the deleted item.
+    /// Deletes a single news item by its unique identifier. Use this operation when you want to remove a news item from
+    /// the
+    /// workspace. The response indicates whether deletion succeeded and includes the identifier of the deleted item.
     ///
     /// You can delete a single news item.
     public func deleteItem(
@@ -76,7 +80,7 @@ public class NewsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await NewsMethods.deleteNewsItem(
+        try await NewsMethods.deleteNewsItem(
             config: config,
             newsItemId: newsItemId,
             intercomVersion: intercomVersion,
@@ -84,8 +88,9 @@ public class NewsNamespace {
         )
     }
 
-/// Lists the live news items assigned to a specific newsfeed. Supply `newsfeed_id` to select the feed whose items you
-/// want to retrieve. The response includes cursor-based page metadata and a total count.
+    /// Lists the live news items assigned to a specific newsfeed. Supply `newsfeed_id` to select the feed whose items
+    /// you
+    /// want to retrieve. The response includes cursor-based page metadata and a total count.
     ///
     /// You can fetch a list of all news items that are live on a given newsfeed
     public func listLiveNewsfeedItems(
@@ -93,7 +98,7 @@ public class NewsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedResponse {
-        return try await NewsMethods.listLiveNewsfeedItems(
+        try await NewsMethods.listLiveNewsfeedItems(
             config: config,
             newsfeedId: newsfeedId,
             intercomVersion: intercomVersion,
@@ -101,23 +106,24 @@ public class NewsNamespace {
         )
     }
 
-/// Lists the newsfeeds available in the workspace. Use the cursor-based page metadata to navigate through the results.
-/// The response includes a total count and an array of newsfeed objects.
+    /// Lists the newsfeeds available in the workspace. Use the cursor-based page metadata to navigate through the
+    /// results.
+    /// The response includes a total count and an array of newsfeed objects.
     ///
     /// You can fetch a list of all newsfeeds
     public func listNewsfeeds(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedResponse {
-        return try await NewsMethods.listNewsfeeds(
+        try await NewsMethods.listNewsfeeds(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the details of a single newsfeed. Use `newsfeed_id` to identify the feed. Newsfeeds cannot be edited
-/// through the API.
+    /// Retrieves the details of a single newsfeed. Use `newsfeed_id` to identify the feed. Newsfeeds cannot be edited
+    /// through the API.
     ///
     /// You can fetch the details of a single newsfeed
     public func retrieveNewsfeed(
@@ -125,7 +131,7 @@ public class NewsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Newsfeed {
-        return try await NewsMethods.retrieveNewsfeed(
+        try await NewsMethods.retrieveNewsfeed(
             config: config,
             newsfeedId: newsfeedId,
             intercomVersion: intercomVersion,

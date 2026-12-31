@@ -60,16 +60,16 @@ public struct HitlEvent: Codable {
     }
 }
 
-extension HitlEvent {
-    public init(from decoder: Decoder) throws {
+public extension HitlEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hitlCycleId = try container.sdkDecodeIfPresent(.hitlCycleId)
-        self.eventType = try container.sdkDecodeIfPresent(.eventType)
-        self.conversationPartId = try container.sdkDecodeIfPresent(.conversationPartId)
-        self.ruleId = try container.sdkDecodeIfPresent(.ruleId)
-        self.ruleName = try container.sdkDecodeIfPresent(.ruleName)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        hitlCycleId = try container.sdkDecodeIfPresent(.hitlCycleId)
+        eventType = try container.sdkDecodeIfPresent(.eventType)
+        conversationPartId = try container.sdkDecodeIfPresent(.conversationPartId)
+        ruleId = try container.sdkDecodeIfPresent(.ruleId)
+        ruleName = try container.sdkDecodeIfPresent(.ruleName)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -208,29 +208,29 @@ public struct HitlEventData: Codable {
     }
 }
 
-extension HitlEventData {
-    public init(from decoder: Decoder) throws {
+public extension HitlEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.channel = try container.sdkDecodeIfPresent(.channel)
-        self.ruleThresholdPercent = try container.sdkDecodeIfPresent(.ruleThresholdPercent)
-        self.confidencePercent = try container.sdkDecodeIfPresent(.confidencePercent)
-        self.sharpAsk = try container.sdkDecodeIfPresent(.sharpAsk)
-        self.askRationale = try container.sdkDecodeIfPresent(.askRationale)
-        self.issueSummary = try container.sdkDecodeIfPresent(.issueSummary)
-        self.customerQuestion = try container.sdkDecodeIfPresent(.customerQuestion)
-        self.draft = try container.sdkDecodeIfPresent(.draft)
-        self.roundIndex = try container.sdkDecodeIfPresent(.roundIndex)
-        self.teammateInput = try container.sdkDecodeIfPresent(.teammateInput)
-        self.reviewerAdminId = try container.sdkDecodeIfPresent(.reviewerAdminId)
-        self.regenerationOutcome = try container.sdkDecodeIfPresent(.regenerationOutcome)
-        self.revisedDraft = try container.sdkDecodeIfPresent(.revisedDraft)
-        self.outcome = try container.sdkDecodeIfPresent(.outcome)
-        self.approvedDraftType = try container.sdkDecodeIfPresent(.approvedDraftType)
-        self.finalDraft = try container.sdkDecodeIfPresent(.finalDraft)
-        self.sentText = try container.sdkDecodeIfPresent(.sentText)
-        self.durationSeconds = try container.sdkDecodeIfPresent(.durationSeconds)
-        self.roundsCount = try container.sdkDecodeIfPresent(.roundsCount)
-        self.payloadTruncated = try container.sdkDecodeIfPresent(.payloadTruncated)
+        channel = try container.sdkDecodeIfPresent(.channel)
+        ruleThresholdPercent = try container.sdkDecodeIfPresent(.ruleThresholdPercent)
+        confidencePercent = try container.sdkDecodeIfPresent(.confidencePercent)
+        sharpAsk = try container.sdkDecodeIfPresent(.sharpAsk)
+        askRationale = try container.sdkDecodeIfPresent(.askRationale)
+        issueSummary = try container.sdkDecodeIfPresent(.issueSummary)
+        customerQuestion = try container.sdkDecodeIfPresent(.customerQuestion)
+        draft = try container.sdkDecodeIfPresent(.draft)
+        roundIndex = try container.sdkDecodeIfPresent(.roundIndex)
+        teammateInput = try container.sdkDecodeIfPresent(.teammateInput)
+        reviewerAdminId = try container.sdkDecodeIfPresent(.reviewerAdminId)
+        regenerationOutcome = try container.sdkDecodeIfPresent(.regenerationOutcome)
+        revisedDraft = try container.sdkDecodeIfPresent(.revisedDraft)
+        outcome = try container.sdkDecodeIfPresent(.outcome)
+        approvedDraftType = try container.sdkDecodeIfPresent(.approvedDraftType)
+        finalDraft = try container.sdkDecodeIfPresent(.finalDraft)
+        sentText = try container.sdkDecodeIfPresent(.sentText)
+        durationSeconds = try container.sdkDecodeIfPresent(.durationSeconds)
+        roundsCount = try container.sdkDecodeIfPresent(.roundsCount)
+        payloadTruncated = try container.sdkDecodeIfPresent(.payloadTruncated)
     }
 }
 
@@ -254,11 +254,11 @@ public struct HitlEventList: Codable, SdkResource {
     }
 }
 
-extension HitlEventList {
-    public init(from decoder: Decoder) throws {
+public extension HitlEventList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 

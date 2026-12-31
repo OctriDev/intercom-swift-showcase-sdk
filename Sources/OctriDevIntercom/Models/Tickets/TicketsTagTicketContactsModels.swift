@@ -24,11 +24,11 @@ public struct TicketContacts: Codable {
     }
 }
 
-extension TicketContacts {
-    public init(from decoder: Decoder) throws {
+public extension TicketContacts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.contacts = try container.sdkDecodeIfPresent(.contacts)
+        type = try container.sdkDecodeIfPresent(.type)
+        contacts = try container.sdkDecodeIfPresent(.contacts)
     }
 }
 
@@ -74,14 +74,14 @@ public struct TicketState: Codable {
     }
 }
 
-extension TicketState {
-    public init(from decoder: Decoder) throws {
+public extension TicketState {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.internalLabel = try container.sdkDecodeIfPresent(.internalLabel)
-        self.externalLabel = try container.sdkDecodeIfPresent(.externalLabel)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        category = try container.sdkDecodeIfPresent(.category)
+        internalLabel = try container.sdkDecodeIfPresent(.internalLabel)
+        externalLabel = try container.sdkDecodeIfPresent(.externalLabel)
     }
 }
 
@@ -103,11 +103,11 @@ public struct TicketPartUpdatedAttributeData: Codable {
     }
 }
 
-extension TicketPartUpdatedAttributeData {
-    public init(from decoder: Decoder) throws {
+public extension TicketPartUpdatedAttributeData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attribute = try container.sdkDecodeRequired(.attribute)
-        self.value = try container.sdkDecodeRequired(.value)
+        attribute = try container.sdkDecodeRequired(.attribute)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 

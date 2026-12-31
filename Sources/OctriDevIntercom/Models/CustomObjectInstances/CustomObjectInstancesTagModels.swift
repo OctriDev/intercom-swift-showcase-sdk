@@ -42,13 +42,13 @@ public struct CustomObjectInstancesPaginatedList: Codable, SdkResource {
     }
 }
 
-extension CustomObjectInstancesPaginatedList {
-    public init(from decoder: Decoder) throws {
+public extension CustomObjectInstancesPaginatedList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -122,22 +122,22 @@ public struct CustomObjectInstance: Codable {
     }
 }
 
-extension CustomObjectInstance {
-    public init(from decoder: Decoder) throws {
+public extension CustomObjectInstance {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.externalCreatedAt = try container.sdkDecodeIfPresent(.externalCreatedAt)
-        self.externalUpdatedAt = try container.sdkDecodeIfPresent(.externalUpdatedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        id = try container.sdkDecodeIfPresent(.id)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        externalCreatedAt = try container.sdkDecodeIfPresent(.externalCreatedAt)
+        externalUpdatedAt = try container.sdkDecodeIfPresent(.externalUpdatedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
     }
 }
 
-extension CustomObjectInstance {
-    public func encode(to encoder: Encoder) throws {
+public extension CustomObjectInstance {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(externalId, forKey: .externalId)

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NotesMethods {
+public extension NotesMethods {
     /// Lists notes associated with a contact. Use the `contact_id` path parameter to identify the contact; the response
     /// includes cursor-based pagination metadata and the total note count.
     ///
@@ -15,7 +15,7 @@ extension NotesMethods {
     ///
     /// - Parameters:
     ///   - contactId: The unique identifier of a contact.
-    public static func listNotes(
+    static func listNotes(
         config: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension NotesMethods {
             operationId: "listNotes",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -42,7 +43,7 @@ extension NotesMethods {
     ///   - contactId: The unique identifier of a given contact.
     ///   - body: The text of the note.
     ///   - adminId: The unique identifier of a given admin.
-    public static func createNote(
+    static func createNote(
         config: ClientConfig,
         contactId: Int,
         body: String,
@@ -61,7 +62,8 @@ extension NotesMethods {
             operationId: "createNote",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -72,7 +74,7 @@ struct CreateNoteRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.adminId, forKey: SdkCodingKey("admin_id"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(adminId, forKey: SdkCodingKey("admin_id"))
     }
 }

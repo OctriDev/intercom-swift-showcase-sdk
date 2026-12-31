@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listEmails")
         let actual = try await client.emails.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listEmails", "401")
         await example.expectError(401) {
-        try await client.emails.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.emails.list(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -29,9 +29,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveEmail")
         let actual = try await client.emails.retrieve(
-                    id: "id-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "id-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -39,10 +39,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveEmail", "401")
         await example.expectError(401) {
-        try await client.emails.retrieve(
-                    id: "id-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.emails.retrieve(
+                id: "id-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

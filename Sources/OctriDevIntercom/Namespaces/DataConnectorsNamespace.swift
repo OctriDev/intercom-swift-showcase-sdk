@@ -13,9 +13,11 @@ public class DataConnectorsNamespace {
         self.config = config
     }
 
-/// Lists the workspace's data connectors, ordered by most recently updated first. Use `per_page` to control the page
-/// size and `starting_after` to continue from a previous response's pagination cursor. Data connectors let workflows
-/// and AI agents make HTTP requests to external APIs.
+    /// Lists the workspace's data connectors, ordered by most recently updated first. Use `per_page` to control the
+    /// page
+    /// size and `starting_after` to continue from a previous response's pagination cursor. Data connectors let
+    /// workflows
+    /// and AI agents make HTTP requests to external APIs.
     ///
     /// Returns a paginated list of all data connectors for the workspace, ordered by most recently updated first. Data
     /// connectors allow workflows and AI agents to make HTTP requests to external APIs.
@@ -25,7 +27,7 @@ public class DataConnectorsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorList {
-        return try await DataConnectorsMethods.listDataConnectors(
+        try await DataConnectorsMethods.listDataConnectors(
             config: config,
             perPage: perPage,
             startingAfter: startingAfter,
@@ -34,8 +36,9 @@ public class DataConnectorsNamespace {
         )
     }
 
-/// Creates a new data connector in `draft` state. Provide its `name` and configure fields such as `url`, `http_method`,
-/// `headers`, and `data_inputs` as needed. Set the connector to `live` after you finish configuring it.
+    /// Creates a new data connector in `draft` state. Provide its `name` and configure fields such as `url`,
+    /// `http_method`,
+    /// `headers`, and `data_inputs` as needed. Set the connector to `live` after you finish configuring it.
     ///
     /// Create a new data connector. The connector is created in `draft` state. Configure its URL, headers, data inputs,
     /// and other settings, then set it to `live` when ready.
@@ -43,16 +46,17 @@ public class DataConnectorsNamespace {
         options: DataConnectorsMethods.CreateDataConnectorOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorDetail {
-        return try await DataConnectorsMethods.createDataConnector(
+        try await DataConnectorsMethods.createDataConnector(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the full details of a data connector by its identifier. Use `state_version` to select the `draft` or
-/// `live` configuration; it defaults to `live` when omitted. The response includes configuration, data inputs, response
-/// fields, and object mappings.
+    /// Retrieves the full details of a data connector by its identifier. Use `state_version` to select the `draft` or
+    /// `live` configuration; it defaults to `live` when omitted. The response includes configuration, data inputs,
+    /// response
+    /// fields, and object mappings.
     ///
     /// You can retrieve the full detail of a single data connector by its ID. The response includes configuration, data
     /// inputs, response fields, and object mappings.
@@ -62,7 +66,7 @@ public class DataConnectorsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorDetail {
-        return try await DataConnectorsMethods.retrieveDataConnector(
+        try await DataConnectorsMethods.retrieveDataConnector(
             config: config,
             id: id,
             stateVersion: stateVersion,
@@ -71,8 +75,9 @@ public class DataConnectorsNamespace {
         )
     }
 
-/// Deletes an existing data connector. The connector must be in `draft` state and must not be used by any workflows or
-/// AI agents. Use the returned `deleted` value to confirm the deletion.
+    /// Deletes an existing data connector. The connector must be in `draft` state and must not be used by any workflows
+    /// or
+    /// AI agents. Use the returned `deleted` value to confirm the deletion.
     ///
     /// Delete an existing data connector. The connector must be in `draft` state and must not be in use by any
     /// workflows or AI agents.
@@ -81,7 +86,7 @@ public class DataConnectorsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedDataConnectorObject {
-        return try await DataConnectorsMethods.deleteDataConnector(
+        try await DataConnectorsMethods.deleteDataConnector(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -89,9 +94,9 @@ public class DataConnectorsNamespace {
         )
     }
 
-/// Updates an existing data connector, changing only the fields you provide. Use `state` to set the connector to
-/// `draft` or `live`; fields such as `data_inputs` and `token_ids` update their associated configuration. An empty
-/// `token_ids` array removes all attached tokens.
+    /// Updates an existing data connector, changing only the fields you provide. Use `state` to set the connector to
+    /// `draft` or `live`; fields such as `data_inputs` and `token_ids` update their associated configuration. An empty
+    /// `token_ids` array removes all attached tokens.
     ///
     /// Update an existing data connector. Only provided fields are changed. Set `state` to `live` or `draft` to change
     /// the connector's state.
@@ -99,16 +104,17 @@ public class DataConnectorsNamespace {
         options: DataConnectorsMethods.UpdateDataConnectorOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorDetail {
-        return try await DataConnectorsMethods.updateDataConnector(
+        try await DataConnectorsMethods.updateDataConnector(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists paginated execution results for a data connector. Results cover the last hour by default; use `start_ts` and
-/// `end_ts` to set another time range, and `include_bodies` to include request and response bodies. Use
-/// `starting_after` to continue from a previous page.
+    /// Lists paginated execution results for a data connector. Results cover the last hour by default; use `start_ts`
+    /// and
+    /// `end_ts` to set another time range, and `include_bodies` to include request and response bodies. Use
+    /// `starting_after` to continue from a previous page.
     ///
     /// Retrieve paginated execution logs for a specific data connector. Results from the last hour are returned by
     /// default. Use `start_ts` and `end_ts` to customize the time range. Request/response bodies are excluded by
@@ -117,16 +123,17 @@ public class DataConnectorsNamespace {
         options: DataConnectorsMethods.ListDataConnectorExecutionResultsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorExecutionResultList {
-        return try await DataConnectorsMethods.listDataConnectorExecutionResults(
+        try await DataConnectorsMethods.listDataConnectorExecutionResults(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves details for one execution result belonging to a data connector. The response always includes request and
-/// response bodies, along with the sanitized request URL. Use the two identifiers to select the connector and its
-/// execution result.
+    /// Retrieves details for one execution result belonging to a data connector. The response always includes request
+    /// and
+    /// response bodies, along with the sanitized request URL. Use the two identifiers to select the connector and its
+    /// execution result.
     ///
     /// Retrieve details for a specific data connector execution result. Always includes request/response bodies and the
     /// sanitised request URL.
@@ -136,7 +143,7 @@ public class DataConnectorsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorExecutionResult {
-        return try await DataConnectorsMethods.showDataConnectorExecutionResult(
+        try await DataConnectorsMethods.showDataConnectorExecutionResult(
             config: config,
             dataConnectorId: dataConnectorId,
             id: id,
@@ -145,9 +152,10 @@ public class DataConnectorsNamespace {
         )
     }
 
-/// Lists a data connector's version history, with the newest snapshots first. Use `starting_after` to continue through
-/// the paginated results; a connector that has never been published returns an empty `data` list. You need the
-/// `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope to access this operation.
+    /// Lists a data connector's version history, with the newest snapshots first. Use `starting_after` to continue
+    /// through
+    /// the paginated results; a connector that has never been published returns an empty `data` list. You need the
+    /// `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope to access this operation.
     ///
     /// Retrieve the version history of a data connector, newest first. Each entry is a point-in-time snapshot of the
     /// connector's configuration, with the status it has today and an optional note. Results are paginated.
@@ -160,7 +168,7 @@ public class DataConnectorsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorVersionList {
-        return try await DataConnectorsMethods.listDataConnectorVersions(
+        try await DataConnectorsMethods.listDataConnectorVersions(
             config: config,
             id: id,
             perPage: perPage,
@@ -171,20 +179,21 @@ public class DataConnectorsNamespace {
     }
 }
 
-extension DataConnectorsNamespace {
-/// Retrieves a point-in-time snapshot of a data connector's configuration, including the version's current status and
-/// optional note. Use `version_id` from the connector's version history to select the snapshot. You need the
-/// `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope to access this operation.
+public extension DataConnectorsNamespace {
+    /// Retrieves a point-in-time snapshot of a data connector's configuration, including the version's current status
+    /// and
+    /// optional note. Use `version_id` from the connector's version history to select the snapshot. You need the
+    /// `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope to access this operation.
     ///
     /// Retrieve a single version of a data connector, including the connector configuration as it was at that version.
     /// Requires the `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope.
-    public func retrieveVersion(
+    func retrieveVersion(
         id: String,
         versionId: Int,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorVersion {
-        return try await DataConnectorsMethods.retrieveDataConnectorVersion(
+        try await DataConnectorsMethods.retrieveDataConnectorVersion(
             config: config,
             id: id,
             versionId: versionId,
@@ -193,21 +202,22 @@ extension DataConnectorsNamespace {
         )
     }
 
-/// Updates the note on a data connector version; the note is the only field you can change. Send an empty or
-/// whitespace-only string to clear the note, which does not publish the version or roll the connector back. You need
-/// the `read_write_data_connector_versions` OAuth scope to use this operation.
+    /// Updates the note on a data connector version; the note is the only field you can change. Send an empty or
+    /// whitespace-only string to clear the note, which does not publish the version or roll the connector back. You
+    /// need
+    /// the `read_write_data_connector_versions` OAuth scope to use this operation.
     ///
     /// Update the note on a data connector version. The note is the only field that can be changed. This does not
     /// publish the version or roll the connector back to it. Send an empty string to clear the note. Requires the
     /// `read_write_data_connector_versions` OAuth scope.
-    public func updateVersion(
+    func updateVersion(
         id: String,
         versionId: Int,
         note: String?,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorVersion {
-        return try await DataConnectorsMethods.updateDataConnectorVersion(
+        try await DataConnectorsMethods.updateDataConnectorVersion(
             config: config,
             id: id,
             versionId: versionId,

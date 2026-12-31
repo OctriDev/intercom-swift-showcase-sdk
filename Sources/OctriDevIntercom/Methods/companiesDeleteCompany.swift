@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CompaniesMethods {
+public extension CompaniesMethods {
     /// Deletes a company while keeping its record in the workspace and detaching all of its contacts. Contact
     /// detachment is permanent, and the contacts themselves are not deleted. Remove or filter the company from any
     /// syncing third-party integration before deletion if you want to prevent it from being recreated.
@@ -23,7 +23,7 @@ extension CompaniesMethods {
     /// - Parameters:
     ///   - companyId: The unique identifier for the company which is given by
     ///     Intercom
-    public static func deleteCompany(
+    static func deleteCompany(
         config: ClientConfig,
         companyId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -37,7 +37,8 @@ extension CompaniesMethods {
             operationId: "deleteCompany",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -50,7 +51,7 @@ extension CompaniesMethods {
     ///   - contactId: The unique identifier for the contact which is given by
     ///     Intercom
     ///   - id: The unique identifier for the company which is given by Intercom
-    public static func attachCompaniesContact(
+    static func attachCompaniesContact(
         config: ClientConfig,
         contactId: String,
         id: String,
@@ -68,7 +69,8 @@ extension CompaniesMethods {
             operationId: "attachCompaniesContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -78,6 +80,6 @@ struct AttachCompaniesContactRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
     }
 }

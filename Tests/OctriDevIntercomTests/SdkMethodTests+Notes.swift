@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCompanyNote")
         let actual = try await client.notes.create(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    body: "Hello",
-                    intercomVersion: example.argument("intercomVersion"),
-                    adminId: "991267583"
-                )
+            companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+            body: "Hello",
+            intercomVersion: example.argument("intercomVersion"),
+            adminId: "991267583"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createCompanyNote", "401")
         await example.expectError(401) {
-        try await client.notes.create(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    body: "Hello",
-                    intercomVersion: example.argument("intercomVersion"),
-                    adminId: "991267583"
-                )
+            try await client.notes.create(
+                companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+                body: "Hello",
+                intercomVersion: example.argument("intercomVersion"),
+                adminId: "991267583"
+            )
         }
     }
 
@@ -35,11 +35,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createNote")
         let actual = try await client.notes.createNote(
-                    contactId: 123,
-                    body: "Hello",
-                    intercomVersion: example.argument("intercomVersion"),
-                    adminId: "123"
-                )
+            contactId: 123,
+            body: "Hello",
+            intercomVersion: example.argument("intercomVersion"),
+            adminId: "123"
+        )
         try example.expect(actual)
     }
 
@@ -47,12 +47,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("createNote", "404")
         await example.expectError(404) {
-        try await client.notes.createNote(
-                    contactId: 123,
-                    body: "Hello",
-                    intercomVersion: example.argument("intercomVersion"),
-                    adminId: "123"
-                )
+            try await client.notes.createNote(
+                contactId: 123,
+                body: "Hello",
+                intercomVersion: example.argument("intercomVersion"),
+                adminId: "123"
+            )
         }
     }
 
@@ -60,9 +60,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteNote")
         let actual = try await client.notes.delete(
-                    noteId: 1,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            noteId: 1,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -70,10 +70,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteNote", "400")
         await example.expectError(400) {
-        try await client.notes.delete(
-                    noteId: 1,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.notes.delete(
+                noteId: 1,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -81,9 +81,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listCompanyNotes")
         let actual = try await client.notes.list(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -91,10 +91,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("listCompanyNotes", "404")
         await example.expectError(404) {
-        try await client.notes.list(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.notes.list(
+                companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -102,9 +102,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listNotes")
         let actual = try await client.notes.listNotes(
-                    contactId: "contact-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "contact-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -112,10 +112,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("listNotes", "404")
         await example.expectError(404) {
-        try await client.notes.listNotes(
-                    contactId: "contact-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.notes.listNotes(
+                contactId: "contact-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -123,9 +123,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveNote")
         let actual = try await client.notes.retrieve(
-                    noteId: 1,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            noteId: 1,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -133,10 +133,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveNote", "401")
         await example.expectError(401) {
-        try await client.notes.retrieve(
-                    noteId: 1,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.notes.retrieve(
+                noteId: 1,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

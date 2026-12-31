@@ -19,18 +19,16 @@ public indirect enum ConversationAttribute {
 }
 
 extension ConversationAttribute: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "data_type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -64,17 +62,17 @@ extension ConversationAttribute: Codable {
 extension ConversationAttribute {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "string": return .conversationAttributeStringType(try ConversationAttributeStringType(from: decoder))
-        case "integer": return .conversationAttributeIntegerType(try ConversationAttributeIntegerType(from: decoder))
-        case "list": return .conversationAttributeListType(try ConversationAttributeListType(from: decoder))
-        case "decimal": return .conversationAttributeDecimalType(try ConversationAttributeDecimalType(from: decoder))
-        case "boolean": return .conversationAttributeBooleanType(try ConversationAttributeBooleanType(from: decoder))
-        case "datetime": return .conversationAttributeDatetimeType(try ConversationAttributeDatetimeType(from: decoder))
-        case "relationship": return .conversationAttributeRelationshipType(
-            try ConversationAttributeRelationshipType(from: decoder)
-        )
-        case "files": return .conversationAttributeFilesType(try ConversationAttributeFilesType(from: decoder))
-        default: return nil
+        case "string": try .conversationAttributeStringType(ConversationAttributeStringType(from: decoder))
+        case "integer": try .conversationAttributeIntegerType(ConversationAttributeIntegerType(from: decoder))
+        case "list": try .conversationAttributeListType(ConversationAttributeListType(from: decoder))
+        case "decimal": try .conversationAttributeDecimalType(ConversationAttributeDecimalType(from: decoder))
+        case "boolean": try .conversationAttributeBooleanType(ConversationAttributeBooleanType(from: decoder))
+        case "datetime": try .conversationAttributeDatetimeType(ConversationAttributeDatetimeType(from: decoder))
+        case "relationship": try .conversationAttributeRelationshipType(
+                ConversationAttributeRelationshipType(from: decoder)
+            )
+        case "files": try .conversationAttributeFilesType(ConversationAttributeFilesType(from: decoder))
+        default: nil
         }
     }
 }
@@ -102,7 +100,7 @@ extension ConversationAttribute {
         if let value = try? container.decode(
             ConversationAttributeRelationshipType.self
         ) {
-            return             .conversationAttributeRelationshipType(value)
+            return .conversationAttributeRelationshipType(value)
         }
         if let value = try? container.decode(ConversationAttributeFilesType.self) {
             return .conversationAttributeFilesType(value)

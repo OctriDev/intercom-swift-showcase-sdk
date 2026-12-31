@@ -13,10 +13,12 @@ public class FinAgentNamespace {
         self.config = config
     }
 
-/// Starts a Fin conversation with a user's message and optional conversation history, metadata, attachments, and user
-/// details. Supply `conversation_id`, `message`, and `user`; Fin then processes the conversation asynchronously and
-/// sends status updates through the configured webhook or event channel. Wait for the `complete` status before taking
-/// control of the conversation.
+    /// Starts a Fin conversation with a user's message and optional conversation history, metadata, attachments, and
+    /// user
+    /// details. Supply `conversation_id`, `message`, and `user`; Fin then processes the conversation asynchronously and
+    /// sends status updates through the configured webhook or event channel. Wait for the `complete` status before
+    /// taking
+    /// control of the conversation.
     ///
     /// Initialize Fin by passing it the user's message along with conversation history and user details. These
     /// additional pieces of context will be used by Fin to provide a better and more contextual answer to the user. {%
@@ -36,7 +38,7 @@ public class FinAgentNamespace {
         environment: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> StartFinConversationResponse {
-        return try await FinAgentMethods.startFinConversation(
+        try await FinAgentMethods.startFinConversation(
             config: config,
             conversationId: conversationId,
             message: message,
@@ -49,9 +51,11 @@ public class FinAgentNamespace {
         )
     }
 
-/// Sends a user's reply to an existing Fin conversation after Fin has returned a response and the conversation is
-/// awaiting a user reply. Supply the conversation ID, the new message, and the user details, with optional attachments
-/// for additional context. Fin continues the conversation and reports its status through the configured event channel.
+    /// Sends a user's reply to an existing Fin conversation after Fin has returned a response and the conversation is
+    /// awaiting a user reply. Supply the conversation ID, the new message, and the user details, with optional
+    /// attachments
+    /// for additional context. Fin continues the conversation and reports its status through the configured event
+    /// channel.
     ///
     /// Once Fin has returned a response to a user's message, its status will be `awaiting_user_reply`. If a user
     /// replies, use this endpoint to send this response to Fin. {% admonition type="warning" %} To request access to
@@ -65,7 +69,7 @@ public class FinAgentNamespace {
         attachments: [FinAgentAttachment]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReplyToFinResponse {
-        return try await FinAgentMethods.replyToFin(
+        try await FinAgentMethods.replyToFin(
             config: config,
             conversationId: conversationId,
             message: message,
@@ -76,8 +80,8 @@ public class FinAgentNamespace {
         )
     }
 
-/// Submits a customer's satisfaction rating for a conversation, with an optional free-text remark. Use the rating
-/// option provided in Fin's `csat_requested` event; submitting a remark locks the rating against further changes.
+    /// Submits a customer's satisfaction rating for a conversation, with an optional free-text remark. Use the rating
+    /// option provided in Fin's `csat_requested` event; submitting a remark locks the rating against further changes.
     ///
     /// Record a customer's satisfaction rating for a conversation, with an optional free-text remark. Fin decides
     /// *when* to ask for a rating — this reuses the CSAT settings on your Fin workflow, not this API. When Fin asks, it
@@ -96,7 +100,7 @@ public class FinAgentNamespace {
         remark: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubmitFinCsatResponse {
-        return try await FinAgentMethods.submitFinCsat(
+        try await FinAgentMethods.submitFinCsat(
             config: config,
             conversationId: conversationId,
             rating: rating,
@@ -106,10 +110,12 @@ public class FinAgentNamespace {
         )
     }
 
-/// Lists the Fin capabilities available to a specific user so an orchestrating agent can choose which Fin action to
-/// call. Supply the user object with its required `id`; Fin matches available procedures to that user and creates or
-/// updates the user record using the supplied details. Use the returned capabilities to select an appropriate endpoint
-/// for the next action.
+    /// Lists the Fin capabilities available to a specific user so an orchestrating agent can choose which Fin action to
+    /// call. Supply the user object with its required `id`; Fin matches available procedures to that user and creates
+    /// or
+    /// updates the user record using the supplied details. Use the returned capabilities to select an appropriate
+    /// endpoint
+    /// for the next action.
     ///
     /// Return a machine-readable, per-user list of what Fin can do for a given end user, so an orchestrating agent can
     /// decide which endpoint to call. The response is audience-matched to the supplied user: each live, API-triggerable
@@ -122,7 +128,7 @@ public class FinAgentNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFinCapabilitiesResponse {
-        return try await FinAgentMethods.listFinCapabilities(
+        try await FinAgentMethods.listFinCapabilities(
             config: config,
             user: user,
             intercomVersion: intercomVersion,
@@ -130,10 +136,12 @@ public class FinAgentNamespace {
         )
     }
 
-/// Submits a single, self-contained question to Fin and starts a one-shot, non-conversational interaction. Provide
-/// `conversation_id`, `message`, and `user`; Fin does not ask follow-up questions or run procedures, and the answer is
-/// delivered asynchronously through the `fin_replied` event. The conversation ends with a `complete` status, with no
-/// awaiting-user-reply cycle.
+    /// Submits a single, self-contained question to Fin and starts a one-shot, non-conversational interaction. Provide
+    /// `conversation_id`, `message`, and `user`; Fin does not ask follow-up questions or run procedures, and the answer
+    /// is
+    /// delivered asynchronously through the `fin_replied` event. The conversation ends with a `complete` status, with
+    /// no
+    /// awaiting-user-reply cycle.
     ///
     /// Ask Fin a single, self-contained question and receive one informational answer. Unlike a conversation,
     /// `/fin/ask` is non-conversational: Fin will not ask follow-up questions, will not run procedures, and will not
@@ -154,7 +162,7 @@ public class FinAgentNamespace {
         environment: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AskFinResponse {
-        return try await FinAgentMethods.askFin(
+        try await FinAgentMethods.askFin(
             config: config,
             conversationId: conversationId,
             message: message,
@@ -167,10 +175,12 @@ public class FinAgentNamespace {
         )
     }
 
-/// Triggers a specified Fin procedure on a new conversation, guaranteeing that Fin runs the named procedure rather than
-/// routing the request among procedures. Provide `procedure_id`, `conversation_id`, and `user`; the message is
-/// optional. Fin reports progress asynchronously through events or Server-Sent Events, and you can send a user's reply
-/// through `/fin/reply` if the procedure pauses for input.
+    /// Triggers a specified Fin procedure on a new conversation, guaranteeing that Fin runs the named procedure rather
+    /// than
+    /// routing the request among procedures. Provide `procedure_id`, `conversation_id`, and `user`; the message is
+    /// optional. Fin reports progress asynchronously through events or Server-Sent Events, and you can send a user's
+    /// reply
+    /// through `/fin/reply` if the procedure pauses for input.
     ///
     /// Deterministically run a specific procedure on a new conversation. Calling this endpoint guarantees that the
     /// named procedure runs — there is no non-deterministic routing. Fin's progress is delivered asynchronously via
@@ -189,7 +199,7 @@ public class FinAgentNamespace {
         environment: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunFinProcedureResponse {
-        return try await FinAgentMethods.runFinProcedure(
+        try await FinAgentMethods.runFinProcedure(
             config: config,
             procedureId: procedureId,
             conversationId: conversationId,
@@ -202,10 +212,12 @@ public class FinAgentNamespace {
         )
     }
 
-/// Escalates an existing Fin conversation or requests a handoff on behalf of a user to a human teammate. Supply either
-/// `conversation_id` or `user`, and optionally provide `context` for the receiving teammate; on Fin for Platforms, use
-/// `conversation_id` because `user` is not supported. Fin reports the escalation asynchronously with an `escalated`
-/// status followed by `complete`.
+    /// Escalates an existing Fin conversation or requests a handoff on behalf of a user to a human teammate. Supply
+    /// either
+    /// `conversation_id` or `user`, and optionally provide `context` for the receiving teammate; on Fin for Platforms,
+    /// use
+    /// `conversation_id` because `user` is not supported. Fin reports the escalation asynchronously with an `escalated`
+    /// status followed by `complete`.
     ///
     /// Hand a conversation off to a human teammate. If you use the Intercom Helpdesk, the handoff lands in your team
     /// inbox. Provide either `conversation_id` or `user`: - `conversation_id` — escalate an existing agent
@@ -233,7 +245,7 @@ public class FinAgentNamespace {
         context: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EscalateFinConversationResponse {
-        return try await FinAgentMethods.escalateFinConversation(
+        try await FinAgentMethods.escalateFinConversation(
             config: config,
             intercomVersion: intercomVersion,
             conversationId: conversationId,

@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cancelDataExport")
         let actual = try await client.dataExport.cancel(
-                    jobIdentifier: "job_identifier",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            jobIdentifier: "job_identifier",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createDataExport")
         let actual = try await client.dataExport.create(
-                    createdAtAfter: 1734519776,
-                    createdAtBefore: 1734537776,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            createdAtAfter: 1_734_519_776,
+            createdAtBefore: 1_734_537_776,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -31,18 +31,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("downloadDataExport")
         _ = try await client.dataExport.download(
-                    jobIdentifier: "job_identifier",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            jobIdentifier: "job_identifier",
+            intercomVersion: example.argument("intercomVersion")
+        )
     }
 
     func testGetDataExport() async throws {
         let client = try mockClient()
         let example = try MethodExample("getDataExport")
         let actual = try await client.dataExport.get(
-                    jobIdentifier: "job_identifier",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            jobIdentifier: "job_identifier",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 }

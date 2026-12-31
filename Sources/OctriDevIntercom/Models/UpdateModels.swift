@@ -66,17 +66,17 @@ public struct UpdateTicketRequest: Codable {
     }
 }
 
-extension UpdateTicketRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTicketRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ticketAttributes = try container.sdkDecodeIfPresent(.ticketAttributes)
-        self.ticketStateId = try container.sdkDecodeIfPresent(.ticketStateId)
-        self.companyId = try container.sdkDecodeIfPresent(.companyId)
-        self.open = try container.sdkDecodeIfPresent(.open)
-        self.isShared = try container.sdkDecodeIfPresent(.isShared)
-        self.snoozedUntil = try container.sdkDecodeIfPresent(.snoozedUntil)
-        self.adminId = try container.sdkDecodeIfPresent(.adminId)
-        self.assigneeId = try container.sdkDecodeIfPresent(.assigneeId)
+        ticketAttributes = try container.sdkDecodeIfPresent(.ticketAttributes)
+        ticketStateId = try container.sdkDecodeIfPresent(.ticketStateId)
+        companyId = try container.sdkDecodeIfPresent(.companyId)
+        open = try container.sdkDecodeIfPresent(.open)
+        isShared = try container.sdkDecodeIfPresent(.isShared)
+        snoozedUntil = try container.sdkDecodeIfPresent(.snoozedUntil)
+        adminId = try container.sdkDecodeIfPresent(.adminId)
+        assigneeId = try container.sdkDecodeIfPresent(.assigneeId)
     }
 }
 
@@ -218,29 +218,29 @@ public struct UpdateArticleRequest: Codable {
     }
 }
 
-extension UpdateArticleRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateArticleRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
-        self.authorId = try container.sdkDecodeIfPresent(.authorId)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.parentType = try container.sdkDecodeIfPresent(.parentType)
-        self.translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
-        self.folderId = try container.sdkDecodeIfPresent(.folderId)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
-        self.aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
-        self.aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
-        self.aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
-        self.scheduledPublishAt = try container.sdkDecodeIfPresent(.scheduledPublishAt)
-        self.scheduledUnpublishAt = try container.sdkDecodeIfPresent(.scheduledUnpublishAt)
-        if let value = self.scheduledPublishAt {
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        body = try container.sdkDecodeIfPresent(.body)
+        bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
+        authorId = try container.sdkDecodeIfPresent(.authorId)
+        state = try container.sdkDecodeIfPresent(.state)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        parentType = try container.sdkDecodeIfPresent(.parentType)
+        translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
+        folderId = try container.sdkDecodeIfPresent(.folderId)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
+        aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
+        aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
+        scheduledPublishAt = try container.sdkDecodeIfPresent(.scheduledPublishAt)
+        scheduledUnpublishAt = try container.sdkDecodeIfPresent(.scheduledUnpublishAt)
+        if let value = scheduledPublishAt {
             try sdkValidateDateTime("scheduled_publish_at", sdkWireString(value))
         }
-        if let value = self.scheduledUnpublishAt {
+        if let value = scheduledUnpublishAt {
             try sdkValidateDateTime("scheduled_unpublish_at", sdkWireString(value))
         }
     }

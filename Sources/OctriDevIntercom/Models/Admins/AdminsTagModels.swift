@@ -30,12 +30,12 @@ public struct AdminRole: Codable {
     }
 }
 
-extension AdminRole {
-    public init(from decoder: Decoder) throws {
+public extension AdminRole {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -127,23 +127,23 @@ public struct Admin: Codable {
     }
 }
 
-extension Admin {
-    public init(from decoder: Decoder) throws {
+public extension Admin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.jobTitle = try container.sdkDecodeIfPresent(.jobTitle)
-        self.awayModeEnabled = try container.sdkDecodeIfPresent(.awayModeEnabled)
-        self.awayModeReassign = try container.sdkDecodeIfPresent(.awayModeReassign)
-        self.awayStatusReasonId = try container.sdkDecodeIfPresent(.awayStatusReasonId)
-        self.hasInboxSeat = try container.sdkDecodeIfPresent(.hasInboxSeat)
-        self.teamIds = try container.sdkDecodeIfPresent(.teamIds)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.teamPriorityLevel = try container.sdkDecodeIfPresent(.teamPriorityLevel)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        if let value = self.avatar {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        jobTitle = try container.sdkDecodeIfPresent(.jobTitle)
+        awayModeEnabled = try container.sdkDecodeIfPresent(.awayModeEnabled)
+        awayModeReassign = try container.sdkDecodeIfPresent(.awayModeReassign)
+        awayStatusReasonId = try container.sdkDecodeIfPresent(.awayStatusReasonId)
+        hasInboxSeat = try container.sdkDecodeIfPresent(.hasInboxSeat)
+        teamIds = try container.sdkDecodeIfPresent(.teamIds)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        teamPriorityLevel = try container.sdkDecodeIfPresent(.teamPriorityLevel)
+        role = try container.sdkDecodeIfPresent(.role)
+        if let value = avatar {
             try sdkValidateUri("avatar", value)
         }
     }
@@ -170,10 +170,10 @@ public struct ActivityLogEventTypeList: Codable, SdkResource {
     }
 }
 
-extension ActivityLogEventTypeList {
-    public init(from decoder: Decoder) throws {
+public extension ActivityLogEventTypeList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.eventTypes = try container.sdkDecodeIfPresent(.eventTypes)
+        type = try container.sdkDecodeIfPresent(.type)
+        eventTypes = try container.sdkDecodeIfPresent(.eventTypes)
     }
 }

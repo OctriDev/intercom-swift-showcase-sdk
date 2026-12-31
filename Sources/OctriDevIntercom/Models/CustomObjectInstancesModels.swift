@@ -31,12 +31,12 @@ public struct CustomObjectInstanceDeleted: Codable, SdkResource {
     }
 }
 
-extension CustomObjectInstanceDeleted {
-    public init(from decoder: Decoder) throws {
+public extension CustomObjectInstanceDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 
@@ -84,18 +84,18 @@ public struct CreateOrUpdateCustomObjectInstanceRequest: Codable {
     }
 }
 
-extension CreateOrUpdateCustomObjectInstanceRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateOrUpdateCustomObjectInstanceRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.externalCreatedAt = try container.sdkDecodeIfPresent(.externalCreatedAt)
-        self.externalUpdatedAt = try container.sdkDecodeIfPresent(.externalUpdatedAt)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        externalCreatedAt = try container.sdkDecodeIfPresent(.externalCreatedAt)
+        externalUpdatedAt = try container.sdkDecodeIfPresent(.externalUpdatedAt)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
     }
 }
 
-extension CreateOrUpdateCustomObjectInstanceRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateOrUpdateCustomObjectInstanceRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(externalId, forKey: .externalId)
         try container.encodeIfPresent(externalCreatedAt, forKey: .externalCreatedAt)

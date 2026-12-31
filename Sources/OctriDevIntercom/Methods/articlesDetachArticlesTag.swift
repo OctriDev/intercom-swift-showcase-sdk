@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArticlesMethods {
+public extension ArticlesMethods {
     /// Removes a tag from an article. Use `article_id` and `id` to identify the article and tag to detach. The
     /// authenticating teammate must have the `manage_knowledge_base_content` permission, and the operation requires the
     /// `read_write_articles_scope` OAuth scope.
@@ -20,7 +20,7 @@ extension ArticlesMethods {
     ///   - articleId: The unique identifier for the article which is given by
     ///     Intercom.
     ///   - id: The unique identifier of the tag to remove, as given by Intercom.
-    public static func detachArticlesTag(
+    static func detachArticlesTag(
         config: ClientConfig,
         articleId: Int,
         id: String,
@@ -35,7 +35,8 @@ extension ArticlesMethods {
             operationId: "detachArticlesTag",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

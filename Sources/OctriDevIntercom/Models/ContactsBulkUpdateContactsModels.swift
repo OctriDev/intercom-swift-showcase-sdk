@@ -21,16 +21,16 @@ public struct BulkUpdateContactsRequest: Codable {
     public init(contacts: [BulkUpdateContactsRequestContactsItem], job: BulkUpdateContactsRequestJob? = nil) throws {
         self.contacts = contacts
         self.job = job
-            try validateItems("contacts", self.contacts, min: nil, max: 100)
+        try validateItems("contacts", self.contacts, min: nil, max: 100)
     }
 }
 
-extension BulkUpdateContactsRequest {
-    public init(from decoder: Decoder) throws {
+public extension BulkUpdateContactsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contacts = try container.sdkDecodeRequired(.contacts)
-        self.job = try container.sdkDecodeIfPresent(.job)
-            try validateItems("contacts", self.contacts, min: nil, max: 100)
+        contacts = try container.sdkDecodeRequired(.contacts)
+        job = try container.sdkDecodeIfPresent(.job)
+        try validateItems("contacts", contacts, min: nil, max: 100)
     }
 }
 
@@ -59,12 +59,12 @@ public struct BulkUpdateContactsRequestContactsItemCompaniesItem: Codable {
     }
 }
 
-extension BulkUpdateContactsRequestContactsItemCompaniesItem {
-    public init(from decoder: Decoder) throws {
+public extension BulkUpdateContactsRequestContactsItemCompaniesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.companyId = try container.sdkDecodeRequired(.companyId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.remove = try container.sdkDecodeIfPresent(.remove)
+        companyId = try container.sdkDecodeRequired(.companyId)
+        name = try container.sdkDecodeIfPresent(.name)
+        remove = try container.sdkDecodeIfPresent(.remove)
     }
 }
 
@@ -170,27 +170,27 @@ public struct BulkUpdateContactsRequestContactsItem: Codable {
     }
 }
 
-extension BulkUpdateContactsRequestContactsItem {
-    public init(from decoder: Decoder) throws {
+public extension BulkUpdateContactsRequestContactsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.emailVerified = try container.sdkDecodeIfPresent(.emailVerified)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.phone = try container.sdkDecodeIfPresent(.phone)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.unsubscribedFromEmails = try container.sdkDecodeIfPresent(.unsubscribedFromEmails)
-        self.languageOverride = try container.sdkDecodeIfPresent(.languageOverride)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
-        self.companies = try container.sdkDecodeIfPresent(.companies)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        id = try container.sdkDecodeRequired(.id)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        email = try container.sdkDecodeIfPresent(.email)
+        emailVerified = try container.sdkDecodeIfPresent(.emailVerified)
+        name = try container.sdkDecodeIfPresent(.name)
+        phone = try container.sdkDecodeIfPresent(.phone)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        unsubscribedFromEmails = try container.sdkDecodeIfPresent(.unsubscribedFromEmails)
+        languageOverride = try container.sdkDecodeIfPresent(.languageOverride)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        companies = try container.sdkDecodeIfPresent(.companies)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
-extension BulkUpdateContactsRequestContactsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension BulkUpdateContactsRequestContactsItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encodeIfPresent(externalId, forKey: .externalId)
@@ -224,10 +224,10 @@ public struct BulkUpdateContactsRequestContactsItemTagsAddItem: Codable {
     }
 }
 
-extension BulkUpdateContactsRequestContactsItemTagsAddItem {
-    public init(from decoder: Decoder) throws {
+public extension BulkUpdateContactsRequestContactsItemTagsAddItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -246,10 +246,10 @@ public struct BulkUpdateContactsRequestContactsItemTagsRemoveItem: Codable {
     }
 }
 
-extension BulkUpdateContactsRequestContactsItemTagsRemoveItem {
-    public init(from decoder: Decoder) throws {
+public extension BulkUpdateContactsRequestContactsItemTagsRemoveItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -268,10 +268,10 @@ public struct BulkUpdateContactsRequestJob: Codable {
     }
 }
 
-extension BulkUpdateContactsRequestJob {
-    public init(from decoder: Decoder) throws {
+public extension BulkUpdateContactsRequestJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -298,10 +298,10 @@ public struct BulkUpdateContactsRequestContactsItemTags: Codable {
     }
 }
 
-extension BulkUpdateContactsRequestContactsItemTags {
-    public init(from decoder: Decoder) throws {
+public extension BulkUpdateContactsRequestContactsItemTags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.add = try container.sdkDecodeIfPresent(.add)
-        self.remove = try container.sdkDecodeIfPresent(.remove)
+        add = try container.sdkDecodeIfPresent(.add)
+        remove = try container.sdkDecodeIfPresent(.remove)
     }
 }

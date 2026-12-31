@@ -13,9 +13,9 @@ public class WorkflowsNamespace {
         self.config = config
     }
 
-/// Retrieves a workflow configuration by its unique identifier. Use the `id` path parameter to export the complete
-/// workflow definition, including its steps, targeting rules, and attributes. Use this export for EU Data Act
-/// compliance.
+    /// Retrieves a workflow configuration by its unique identifier. Use the `id` path parameter to export the complete
+    /// workflow definition, including its steps, targeting rules, and attributes. Use this export for EU Data Act
+    /// compliance.
     ///
     /// Export a workflow configuration by its ID. This endpoint returns the complete workflow definition including its
     /// steps, targeting rules, and attributes. This endpoint is designed for EU Data Act compliance, allowing customers
@@ -25,7 +25,7 @@ public class WorkflowsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkflowExport {
-        return try await WorkflowsMethods.exportWorkflow(
+        try await WorkflowsMethods.exportWorkflow(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

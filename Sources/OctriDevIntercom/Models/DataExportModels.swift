@@ -161,35 +161,35 @@ public struct DataExportCsv: Codable {
     }
 }
 
-extension DataExportCsv {
-    public init(from decoder: Decoder) throws {
+public extension DataExportCsv {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.userExternalId = try container.sdkDecodeIfPresent(.userExternalId)
-        self.companyId = try container.sdkDecodeIfPresent(.companyId)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.rulesetId = try container.sdkDecodeIfPresent(.rulesetId)
-        self.contentId = try container.sdkDecodeIfPresent(.contentId)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.contentTitle = try container.sdkDecodeIfPresent(.contentTitle)
-        self.rulesetVersionId = try container.sdkDecodeIfPresent(.rulesetVersionId)
-        self.receiptId = try container.sdkDecodeIfPresent(.receiptId)
-        self.receivedAt = try container.sdkDecodeIfPresent(.receivedAt)
-        self.seriesId = try container.sdkDecodeIfPresent(.seriesId)
-        self.seriesTitle = try container.sdkDecodeIfPresent(.seriesTitle)
-        self.nodeId = try container.sdkDecodeIfPresent(.nodeId)
-        self.firstReply = try container.sdkDecodeIfPresent(.firstReply)
-        self.firstCompletion = try container.sdkDecodeIfPresent(.firstCompletion)
-        self.firstSeriesCompletion = try container.sdkDecodeIfPresent(.firstSeriesCompletion)
-        self.firstSeriesDisengagement = try container.sdkDecodeIfPresent(.firstSeriesDisengagement)
-        self.firstSeriesExit = try container.sdkDecodeIfPresent(.firstSeriesExit)
-        self.firstGoalSuccess = try container.sdkDecodeIfPresent(.firstGoalSuccess)
-        self.firstOpen = try container.sdkDecodeIfPresent(.firstOpen)
-        self.firstClick = try container.sdkDecodeIfPresent(.firstClick)
-        self.firstDismisall = try container.sdkDecodeIfPresent(.firstDismisall)
-        self.firstUnsubscribe = try container.sdkDecodeIfPresent(.firstUnsubscribe)
-        self.firstHardBounce = try container.sdkDecodeIfPresent(.firstHardBounce)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        userExternalId = try container.sdkDecodeIfPresent(.userExternalId)
+        companyId = try container.sdkDecodeIfPresent(.companyId)
+        email = try container.sdkDecodeIfPresent(.email)
+        name = try container.sdkDecodeIfPresent(.name)
+        rulesetId = try container.sdkDecodeIfPresent(.rulesetId)
+        contentId = try container.sdkDecodeIfPresent(.contentId)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        contentTitle = try container.sdkDecodeIfPresent(.contentTitle)
+        rulesetVersionId = try container.sdkDecodeIfPresent(.rulesetVersionId)
+        receiptId = try container.sdkDecodeIfPresent(.receiptId)
+        receivedAt = try container.sdkDecodeIfPresent(.receivedAt)
+        seriesId = try container.sdkDecodeIfPresent(.seriesId)
+        seriesTitle = try container.sdkDecodeIfPresent(.seriesTitle)
+        nodeId = try container.sdkDecodeIfPresent(.nodeId)
+        firstReply = try container.sdkDecodeIfPresent(.firstReply)
+        firstCompletion = try container.sdkDecodeIfPresent(.firstCompletion)
+        firstSeriesCompletion = try container.sdkDecodeIfPresent(.firstSeriesCompletion)
+        firstSeriesDisengagement = try container.sdkDecodeIfPresent(.firstSeriesDisengagement)
+        firstSeriesExit = try container.sdkDecodeIfPresent(.firstSeriesExit)
+        firstGoalSuccess = try container.sdkDecodeIfPresent(.firstGoalSuccess)
+        firstOpen = try container.sdkDecodeIfPresent(.firstOpen)
+        firstClick = try container.sdkDecodeIfPresent(.firstClick)
+        firstDismisall = try container.sdkDecodeIfPresent(.firstDismisall)
+        firstUnsubscribe = try container.sdkDecodeIfPresent(.firstUnsubscribe)
+        firstHardBounce = try container.sdkDecodeIfPresent(.firstHardBounce)
     }
 }
 
@@ -213,10 +213,10 @@ public struct CreateDataExportsRequest: Codable {
     }
 }
 
-extension CreateDataExportsRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateDataExportsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAtAfter = try container.sdkDecodeRequired(.createdAtAfter)
-        self.createdAtBefore = try container.sdkDecodeRequired(.createdAtBefore)
+        createdAtAfter = try container.sdkDecodeRequired(.createdAtAfter)
+        createdAtBefore = try container.sdkDecodeRequired(.createdAtBefore)
     }
 }

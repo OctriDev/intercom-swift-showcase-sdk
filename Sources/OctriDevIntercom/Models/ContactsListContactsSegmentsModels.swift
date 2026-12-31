@@ -25,11 +25,11 @@ public struct ContactSegments: Codable, SdkResource {
     }
 }
 
-extension ContactSegments {
-    public init(from decoder: Decoder) throws {
+public extension ContactSegments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 

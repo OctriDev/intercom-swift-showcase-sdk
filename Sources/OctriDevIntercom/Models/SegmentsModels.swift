@@ -30,12 +30,12 @@ public struct SegmentList: Codable, SdkResource {
     }
 }
 
-extension SegmentList {
-    public init(from decoder: Decoder) throws {
+public extension SegmentList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.segments = try container.sdkDecodeIfPresent(.segments)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        segments = try container.sdkDecodeIfPresent(.segments)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 

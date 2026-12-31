@@ -153,34 +153,34 @@ public struct ConversationStatistics: Codable {
     }
 }
 
-extension ConversationStatistics {
-    public init(from decoder: Decoder) throws {
+public extension ConversationStatistics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.timeToAssignment = try container.sdkDecodeIfPresent(.timeToAssignment)
-        self.timeToAdminReply = try container.sdkDecodeIfPresent(.timeToAdminReply)
-        self.timeToFirstClose = try container.sdkDecodeIfPresent(.timeToFirstClose)
-        self.timeToLastClose = try container.sdkDecodeIfPresent(.timeToLastClose)
-        self.medianTimeToReply = try container.sdkDecodeIfPresent(.medianTimeToReply)
-        self.firstContactReplyAt = try container.sdkDecodeIfPresent(.firstContactReplyAt)
-        self.firstAssignmentAt = try container.sdkDecodeIfPresent(.firstAssignmentAt)
-        self.firstAdminReplyAt = try container.sdkDecodeIfPresent(.firstAdminReplyAt)
-        self.firstCloseAt = try container.sdkDecodeIfPresent(.firstCloseAt)
-        self.lastAssignmentAt = try container.sdkDecodeIfPresent(.lastAssignmentAt)
-        self.lastAssignmentAdminReplyAt = try container.sdkDecodeIfPresent(.lastAssignmentAdminReplyAt)
-        self.lastContactReplyAt = try container.sdkDecodeIfPresent(.lastContactReplyAt)
-        self.lastAdminReplyAt = try container.sdkDecodeIfPresent(.lastAdminReplyAt)
-        self.lastCloseAt = try container.sdkDecodeIfPresent(.lastCloseAt)
-        self.lastClosedById = try container.sdkDecodeIfPresent(.lastClosedById)
-        self.countReopens = try container.sdkDecodeIfPresent(.countReopens)
-        self.countAssignments = try container.sdkDecodeIfPresent(.countAssignments)
-        self.countConversationParts = try container.sdkDecodeIfPresent(.countConversationParts)
-        self.assignedTeamFirstResponseTime = try container.sdkDecodeIfPresent(.assignedTeamFirstResponseTime)
-        self.assignedTeamFirstResponseTimeInOfficeHours = try container.sdkDecodeIfPresent(
+        type = try container.sdkDecodeIfPresent(.type)
+        timeToAssignment = try container.sdkDecodeIfPresent(.timeToAssignment)
+        timeToAdminReply = try container.sdkDecodeIfPresent(.timeToAdminReply)
+        timeToFirstClose = try container.sdkDecodeIfPresent(.timeToFirstClose)
+        timeToLastClose = try container.sdkDecodeIfPresent(.timeToLastClose)
+        medianTimeToReply = try container.sdkDecodeIfPresent(.medianTimeToReply)
+        firstContactReplyAt = try container.sdkDecodeIfPresent(.firstContactReplyAt)
+        firstAssignmentAt = try container.sdkDecodeIfPresent(.firstAssignmentAt)
+        firstAdminReplyAt = try container.sdkDecodeIfPresent(.firstAdminReplyAt)
+        firstCloseAt = try container.sdkDecodeIfPresent(.firstCloseAt)
+        lastAssignmentAt = try container.sdkDecodeIfPresent(.lastAssignmentAt)
+        lastAssignmentAdminReplyAt = try container.sdkDecodeIfPresent(.lastAssignmentAdminReplyAt)
+        lastContactReplyAt = try container.sdkDecodeIfPresent(.lastContactReplyAt)
+        lastAdminReplyAt = try container.sdkDecodeIfPresent(.lastAdminReplyAt)
+        lastCloseAt = try container.sdkDecodeIfPresent(.lastCloseAt)
+        lastClosedById = try container.sdkDecodeIfPresent(.lastClosedById)
+        countReopens = try container.sdkDecodeIfPresent(.countReopens)
+        countAssignments = try container.sdkDecodeIfPresent(.countAssignments)
+        countConversationParts = try container.sdkDecodeIfPresent(.countConversationParts)
+        assignedTeamFirstResponseTime = try container.sdkDecodeIfPresent(.assignedTeamFirstResponseTime)
+        assignedTeamFirstResponseTimeInOfficeHours = try container.sdkDecodeIfPresent(
             .assignedTeamFirstResponseTimeInOfficeHours
         )
-        self.handlingTime = try container.sdkDecodeIfPresent(.handlingTime)
-        self.adjustedHandlingTime = try container.sdkDecodeIfPresent(.adjustedHandlingTime)
+        handlingTime = try container.sdkDecodeIfPresent(.handlingTime)
+        adjustedHandlingTime = try container.sdkDecodeIfPresent(.adjustedHandlingTime)
     }
 }
 

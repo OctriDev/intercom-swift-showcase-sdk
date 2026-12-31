@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HelpCenterMethods {
+public extension HelpCenterMethods {
     /// Retrieves details for a Help Center. Use `help_center_id` to select the Help Center whose settings and
     /// public-facing details you need. The response includes its identifier, locales, URL, custom domain, and whether
     /// it is enabled.
@@ -18,7 +18,7 @@ extension HelpCenterMethods {
     /// - Parameters:
     ///   - helpCenterId: The unique identifier for the collection which is given by
     ///     Intercom.
-    public static func retrieveHelpCenter(
+    static func retrieveHelpCenter(
         config: ClientConfig,
         helpCenterId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -32,7 +32,8 @@ extension HelpCenterMethods {
             operationId: "retrieveHelpCenter",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -40,7 +41,7 @@ extension HelpCenterMethods {
     /// display name, configured locales, and availability. The response contains a list of help center objects.
     ///
     /// You can list all Help Centers by making a GET request to `https://api.intercom.io/help_center/help_centers`.
-    public static func listHelpCenters(
+    static func listHelpCenters(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -53,7 +54,8 @@ extension HelpCenterMethods {
             operationId: "listHelpCenters",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

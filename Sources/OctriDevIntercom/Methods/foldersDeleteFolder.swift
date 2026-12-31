@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FoldersMethods {
+public extension FoldersMethods {
     /// Deletes a folder that contains no content. Use the folder's unique `id` to identify the folder to remove. The
     /// response confirms whether deletion succeeded.
     ///
@@ -16,7 +16,7 @@ extension FoldersMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the folder
-    public static func deleteFolder(
+    static func deleteFolder(
         config: ClientConfig,
         id: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension FoldersMethods {
             operationId: "deleteFolder",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

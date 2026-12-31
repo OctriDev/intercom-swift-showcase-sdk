@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("attachSubscriptionTypeToContact")
         let actual = try await client.subscriptionTypes.attachToContact(
-                    contactId: "63a07ddf05a32042dffac965",
-                    id: "37846",
-                    consentType: "opt_in",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            id: "37846",
+            consentType: "opt_in",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("attachSubscriptionTypeToContact", "401")
         await example.expectError(401) {
-        try await client.subscriptionTypes.attachToContact(
-                    contactId: "63a07ddf05a32042dffac965",
-                    id: "37846",
-                    consentType: "opt_in",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.subscriptionTypes.attachToContact(
+                contactId: "63a07ddf05a32042dffac965",
+                id: "37846",
+                consentType: "opt_in",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -35,10 +35,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("detachSubscriptionTypeToContact")
         let actual = try await client.subscriptionTypes.detachToContact(
-                    contactId: "63a07ddf05a32042dffac965",
-                    subscriptionId: "37846",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            subscriptionId: "37846",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -46,11 +46,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("detachSubscriptionTypeToContact", "401")
         await example.expectError(401) {
-        try await client.subscriptionTypes.detachToContact(
-                    contactId: "63a07ddf05a32042dffac965",
-                    subscriptionId: "37846",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.subscriptionTypes.detachToContact(
+                contactId: "63a07ddf05a32042dffac965",
+                subscriptionId: "37846",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -58,8 +58,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSubscriptionTypes")
         let actual = try await client.subscriptionTypes.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -67,9 +67,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listSubscriptionTypes", "401")
         await example.expectError(401) {
-        try await client.subscriptionTypes.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.subscriptionTypes.list(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

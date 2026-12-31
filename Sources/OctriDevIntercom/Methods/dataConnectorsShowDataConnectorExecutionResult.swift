@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataConnectorsMethods {
+public extension DataConnectorsMethods {
     /// Retrieves details for one execution result belonging to a data connector. The response always includes request
     /// and response bodies, along with the sanitized request URL. Use the two identifiers to select the connector and
     /// its execution result.
@@ -18,7 +18,7 @@ extension DataConnectorsMethods {
     /// - Parameters:
     ///   - dataConnectorId: The unique identifier for the data connector.
     ///   - id: The unique identifier for the execution result.
-    public static func showDataConnectorExecutionResult(
+    static func showDataConnectorExecutionResult(
         config: ClientConfig,
         dataConnectorId: String,
         id: String,
@@ -31,14 +31,15 @@ extension DataConnectorsMethods {
                 "/data_connectors/",
                 sdkPathParameter("data_connector_id", dataConnectorId),
                 "/execution_results/",
-                sdkPathParameter("id", id)
+                sdkPathParameter("id", id),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "showDataConnectorExecutionResult",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

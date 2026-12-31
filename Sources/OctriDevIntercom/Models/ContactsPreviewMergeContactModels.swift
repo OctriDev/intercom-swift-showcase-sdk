@@ -11,14 +11,11 @@ public indirect enum MergePreviewResponse {
 }
 
 extension MergePreviewResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,8 +47,12 @@ extension MergePreviewResponse {
 
 extension MergePreviewResponse {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(MergePreviewAllowed.self) { return .mergePreviewAllowed(value) }
-        if let value = try? container.decode(MergePreviewBlocked.self) { return .mergePreviewBlocked(value) }
+        if let value = try? container.decode(MergePreviewAllowed.self) {
+            return .mergePreviewAllowed(value)
+        }
+        if let value = try? container.decode(MergePreviewBlocked.self) {
+            return .mergePreviewBlocked(value)
+        }
         return nil
     }
 }
@@ -74,11 +75,11 @@ public struct MergePreviewBlocked: Codable {
     }
 }
 
-extension MergePreviewBlocked {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewBlocked {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowed = try container.sdkDecodeIfPresent(.allowed)
-        self.reasons = try container.sdkDecodeIfPresent(.reasons)
+        allowed = try container.sdkDecodeIfPresent(.allowed)
+        reasons = try container.sdkDecodeIfPresent(.reasons)
     }
 }
 
@@ -122,14 +123,14 @@ public struct MergePreviewReassignments: Codable {
     }
 }
 
-extension MergePreviewReassignments {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewReassignments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conversations = try container.sdkDecodeIfPresent(.conversations)
-        self.tickets = try container.sdkDecodeIfPresent(.tickets)
-        self.phoneCalls = try container.sdkDecodeIfPresent(.phoneCalls)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.notes = try container.sdkDecodeIfPresent(.notes)
+        conversations = try container.sdkDecodeIfPresent(.conversations)
+        tickets = try container.sdkDecodeIfPresent(.tickets)
+        phoneCalls = try container.sdkDecodeIfPresent(.phoneCalls)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        notes = try container.sdkDecodeIfPresent(.notes)
     }
 }
 
@@ -151,11 +152,11 @@ public struct MergePreviewReason: Codable {
     }
 }
 
-extension MergePreviewReason {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewReason {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -177,11 +178,11 @@ public struct MergePreviewAllowed: Codable {
     }
 }
 
-extension MergePreviewAllowed {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewAllowed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowed = try container.sdkDecodeIfPresent(.allowed)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
+        allowed = try container.sdkDecodeIfPresent(.allowed)
+        summary = try container.sdkDecodeIfPresent(.summary)
     }
 }
 
@@ -224,14 +225,14 @@ public struct MergePreviewAttributeChange: Codable {
     }
 }
 
-extension MergePreviewAttributeChange {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewAttributeChange {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.field = try container.sdkDecodeIfPresent(.field)
-        self.outcome = try container.sdkDecodeIfPresent(.outcome)
-        self.fromValue = try container.sdkDecodeIfPresent(.fromValue)
-        self.intoValue = try container.sdkDecodeIfPresent(.intoValue)
-        self.newIntoValue = try container.sdkDecodeIfPresent(.newIntoValue)
+        field = try container.sdkDecodeIfPresent(.field)
+        outcome = try container.sdkDecodeIfPresent(.outcome)
+        fromValue = try container.sdkDecodeIfPresent(.fromValue)
+        intoValue = try container.sdkDecodeIfPresent(.intoValue)
+        newIntoValue = try container.sdkDecodeIfPresent(.newIntoValue)
     }
 }
 
@@ -254,11 +255,11 @@ public struct MergePreviewReassignmentsPhoneCalls: Codable {
     }
 }
 
-extension MergePreviewReassignmentsPhoneCalls {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewReassignmentsPhoneCalls {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.into = try container.sdkDecodeRequired(.into)
+        from = try container.sdkDecodeRequired(.from)
+        into = try container.sdkDecodeRequired(.into)
     }
 }
 
@@ -282,11 +283,11 @@ public struct MergePreviewReassignmentsTags: Codable {
     }
 }
 
-extension MergePreviewReassignmentsTags {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewReassignmentsTags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.into = try container.sdkDecodeRequired(.into)
+        from = try container.sdkDecodeRequired(.from)
+        into = try container.sdkDecodeRequired(.into)
     }
 }
 
@@ -310,11 +311,11 @@ public struct MergePreviewReassignmentsNotes: Codable {
     }
 }
 
-extension MergePreviewReassignmentsNotes {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewReassignmentsNotes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.into = try container.sdkDecodeRequired(.into)
+        from = try container.sdkDecodeRequired(.from)
+        into = try container.sdkDecodeRequired(.into)
     }
 }
 
@@ -352,13 +353,13 @@ public struct MergePreviewRequest: Codable {
     }
 }
 
-extension MergePreviewRequest {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.into = try container.sdkDecodeRequired(.into)
-        self.skipDuplicateValidation = try container.sdkDecodeIfPresent(.skipDuplicateValidation)
-        self.customAttributeNames = try container.sdkDecodeIfPresent(.customAttributeNames)
+        from = try container.sdkDecodeRequired(.from)
+        into = try container.sdkDecodeRequired(.into)
+        skipDuplicateValidation = try container.sdkDecodeIfPresent(.skipDuplicateValidation)
+        customAttributeNames = try container.sdkDecodeIfPresent(.customAttributeNames)
     }
 }
 
@@ -383,11 +384,11 @@ public struct MergePreviewReassignmentsConversations: Codable {
     }
 }
 
-extension MergePreviewReassignmentsConversations {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewReassignmentsConversations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.into = try container.sdkDecodeRequired(.into)
+        from = try container.sdkDecodeRequired(.from)
+        into = try container.sdkDecodeRequired(.into)
     }
 }
 
@@ -410,11 +411,11 @@ public struct MergePreviewAttributeChanges: Codable {
     }
 }
 
-extension MergePreviewAttributeChanges {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewAttributeChanges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
     }
 }
 
@@ -439,11 +440,11 @@ public struct MergePreviewReassignmentsTickets: Codable {
     }
 }
 
-extension MergePreviewReassignmentsTickets {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewReassignmentsTickets {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.into = try container.sdkDecodeRequired(.into)
+        from = try container.sdkDecodeRequired(.from)
+        into = try container.sdkDecodeRequired(.into)
     }
 }
 
@@ -470,11 +471,11 @@ public struct MergePreviewSummary: Codable {
     }
 }
 
-extension MergePreviewSummary {
-    public init(from decoder: Decoder) throws {
+public extension MergePreviewSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attributeChanges = try container.sdkDecodeIfPresent(.attributeChanges)
-        self.reassignments = try container.sdkDecodeIfPresent(.reassignments)
+        attributeChanges = try container.sdkDecodeIfPresent(.attributeChanges)
+        reassignments = try container.sdkDecodeIfPresent(.reassignments)
     }
 }
 

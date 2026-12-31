@@ -40,27 +40,27 @@ public struct CreateConversationAttributeFilesRequest: Codable {
         self.description = description
         self.required = required
         self.visibleToTeamIds = visibleToTeamIds
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeFilesRequestDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "data_type",
+            self.dataType,
+            CreateConversationAttributeFilesRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateConversationAttributeFilesRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationAttributeFilesRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeFilesRequestDataType.allCases.map(\.rawValue)
-            )
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
+        try sdkValidateRawEnum(
+            "data_type",
+            dataType,
+            CreateConversationAttributeFilesRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -82,11 +82,11 @@ public struct CreateConversationAttributeRelationshipRequestReference: Codable {
     }
 }
 
-extension CreateConversationAttributeRelationshipRequestReference {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationAttributeRelationshipRequestReference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.objectTypeId = try container.sdkDecodeIfPresent(.objectTypeId)
+        type = try container.sdkDecodeRequired(.type)
+        objectTypeId = try container.sdkDecodeIfPresent(.objectTypeId)
     }
 }
 

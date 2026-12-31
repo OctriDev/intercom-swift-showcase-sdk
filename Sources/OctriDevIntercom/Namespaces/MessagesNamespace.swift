@@ -13,9 +13,10 @@ public class MessagesNamespace {
         self.config = config
     }
 
-/// Creates an admin-initiated message for a recipient by email, in-app messaging, or WhatsApp. Supply the fields
-/// required for the selected `message_type`, including `body` for email and in-app messages. Use an admin in `from`; to
-/// create a contact-initiated conversation, use POST /conversations.
+    /// Creates an admin-initiated message for a recipient by email, in-app messaging, or WhatsApp. Supply the fields
+    /// required for the selected `message_type`, including `body` for email and in-app messages. Use an admin in
+    /// `from`; to
+    /// create a contact-initiated conversation, use POST /conversations.
     ///
     /// You can create a message that has been initiated by an admin. The conversation can be either an in-app message,
     /// an email or whatsapp. > 🚧 Sending for visitors > > There can be a short delay between when a contact is created
@@ -31,11 +32,12 @@ public class MessagesNamespace {
         options: MessagesMethods.CreateMessageOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Message {
-        return try await MessagesMethods.createMessage(config: config, options: options, requestOptions: requestOptions)
+        try await MessagesMethods.createMessage(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Retrieves the delivery status and related details for a specific WhatsApp message. Use `message_id` to identify the
-/// message; failed deliveries include error information.
+    /// Retrieves the delivery status and related details for a specific WhatsApp message. Use `message_id` to identify
+    /// the
+    /// message; failed deliveries include error information.
     ///
     /// Retrieves the delivery status of a specific WhatsApp message by its message ID. Returns the current status,
     /// conversation details, and any error information if the message failed to deliver.
@@ -44,7 +46,7 @@ public class MessagesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WhatsappMessageStatus {
-        return try await MessagesMethods.retrieveWhatsAppMessageStatus(
+        try await MessagesMethods.retrieveWhatsAppMessageStatus(
             config: config,
             messageId: messageId,
             intercomVersion: intercomVersion,
@@ -52,8 +54,9 @@ public class MessagesNamespace {
         )
     }
 
-/// Lists paginated status events for WhatsApp messages sent from the Outbound module. Use `ruleset_id` to select the
-/// messages and `starting_after` to continue from a pagination cursor.
+    /// Lists paginated status events for WhatsApp messages sent from the Outbound module. Use `ruleset_id` to select
+    /// the
+    /// messages and `starting_after` to continue from a pagination cursor.
     ///
     /// Retrieves statuses of messages sent from the Outbound module. Currently, this API only supports WhatsApp
     /// messages. This endpoint returns paginated status events for WhatsApp messages sent via the Outbound module,
@@ -65,7 +68,7 @@ public class MessagesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WhatsappMessageStatusList {
-        return try await MessagesMethods.getWhatsAppMessageStatus(
+        try await MessagesMethods.getWhatsAppMessageStatus(
             config: config,
             rulesetId: rulesetId,
             perPage: perPage,

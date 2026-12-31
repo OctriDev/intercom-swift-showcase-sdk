@@ -13,23 +13,25 @@ public class AiContentNamespace {
         self.config = config
     }
 
-/// Lists the content import sources configured for the workspace. Use the pagination links in the response to navigate
-/// through the source list. Each source represents an external source added to the Fin Content Library.
+    /// Lists the content import sources configured for the workspace. Use the pagination links in the response to
+    /// navigate
+    /// through the source list. Each source represents an external source added to the Fin Content Library.
     ///
     /// You can retrieve a list of all content import sources for a workspace.
     public func listContentImportSources(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentImportSourcesList {
-        return try await AiContentMethods.listContentImportSources(
+        try await AiContentMethods.listContentImportSources(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a content import source for external pages in your Fin Content Library. Supply `sync_behavior` as `api` and
-/// provide the source `url`; you can also set its status and associate audiences.
+    /// Creates a content import source for external pages in your Fin Content Library. Supply `sync_behavior` as `api`
+    /// and
+    /// provide the source `url`; you can also set its status and associate audiences.
     ///
     /// You can create a new content import source by sending a POST request to this endpoint.
     public func createContentImportSource(
@@ -40,7 +42,7 @@ public class AiContentNamespace {
         audienceIds: CreateContentImportSourceRequestAudienceIds? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentImportSource {
-        return try await AiContentMethods.createContentImportSource(
+        try await AiContentMethods.createContentImportSource(
             config: config,
             syncBehavior: syncBehavior,
             url: url,
@@ -51,8 +53,9 @@ public class AiContentNamespace {
         )
     }
 
-/// Deletes a content import source from your Fin Content Library. Deleting the source also deletes all external pages
-/// imported from it, so consider the effect on those pages before proceeding.
+    /// Deletes a content import source from your Fin Content Library. Deleting the source also deletes all external
+    /// pages
+    /// imported from it, so consider the effect on those pages before proceeding.
     ///
     /// You can delete a content import source by making a DELETE request this endpoint. This will also delete all
     /// external pages that were imported from this source.
@@ -62,7 +65,7 @@ public class AiContentNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AiContentMethods.deleteContentImportSource(
+        try await AiContentMethods.deleteContentImportSource(
             config: config,
             sourceId: sourceId,
             intercomVersion: intercomVersion,
@@ -70,14 +73,15 @@ public class AiContentNamespace {
         )
     }
 
-/// Retrieves a content import source from your Fin Content Library by its identifier. Use the source ID to inspect its
-/// URL, status, sync behavior, and associated audiences.
+    /// Retrieves a content import source from your Fin Content Library by its identifier. Use the source ID to inspect
+    /// its
+    /// URL, status, sync behavior, and associated audiences.
     public func getContentImportSource(
         sourceId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentImportSource {
-        return try await AiContentMethods.getContentImportSource(
+        try await AiContentMethods.getContentImportSource(
             config: config,
             sourceId: sourceId,
             intercomVersion: intercomVersion,
@@ -85,8 +89,9 @@ public class AiContentNamespace {
         )
     }
 
-/// Replaces the settings for a content import source in your Fin Content Library. Provide `sync_behavior` and `url`;
-/// you can also change its status, update its audiences, and apply an audience to existing external pages.
+    /// Replaces the settings for a content import source in your Fin Content Library. Provide `sync_behavior` and
+    /// `url`;
+    /// you can also change its status, update its audiences, and apply an audience to existing external pages.
     ///
     /// You can update an existing content import source.
     public func updateContentImportSource(
@@ -99,7 +104,7 @@ public class AiContentNamespace {
         applyAudienceToExistingContent: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentImportSource {
-        return try await AiContentMethods.updateContentImportSource(
+        try await AiContentMethods.updateContentImportSource(
             config: config,
             sourceId: sourceId,
             syncBehavior: syncBehavior,
@@ -112,23 +117,25 @@ public class AiContentNamespace {
         )
     }
 
-/// Lists external pages in your workspace's Fin Content Library. Use the returned page data to review each page and its
-/// source, while the pagination object provides links and details for navigating the results.
+    /// Lists external pages in your workspace's Fin Content Library. Use the returned page data to review each page and
+    /// its
+    /// source, while the pagination object provides links and details for navigating the results.
     ///
     /// You can retrieve a list of all external pages for a workspace.
     public func listExternalPages(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalPagesList {
-        return try await AiContentMethods.listExternalPages(
+        try await AiContentMethods.listExternalPages(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Creates an external page in your Fin Content Library, or updates the existing page with the same source and external
-/// identifiers. Provide the page title, HTML body, locale, source ID, and source-assigned external ID.
+    /// Creates an external page in your Fin Content Library, or updates the existing page with the same source and
+    /// external
+    /// identifiers. Provide the page title, HTML body, locale, source ID, and source-assigned external ID.
     ///
     /// You can create a new external page by sending a POST request to this endpoint. If an external page already
     /// exists with the specified source_id and external_id, it will be updated instead.
@@ -136,15 +143,15 @@ public class AiContentNamespace {
         options: AiContentMethods.CreateExternalPageOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalPage {
-        return try await AiContentMethods.createExternalPage(
+        try await AiContentMethods.createExternalPage(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes an external page from your Fin Content Library and removes it from use in AI answers. Use the page
-/// identifier to select the external page to remove.
+    /// Deletes an external page from your Fin Content Library and removes it from use in AI answers. Use the page
+    /// identifier to select the external page to remove.
     ///
     /// Sending a DELETE request for an external page will remove it from the content library UI and from being used for
     /// AI answers.
@@ -153,7 +160,7 @@ public class AiContentNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalPage {
-        return try await AiContentMethods.deleteExternalPage(
+        try await AiContentMethods.deleteExternalPage(
             config: config,
             pageId: pageId,
             intercomVersion: intercomVersion,
@@ -162,17 +169,18 @@ public class AiContentNamespace {
     }
 }
 
-extension AiContentNamespace {
-/// Retrieves an external page from your Fin Content Library by its page identifier. Use this operation to inspect the
-/// page content, source association, availability settings, and audience targeting.
+public extension AiContentNamespace {
+    /// Retrieves an external page from your Fin Content Library by its page identifier. Use this operation to inspect
+    /// the
+    /// page content, source association, availability settings, and audience targeting.
     ///
     /// You can retrieve an external page.
-    public func getExternalPage(
+    func getExternalPage(
         pageId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalPage {
-        return try await AiContentMethods.getExternalPage(
+        try await AiContentMethods.getExternalPage(
             config: config,
             pageId: pageId,
             intercomVersion: intercomVersion,
@@ -180,16 +188,18 @@ extension AiContentNamespace {
         )
     }
 
-/// Replaces the specified external page's details in your Fin Content Library; this operation applies to pages created
-/// through the API. Provide `title`, `html`, `url`, `locale`, and `source_id`, and include `audience_ids` to replace
-/// the existing audience memberships.
+    /// Replaces the specified external page's details in your Fin Content Library; this operation applies to pages
+    /// created
+    /// through the API. Provide `title`, `html`, `url`, `locale`, and `source_id`, and include `audience_ids` to
+    /// replace
+    /// the existing audience memberships.
     ///
     /// You can update an existing external page (if it was created via the API).
-    public func updateExternalPage(
+    func updateExternalPage(
         options: AiContentMethods.UpdateExternalPageOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalPage {
-        return try await AiContentMethods.updateExternalPage(
+        try await AiContentMethods.updateExternalPage(
             config: config,
             options: options,
             requestOptions: requestOptions

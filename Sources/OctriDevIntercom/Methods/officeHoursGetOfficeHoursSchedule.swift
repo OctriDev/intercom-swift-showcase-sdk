@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OfficeHoursMethods {
+public extension OfficeHoursMethods {
     /// Retrieves a single office hours schedule and its recurring weekly hours. Use this endpoint to inspect the
     /// schedule's name, time zone, and open intervals. The response also indicates whether the schedule is open 24/7.
     ///
@@ -15,7 +15,7 @@ extension OfficeHoursMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the office hours schedule.
-    public static func getOfficeHoursSchedule(
+    static func getOfficeHoursSchedule(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension OfficeHoursMethods {
             operationId: "getOfficeHoursSchedule",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -45,7 +46,7 @@ extension OfficeHoursMethods {
     ///   - timeZoneName: The IANA time zone the schedule's hours are evaluated in.
     ///   - timeIntervals: The open intervals for the schedule. `start_minute` and
     ///     `end_minute` must be on a 15-minute boundary.
-    public static func updateOfficeHoursSchedule(
+    static func updateOfficeHoursSchedule(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -69,7 +70,8 @@ extension OfficeHoursMethods {
             operationId: "updateOfficeHoursSchedule",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -81,8 +83,8 @@ struct UpdateOfficeHoursScheduleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.timeZoneName, forKey: SdkCodingKey("time_zone_name"))
-        try keyedContainer.encodeIfPresent(self.timeIntervals, forKey: SdkCodingKey("time_intervals"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(timeZoneName, forKey: SdkCodingKey("time_zone_name"))
+        try keyedContainer.encodeIfPresent(timeIntervals, forKey: SdkCodingKey("time_intervals"))
     }
 }

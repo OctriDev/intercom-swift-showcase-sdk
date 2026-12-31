@@ -9,7 +9,7 @@ import Foundation
 
 public enum ContentSnippetsMethods {}
 
-extension ContentSnippetsMethods {
+public extension ContentSnippetsMethods {
     /// Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes
     /// snippet objects and pagination metadata.
     ///
@@ -18,7 +18,7 @@ extension ContentSnippetsMethods {
     /// - Parameters:
     ///   - page: The page of results to fetch.
     ///   - perPage: The number of results to return per page. Max value of 50.
-    public static func listContentSnippets(
+    static func listContentSnippets(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -34,7 +34,8 @@ extension ContentSnippetsMethods {
                 SdkQueryParameter("per_page", value: perPage),
             ], decoder: .json, operationId: "listContentSnippets", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -46,7 +47,7 @@ extension ContentSnippetsMethods {
     /// - Parameters:
     ///   - page: The page of results to fetch.
     ///   - perPage: The number of results to return per page. Max value of 50.
-    public static func listContentSnippetsPaginated(
+    static func listContentSnippetsPaginated(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -64,20 +65,20 @@ extension ContentSnippetsMethods {
         ) { $0.items }
     }
 
-    public struct ListContentSnippetsPage {
+    struct ListContentSnippetsPage {
         public let data: ContentSnippetList
         public let items: [ContentSnippet]
         public let hasMore: Bool
     }
 
-    public static func listContentSnippetsPages(
+    static func listContentSnippetsPages(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListContentSnippetsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await listContentSnippets(
@@ -88,10 +89,14 @@ extension ContentSnippetsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.totalPages == nil || pageNumber + 1 <= pageResponse.totalPages!
                 pageContinuation.yield(ListContentSnippetsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

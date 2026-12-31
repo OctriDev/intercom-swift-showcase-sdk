@@ -13,8 +13,8 @@ public class BrandsNamespace {
         self.config = config
     }
 
-/// Lists all brands configured for the workspace, including the default brand. Use this operation to retrieve brand
-/// identifiers and configuration details. The default brand's ID matches the workspace ID.
+    /// Lists all brands configured for the workspace, including the default brand. Use this operation to retrieve brand
+    /// identifiers and configuration details. The default brand's ID matches the workspace ID.
     ///
     /// Retrieves all brands for the workspace, including the default brand. The default brand id always matches the
     /// workspace
@@ -22,15 +22,16 @@ public class BrandsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BrandList {
-        return try await BrandsMethods.listBrands(
+        try await BrandsMethods.listBrands(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a brand by its unique identifier. Use `id` to select the brand; the response includes its display name,
-/// default status, and associated help center and email settings identifiers.
+    /// Retrieves a brand by its unique identifier. Use `id` to select the brand; the response includes its display
+    /// name,
+    /// default status, and associated help center and email settings identifiers.
     ///
     /// Fetches a specific brand by its unique identifier
     public func retrieve(
@@ -38,7 +39,7 @@ public class BrandsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Brand {
-        return try await BrandsMethods.retrieveBrand(
+        try await BrandsMethods.retrieveBrand(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

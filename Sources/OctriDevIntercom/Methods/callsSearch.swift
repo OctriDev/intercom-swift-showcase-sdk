@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsMethods {
+public extension CallsMethods {
     /// Lists calls associated with the supplied conversation identifiers and includes transcripts when available.
     /// Provide between 1 and 20 identifiers in `conversation_ids`; the response can include calls without transcripts
     /// when none are available.
@@ -18,7 +18,7 @@ extension CallsMethods {
     /// - Parameters:
     ///   - conversationIds: A list of conversation ids to fetch calls for. Maximum
     ///     20.
-    public static func listCallsWithTranscripts(
+    static func listCallsWithTranscripts(
         config: ClientConfig,
         conversationIds: [String],
         intercomVersion: IntercomVersion? = nil,
@@ -37,7 +37,8 @@ extension CallsMethods {
             operationId: "listCallsWithTranscripts",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -47,6 +48,6 @@ struct ListCallsWithTranscriptsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.conversationIds, forKey: SdkCodingKey("conversation_ids"))
+        try keyedContainer.encode(conversationIds, forKey: SdkCodingKey("conversation_ids"))
     }
 }

@@ -31,12 +31,12 @@ public struct TagBasic: Codable, SdkResource {
     }
 }
 
-extension TagBasic {
-    public init(from decoder: Decoder) throws {
+public extension TagBasic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -83,13 +83,13 @@ public struct Tag: Codable, SdkResource {
     }
 }
 
-extension Tag {
-    public init(from decoder: Decoder) throws {
+public extension Tag {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.appliedAt = try container.sdkDecodeIfPresent(.appliedAt)
-        self.appliedBy = try container.sdkDecodeIfPresent(.appliedBy)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        appliedAt = try container.sdkDecodeIfPresent(.appliedAt)
+        appliedBy = try container.sdkDecodeIfPresent(.appliedBy)
     }
 }

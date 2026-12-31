@@ -134,29 +134,29 @@ public struct Company: Codable, SdkResource {
     }
 }
 
-extension Company {
-    public init(from decoder: Decoder) throws {
+public extension Company {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
-        self.companyId = try container.sdkDecodeIfPresent(.companyId)
-        self.remoteCreatedAt = try container.sdkDecodeIfPresent(.remoteCreatedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.lastRequestAt = try container.sdkDecodeIfPresent(.lastRequestAt)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.website = try container.sdkDecodeIfPresent(.website)
-        self.industry = try container.sdkDecodeIfPresent(.industry)
-        self.monthlySpend = try container.sdkDecodeIfPresent(.monthlySpend)
-        self.sessionCount = try container.sdkDecodeIfPresent(.sessionCount)
-        self.userCount = try container.sdkDecodeIfPresent(.userCount)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.segments = try container.sdkDecodeIfPresent(.segments)
-        self.notes = try container.sdkDecodeIfPresent(.notes)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        appId = try container.sdkDecodeIfPresent(.appId)
+        plan = try container.sdkDecodeIfPresent(.plan)
+        companyId = try container.sdkDecodeIfPresent(.companyId)
+        remoteCreatedAt = try container.sdkDecodeIfPresent(.remoteCreatedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        lastRequestAt = try container.sdkDecodeIfPresent(.lastRequestAt)
+        size = try container.sdkDecodeIfPresent(.size)
+        website = try container.sdkDecodeIfPresent(.website)
+        industry = try container.sdkDecodeIfPresent(.industry)
+        monthlySpend = try container.sdkDecodeIfPresent(.monthlySpend)
+        sessionCount = try container.sdkDecodeIfPresent(.sessionCount)
+        userCount = try container.sdkDecodeIfPresent(.userCount)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        segments = try container.sdkDecodeIfPresent(.segments)
+        notes = try container.sdkDecodeIfPresent(.notes)
     }
 }
 
@@ -178,11 +178,11 @@ public struct CompanyTags: Codable {
     }
 }
 
-extension CompanyTags {
-    public init(from decoder: Decoder) throws {
+public extension CompanyTags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        type = try container.sdkDecodeIfPresent(.type)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
@@ -204,11 +204,11 @@ public struct CompanyNotes: Codable {
     }
 }
 
-extension CompanyNotes {
-    public init(from decoder: Decoder) throws {
+public extension CompanyNotes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.notes = try container.sdkDecodeIfPresent(.notes)
+        type = try container.sdkDecodeIfPresent(.type)
+        notes = try container.sdkDecodeIfPresent(.notes)
     }
 }
 
@@ -230,11 +230,11 @@ public struct CompanySegments: Codable {
     }
 }
 
-extension CompanySegments {
-    public init(from decoder: Decoder) throws {
+public extension CompanySegments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.segments = try container.sdkDecodeIfPresent(.segments)
+        type = try container.sdkDecodeIfPresent(.type)
+        segments = try container.sdkDecodeIfPresent(.segments)
     }
 }
 
@@ -263,12 +263,12 @@ public struct CompanyPlan: Codable {
     }
 }
 
-extension CompanyPlan {
-    public init(from decoder: Decoder) throws {
+public extension CompanyPlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 

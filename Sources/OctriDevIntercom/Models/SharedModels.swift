@@ -13,7 +13,6 @@ public indirect enum Datetime {
 }
 
 extension Datetime: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -61,14 +60,11 @@ public indirect enum EventDetails {
 }
 
 extension EventDetails: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -95,15 +91,15 @@ extension EventDetails: Codable {
 extension EventDetails {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(ConversationAttributeUpdatedByWorkflow.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .conversationAttributeUpdatedByWorkflow(value)
         }
         if let value = try? container.decode(ConversationAttributeUpdatedByAdmin.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .conversationAttributeUpdatedByAdmin(value)
         }
         if let value = try? container.decode(ConversationAttributeUpdatedByUser.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .conversationAttributeUpdatedByUser(value)
         }
         if let value = try? container.decode(CustomActionStarted.self), sdkKeepsEveryKey(value, of: raw) {
@@ -119,7 +115,7 @@ extension EventDetails {
             return .callSummary(value)
         }
         if let value = try? container.decode(AiAgentEventOtpEmailVerificationFailed.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .aiAgentEventOtpEmailVerificationFailed(value)
         }
         return nil
@@ -131,24 +127,32 @@ extension EventDetails {
         if let value = try? container.decode(
             ConversationAttributeUpdatedByWorkflow.self
         ) {
-            return             .conversationAttributeUpdatedByWorkflow(value)
+            return .conversationAttributeUpdatedByWorkflow(value)
         }
         if let value = try? container.decode(
             ConversationAttributeUpdatedByAdmin.self
         ) {
-            return             .conversationAttributeUpdatedByAdmin(value)
+            return .conversationAttributeUpdatedByAdmin(value)
         }
         if let value = try? container.decode(ConversationAttributeUpdatedByUser.self) {
             return .conversationAttributeUpdatedByUser(value)
         }
-        if let value = try? container.decode(CustomActionStarted.self) { return .customActionStarted(value) }
-        if let value = try? container.decode(CustomActionFinished.self) { return .customActionFinished(value) }
-        if let value = try? container.decode(OperatorWorkflowEvent.self) { return .operatorWorkflowEvent(value) }
-        if let value = try? container.decode(CallSummary.self) { return .callSummary(value) }
+        if let value = try? container.decode(CustomActionStarted.self) {
+            return .customActionStarted(value)
+        }
+        if let value = try? container.decode(CustomActionFinished.self) {
+            return .customActionFinished(value)
+        }
+        if let value = try? container.decode(OperatorWorkflowEvent.self) {
+            return .operatorWorkflowEvent(value)
+        }
+        if let value = try? container.decode(CallSummary.self) {
+            return .callSummary(value)
+        }
         if let value = try? container.decode(
             AiAgentEventOtpEmailVerificationFailed.self
         ) {
-            return             .aiAgentEventOtpEmailVerificationFailed(value)
+            return .aiAgentEventOtpEmailVerificationFailed(value)
         }
         return nil
     }
@@ -185,31 +189,31 @@ public struct SingleFilterSearchRequest: Codable {
 
     public init(
         field: String? = nil,
-        `operator`: SingleFilterSearchRequestOperator? = nil,
+        operator: SingleFilterSearchRequestOperator? = nil,
         value: SingleFilterSearchRequestValue? = nil,
         clear: Set<ClearableField> = []
     ) {
         self.field = field
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.value = value
         self.clear = clear
     }
 }
 
-extension SingleFilterSearchRequest {
-    public init(from decoder: Decoder) throws {
+public extension SingleFilterSearchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.field = try container.sdkDecodeIfPresent(.field)
-        self.`operator` = try container.sdkDecodeIfPresent(.`operator`)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        field = try container.sdkDecodeIfPresent(.field)
+        self.operator = try container.sdkDecodeIfPresent(.operator)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
-extension SingleFilterSearchRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension SingleFilterSearchRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(field, forKey: .field)
-        try container.encodeIfPresent(`operator`, forKey: .`operator`)
+        try container.encodeIfPresent(`operator`, forKey: .operator)
         try container.encodeIfPresent(value, forKey: .value)
         try encoder.sdkEncodeNulls(clear.map(\.rawValue))
     }
@@ -243,16 +247,16 @@ public struct StartingAfterPaging: Codable {
     }
 }
 
-extension StartingAfterPaging {
-    public init(from decoder: Decoder) throws {
+public extension StartingAfterPaging {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.startingAfter = try container.sdkDecodeIfPresent(.startingAfter)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        startingAfter = try container.sdkDecodeIfPresent(.startingAfter)
     }
 }
 
-extension StartingAfterPaging {
-    public func encode(to encoder: Encoder) throws {
+public extension StartingAfterPaging {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(perPage, forKey: .perPage)
         try container.encodeIfPresent(startingAfter, forKey: .startingAfter)
@@ -288,13 +292,13 @@ public struct CompanyData: Codable {
     }
 }
 
-extension CompanyData {
-    public init(from decoder: Decoder) throws {
+public extension CompanyData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -335,13 +339,13 @@ public struct MergeHistoryItem: Codable {
     }
 }
 
-extension MergeHistoryItem {
-    public init(from decoder: Decoder) throws {
+public extension MergeHistoryItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.sourceContactId = try container.sdkDecodeIfPresent(.sourceContactId)
-        self.sourceContactRole = try container.sdkDecodeIfPresent(.sourceContactRole)
-        self.mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        sourceContactId = try container.sdkDecodeIfPresent(.sourceContactId)
+        sourceContactRole = try container.sdkDecodeIfPresent(.sourceContactRole)
+        mergedAt = try container.sdkDecodeIfPresent(.mergedAt)
     }
 }
 
@@ -392,15 +396,15 @@ public struct PagesLink: Codable {
     }
 }
 
-extension PagesLink {
-    public init(from decoder: Decoder) throws {
+public extension PagesLink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.totalPages = try container.sdkDecodeIfPresent(.totalPages)
-        if let value = self.next {
+        type = try container.sdkDecodeIfPresent(.type)
+        page = try container.sdkDecodeIfPresent(.page)
+        next = try container.sdkDecodeIfPresent(.next)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        totalPages = try container.sdkDecodeIfPresent(.totalPages)
+        if let value = next {
             try sdkValidateUri("next", value)
         }
     }
@@ -426,11 +430,11 @@ public struct SubscriptionTypeList: Codable, SdkResource {
     }
 }
 
-extension SubscriptionTypeList {
-    public init(from decoder: Decoder) throws {
+public extension SubscriptionTypeList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -468,13 +472,13 @@ public struct SourceEmailMessageMetadata: Codable {
     }
 }
 
-extension SourceEmailMessageMetadata {
-    public init(from decoder: Decoder) throws {
+public extension SourceEmailMessageMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageId = try container.sdkDecodeIfPresent(.messageId)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.emailAddressHeaders = try container.sdkDecodeIfPresent(.emailAddressHeaders)
-        self.history = try container.sdkDecodeIfPresent(.history)
+        messageId = try container.sdkDecodeIfPresent(.messageId)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        emailAddressHeaders = try container.sdkDecodeIfPresent(.emailAddressHeaders)
+        history = try container.sdkDecodeIfPresent(.history)
     }
 }
 
@@ -498,11 +502,11 @@ public struct OperatorWorkflowEventEvent: Codable {
     }
 }
 
-extension OperatorWorkflowEventEvent {
-    public init(from decoder: Decoder) throws {
+public extension OperatorWorkflowEventEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.result = try container.sdkDecodeIfPresent(.result)
+        type = try container.sdkDecodeIfPresent(.type)
+        result = try container.sdkDecodeIfPresent(.result)
     }
 }
 
@@ -531,11 +535,11 @@ public struct ApiErrorErrorsItem: Codable {
     }
 }
 
-extension ApiErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension ApiErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.field = try container.sdkDecodeIfPresent(.field)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeIfPresent(.message)
+        field = try container.sdkDecodeIfPresent(.field)
     }
 }

@@ -40,13 +40,13 @@ public struct ContentSource: Codable {
     }
 }
 
-extension ContentSource {
-    public init(from decoder: Decoder) throws {
+public extension ContentSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        url = try container.sdkDecodeIfPresent(.url)
+        title = try container.sdkDecodeIfPresent(.title)
+        locale = try container.sdkDecodeIfPresent(.locale)
     }
 }
 

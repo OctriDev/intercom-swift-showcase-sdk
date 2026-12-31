@@ -71,18 +71,18 @@ public struct DynamicContentVariation: Codable {
     }
 }
 
-extension DynamicContentVariation {
-    public init(from decoder: Decoder) throws {
+public extension DynamicContentVariation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
-        self.brandId = try container.sdkDecodeIfPresent(.brandId)
-        self.textContent = try container.sdkDecodeIfPresent(.textContent)
-        self.jsonBlocks = try container.sdkDecodeIfPresent(.jsonBlocks)
-        self.intentionallyEmpty = try container.sdkDecodeIfPresent(.intentionallyEmpty)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        locale = try container.sdkDecodeIfPresent(.locale)
+        brandId = try container.sdkDecodeIfPresent(.brandId)
+        textContent = try container.sdkDecodeIfPresent(.textContent)
+        jsonBlocks = try container.sdkDecodeIfPresent(.jsonBlocks)
+        intentionallyEmpty = try container.sdkDecodeIfPresent(.intentionallyEmpty)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -153,18 +153,18 @@ public struct DynamicContent: Codable, SdkResource {
     }
 }
 
-extension DynamicContent {
-    public init(from decoder: Decoder) throws {
+public extension DynamicContent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.defaultLocale = try container.sdkDecodeIfPresent(.defaultLocale)
-        self.variations = try container.sdkDecodeIfPresent(.variations)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        key = try container.sdkDecodeIfPresent(.key)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        defaultLocale = try container.sdkDecodeIfPresent(.defaultLocale)
+        variations = try container.sdkDecodeIfPresent(.variations)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 

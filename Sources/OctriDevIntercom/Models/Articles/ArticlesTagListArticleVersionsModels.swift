@@ -83,20 +83,20 @@ public struct ArticleVersionSummary: Codable {
     }
 }
 
-extension ArticleVersionSummary {
-    public init(from decoder: Decoder) throws {
+public extension ArticleVersionSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.articleId = try container.sdkDecodeIfPresent(.articleId)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.authorId = try container.sdkDecodeIfPresent(.authorId)
-        self.createdById = try container.sdkDecodeIfPresent(.createdById)
-        self.createdVia = try container.sdkDecodeIfPresent(.createdVia)
-        self.fromVersionId = try container.sdkDecodeIfPresent(.fromVersionId)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        articleId = try container.sdkDecodeIfPresent(.articleId)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        authorId = try container.sdkDecodeIfPresent(.authorId)
+        createdById = try container.sdkDecodeIfPresent(.createdById)
+        createdVia = try container.sdkDecodeIfPresent(.createdVia)
+        fromVersionId = try container.sdkDecodeIfPresent(.fromVersionId)
+        state = try container.sdkDecodeIfPresent(.state)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 

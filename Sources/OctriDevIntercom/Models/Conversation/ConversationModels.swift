@@ -35,12 +35,12 @@ public struct DeletedConversationItem: Codable {
     }
 }
 
-extension DeletedConversationItem {
-    public init(from decoder: Decoder) throws {
+public extension DeletedConversationItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.metricsRetained = try container.sdkDecodeIfPresent(.metricsRetained)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        metricsRetained = try container.sdkDecodeIfPresent(.metricsRetained)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
     }
 }

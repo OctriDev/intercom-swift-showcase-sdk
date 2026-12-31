@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("attachTagToContact")
         let actual = try await client.tags.attachToContact(
-                    contactId: "63a07ddf05a32042dffac965",
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            id: "7522907",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("attachTagToContact", "401")
         await example.expectError(401) {
-        try await client.tags.attachToContact(
-                    contactId: "63a07ddf05a32042dffac965",
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tags.attachToContact(
+                contactId: "63a07ddf05a32042dffac965",
+                id: "7522907",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -33,11 +33,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("attachTagToConversation")
         let actual = try await client.tags.attachToConversation(
-                    conversationId: "64619700005694",
-                    id: "7522907",
-                    adminId: "780",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            conversationId: "64619700005694",
+            id: "7522907",
+            adminId: "780",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -45,12 +45,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("attachTagToConversation", "401")
         await example.expectError(401) {
-        try await client.tags.attachToConversation(
-                    conversationId: "64619700005694",
-                    id: "7522907",
-                    adminId: "780",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tags.attachToConversation(
+                conversationId: "64619700005694",
+                id: "7522907",
+                adminId: "780",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -58,11 +58,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("attachTagToTicket")
         let actual = try await client.tags.attachToTicket(
-                    ticketId: "64619700005694",
-                    id: "7522907",
-                    adminId: "780",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            ticketId: "64619700005694",
+            id: "7522907",
+            adminId: "780",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -70,12 +70,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("attachTagToTicket", "401")
         await example.expectError(401) {
-        try await client.tags.attachToTicket(
-                    ticketId: "64619700005694",
-                    id: "7522907",
-                    adminId: "780",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tags.attachToTicket(
+                ticketId: "64619700005694",
+                id: "7522907",
+                adminId: "780",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -83,9 +83,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createTag")
         let actual = try await client.tags.create(
-                    intercomVersion: example.argument("intercomVersion"),
-                    body: example.argument("body")
-                )
+            intercomVersion: example.argument("intercomVersion"),
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -93,10 +93,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createTag", "400")
         await example.expectError(400) {
-        try await client.tags.create(
-                    intercomVersion: example.argument("intercomVersion"),
-                    body: example.argument("body")
-                )
+            try await client.tags.create(
+                intercomVersion: example.argument("intercomVersion"),
+                body: example.argument("body")
+            )
         }
     }
 
@@ -104,19 +104,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteTag")
         _ = try await client.tags.delete(
-                    tagId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            tagId: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
     }
 
     func testDeleteTag400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteTag", "400")
         await example.expectError(400) {
-        try await client.tags.delete(
-                    tagId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tags.delete(
+                tagId: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -124,10 +124,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("detachTagFromContact")
         let actual = try await client.tags.detachFromContact(
-                    contactId: "63a07ddf05a32042dffac965",
-                    tagId: "7522907",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            tagId: "7522907",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -135,11 +135,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("detachTagFromContact", "401")
         await example.expectError(401) {
-        try await client.tags.detachFromContact(
-                    contactId: "63a07ddf05a32042dffac965",
-                    tagId: "7522907",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tags.detachFromContact(
+                contactId: "63a07ddf05a32042dffac965",
+                tagId: "7522907",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -147,11 +147,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("detachTagFromConversation")
         let actual = try await client.tags.detachFromConversation(
-                    conversationId: "64619700005694",
-                    tagId: "7522907",
-                    adminId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            conversationId: "64619700005694",
+            tagId: "7522907",
+            adminId: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -159,12 +159,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("detachTagFromConversation", "401")
         await example.expectError(401) {
-        try await client.tags.detachFromConversation(
-                    conversationId: "64619700005694",
-                    tagId: "7522907",
-                    adminId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tags.detachFromConversation(
+                conversationId: "64619700005694",
+                tagId: "7522907",
+                adminId: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -172,11 +172,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("detachTagFromTicket")
         let actual = try await client.tags.detachFromTicket(
-                    ticketId: "64619700005694",
-                    tagId: "7522907",
-                    adminId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            ticketId: "64619700005694",
+            tagId: "7522907",
+            adminId: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -184,12 +184,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("detachTagFromTicket", "401")
         await example.expectError(401) {
-        try await client.tags.detachFromTicket(
-                    ticketId: "64619700005694",
-                    tagId: "7522907",
-                    adminId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tags.detachFromTicket(
+                ticketId: "64619700005694",
+                tagId: "7522907",
+                adminId: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -197,9 +197,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("findTag")
         let actual = try await client.tags.find(
-                    tagId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            tagId: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -207,10 +207,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("findTag", "401")
         await example.expectError(401) {
-        try await client.tags.find(
-                    tagId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tags.find(
+                tagId: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -218,8 +218,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listTags")
         let actual = try await client.tags.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -227,9 +227,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listTags", "401")
         await example.expectError(401) {
-        try await client.tags.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tags.list(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

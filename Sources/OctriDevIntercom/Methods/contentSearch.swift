@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContentMethods {
-    public struct SearchContentOptions: Codable {
+public extension ContentMethods {
+    struct SearchContentOptions: Codable {
         public var query: String?
         public var page: Int?
         public var perPage: Int?
@@ -129,7 +129,7 @@ extension ContentMethods {
     ///     epoch seconds.
     ///   - updatedAtBefore: Return content last updated at or before this time. Unix
     ///     epoch seconds.
-    public static func searchContent(
+    static func searchContent(
         config: ClientConfig,
         options: SearchContentOptions,
         requestOptions: RequestOptions? = nil
@@ -178,7 +178,8 @@ extension ContentMethods {
                 SdkQueryParameter("updated_at_before", value: options.updatedAtBefore),
             ], decoder: .json, operationId: "searchContent", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

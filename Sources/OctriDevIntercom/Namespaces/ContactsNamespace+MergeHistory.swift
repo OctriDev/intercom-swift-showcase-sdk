@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
-/// Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
-/// subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
+public extension ContactsNamespace {
+    /// Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
+    /// subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
     ///
     /// Retrieve the paginated list of contacts that have been merged into a given contact. Only available for contacts
     /// with a `user` role. Returns a `404` if the contact is not found or has a `lead` role.
-    public func listMergeHistory(
+    func listMergeHistory(
         id: String,
         cursor: String? = nil,
         perPage: Int? = nil,
@@ -21,7 +21,7 @@ extension ContactsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MergeHistoryList {
-        return try await ContactsMethods.listContactMergeHistory(
+        try await ContactsMethods.listContactMergeHistory(
             config: config,
             id: id,
             cursor: cursor,
@@ -32,12 +32,12 @@ extension ContactsNamespace {
         )
     }
 
-/// Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
-/// subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
+    /// Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
+    /// subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
     ///
     /// Retrieve the paginated list of contacts that have been merged into a given contact. Only available for contacts
     /// with a `user` role. Returns a `404` if the contact is not found or has a `lead` role.
-    public func listMergeHistoryPaginated(
+    func listMergeHistoryPaginated(
         id: String,
         cursor: String? = nil,
         perPage: Int? = nil,
@@ -45,7 +45,7 @@ extension ContactsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<MergeHistoryItem, Swift.Error> {
-        return ContactsMethods.listContactMergeHistoryPaginated(
+        ContactsMethods.listContactMergeHistoryPaginated(
             config: config,
             id: id,
             cursor: cursor,

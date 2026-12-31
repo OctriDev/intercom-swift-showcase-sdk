@@ -64,16 +64,16 @@ public struct Folder: Codable, SdkResource {
     }
 }
 
-extension Folder {
-    public init(from decoder: Decoder) throws {
+public extension Folder {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.emoji = try container.sdkDecodeIfPresent(.emoji)
-        self.parentFolderId = try container.sdkDecodeIfPresent(.parentFolderId)
-        self.contentCount = try container.sdkDecodeIfPresent(.contentCount)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        emoji = try container.sdkDecodeIfPresent(.emoji)
+        parentFolderId = try container.sdkDecodeIfPresent(.parentFolderId)
+        contentCount = try container.sdkDecodeIfPresent(.contentCount)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }

@@ -41,13 +41,13 @@ public struct TicketList: Codable, SdkResource {
     }
 }
 
-extension TicketList {
-    public init(from decoder: Decoder) throws {
+public extension TicketList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.tickets = try container.sdkDecodeIfPresent(.tickets)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        tickets = try container.sdkDecodeIfPresent(.tickets)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 

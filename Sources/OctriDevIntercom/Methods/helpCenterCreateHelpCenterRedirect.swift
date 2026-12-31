@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HelpCenterMethods {
+public extension HelpCenterMethods {
     /// Creates a redirect that maps a source URL to an article or collection in a help center. Supply `from_url`,
     /// `locale`, `target_type`, and `target_id`; the target must belong to the help center. The operation requires the
     /// `read_write_help_center_redirects_scope` OAuth scope.
@@ -25,7 +25,7 @@ extension HelpCenterMethods {
     ///   - targetType: The type of the redirect target.
     ///   - targetId: The unique identifier of the target article or collection. The
     ///     target must be a member of the help center.
-    public static func createHelpCenterRedirect(
+    static func createHelpCenterRedirect(
         config: ClientConfig,
         helpCenterId: String,
         fromUrl: String,
@@ -58,8 +58,9 @@ extension HelpCenterMethods {
                 "401": ApiError.self,
                 "404": ApiError.self,
                 "409": ApiError.self,
-                "422": ApiError.self
-            ])
+                "422": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -72,9 +73,9 @@ struct CreateHelpCenterRedirectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.fromUrl, forKey: SdkCodingKey("from_url"))
-        try keyedContainer.encode(self.locale, forKey: SdkCodingKey("locale"))
-        try keyedContainer.encode(self.targetType, forKey: SdkCodingKey("target_type"))
-        try keyedContainer.encode(self.targetId, forKey: SdkCodingKey("target_id"))
+        try keyedContainer.encode(fromUrl, forKey: SdkCodingKey("from_url"))
+        try keyedContainer.encode(locale, forKey: SdkCodingKey("locale"))
+        try keyedContainer.encode(targetType, forKey: SdkCodingKey("target_type"))
+        try keyedContainer.encode(targetId, forKey: SdkCodingKey("target_id"))
     }
 }

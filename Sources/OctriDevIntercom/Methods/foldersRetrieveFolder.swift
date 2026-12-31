@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FoldersMethods {
+public extension FoldersMethods {
     /// Retrieves the details of a folder used to organize content. Use the folder's unique `id` to identify the folder.
     /// The response includes its name, description, parent folder, content count, and timestamps.
     ///
@@ -15,7 +15,7 @@ extension FoldersMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the folder
-    public static func retrieveFolder(
+    static func retrieveFolder(
         config: ClientConfig,
         id: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension FoldersMethods {
             operationId: "retrieveFolder",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -40,7 +41,7 @@ extension FoldersMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the folder
-    public static func updateFolder(
+    static func updateFolder(
         config: ClientConfig,
         id: Int,
         folder: UpdateFolderRequestBodyFolder,
@@ -58,7 +59,8 @@ extension FoldersMethods {
             operationId: "updateFolder",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -68,6 +70,6 @@ struct UpdateFolderRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.folder, forKey: SdkCodingKey("folder"))
+        try keyedContainer.encode(folder, forKey: SdkCodingKey("folder"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NewsMethods {
+public extension NewsMethods {
     /// Deletes a single news item by its unique identifier. Use this operation when you want to remove a news item from
     /// the workspace. The response indicates whether deletion succeeded and includes the identifier of the deleted
     /// item.
@@ -17,7 +17,7 @@ extension NewsMethods {
     /// - Parameters:
     ///   - newsItemId: The unique identifier for the news item which is given by
     ///     Intercom.
-    public static func deleteNewsItem(
+    static func deleteNewsItem(
         config: ClientConfig,
         newsItemId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension NewsMethods {
             operationId: "deleteNewsItem",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

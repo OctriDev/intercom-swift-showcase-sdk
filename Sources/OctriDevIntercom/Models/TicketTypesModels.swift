@@ -47,14 +47,14 @@ public struct CreateTicketTypeRequest: Codable {
     }
 }
 
-extension CreateTicketTypeRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateTicketTypeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.icon = try container.sdkDecodeIfPresent(.icon)
-        self.isInternal = try container.sdkDecodeIfPresent(.isInternal)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        category = try container.sdkDecodeIfPresent(.category)
+        icon = try container.sdkDecodeIfPresent(.icon)
+        isInternal = try container.sdkDecodeIfPresent(.isInternal)
     }
 }
 
@@ -78,11 +78,11 @@ public struct TicketTypeList: Codable, SdkResource {
     }
 }
 
-extension TicketTypeList {
-    public init(from decoder: Decoder) throws {
+public extension TicketTypeList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -133,15 +133,15 @@ public struct UpdateTicketTypeRequest: Codable {
     }
 }
 
-extension UpdateTicketTypeRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTicketTypeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.icon = try container.sdkDecodeIfPresent(.icon)
-        self.archived = try container.sdkDecodeIfPresent(.archived)
-        self.isInternal = try container.sdkDecodeIfPresent(.isInternal)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        category = try container.sdkDecodeIfPresent(.category)
+        icon = try container.sdkDecodeIfPresent(.icon)
+        archived = try container.sdkDecodeIfPresent(.archived)
+        isInternal = try container.sdkDecodeIfPresent(.isInternal)
     }
 }
 

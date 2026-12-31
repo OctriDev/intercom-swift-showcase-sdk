@@ -9,13 +9,13 @@ import Foundation
 
 public enum InternalArticlesMethods {}
 
-extension InternalArticlesMethods {
+public extension InternalArticlesMethods {
     /// Lists internal articles available to the authenticated user. Use the `pages` metadata to navigate the
     /// cursor-based results and `total_count` to see the number of articles.
     ///
     /// You can fetch a list of all internal articles by making a GET request to
     /// `https://api.intercom.io/internal_articles`.
-    public static func listInternalArticles(
+    static func listInternalArticles(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -28,7 +28,8 @@ extension InternalArticlesMethods {
             operationId: "listInternalArticles",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

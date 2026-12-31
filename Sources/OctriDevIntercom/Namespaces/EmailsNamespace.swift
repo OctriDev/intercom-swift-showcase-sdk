@@ -13,23 +13,24 @@ public class EmailsNamespace {
         self.config = config
     }
 
-/// Lists sender email address settings for the workspace. Use this operation to review configured sender addresses and
-/// their verification, domain, and forwarding details.
+    /// Lists sender email address settings for the workspace. Use this operation to review configured sender addresses
+    /// and
+    /// their verification, domain, and forwarding details.
     ///
     /// Lists all sender email address settings for the workspace
     public func list(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmailList {
-        return try await EmailsMethods.listEmails(
+        try await EmailsMethods.listEmails(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves a sender email setting by its unique identifier. Use the `id` path parameter to inspect its configured
-/// sender address, domain, verification state, forwarding settings, and associated brand.
+    /// Retrieves a sender email setting by its unique identifier. Use the `id` path parameter to inspect its configured
+    /// sender address, domain, verification state, forwarding settings, and associated brand.
     ///
     /// Fetches a specific email setting by its unique identifier
     public func retrieve(
@@ -37,7 +38,7 @@ public class EmailsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmailSetting {
-        return try await EmailsMethods.retrieveEmail(
+        try await EmailsMethods.retrieveEmail(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

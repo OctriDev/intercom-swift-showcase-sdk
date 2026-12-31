@@ -9,7 +9,7 @@ import Foundation
 
 public enum AdminsMethods {}
 
-extension AdminsMethods {
+public extension AdminsMethods {
     /// Lists the admins associated with the workspace. Set `display_avatar` to `true` to include each admin's avatar
     /// object and image URL; it defaults to `false` when omitted.
     ///
@@ -18,7 +18,7 @@ extension AdminsMethods {
     /// - Parameters:
     ///   - displayAvatar: If set to true, the response will include the admin's
     ///     avatar object containing the image URL. Defaults to false.
-    public static func listAdmins(
+    static func listAdmins(
         config: ClientConfig,
         displayAvatar: Bool? = nil,
         intercomVersion: IntercomVersion? = nil,
@@ -39,7 +39,7 @@ extension AdminsMethods {
     ///
     /// - Parameters:
     ///   - adminId: The unique identifier of a given admin
-    public static func retrieveAdmin(
+    static func retrieveAdmin(
         config: ClientConfig,
         adminId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -53,7 +53,8 @@ extension AdminsMethods {
             operationId: "retrieveAdmin",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

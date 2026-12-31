@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("exportWorkflow")
         let actual = try await client.workflows.export(
-                    id: "12345",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "12345",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("exportWorkflow", "403")
         await example.expectError(403) {
-        try await client.workflows.export(
-                    id: "12345",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.workflows.export(
+                id: "12345",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

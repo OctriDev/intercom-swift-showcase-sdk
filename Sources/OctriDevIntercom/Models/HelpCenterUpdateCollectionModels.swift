@@ -52,18 +52,18 @@ public struct UpdateCollectionRequest: Codable {
     }
 }
 
-extension UpdateCollectionRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateCollectionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
     }
 }
 
-extension UpdateCollectionRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateCollectionRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)

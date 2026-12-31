@@ -13,9 +13,11 @@ public class SwitchNamespace {
         self.config = config
     }
 
-/// Triggers a phone call redirect by sending an SMS with a Messenger link to the specified phone number. Supply `phone`
-/// in E.164 format; you can also include `custom_attributes` to add caller-set attributes to the contact or lead. The
-/// SMS directs the recipient to continue the conversation in Messenger.
+    /// Triggers a phone call redirect by sending an SMS with a Messenger link to the specified phone number. Supply
+    /// `phone`
+    /// in E.164 format; you can also include `custom_attributes` to add caller-set attributes to the contact or lead.
+    /// The
+    /// SMS directs the recipient to continue the conversation in Messenger.
     ///
     /// You can use the API to deflect phone calls to the Intercom Messenger. Calling this endpoint will send an SMS
     /// with a link to the Messenger to the phone number specified. If custom attributes are specified, they will be
@@ -26,7 +28,7 @@ public class SwitchNamespace {
         customAttributes: CustomAttributesRequest? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PhoneSwitch {
-        return try await SwitchMethods.createPhoneSwitch(
+        try await SwitchMethods.createPhoneSwitch(
             config: config,
             phone: phone,
             intercomVersion: intercomVersion,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Previews a contact merge without changing any contact data. Supply the source and destination IDs in `from` and
     /// `into`, and optionally set `custom_attribute_names` to include selected custom attributes in the preview. The
     /// result reports whether the merge is allowed and provides either a summary of changes or reasons it is not
@@ -43,7 +43,7 @@ extension ContactsMethods {
     ///     `"true"` does not bypass the check. Defaults to false.
     ///   - customAttributeNames: Custom attribute names to include in the previewed
     ///     attribute changes.
-    public static func previewMergeContact(
+    static func previewMergeContact(
         config: ClientConfig,
         from: String,
         into: String,
@@ -68,7 +68,8 @@ extension ContactsMethods {
             operationId: "PreviewMergeContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -81,12 +82,12 @@ struct PreviewMergeContactRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.from, forKey: SdkCodingKey("from"))
-        try keyedContainer.encode(self.into, forKey: SdkCodingKey("into"))
+        try keyedContainer.encode(from, forKey: SdkCodingKey("from"))
+        try keyedContainer.encode(into, forKey: SdkCodingKey("into"))
         try keyedContainer.encodeIfPresent(
-            self.skipDuplicateValidation,
+            skipDuplicateValidation,
             forKey: SdkCodingKey("skip_duplicate_validation")
         )
-        try keyedContainer.encodeIfPresent(self.customAttributeNames, forKey: SdkCodingKey("custom_attribute_names"))
+        try keyedContainer.encodeIfPresent(customAttributeNames, forKey: SdkCodingKey("custom_attribute_names"))
     }
 }

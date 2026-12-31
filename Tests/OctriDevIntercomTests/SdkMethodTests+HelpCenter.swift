@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCollection")
         let actual = try await client.helpCenter.createCollection(
-                    name: "Thanks for everything",
-                    intercomVersion: example.argument("intercomVersion"),
-                    description: example.argument("description"),
-                    translatedContent: example.argument("description"),
-                    parentId: example.argument("description"),
-                    helpCenterId: example.argument("description")
-                )
+            name: "Thanks for everything",
+            intercomVersion: example.argument("intercomVersion"),
+            description: example.argument("description"),
+            translatedContent: example.argument("description"),
+            parentId: example.argument("description"),
+            helpCenterId: example.argument("description")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createCollection", "400")
         await example.expectError(400) {
-        try await client.helpCenter.createCollection(
-                    name: "Thanks for everything",
-                    intercomVersion: example.argument("intercomVersion"),
-                    description: example.argument("description"),
-                    translatedContent: example.argument("description"),
-                    parentId: example.argument("description"),
-                    helpCenterId: example.argument("description")
-                )
+            try await client.helpCenter.createCollection(
+                name: "Thanks for everything",
+                intercomVersion: example.argument("intercomVersion"),
+                description: example.argument("description"),
+                translatedContent: example.argument("description"),
+                parentId: example.argument("description"),
+                helpCenterId: example.argument("description")
+            )
         }
     }
 
@@ -39,13 +39,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createHelpCenterRedirect")
         let actual = try await client.helpCenter.createRedirect(
-                    helpCenterId: "123",
-                    fromUrl: "http://help-center.test/lovelyhelpcenter/old-page",
-                    locale: "en",
-                    targetType: example.argument("targetType"),
-                    targetId: "11",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            helpCenterId: "123",
+            fromUrl: "http://help-center.test/lovelyhelpcenter/old-page",
+            locale: "en",
+            targetType: example.argument("targetType"),
+            targetId: "11",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -53,14 +53,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createHelpCenterRedirect", "400")
         await example.expectError(400) {
-        try await client.helpCenter.createRedirect(
-                    helpCenterId: "123",
-                    fromUrl: "http://help-center.test/lovelyhelpcenter/old-page",
-                    locale: "en",
-                    targetType: example.argument("targetType"),
-                    targetId: "11",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.helpCenter.createRedirect(
+                helpCenterId: "123",
+                fromUrl: "http://help-center.test/lovelyhelpcenter/old-page",
+                locale: "en",
+                targetType: example.argument("targetType"),
+                targetId: "11",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -68,9 +68,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteCollection")
         let actual = try await client.helpCenter.deleteCollection(
-                    collectionId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            collectionId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -78,10 +78,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteCollection", "401")
         await example.expectError(401) {
-        try await client.helpCenter.deleteCollection(
-                    collectionId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.helpCenter.deleteCollection(
+                collectionId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -89,10 +89,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteHelpCenterRedirect")
         let actual = try await client.helpCenter.deleteRedirect(
-                    helpCenterId: "123",
-                    id: "26",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            helpCenterId: "123",
+            id: "26",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -100,11 +100,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteHelpCenterRedirect", "401")
         await example.expectError(401) {
-        try await client.helpCenter.deleteRedirect(
-                    helpCenterId: "123",
-                    id: "26",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.helpCenter.deleteRedirect(
+                helpCenterId: "123",
+                id: "26",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -112,8 +112,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAllCollections")
         let actual = try await client.helpCenter.listAllCollections(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -121,9 +121,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listAllCollections", "401")
         await example.expectError(401) {
-        try await client.helpCenter.listAllCollections(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.helpCenter.listAllCollections(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -131,11 +131,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listHelpCenterRedirects")
         let actual = try await client.helpCenter.listRedirects(
-                    helpCenterId: "123",
-                    page: 1,
-                    perPage: 50,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            helpCenterId: "123",
+            page: 1,
+            perPage: 50,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -143,12 +143,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listHelpCenterRedirects", "401")
         await example.expectError(401) {
-        try await client.helpCenter.listRedirects(
-                    helpCenterId: "123",
-                    page: 1,
-                    perPage: 50,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.helpCenter.listRedirects(
+                helpCenterId: "123",
+                page: 1,
+                perPage: 50,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -156,8 +156,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listHelpCenters")
         let actual = try await client.helpCenter.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -165,9 +165,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listHelpCenters", "401")
         await example.expectError(401) {
-        try await client.helpCenter.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.helpCenter.list(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -175,9 +175,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveCollection")
         let actual = try await client.helpCenter.retrieveCollection(
-                    collectionId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            collectionId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -185,10 +185,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveCollection", "401")
         await example.expectError(401) {
-        try await client.helpCenter.retrieveCollection(
-                    collectionId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.helpCenter.retrieveCollection(
+                collectionId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -196,9 +196,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveHelpCenter")
         let actual = try await client.helpCenter.retrieve(
-                    helpCenterId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            helpCenterId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -206,10 +206,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveHelpCenter", "401")
         await example.expectError(401) {
-        try await client.helpCenter.retrieve(
-                    helpCenterId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.helpCenter.retrieve(
+                helpCenterId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -217,10 +217,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveHelpCenterRedirect")
         let actual = try await client.helpCenter.retrieveRedirect(
-                    helpCenterId: "123",
-                    id: "26",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            helpCenterId: "123",
+            id: "26",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -228,11 +228,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveHelpCenterRedirect", "401")
         await example.expectError(401) {
-        try await client.helpCenter.retrieveRedirect(
-                    helpCenterId: "123",
-                    id: "26",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.helpCenter.retrieveRedirect(
+                helpCenterId: "123",
+                id: "26",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -240,13 +240,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateCollection")
         let actual = try await client.helpCenter.updateCollection(
-                    collectionId: 123,
-                    intercomVersion: example.argument("intercomVersion"),
-                    name: "Update collection name",
-                    description: example.argument("description"),
-                    translatedContent: example.argument("description"),
-                    parentId: example.argument("description")
-                )
+            collectionId: 123,
+            intercomVersion: example.argument("intercomVersion"),
+            name: "Update collection name",
+            description: example.argument("description"),
+            translatedContent: example.argument("description"),
+            parentId: example.argument("description")
+        )
         try example.expect(actual)
     }
 
@@ -254,14 +254,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateCollection", "401")
         await example.expectError(401) {
-        try await client.helpCenter.updateCollection(
-                    collectionId: 123,
-                    intercomVersion: example.argument("intercomVersion"),
-                    name: "Update collection name",
-                    description: example.argument("description"),
-                    translatedContent: example.argument("description"),
-                    parentId: example.argument("description")
-                )
+            try await client.helpCenter.updateCollection(
+                collectionId: 123,
+                intercomVersion: example.argument("intercomVersion"),
+                name: "Update collection name",
+                description: example.argument("description"),
+                translatedContent: example.argument("description"),
+                parentId: example.argument("description")
+            )
         }
     }
 }

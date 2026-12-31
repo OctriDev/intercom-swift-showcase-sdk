@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HelpCenterMethods {
+public extension HelpCenterMethods {
     /// Lists collections available in the Help Center. Results are ordered by `updated_at` in descending order, with
     /// the most recently updated collections first. The response includes pagination metadata for navigating the
     /// results.
@@ -16,7 +16,7 @@ extension HelpCenterMethods {
     /// `https://api.intercom.io/help_center/collections`. Collections will be returned in descending order on the
     /// `updated_at` attribute. This means if you need to iterate through results then we'll show the most recently
     /// updated collections first.
-    public static func listAllCollections(
+    static func listAllCollections(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,8 @@ extension HelpCenterMethods {
             operationId: "listAllCollections",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

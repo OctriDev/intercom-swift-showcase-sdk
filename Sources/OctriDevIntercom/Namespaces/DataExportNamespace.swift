@@ -13,16 +13,17 @@ public class DataExportNamespace {
         self.config = config
     }
 
-/// Creates an asynchronous export job for message delivery and engagement data about outbound content. Provide
-/// `created_at_after` and `created_at_before` as Unix timestamps; the inclusive date range selects messages by when
-/// they were sent, not when they were updated. Only one export job can be active per workspace.
+    /// Creates an asynchronous export job for message delivery and engagement data about outbound content. Provide
+    /// `created_at_after` and `created_at_before` as Unix timestamps; the inclusive date range selects messages by when
+    /// they were sent, not when they were updated. Only one export job can be active per workspace.
     ///
     /// To create your export job, you need to send a `POST` request to the export endpoint
     /// `https://api.intercom.io/export/content/data`. This endpoint exports **message delivery and engagement data**
     /// for outbound content (Emails, Posts, Custom Bots, Surveys, Tours, Series, and more). The exported data includes
     /// who received each message, when they received it, and how they engaged with it (opens, clicks, replies,
     /// completions, dismissals, unsubscribes, and bounces). It does not export raw message or conversation content. The
-    /// only parameters you need to provide are the range of dates that you want exported. >🚧 Limit of one active job > >
+    /// only parameters you need to provide are the range of dates that you want exported. >🚧 Limit of one active job >
+    /// >
     /// You can only have one active job per workspace. You will receive a HTTP status code of 429 with the message
     /// Exceeded rate limit of 1 pending message data export jobs if you attempt to create a second concurrent job. >❗️
     /// Updated_at not included > > It should be noted that the timeframe only includes messages sent during the time
@@ -37,7 +38,7 @@ public class DataExportNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataExport {
-        return try await DataExportMethods.createDataExport(
+        try await DataExportMethods.createDataExport(
             config: config,
             createdAtAfter: createdAtAfter,
             createdAtBefore: createdAtBefore,
@@ -46,8 +47,10 @@ public class DataExportNamespace {
         )
     }
 
-/// Retrieves the status and download details for a content data export job. Use the `job_identifier` returned when you
-/// created the job to check its progress. Completed export data is available for two days after processing finishes.
+    /// Retrieves the status and download details for a content data export job. Use the `job_identifier` returned when
+    /// you
+    /// created the job to check its progress. Completed export data is available for two days after processing
+    /// finishes.
     ///
     /// You can view the status of your job by sending a `GET` request to the URL
     /// `https://api.intercom.io/export/content/data/{job_identifier}` - the `{job_identifier}` is the value returned in
@@ -60,7 +63,7 @@ public class DataExportNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataExport {
-        return try await DataExportMethods.getDataExport(
+        try await DataExportMethods.getDataExport(
             config: config,
             jobIdentifier: jobIdentifier,
             intercomVersion: intercomVersion,
@@ -68,8 +71,8 @@ public class DataExportNamespace {
         )
     }
 
-/// Cancels a content data export job. Use the `job_identifier` returned when you created the job to identify which
-/// export to cancel. You can check the job's status afterward to see its current state.
+    /// Cancels a content data export job. Use the `job_identifier` returned when you created the job to identify which
+    /// export to cancel. You can check the job's status afterward to see its current state.
     ///
     /// You can cancel your job
     public func cancel(
@@ -77,7 +80,7 @@ public class DataExportNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataExport {
-        return try await DataExportMethods.cancelDataExport(
+        try await DataExportMethods.cancelDataExport(
             config: config,
             jobIdentifier: jobIdentifier,
             intercomVersion: intercomVersion,
@@ -85,9 +88,10 @@ public class DataExportNamespace {
         )
     }
 
-/// Downloads the data for a completed content export job as a continuously streamed, gzipped CSV file. Use the
-/// `job_identifier` for a job with a completed status and send the `Accept: application/octet-stream` header. Download
-/// the file within two days of the job completing.
+    /// Downloads the data for a completed content export job as a continuously streamed, gzipped CSV file. Use the
+    /// `job_identifier` for a job with a completed status and send the `Accept: application/octet-stream` header.
+    /// Download
+    /// the file within two days of the job completing.
     ///
     /// When a job has a status of complete, and thus a filled download_url, you can download your data by hitting that
     /// provided URL, formatted like so: https://api.intercom.io/download/content/data/xyz1234. Your exported message
@@ -99,7 +103,7 @@ public class DataExportNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DataExportMethods.downloadDataExport(
+        try await DataExportMethods.downloadDataExport(
             config: config,
             jobIdentifier: jobIdentifier,
             intercomVersion: intercomVersion,

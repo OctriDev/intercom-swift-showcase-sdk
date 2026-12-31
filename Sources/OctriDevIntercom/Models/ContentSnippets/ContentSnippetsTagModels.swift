@@ -104,22 +104,22 @@ public struct ContentSnippet: Codable, SdkResource {
     }
 }
 
-extension ContentSnippet {
-    public init(from decoder: Decoder) throws {
+public extension ContentSnippet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
-        self.jsonBlocks = try container.sdkDecodeIfPresent(.jsonBlocks)
-        self.bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
-        self.chatbotAvailability = try container.sdkDecodeIfPresent(.chatbotAvailability)
-        self.copilotAvailability = try container.sdkDecodeIfPresent(.copilotAvailability)
-        self.aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
-        self.aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
-        self.aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        title = try container.sdkDecodeIfPresent(.title)
+        locale = try container.sdkDecodeIfPresent(.locale)
+        jsonBlocks = try container.sdkDecodeIfPresent(.jsonBlocks)
+        bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
+        chatbotAvailability = try container.sdkDecodeIfPresent(.chatbotAvailability)
+        copilotAvailability = try container.sdkDecodeIfPresent(.copilotAvailability)
+        aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
+        aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
+        aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
     }
 }

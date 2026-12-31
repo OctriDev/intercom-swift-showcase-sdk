@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AudiencesMethods {
+public extension AudiencesMethods {
     /// Creates an audience for targeting contacts. Supply `name` and, optionally, predicates that define audience
     /// membership and role-based predicates that further filter membership. The response includes the created audience
     /// and its generated identifier.
@@ -20,7 +20,7 @@ extension AudiencesMethods {
     ///     audience.
     ///   - rolePredicates: Role-based predicates that further filter audience
     ///     membership by contact role.
-    public static func createAudience(
+    static func createAudience(
         config: ClientConfig,
         name: String,
         intercomVersion: IntercomVersion? = nil,
@@ -39,7 +39,8 @@ extension AudiencesMethods {
             operationId: "createAudience",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -51,7 +52,7 @@ extension AudiencesMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the audience.
-    public static func retrieveAudience(
+    static func retrieveAudience(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -65,7 +66,8 @@ extension AudiencesMethods {
             operationId: "retrieveAudience",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -77,8 +79,8 @@ struct CreateAudienceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.predicates, forKey: SdkCodingKey("predicates"))
-        try keyedContainer.encodeIfPresent(self.rolePredicates, forKey: SdkCodingKey("role_predicates"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(predicates, forKey: SdkCodingKey("predicates"))
+        try keyedContainer.encodeIfPresent(rolePredicates, forKey: SdkCodingKey("role_predicates"))
     }
 }

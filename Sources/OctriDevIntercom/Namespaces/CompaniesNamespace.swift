@@ -13,9 +13,11 @@ public class CompaniesNamespace {
         self.config = config
     }
 
-/// Creates a company or updates the company matched by `company_id`. Set `company_id` when creating a company because
-/// it cannot be changed after creation; a company is visible in the workspace only when it has at least one associated
-/// user. The response contains the created or updated company object.
+    /// Creates a company or updates the company matched by `company_id`. Set `company_id` when creating a company
+    /// because
+    /// it cannot be changed after creation; a company is visible in the workspace only when it has at least one
+    /// associated
+    /// user. The response contains the created or updated company object.
     ///
     /// You can create or update a company. Companies will be only visible in Intercom when there is at least one
     /// associated user. Companies are looked up via `company_id` in a `POST` request, if not found via `company_id`,
@@ -27,16 +29,17 @@ public class CompaniesNamespace {
         options: CompaniesMethods.CreateOrUpdateCompanyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Company {
-        return try await CompaniesMethods.createOrUpdateCompany(
+        try await CompaniesMethods.createOrUpdateCompany(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Lists companies or retrieves a company matching the supplied filters. Use `company_id` or `name` to look up a single
-/// company, or use `tag_id` or `segment_id` to filter the company list. Use `page` and `per_page` to paginate the
-/// results.
+    /// Lists companies or retrieves a company matching the supplied filters. Use `company_id` or `name` to look up a
+    /// single
+    /// company, or use `tag_id` or `segment_id` to filter the company list. Use `page` and `per_page` to paginate the
+    /// results.
     ///
     /// You can fetch a single company by passing in `company_id` or `name`.
     /// `https://api.intercom.io/companies?name={name}` `https://api.intercom.io/companies?company_id={company_id}` You
@@ -52,7 +55,7 @@ public class CompaniesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyList {
-        return try await CompaniesMethods.retrieveCompany(
+        try await CompaniesMethods.retrieveCompany(
             config: config,
             name: name,
             companyId: companyId,
@@ -65,9 +68,10 @@ public class CompaniesNamespace {
         )
     }
 
-/// Retrieves a company by its Intercom-provisioned identifier. Use `company_id` to identify the company whose details
-/// you need. The response includes company information such as its name, custom attributes, plan, and associated
-/// segments.
+    /// Retrieves a company by its Intercom-provisioned identifier. Use `company_id` to identify the company whose
+    /// details
+    /// you need. The response includes company information such as its name, custom attributes, plan, and associated
+    /// segments.
     ///
     /// You can fetch a single company.
     public func retrieveById(
@@ -75,7 +79,7 @@ public class CompaniesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Company {
-        return try await CompaniesMethods.retrieveCompaniesById(
+        try await CompaniesMethods.retrieveCompaniesById(
             config: config,
             companyId: companyId,
             intercomVersion: intercomVersion,
@@ -83,9 +87,11 @@ public class CompaniesNamespace {
         )
     }
 
-/// Replaces the submitted properties on a company identified by its Intercom-provisioned ID. Supply only the company
-/// fields you want to update; `company_id` cannot be changed after creation. The response contains the updated company
-/// object.
+    /// Replaces the submitted properties on a company identified by its Intercom-provisioned ID. Supply only the
+    /// company
+    /// fields you want to update; `company_id` cannot be changed after creation. The response contains the updated
+    /// company
+    /// object.
     ///
     /// You can update a single company using the Intercom provisioned `id`. {% admonition type="warning" name="Using
     /// `company_id`" %} When updating a company it is not possible to update `company_id`. This can only be set once
@@ -94,16 +100,18 @@ public class CompaniesNamespace {
         options: CompaniesMethods.UpdateCompanyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Company {
-        return try await CompaniesMethods.updateCompany(
+        try await CompaniesMethods.updateCompany(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a company while keeping its record in the workspace and detaching all of its contacts. Contact detachment is
-/// permanent, and the contacts themselves are not deleted. Remove or filter the company from any syncing third-party
-/// integration before deletion if you want to prevent it from being recreated.
+    /// Deletes a company while keeping its record in the workspace and detaching all of its contacts. Contact
+    /// detachment is
+    /// permanent, and the contacts themselves are not deleted. Remove or filter the company from any syncing
+    /// third-party
+    /// integration before deletion if you want to prevent it from being recreated.
     ///
     /// Delete a single company. The company record is kept in your workspace, but all contacts are detached. The
     /// contacts themselves are not deleted. Detaching contacts is permanent and can't be reversed. A `company.deleted`
@@ -117,7 +125,7 @@ public class CompaniesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedCompanyObject {
-        return try await CompaniesMethods.deleteCompany(
+        try await CompaniesMethods.deleteCompany(
             config: config,
             companyId: companyId,
             intercomVersion: intercomVersion,
@@ -125,8 +133,9 @@ public class CompaniesNamespace {
         )
     }
 
-/// Lists the contacts associated with a company identified by `company_id`. Use this endpoint to retrieve the company's
-/// attached contacts; the response includes contact records and cursor-based page metadata.
+    /// Lists the contacts associated with a company identified by `company_id`. Use this endpoint to retrieve the
+    /// company's
+    /// attached contacts; the response includes contact records and cursor-based page metadata.
     ///
     /// You can fetch a list of all contacts that belong to a company.
     public func listAttachedContacts(
@@ -134,7 +143,7 @@ public class CompaniesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyAttachedContacts {
-        return try await CompaniesMethods.listAttachedContacts(
+        try await CompaniesMethods.listAttachedContacts(
             config: config,
             companyId: companyId,
             intercomVersion: intercomVersion,
@@ -142,8 +151,9 @@ public class CompaniesNamespace {
         )
     }
 
-/// Lists the segments associated with a company identified by `company_id`. Use this endpoint to inspect the company's
-/// attached segments; the response includes segment records.
+    /// Lists the segments associated with a company identified by `company_id`. Use this endpoint to inspect the
+    /// company's
+    /// attached segments; the response includes segment records.
     ///
     /// You can fetch a list of all segments that belong to a company.
     public func listAttachedSegments(
@@ -151,7 +161,7 @@ public class CompaniesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyAttachedSegments {
-        return try await CompaniesMethods.listCompaniesAttachedSegments(
+        try await CompaniesMethods.listCompaniesAttachedSegments(
             config: config,
             companyId: companyId,
             intercomVersion: intercomVersion,
@@ -159,9 +169,11 @@ public class CompaniesNamespace {
         )
     }
 
-/// Searches companies by their attributes using filters in the request body. Use `query` to combine filters, `sort` to
-/// order results, and `pagination` to retrieve subsequent pages; filter groups support up to two nested levels and 15
-/// filters per AND or OR group. Search results exclude companies without associated users.
+    /// Searches companies by their attributes using filters in the request body. Use `query` to combine filters, `sort`
+    /// to
+    /// order results, and `pagination` to retrieve subsequent pages; filter groups support up to two nested levels and
+    /// 15
+    /// filters per AND or OR group. Search results exclude companies without associated users.
     ///
     /// You can search for companies by the value of their attributes in order to fetch exactly the companies you want.
     /// To search for companies, send a `POST` request to `https://api.intercom.io/companies/search`, with a query
@@ -176,9 +188,11 @@ public class CompaniesNamespace {
     /// limit of max 15 filters for each AND or OR group ### Accepted Fields Most keys listed as part of the Companies
     /// Model are searchable. The value you search for has to match the accepted type, otherwise the query will fail
     /// (ie. as `created_at` accepts a date, the `value` cannot be a string such as `"foobar"`). | Field | Type | |
-    /// ---------------------------------- | ------------------------------ | | company_id | String | | name | String | |
+    /// ---------------------------------- | ------------------------------ | | company_id | String | | name | String |
+    /// |
     /// created_at | Date (UNIX Timestamp) | | updated_at | Date (UNIX Timestamp) | | remote_created_at | Date (UNIX
-    /// Timestamp) | | last_request_at | Date (UNIX Timestamp) | | monthly_spend | Integer | | session_count | Integer | |
+    /// Timestamp) | | last_request_at | Date (UNIX Timestamp) | | monthly_spend | Integer | | session_count | Integer |
+    /// |
     /// user_count | Integer | | tag_id | String | | custom_attributes.{attribute_name} | String | The…
     public func search(
         query: CompanySearchRequestQuery,
@@ -187,7 +201,7 @@ public class CompaniesNamespace {
         sort: CompanySearchRequestSort? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyList {
-        return try await CompaniesMethods.searchCompanies(
+        try await CompaniesMethods.searchCompanies(
             config: config,
             query: query,
             intercomVersion: intercomVersion,
@@ -198,10 +212,11 @@ public class CompaniesNamespace {
     }
 }
 
-extension CompaniesNamespace {
-/// Lists companies, ordered by `last_request_at` and descending by default. Use the pagination parameters to retrieve
-/// results in pages; companies without associated users are excluded, and this endpoint can return at most 10,000
-/// companies.
+public extension CompaniesNamespace {
+    /// Lists companies, ordered by `last_request_at` and descending by default. Use the pagination parameters to
+    /// retrieve
+    /// results in pages; companies without associated users are excluded, and this endpoint can return at most 10,000
+    /// companies.
     ///
     /// You can list companies. The company list is sorted by the `last_request_at` field and by default is ordered
     /// descending, most recently requested first. Note that the API does not include companies who have no associated
@@ -210,14 +225,14 @@ extension CompaniesNamespace {
     /// than 10,000 Companies, please use the Scroll API. {% admonition type="warning" name="Pagination" %} You can use
     /// pagination to limit the number of results returned. The default is `20` results per page. See the pagination
     /// section for more details on how to use the `starting_after` param. {% /admonition %}
-    public func listAll(
+    func listAll(
         page: Int? = nil,
         perPage: Int? = nil,
         order: String? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyList {
-        return try await CompaniesMethods.listAllCompanies(
+        try await CompaniesMethods.listAllCompanies(
             config: config,
             page: page,
             perPage: perPage,
@@ -227,9 +242,11 @@ extension CompaniesNamespace {
         )
     }
 
-/// Lists companies by using a cursor-based scroll to iterate through a large dataset. Omit `scroll_param` to start a
-/// scroll, then pass the returned value on subsequent requests; only one scroll can be open per app at a time, and an
-/// unused scroll expires after one minute.
+    /// Lists companies by using a cursor-based scroll to iterate through a large dataset. Omit `scroll_param` to start
+    /// a
+    /// scroll, then pass the returned value on subsequent requests; only one scroll can be open per app at a time, and
+    /// an
+    /// unused scroll expires after one minute.
     ///
     /// The `list all companies` functionality does not work well for huge datasets, and can result in errors and
     /// performance problems when paging deeply. The Scroll API provides an efficient mechanism for iterating over all
@@ -243,12 +260,12 @@ extension CompaniesNamespace {
     /// occurs you will see a HTTP 500 error with the following message: "Request failed due to an internal network
     /// error. Please restart the scroll operation." If this happens, you will need to restart your scroll query: It is
     /// not possible to continue from a specific point when using scroll. {% /admonition %}
-    public func scrollOverAll(
+    func scrollOverAll(
         scrollParam: String? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyScroll {
-        return try await CompaniesMethods.scrollOverAllCompanies(
+        try await CompaniesMethods.scrollOverAllCompanies(
             config: config,
             scrollParam: scrollParam,
             intercomVersion: intercomVersion,
@@ -256,17 +273,17 @@ extension CompaniesNamespace {
         )
     }
 
-/// Attaches a company to a contact identified by `contact_id`. Supply the company's Intercom identifier in the body
-/// field `id`. The response returns the attached company object.
+    /// Attaches a company to a contact identified by `contact_id`. Supply the company's Intercom identifier in the body
+    /// field `id`. The response returns the attached company object.
     ///
     /// You can attach a company to a single contact.
-    public func attachContact(
+    func attachContact(
         contactId: String,
         id: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Company {
-        return try await CompaniesMethods.attachCompaniesContact(
+        try await CompaniesMethods.attachCompaniesContact(
             config: config,
             contactId: contactId,
             id: id,
@@ -275,17 +292,18 @@ extension CompaniesNamespace {
         )
     }
 
-/// Removes the association between a contact and a company. Identify both records with `contact_id` and `company_id` to
-/// detach the company from the contact. The response returns the company object.
+    /// Removes the association between a contact and a company. Identify both records with `contact_id` and
+    /// `company_id` to
+    /// detach the company from the contact. The response returns the company object.
     ///
     /// You can detach a company from a single contact.
-    public func detachContact(
+    func detachContact(
         contactId: String,
         companyId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Company {
-        return try await CompaniesMethods.detachCompaniesContact(
+        try await CompaniesMethods.detachCompaniesContact(
             config: config,
             contactId: contactId,
             companyId: companyId,

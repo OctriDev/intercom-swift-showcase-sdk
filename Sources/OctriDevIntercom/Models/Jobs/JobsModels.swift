@@ -59,16 +59,16 @@ public struct Jobs: Codable, SdkResource {
     }
 }
 
-extension Jobs {
-    public init(from decoder: Decoder) throws {
+public extension Jobs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.resourceUrl = try container.sdkDecodeIfPresent(.resourceUrl)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        status = try container.sdkDecodeIfPresent(.status)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        resourceUrl = try container.sdkDecodeIfPresent(.resourceUrl)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiContentMethods {
+public extension AiContentMethods {
     /// Deletes a content import source from your Fin Content Library. Deleting the source also deletes all external
     /// pages imported from it, so consider the effect on those pages before proceeding.
     ///
@@ -17,7 +17,7 @@ extension AiContentMethods {
     /// - Parameters:
     ///   - sourceId: The unique identifier for the content import source which is
     ///     given by Intercom.
-    public static func deleteContentImportSource(
+    static func deleteContentImportSource(
         config: ClientConfig,
         sourceId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension AiContentMethods {
             operationId: "deleteContentImportSource",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -41,7 +42,7 @@ extension AiContentMethods {
     /// - Parameters:
     ///   - sourceId: The unique identifier for the content import source which is
     ///     given by Intercom.
-    public static func getContentImportSource(
+    static func getContentImportSource(
         config: ClientConfig,
         sourceId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -55,7 +56,8 @@ extension AiContentMethods {
             operationId: "getContentImportSource",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

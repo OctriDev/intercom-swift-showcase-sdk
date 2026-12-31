@@ -36,9 +36,11 @@ public enum MacrosMethods {
             operationId: "getMacro",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
+
     /// Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest. Use
     /// `starting_after` with the cursor from the previous page to continue through the results, and use `updated_since`
     /// to filter by update time.
@@ -63,7 +65,7 @@ public enum MacrosMethods {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MacroList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 150)
         }
 

@@ -13,8 +13,9 @@ public class InternalArticlesNamespace {
         self.config = config
     }
 
-/// Lists internal articles available to the authenticated user. Use the `pages` metadata to navigate the cursor-based
-/// results and `total_count` to see the number of articles.
+    /// Lists internal articles available to the authenticated user. Use the `pages` metadata to navigate the
+    /// cursor-based
+    /// results and `total_count` to see the number of articles.
     ///
     /// You can fetch a list of all internal articles by making a GET request to
     /// `https://api.intercom.io/internal_articles`.
@@ -22,31 +23,32 @@ public class InternalArticlesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InternalArticleList {
-        return try await InternalArticlesMethods.listInternalArticles(
+        try await InternalArticlesMethods.listInternalArticles(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a new internal article with its title, ownership, authorship, and optional content or AI availability
-/// settings. Supply `title`, `owner_id`, and `author_id`; provide article content as either HTML in `body` or Markdown
-/// in `body_markdown`, but not both. You can target the article to specific audiences with `audience_ids`.
+    /// Creates a new internal article with its title, ownership, authorship, and optional content or AI availability
+    /// settings. Supply `title`, `owner_id`, and `author_id`; provide article content as either HTML in `body` or
+    /// Markdown
+    /// in `body_markdown`, but not both. You can target the article to specific audiences with `audience_ids`.
     ///
     /// You can create a new internal article by making a POST request to `https://api.intercom.io/internal_articles`.
     public func create(
         options: InternalArticlesMethods.CreateInternalArticleOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> InternalArticle {
-        return try await InternalArticlesMethods.createInternalArticle(
+        try await InternalArticlesMethods.createInternalArticle(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the details of a specific internal article. Use `internal_article_id` to identify the article whose
-/// details you need.
+    /// Retrieves the details of a specific internal article. Use `internal_article_id` to identify the article whose
+    /// details you need.
     ///
     /// You can fetch the details of a single internal article by making a GET request to
     /// `https://api.intercom.io/internal_articles/<id>`.
@@ -55,7 +57,7 @@ public class InternalArticlesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InternalArticle {
-        return try await InternalArticlesMethods.retrieveInternalArticle(
+        try await InternalArticlesMethods.retrieveInternalArticle(
             config: config,
             internalArticleId: internalArticleId,
             intercomVersion: intercomVersion,
@@ -63,9 +65,9 @@ public class InternalArticlesNamespace {
         )
     }
 
-/// Updates the details of a specific internal article. Supply the fields you want to change, using either `body` or
-/// `body_markdown` for article content. Omit `audience_ids` to keep existing audience memberships, or pass an empty
-/// array to clear them.
+    /// Updates the details of a specific internal article. Supply the fields you want to change, using either `body` or
+    /// `body_markdown` for article content. Omit `audience_ids` to keep existing audience memberships, or pass an empty
+    /// array to clear them.
     ///
     /// You can update the details of a single internal article by making a PUT request to
     /// `https://api.intercom.io/internal_articles/<id>`.
@@ -73,15 +75,15 @@ public class InternalArticlesNamespace {
         options: InternalArticlesMethods.UpdateInternalArticleOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> InternalArticle {
-        return try await InternalArticlesMethods.updateInternalArticle(
+        try await InternalArticlesMethods.updateInternalArticle(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a specific internal article. Use `internal_article_id` to identify the article to remove. The response
-/// confirms whether the article was deleted.
+    /// Deletes a specific internal article. Use `internal_article_id` to identify the article to remove. The response
+    /// confirms whether the article was deleted.
     ///
     /// You can delete a single internal article by making a DELETE request to
     /// `https://api.intercom.io/internal_articles/<id>`.
@@ -90,7 +92,7 @@ public class InternalArticlesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedInternalArticleObject {
-        return try await InternalArticlesMethods.deleteInternalArticle(
+        try await InternalArticlesMethods.deleteInternalArticle(
             config: config,
             internalArticleId: internalArticleId,
             intercomVersion: intercomVersion,
@@ -98,9 +100,10 @@ public class InternalArticlesNamespace {
         )
     }
 
-/// Applies an existing tag to an internal article. Supply the tag's `id` in the request body and use
-/// `internal_article_id` to select the article. The authenticated teammate must have the
-/// `manage_knowledge_base_content` permission, and the token must include the `read_write_articles_scope` OAuth scope.
+    /// Applies an existing tag to an internal article. Supply the tag's `id` in the request body and use
+    /// `internal_article_id` to select the article. The authenticated teammate must have the
+    /// `manage_knowledge_base_content` permission, and the token must include the `read_write_articles_scope` OAuth
+    /// scope.
     ///
     /// Apply an existing tag to an internal article. Returns the tag that was applied. The tag must already exist in
     /// the workspace (create tags with the Tags API), and the authenticating teammate must have the
@@ -112,7 +115,7 @@ public class InternalArticlesNamespace {
         adminId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await InternalArticlesMethods.attachInternalArticlesTag(
+        try await InternalArticlesMethods.attachInternalArticlesTag(
             config: config,
             internalArticleId: internalArticleId,
             id: id,
@@ -122,9 +125,10 @@ public class InternalArticlesNamespace {
         )
     }
 
-/// Removes a tag from a specific internal article. Use `internal_article_id` to identify the article and `id` to
-/// identify the tag to remove. The authenticated teammate must have the `manage_knowledge_base_content` permission, and
-/// the token must include the `read_write_articles_scope` OAuth scope.
+    /// Removes a tag from a specific internal article. Use `internal_article_id` to identify the article and `id` to
+    /// identify the tag to remove. The authenticated teammate must have the `manage_knowledge_base_content` permission,
+    /// and
+    /// the token must include the `read_write_articles_scope` OAuth scope.
     ///
     /// Remove a tag from an internal article. Returns the tag that was removed, with null `applied_at` and
     /// `applied_by`. The authenticating teammate must have the `manage_knowledge_base_content` permission. Requires the
@@ -135,7 +139,7 @@ public class InternalArticlesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await InternalArticlesMethods.detachInternalArticlesTag(
+        try await InternalArticlesMethods.detachInternalArticlesTag(
             config: config,
             internalArticleId: internalArticleId,
             id: id,
@@ -144,8 +148,8 @@ public class InternalArticlesNamespace {
         )
     }
 
-/// Searches internal articles and returns matching results. Use `folder_id` to limit results to a folder and its
-/// descendant folders; the response includes the matching article count and pagination metadata.
+    /// Searches internal articles and returns matching results. Use `folder_id` to limit results to a folder and its
+    /// descendant folders; the response includes the matching article count and pagination metadata.
     ///
     /// You can search for internal articles by making a GET request to
     /// `https://api.intercom.io/internal_articles/search`.
@@ -154,7 +158,7 @@ public class InternalArticlesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InternalArticleSearchResponse {
-        return try await InternalArticlesMethods.searchInternalArticles(
+        try await InternalArticlesMethods.searchInternalArticles(
             config: config,
             folderId: folderId,
             intercomVersion: intercomVersion,

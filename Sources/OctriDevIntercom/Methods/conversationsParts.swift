@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Triggers an action to close, snooze, open, or assign a conversation. Provide the action-specific fields,
     /// including `admin_id` and the appropriate `message_type`; snoozing also requires `snoozed_until`. Use the reply
     /// endpoint to send a comment, note, or quick reply.
@@ -19,7 +19,7 @@ extension ConversationsMethods {
     ///
     /// - Parameters:
     ///   - conversationId: The identifier for the conversation as given by Intercom.
-    public static func manageConversation(
+    static func manageConversation(
         config: ClientConfig,
         conversationId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -30,12 +30,13 @@ extension ConversationsMethods {
             "POST",
             ["/conversations/", sdkPathParameter("conversation_id", conversationId), "/parts"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "manageConversation",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

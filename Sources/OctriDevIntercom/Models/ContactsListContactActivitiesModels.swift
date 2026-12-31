@@ -33,12 +33,12 @@ public struct ContactActivityListPages: Codable {
     }
 }
 
-extension ContactActivityListPages {
-    public init(from decoder: Decoder) throws {
+public extension ContactActivityListPages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        type = try container.sdkDecodeIfPresent(.type)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -70,12 +70,12 @@ public struct ContactActivityList: Codable, SdkResource {
     }
 }
 
-extension ContactActivityList {
-    public init(from decoder: Decoder) throws {
+public extension ContactActivityList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -150,19 +150,19 @@ public struct ContactActivity: Codable {
     }
 }
 
-extension ContactActivity {
-    public init(from decoder: Decoder) throws {
+public extension ContactActivity {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.eventType = try container.sdkDecodeIfPresent(.eventType)
-        self.contactId = try container.sdkDecodeIfPresent(.contactId)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.mergeSourceId = try container.sdkDecodeIfPresent(.mergeSourceId)
-        self.mergeTargetId = try container.sdkDecodeIfPresent(.mergeTargetId)
-        self.failureReason = try container.sdkDecodeIfPresent(.failureReason)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        eventType = try container.sdkDecodeIfPresent(.eventType)
+        contactId = try container.sdkDecodeIfPresent(.contactId)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        role = try container.sdkDecodeIfPresent(.role)
+        mergeSourceId = try container.sdkDecodeIfPresent(.mergeSourceId)
+        mergeTargetId = try container.sdkDecodeIfPresent(.mergeTargetId)
+        failureReason = try container.sdkDecodeIfPresent(.failureReason)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -181,10 +181,10 @@ public struct ContactActivityListPagesNext: Codable {
     }
 }
 
-extension ContactActivityListPagesNext {
-    public init(from decoder: Decoder) throws {
+public extension ContactActivityListPagesNext {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startingAfter = try container.sdkDecodeIfPresent(.startingAfter)
+        startingAfter = try container.sdkDecodeIfPresent(.startingAfter)
     }
 }
 

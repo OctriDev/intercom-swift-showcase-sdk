@@ -42,13 +42,13 @@ public struct ConversationList: Codable, SdkResource {
     }
 }
 
-extension ConversationList {
-    public init(from decoder: Decoder) throws {
+public extension ConversationList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.conversations = try container.sdkDecodeIfPresent(.conversations)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        conversations = try container.sdkDecodeIfPresent(.conversations)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -68,10 +68,10 @@ public struct ConversationParticipantsResponse: Codable, SdkResource {
     }
 }
 
-extension ConversationParticipantsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ConversationParticipantsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customers = try container.sdkDecodeRequired(.customers)
+        customers = try container.sdkDecodeRequired(.customers)
     }
 }
 
@@ -95,11 +95,11 @@ public struct ConversationParticipantsResponseCustomersItem: Codable {
     }
 }
 
-extension ConversationParticipantsResponseCustomersItem {
-    public init(from decoder: Decoder) throws {
+public extension ConversationParticipantsResponseCustomersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 

@@ -9,8 +9,8 @@ import Foundation
 
 public enum CompaniesMethods {}
 
-extension CompaniesMethods {
-    public struct CreateOrUpdateCompanyOptions: Codable {
+public extension CompaniesMethods {
+    struct CreateOrUpdateCompanyOptions: Codable {
         public var intercomVersion: IntercomVersion?
         public var name: String?
         public var companyId: String?
@@ -79,7 +79,7 @@ extension CompaniesMethods {
     ///     Note that this will truncate floats. i.e. it only allow for whole integers,
     ///     155.98 will be truncated to 155. Note that this has an upper limit of
     ///     2**31-1 or 2147483647..
-    public static func createOrUpdateCompany(
+    static func createOrUpdateCompany(
         config: ClientConfig,
         options: CreateOrUpdateCompanyOptions,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,8 @@ extension CompaniesMethods {
             operationId: "createOrUpdateCompany",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -114,28 +115,28 @@ struct CreateOrUpdateCompanyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.companyId, forKey: SdkCodingKey("company_id"))
-        try keyedContainer.encodeIfPresent(self.plan, forKey: SdkCodingKey("plan"))
-        try keyedContainer.encodeIfPresent(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encodeIfPresent(self.website, forKey: SdkCodingKey("website"))
-        try keyedContainer.encodeIfPresent(self.industry, forKey: SdkCodingKey("industry"))
-        try keyedContainer.encodeIfPresent(self.customAttributes, forKey: SdkCodingKey("custom_attributes"))
-        try keyedContainer.encodeIfPresent(self.remoteCreatedAt, forKey: SdkCodingKey("remote_created_at"))
-        try keyedContainer.encodeIfPresent(self.updateLastRequestAt, forKey: SdkCodingKey("update_last_request_at"))
-        try keyedContainer.encodeIfPresent(self.monthlySpend, forKey: SdkCodingKey("monthly_spend"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(companyId, forKey: SdkCodingKey("company_id"))
+        try keyedContainer.encodeIfPresent(plan, forKey: SdkCodingKey("plan"))
+        try keyedContainer.encodeIfPresent(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encodeIfPresent(website, forKey: SdkCodingKey("website"))
+        try keyedContainer.encodeIfPresent(industry, forKey: SdkCodingKey("industry"))
+        try keyedContainer.encodeIfPresent(customAttributes, forKey: SdkCodingKey("custom_attributes"))
+        try keyedContainer.encodeIfPresent(remoteCreatedAt, forKey: SdkCodingKey("remote_created_at"))
+        try keyedContainer.encodeIfPresent(updateLastRequestAt, forKey: SdkCodingKey("update_last_request_at"))
+        try keyedContainer.encodeIfPresent(monthlySpend, forKey: SdkCodingKey("monthly_spend"))
     }
 
     init(options: CompaniesMethods.CreateOrUpdateCompanyOptions) {
-        self.name = options.name
-        self.companyId = options.companyId
-        self.plan = options.plan
-        self.size = options.size
-        self.website = options.website
-        self.industry = options.industry
-        self.customAttributes = options.customAttributes
-        self.remoteCreatedAt = options.remoteCreatedAt
-        self.updateLastRequestAt = options.updateLastRequestAt
-        self.monthlySpend = options.monthlySpend
+        name = options.name
+        companyId = options.companyId
+        plan = options.plan
+        size = options.size
+        website = options.website
+        industry = options.industry
+        customAttributes = options.customAttributes
+        remoteCreatedAt = options.remoteCreatedAt
+        updateLastRequestAt = options.updateLastRequestAt
+        monthlySpend = options.monthlySpend
     }
 }

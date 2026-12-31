@@ -13,8 +13,9 @@ public class VisitorsNamespace {
         self.config = config
     }
 
-/// Updates an existing visitor's name or custom attributes. Identify the visitor with `id` or `user_id` in the request
-/// body, and provide only the fields you want to update. The response returns the updated visitor.
+    /// Updates an existing visitor's name or custom attributes. Identify the visitor with `id` or `user_id` in the
+    /// request
+    /// body, and provide only the fields you want to update. The response returns the updated visitor.
     ///
     /// Sending a PUT request to `/visitors` will result in an update of an existing Visitor. **Option 1.** You can
     /// update a visitor by passing in the `user_id` of the visitor in the Request body. **Option 2.** You can update a
@@ -27,7 +28,7 @@ public class VisitorsNamespace {
         customAttributes: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Visitor {
-        return try await VisitorsMethods.updateVisitor(
+        try await VisitorsMethods.updateVisitor(
             config: config,
             intercomVersion: intercomVersion,
             id: id,
@@ -38,8 +39,9 @@ public class VisitorsNamespace {
         )
     }
 
-/// Retrieves a visitor by the user identifier you provide. Use `user_id` to look up the visitor; the response includes
-/// visitor identity, custom attributes, and associated metadata.
+    /// Retrieves a visitor by the user identifier you provide. Use `user_id` to look up the visitor; the response
+    /// includes
+    /// visitor identity, custom attributes, and associated metadata.
     ///
     /// You can fetch the details of a single visitor.
     public func retrieveWithUserId(
@@ -47,7 +49,7 @@ public class VisitorsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Visitor {
-        return try await VisitorsMethods.retrieveVisitorWithUserId(
+        try await VisitorsMethods.retrieveVisitorWithUserId(
             config: config,
             userId: userId,
             intercomVersion: intercomVersion,
@@ -55,9 +57,10 @@ public class VisitorsNamespace {
         )
     }
 
-/// Converts a visitor into a contact with the `lead` or `user` role. Provide the visitor's identifier and the
-/// identifiers to retain for the resulting contact; if the contact already exists, the visitor is merged into it and
-/// deleted. If the contact does not exist, the visitor is converted into a contact.
+    /// Converts a visitor into a contact with the `lead` or `user` role. Provide the visitor's identifier and the
+    /// identifiers to retain for the resulting contact; if the contact already exists, the visitor is merged into it
+    /// and
+    /// deleted. If the contact does not exist, the visitor is converted into a contact.
     ///
     /// You can merge a Visitor to a Contact of role type `lead` or `user`. > 📘 What happens upon a visitor being
     /// converted? > > If the User exists, then the Visitor will be merged into it, the Visitor deleted and the User
@@ -70,7 +73,7 @@ public class VisitorsNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Contact {
-        return try await VisitorsMethods.convertVisitor(
+        try await VisitorsMethods.convertVisitor(
             config: config,
             type: type,
             user: user,

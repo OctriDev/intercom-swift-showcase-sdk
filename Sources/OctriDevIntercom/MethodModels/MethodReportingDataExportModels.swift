@@ -32,12 +32,12 @@ public struct ListGetDatasetsResponseDataItemAttributesItem: Codable {
     }
 }
 
-extension ListGetDatasetsResponseDataItemAttributesItem {
-    public init(from decoder: Decoder) throws {
+public extension ListGetDatasetsResponseDataItemAttributesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.qualifiedId = try container.sdkDecodeIfPresent(.qualifiedId)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        qualifiedId = try container.sdkDecodeIfPresent(.qualifiedId)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -69,13 +69,13 @@ public struct CreateEnqueueResponse: Codable {
     }
 }
 
-extension CreateEnqueueResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateEnqueueResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jobIdentifier = try container.sdkDecodeIfPresent(.jobIdentifier)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
-        self.downloadExpiresAt = try container.sdkDecodeIfPresent(.downloadExpiresAt)
+        jobIdentifier = try container.sdkDecodeIfPresent(.jobIdentifier)
+        status = try container.sdkDecodeIfPresent(.status)
+        downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        downloadExpiresAt = try container.sdkDecodeIfPresent(.downloadExpiresAt)
     }
 }
 
@@ -105,13 +105,13 @@ public struct GetReportingDataResponse: Codable {
     }
 }
 
-extension GetReportingDataResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetReportingDataResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jobIdentifier = try container.sdkDecodeIfPresent(.jobIdentifier)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
-        self.downloadExpiresAt = try container.sdkDecodeIfPresent(.downloadExpiresAt)
+        jobIdentifier = try container.sdkDecodeIfPresent(.jobIdentifier)
+        status = try container.sdkDecodeIfPresent(.status)
+        downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        downloadExpiresAt = try container.sdkDecodeIfPresent(.downloadExpiresAt)
     }
 }
 
@@ -131,11 +131,11 @@ public struct ListGetDatasetsResponse: Codable {
     }
 }
 
-extension ListGetDatasetsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListGetDatasetsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -173,13 +173,13 @@ public struct ListGetDatasetsResponseDataItem: Codable {
     }
 }
 
-extension ListGetDatasetsResponseDataItem {
-    public init(from decoder: Decoder) throws {
+public extension ListGetDatasetsResponseDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.defaultTimeAttributeId = try container.sdkDecodeIfPresent(.defaultTimeAttributeId)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        defaultTimeAttributeId = try container.sdkDecodeIfPresent(.defaultTimeAttributeId)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
     }
 }

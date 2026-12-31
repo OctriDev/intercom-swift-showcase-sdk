@@ -13,8 +13,9 @@ public class ConversationsAttributesNamespace {
         self.config = config
     }
 
-/// Lists conversation attributes belonging to the workspace. Set `include_archived` to include archived attributes; it
-/// defaults to false when omitted.
+    /// Lists conversation attributes belonging to the workspace. Set `include_archived` to include archived attributes;
+    /// it
+    /// defaults to false when omitted.
     ///
     /// You can fetch a list of all conversation attributes for your workspace.
     public func list(
@@ -22,7 +23,7 @@ public class ConversationsAttributesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttributeList {
-        return try await ConversationsAttributesMethods.listConversationAttributes(
+        try await ConversationsAttributesMethods.listConversationAttributes(
             config: config,
             includeArchived: includeArchived,
             intercomVersion: intercomVersion,
@@ -30,8 +31,8 @@ public class ConversationsAttributesNamespace {
         )
     }
 
-/// Creates a conversation attribute for the workspace. Provide the required `name` and `data_type`; the payload can
-/// also include attribute details such as its description, team visibility, and type-specific configuration.
+    /// Creates a conversation attribute for the workspace. Provide the required `name` and `data_type`; the payload can
+    /// also include attribute details such as its description, team visibility, and type-specific configuration.
     ///
     /// Create a new conversation attribute.
     public func create(
@@ -39,7 +40,7 @@ public class ConversationsAttributesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.createConversationAttribute(
+        try await ConversationsAttributesMethods.createConversationAttribute(
             config: config,
             body: body,
             intercomVersion: intercomVersion,
@@ -47,7 +48,7 @@ public class ConversationsAttributesNamespace {
         )
     }
 
-/// Retrieves a conversation attribute by ID. Use this operation to fetch one attribute from the workspace.
+    /// Retrieves a conversation attribute by ID. Use this operation to fetch one attribute from the workspace.
     ///
     /// Retrieve a single conversation attribute by ID.
     public func get(
@@ -55,7 +56,7 @@ public class ConversationsAttributesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.getConversationAttribute(
+        try await ConversationsAttributesMethods.getConversationAttribute(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -63,23 +64,23 @@ public class ConversationsAttributesNamespace {
         )
     }
 
-/// Updates an existing conversation attribute. Provide the fields to change, including type-specific settings when
-/// applicable; for relationship configuration, `reference.type` must be `one` or `many`.
+    /// Updates an existing conversation attribute. Provide the fields to change, including type-specific settings when
+    /// applicable; for relationship configuration, `reference.type` must be `one` or `many`.
     ///
     /// Update an existing conversation attribute.
     public func update(
         options: ConversationsAttributesMethods.UpdateConversationAttributeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.updateConversationAttribute(
+        try await ConversationsAttributesMethods.updateConversationAttribute(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Archives a conversation attribute without permanently deleting it. Supply the attribute's `id` to select the
-/// attribute to archive.
+    /// Archives a conversation attribute without permanently deleting it. Supply the attribute's `id` to select the
+    /// attribute to archive.
     ///
     /// Archive a conversation attribute (soft delete). The attribute is marked as archived but not permanently deleted.
     public func delete(
@@ -87,7 +88,7 @@ public class ConversationsAttributesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.deleteConversationAttribute(
+        try await ConversationsAttributesMethods.deleteConversationAttribute(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -95,8 +96,8 @@ public class ConversationsAttributesNamespace {
         )
     }
 
-/// Adds an option to a list-type conversation attribute and returns the attribute with its updated options. Supply
-/// `label` for the new option.
+    /// Adds an option to a list-type conversation attribute and returns the attribute with its updated options. Supply
+    /// `label` for the new option.
     ///
     /// Add a new option to a list-type conversation attribute. Returns the full attribute with the updated options
     /// array.
@@ -106,7 +107,7 @@ public class ConversationsAttributesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.createConversationAttributeOption(
+        try await ConversationsAttributesMethods.createConversationAttributeOption(
             config: config,
             id: id,
             label: label,
@@ -115,9 +116,11 @@ public class ConversationsAttributesNamespace {
         )
     }
 
-/// Updates the label of one option on a list-type conversation attribute. Supply the new `label`; the response includes
-/// the full attribute and its updated options array. Use the attribute and option identifiers to target the option to
-/// change.
+    /// Updates the label of one option on a list-type conversation attribute. Supply the new `label`; the response
+    /// includes
+    /// the full attribute and its updated options array. Use the attribute and option identifiers to target the option
+    /// to
+    /// change.
     ///
     /// Update the label of a single option on a list-type conversation attribute. Returns the full attribute with the
     /// updated options array.
@@ -128,7 +131,7 @@ public class ConversationsAttributesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.updateConversationAttributeOption(
+        try await ConversationsAttributesMethods.updateConversationAttributeOption(
             config: config,
             id: id,
             optionId: optionId,
@@ -138,8 +141,9 @@ public class ConversationsAttributesNamespace {
         )
     }
 
-/// Archives an option on a list-type conversation attribute without permanently deleting it. The option remains in the
-/// attribute response with `archived` set to true, and the response includes the updated options array.
+    /// Archives an option on a list-type conversation attribute without permanently deleting it. The option remains in
+    /// the
+    /// attribute response with `archived` set to true, and the response includes the updated options array.
     ///
     /// Archive a single option on a list-type conversation attribute (soft delete). The option remains in the response
     /// with `archived: true`. Returns the full attribute with the updated options array.
@@ -149,7 +153,7 @@ public class ConversationsAttributesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.deleteConversationAttributeOption(
+        try await ConversationsAttributesMethods.deleteConversationAttributeOption(
             config: config,
             id: id,
             optionId: optionId,

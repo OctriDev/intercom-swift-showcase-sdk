@@ -30,12 +30,12 @@ public struct CreateAudienceRequest: Codable {
     }
 }
 
-extension CreateAudienceRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateAudienceRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.predicates = try container.sdkDecodeIfPresent(.predicates)
-        self.rolePredicates = try container.sdkDecodeIfPresent(.rolePredicates)
+        name = try container.sdkDecodeRequired(.name)
+        predicates = try container.sdkDecodeIfPresent(.predicates)
+        rolePredicates = try container.sdkDecodeIfPresent(.rolePredicates)
     }
 }
 
@@ -86,15 +86,15 @@ public struct AudienceList: Codable, SdkResource {
     }
 }
 
-extension AudienceList {
-    public init(from decoder: Decoder) throws {
+public extension AudienceList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.totalPages = try container.sdkDecodeIfPresent(.totalPages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        page = try container.sdkDecodeIfPresent(.page)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        totalPages = try container.sdkDecodeIfPresent(.totalPages)
     }
 }
 
@@ -123,12 +123,12 @@ public struct UpdateAudienceRequest: Codable {
     }
 }
 
-extension UpdateAudienceRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateAudienceRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.predicates = try container.sdkDecodeIfPresent(.predicates)
-        self.rolePredicates = try container.sdkDecodeIfPresent(.rolePredicates)
+        name = try container.sdkDecodeIfPresent(.name)
+        predicates = try container.sdkDecodeIfPresent(.predicates)
+        rolePredicates = try container.sdkDecodeIfPresent(.rolePredicates)
     }
 }
 
@@ -162,13 +162,13 @@ public struct Predicate: Codable {
     }
 }
 
-extension Predicate {
-    public init(from decoder: Decoder) throws {
+public extension Predicate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attribute = try container.sdkDecodeIfPresent(.attribute)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.comparison = try container.sdkDecodeIfPresent(.comparison)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        attribute = try container.sdkDecodeIfPresent(.attribute)
+        type = try container.sdkDecodeIfPresent(.type)
+        comparison = try container.sdkDecodeIfPresent(.comparison)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 

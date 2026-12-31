@@ -13,10 +13,11 @@ public class ContentNamespace {
         self.config = config
     }
 
-/// Triggers a bulk action on up to 1,000 Knowledge Hub content items, including publishing, deleting, changing
-/// availability or audiences, and updating tags. Supply `action` and `content_ids`; include the action-specific
-/// `audience`, `availability`, or `tags` object when required. Work is enqueued asynchronously, and the 202 response
-/// contains a placeholder envelope rather than per-item results.
+    /// Triggers a bulk action on up to 1,000 Knowledge Hub content items, including publishing, deleting, changing
+    /// availability or audiences, and updating tags. Supply `action` and `content_ids`; include the action-specific
+    /// `audience`, `availability`, or `tags` object when required. Work is enqueued asynchronously, and the 202
+    /// response
+    /// contains a placeholder envelope rather than per-item results.
     ///
     /// Asynchronously run a bulk action over up to 1,000 Knowledge Hub content items. Six actions are supported: *
     /// `publish` and `unpublish` — apply to `article_content` only. * `delete` — permanently delete content (excludes
@@ -38,7 +39,7 @@ public class ContentNamespace {
         tags: ContentBulkActionRequestTags? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentBulkActionResponse {
-        return try await ContentMethods.bulkContentActions(
+        try await ContentMethods.bulkContentActions(
             config: config,
             action: action,
             contentIds: contentIds,
@@ -50,9 +51,10 @@ public class ContentNamespace {
         )
     }
 
-/// Searches Knowledge Hub content, including articles, snippets, external pages, uploaded files, and internal articles.
-/// Use `query` to match content text and the available filters to narrow results; when `query` is omitted, the most
-/// recent content items are returned.
+    /// Searches Knowledge Hub content, including articles, snippets, external pages, uploaded files, and internal
+    /// articles.
+    /// Use `query` to match content text and the available filters to narrow results; when `query` is omitted, the most
+    /// recent content items are returned.
     ///
     /// Search the knowledge base contents — articles, snippets, external pages, uploaded files, and internal articles —
     /// using a keyword query. Each result row has a `type` discriminator. Most types (`content_snippet`,
@@ -63,6 +65,6 @@ public class ContentNamespace {
         options: ContentMethods.SearchContentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentSearchResponse {
-        return try await ContentMethods.searchContent(config: config, options: options, requestOptions: requestOptions)
+        try await ContentMethods.searchContent(config: config, options: options, requestOptions: requestOptions)
     }
 }

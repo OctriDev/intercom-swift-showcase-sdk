@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HelpCenterMethods {
+public extension HelpCenterMethods {
     /// Retrieves a collection from the Help Center. Use `collection_id` to identify the collection whose details you
     /// need. The response includes collection details such as its name, description, parent, translations, and URL.
     ///
@@ -17,7 +17,7 @@ extension HelpCenterMethods {
     /// - Parameters:
     ///   - collectionId: The unique identifier for the collection which is given by
     ///     Intercom.
-    public static func retrieveCollection(
+    static func retrieveCollection(
         config: ClientConfig,
         collectionId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension HelpCenterMethods {
             operationId: "retrieveCollection",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

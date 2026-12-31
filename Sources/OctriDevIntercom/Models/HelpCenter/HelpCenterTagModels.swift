@@ -101,22 +101,22 @@ public struct Collection: Codable, SdkResource {
     }
 }
 
-extension Collection {
-    public init(from decoder: Decoder) throws {
+public extension Collection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.icon = try container.sdkDecodeIfPresent(.icon)
-        self.order = try container.sdkDecodeIfPresent(.order)
-        self.defaultLocale = try container.sdkDecodeIfPresent(.defaultLocale)
-        self.translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.helpCenterId = try container.sdkDecodeIfPresent(.helpCenterId)
+        id = try container.sdkDecodeIfPresent(.id)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        icon = try container.sdkDecodeIfPresent(.icon)
+        order = try container.sdkDecodeIfPresent(.order)
+        defaultLocale = try container.sdkDecodeIfPresent(.defaultLocale)
+        translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        helpCenterId = try container.sdkDecodeIfPresent(.helpCenterId)
     }
 }
 
@@ -181,7 +181,7 @@ public struct HelpCenter: Codable, SdkResource {
         displayName: String? = nil,
         url: String? = nil,
         customDomain: String? = nil,
-        `default`: Bool? = nil,
+        default: Bool? = nil,
         locales: [String]? = nil
     ) {
         self.id = id
@@ -193,25 +193,25 @@ public struct HelpCenter: Codable, SdkResource {
         self.displayName = displayName
         self.url = url
         self.customDomain = customDomain
-        self.`default` = `default`
+        self.default = `default`
         self.locales = locales
     }
 }
 
-extension HelpCenter {
-    public init(from decoder: Decoder) throws {
+public extension HelpCenter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.identifier = try container.sdkDecodeIfPresent(.identifier)
-        self.websiteTurnedOn = try container.sdkDecodeIfPresent(.websiteTurnedOn)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.customDomain = try container.sdkDecodeIfPresent(.customDomain)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.locales = try container.sdkDecodeIfPresent(.locales)
+        id = try container.sdkDecodeIfPresent(.id)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        identifier = try container.sdkDecodeIfPresent(.identifier)
+        websiteTurnedOn = try container.sdkDecodeIfPresent(.websiteTurnedOn)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        url = try container.sdkDecodeIfPresent(.url)
+        customDomain = try container.sdkDecodeIfPresent(.customDomain)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        locales = try container.sdkDecodeIfPresent(.locales)
     }
 }
 
@@ -235,11 +235,11 @@ public struct HelpCenterList: Codable, SdkResource {
     }
 }
 
-extension HelpCenterList {
-    public init(from decoder: Decoder) throws {
+public extension HelpCenterList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -311,18 +311,18 @@ public struct HelpCenterRedirect: Codable, SdkResource {
     }
 }
 
-extension HelpCenterRedirect {
-    public init(from decoder: Decoder) throws {
+public extension HelpCenterRedirect {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.fromUrl = try container.sdkDecodeIfPresent(.fromUrl)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
-        self.helpCenterId = try container.sdkDecodeIfPresent(.helpCenterId)
-        self.targetType = try container.sdkDecodeIfPresent(.targetType)
-        self.targetId = try container.sdkDecodeIfPresent(.targetId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        fromUrl = try container.sdkDecodeIfPresent(.fromUrl)
+        locale = try container.sdkDecodeIfPresent(.locale)
+        helpCenterId = try container.sdkDecodeIfPresent(.helpCenterId)
+        targetType = try container.sdkDecodeIfPresent(.targetType)
+        targetId = try container.sdkDecodeIfPresent(.targetId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 

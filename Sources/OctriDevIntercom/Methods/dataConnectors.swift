@@ -9,7 +9,7 @@ import Foundation
 
 public enum DataConnectorsMethods {}
 
-extension DataConnectorsMethods {
+public extension DataConnectorsMethods {
     /// Lists the workspace's data connectors, ordered by most recently updated first. Use `per_page` to control the
     /// page size and `starting_after` to continue from a previous response's pagination cursor. Data connectors let
     /// workflows and AI agents make HTTP requests to external APIs.
@@ -22,14 +22,14 @@ extension DataConnectorsMethods {
     ///     1, maximum 50.
     ///   - startingAfter: The cursor value from `pages.next.starting_after` in a
     ///     previous response. Used to paginate through results.
-    public static func listDataConnectors(
+    static func listDataConnectors(
         config: ClientConfig,
         perPage: Int? = nil,
         startingAfter: String? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 50)
         }
 
@@ -42,7 +42,8 @@ extension DataConnectorsMethods {
                 SdkQueryParameter("starting_after", value: startingAfter),
             ], decoder: .json, operationId: "listDataConnectors", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

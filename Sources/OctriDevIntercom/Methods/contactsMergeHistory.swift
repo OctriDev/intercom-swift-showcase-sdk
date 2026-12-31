@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
     /// subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
     ///
@@ -20,7 +20,7 @@ extension ContactsMethods {
     ///     previous response to fetch the next page.
     ///   - perPage: The number of results to return per page (default 50, max 150).
     ///   - order: The order to return results in. Defaults to descending.
-    public static func listContactMergeHistory(
+    static func listContactMergeHistory(
         config: ClientConfig,
         id: String,
         cursor: String? = nil,
@@ -29,7 +29,7 @@ extension ContactsMethods {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MergeHistoryList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 150)
         }
 
@@ -43,7 +43,8 @@ extension ContactsMethods {
                 SdkQueryParameter("order", value: order),
             ], decoder: .json, operationId: "ListContactMergeHistory", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -59,7 +60,7 @@ extension ContactsMethods {
     ///     previous response to fetch the next page.
     ///   - perPage: The number of results to return per page (default 50, max 150).
     ///   - order: The order to return results in. Defaults to descending.
-    public static func listContactMergeHistoryPaginated(
+    static func listContactMergeHistoryPaginated(
         config: ClientConfig,
         id: String,
         cursor: String? = nil,
@@ -81,13 +82,13 @@ extension ContactsMethods {
         ) { $0.items }
     }
 
-    public struct ListContactMergeHistoryPage {
+    struct ListContactMergeHistoryPage {
         public let data: MergeHistoryList
         public let items: [MergeHistoryItem]
         public let hasMore: Bool
     }
 
-    public static func listContactMergeHistoryPages(
+    static func listContactMergeHistoryPages(
         config: ClientConfig,
         id: String,
         cursor: String? = nil,
@@ -96,7 +97,7 @@ extension ContactsMethods {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListContactMergeHistoryPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = cursor
             while true {
                 let pageResponse = try await listContactMergeHistory(
@@ -109,13 +110,19 @@ extension ContactsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = (pageResponse.hasMore ?? false) && !(pageResponse.nextCursor ?? "").isEmpty
                 pageContinuation.yield(
                     ListContactMergeHistoryPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Lists contacts in the workspace that are no longer active, with pagination. Use the `page` and `per_page`
     /// parameters to retrieve results in pages and locate contacts by their identifiers or contact details. Each result
     /// includes a status explaining why the contact is inactive, and merged contacts include `merged_into_id`.
@@ -22,18 +22,18 @@ extension ContactsMethods {
     ///   - perPage: The number of results per page. Defaults to `10`, with a maximum
     ///     of `150`.
     ///   - page: The page of results to fetch. Defaults to `1`.
-    public static func listDeletedContacts(
+    static func listDeletedContacts(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedContactList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 150)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -46,7 +46,8 @@ extension ContactsMethods {
                 SdkQueryParameter("page", value: page),
             ], decoder: .json, operationId: "listDeletedContacts", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

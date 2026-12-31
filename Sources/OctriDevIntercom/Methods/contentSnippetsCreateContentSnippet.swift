@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContentSnippetsMethods {
-    public struct CreateContentSnippetOptions: Codable {
+public extension ContentSnippetsMethods {
+    struct CreateContentSnippetOptions: Codable {
         public var title: String
         public var intercomVersion: IntercomVersion?
         public var jsonBlocks: [[String: JSONValue]]?
@@ -65,7 +65,7 @@ extension ContentSnippetsMethods {
     ///     AI Copilot. Defaults to false.
     ///   - aiSalesAgentAvailability: Whether the content snippet should be available
     ///     for AI Sales Agent. Defaults to false.
-    public static func createContentSnippet(
+    static func createContentSnippet(
         config: ClientConfig,
         options: CreateContentSnippetOptions,
         requestOptions: RequestOptions? = nil
@@ -83,7 +83,8 @@ extension ContentSnippetsMethods {
             operationId: "createContentSnippet",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -103,34 +104,34 @@ extension ContentSnippetsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.title, forKey: SdkCodingKey("title"))
-            try keyedContainer.encodeIfPresent(self.jsonBlocks, forKey: SdkCodingKey("json_blocks"))
-            try keyedContainer.encodeIfPresent(self.bodyMarkdown, forKey: SdkCodingKey("body_markdown"))
-            try keyedContainer.encodeIfPresent(self.locale, forKey: SdkCodingKey("locale"))
-            try keyedContainer.encodeIfPresent(self.audienceIds, forKey: SdkCodingKey("audience_ids"))
+            try keyedContainer.encode(title, forKey: SdkCodingKey("title"))
+            try keyedContainer.encodeIfPresent(jsonBlocks, forKey: SdkCodingKey("json_blocks"))
+            try keyedContainer.encodeIfPresent(bodyMarkdown, forKey: SdkCodingKey("body_markdown"))
+            try keyedContainer.encodeIfPresent(locale, forKey: SdkCodingKey("locale"))
+            try keyedContainer.encodeIfPresent(audienceIds, forKey: SdkCodingKey("audience_ids"))
             try keyedContainer.encodeIfPresent(
-                self.aiChatbotAvailability,
+                aiChatbotAvailability,
                 forKey: SdkCodingKey("ai_chatbot_availability")
             )
             try keyedContainer.encodeIfPresent(
-                self.aiCopilotAvailability,
+                aiCopilotAvailability,
                 forKey: SdkCodingKey("ai_copilot_availability")
             )
             try keyedContainer.encodeIfPresent(
-                self.aiSalesAgentAvailability,
+                aiSalesAgentAvailability,
                 forKey: SdkCodingKey("ai_sales_agent_availability")
             )
         }
 
         init(options: CreateContentSnippetOptions) {
-            self.title = options.title
-            self.jsonBlocks = options.jsonBlocks
-            self.bodyMarkdown = options.bodyMarkdown
-            self.locale = options.locale
-            self.audienceIds = options.audienceIds
-            self.aiChatbotAvailability = options.aiChatbotAvailability
-            self.aiCopilotAvailability = options.aiCopilotAvailability
-            self.aiSalesAgentAvailability = options.aiSalesAgentAvailability
+            title = options.title
+            jsonBlocks = options.jsonBlocks
+            bodyMarkdown = options.bodyMarkdown
+            locale = options.locale
+            audienceIds = options.audienceIds
+            aiChatbotAvailability = options.aiChatbotAvailability
+            aiCopilotAvailability = options.aiCopilotAvailability
+            aiSalesAgentAvailability = options.aiSalesAgentAvailability
         }
     }
 }

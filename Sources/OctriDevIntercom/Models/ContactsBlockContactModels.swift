@@ -36,13 +36,13 @@ public struct ContactBlocked: Codable, SdkResource {
     }
 }
 
-extension ContactBlocked {
-    public init(from decoder: Decoder) throws {
+public extension ContactBlocked {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.blocked = try container.sdkDecodeIfPresent(.blocked)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        blocked = try container.sdkDecodeIfPresent(.blocked)
     }
 }
 

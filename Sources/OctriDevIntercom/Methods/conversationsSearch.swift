@@ -60,7 +60,8 @@ extension ConversationsMethods {
                 SdkQueryParameter("include_scorecards", value: includeScorecards),
             ], body: requestBody, decoder: .json, operationId: "searchConversations", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -74,8 +75,8 @@ extension ConversationsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.query, forKey: SdkCodingKey("query"))
-            try keyedContainer.encodeIfPresent(self.pagination, forKey: SdkCodingKey("pagination"))
+            try keyedContainer.encode(query, forKey: SdkCodingKey("query"))
+            try keyedContainer.encodeIfPresent(pagination, forKey: SdkCodingKey("pagination"))
         }
     }
 }

@@ -13,24 +13,25 @@ public class TicketTypesNamespace {
         self.config = config
     }
 
-/// Lists the ticket types associated with the workspace. Use the returned ticket type details to review their
-/// attributes, states, and archive status.
+    /// Lists the ticket types associated with the workspace. Use the returned ticket type details to review their
+    /// attributes, states, and archive status.
     ///
     /// You can get a list of all ticket types for a workspace.
     public func list(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketTypeList {
-        return try await TicketTypesMethods.listTicketTypes(
+        try await TicketTypesMethods.listTicketTypes(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a new ticket type with its name, description, category, icon, and internal-use setting. Supply `name`;
-/// `category` accepts Customer, Back-office, or Tracker, and omitted `icon` and `is_internal` values default to 🎟️ and
-/// false. The created ticket type includes the default `_default_title_` and `_default_description_` attributes.
+    /// Creates a new ticket type with its name, description, category, icon, and internal-use setting. Supply `name`;
+    /// `category` accepts Customer, Back-office, or Tracker, and omitted `icon` and `is_internal` values default to 🎟️
+    /// and
+    /// false. The created ticket type includes the default `_default_title_` and `_default_description_` attributes.
     ///
     /// You can create a new ticket type. > 📘 Creating ticket types. > > Every ticket type will be created with two
     /// default attributes: _default_title_ and _default_description_. > For the `icon` propery, use an emoji from
@@ -44,7 +45,7 @@ public class TicketTypesNamespace {
         isInternal: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketType {
-        return try await TicketTypesMethods.createTicketType(
+        try await TicketTypesMethods.createTicketType(
             config: config,
             name: name,
             intercomVersion: intercomVersion,
@@ -56,8 +57,8 @@ public class TicketTypesNamespace {
         )
     }
 
-/// Retrieves a ticket type by its unique identifier. Supply `ticket_type_id` to identify the ticket type and an API
-/// version if you need to override the default version.
+    /// Retrieves a ticket type by its unique identifier. Supply `ticket_type_id` to identify the ticket type and an API
+    /// version if you need to override the default version.
     ///
     /// You can fetch the details of a single ticket type.
     public func get(
@@ -65,7 +66,7 @@ public class TicketTypesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketType {
-        return try await TicketTypesMethods.getTicketType(
+        try await TicketTypesMethods.getTicketType(
             config: config,
             ticketTypeId: ticketTypeId,
             intercomVersion: intercomVersion,
@@ -73,9 +74,11 @@ public class TicketTypesNamespace {
         )
     }
 
-/// Replaces the configurable details of an existing ticket type. Supply only the fields you want to change; `category`
-/// accepts Customer, Back-office, or Tracker, and omitted `icon` and `is_internal` values use their defined defaults
-/// when provided. The updated response includes the ticket type's current details.
+    /// Replaces the configurable details of an existing ticket type. Supply only the fields you want to change;
+    /// `category`
+    /// accepts Customer, Back-office, or Tracker, and omitted `icon` and `is_internal` values use their defined
+    /// defaults
+    /// when provided. The updated response includes the ticket type's current details.
     ///
     /// You can update a ticket type. > 📘 Updating a ticket type. > > For the `icon` propery, use an emoji from
     /// [Twemoji Cheatsheet](https://twemoji-cheatsheet.vercel.app/)
@@ -83,7 +86,7 @@ public class TicketTypesNamespace {
         options: TicketTypesMethods.UpdateTicketTypeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketType {
-        return try await TicketTypesMethods.updateTicketType(
+        try await TicketTypesMethods.updateTicketType(
             config: config,
             options: options,
             requestOptions: requestOptions

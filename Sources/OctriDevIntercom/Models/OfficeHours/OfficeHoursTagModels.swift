@@ -63,17 +63,17 @@ public struct OfficeHoursSchedule: Codable, SdkResource {
     }
 }
 
-extension OfficeHoursSchedule {
-    public init(from decoder: Decoder) throws {
+public extension OfficeHoursSchedule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.timeZoneName = try container.sdkDecodeIfPresent(.timeZoneName)
-        self.timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
-        self.twentyFourSeven = try container.sdkDecodeIfPresent(.twentyFourSeven)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        timeZoneName = try container.sdkDecodeIfPresent(.timeZoneName)
+        timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
+        twentyFourSeven = try container.sdkDecodeIfPresent(.twentyFourSeven)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -106,12 +106,12 @@ public struct OfficeHoursTimeInterval: Codable {
     }
 }
 
-extension OfficeHoursTimeInterval {
-    public init(from decoder: Decoder) throws {
+public extension OfficeHoursTimeInterval {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startMinute = try container.sdkDecodeIfPresent(.startMinute)
-        self.endMinute = try container.sdkDecodeIfPresent(.endMinute)
-        self.dayOfWeek = try container.sdkDecodeIfPresent(.dayOfWeek)
+        startMinute = try container.sdkDecodeIfPresent(.startMinute)
+        endMinute = try container.sdkDecodeIfPresent(.endMinute)
+        dayOfWeek = try container.sdkDecodeIfPresent(.dayOfWeek)
     }
 }
 
@@ -139,11 +139,11 @@ public struct OfficeHoursTimeIntervalRequest: Codable {
     }
 }
 
-extension OfficeHoursTimeIntervalRequest {
-    public init(from decoder: Decoder) throws {
+public extension OfficeHoursTimeIntervalRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startMinute = try container.sdkDecodeIfPresent(.startMinute)
-        self.endMinute = try container.sdkDecodeIfPresent(.endMinute)
+        startMinute = try container.sdkDecodeIfPresent(.startMinute)
+        endMinute = try container.sdkDecodeIfPresent(.endMinute)
     }
 }
 
@@ -222,20 +222,20 @@ public struct OfficeHoursException: Codable, SdkResource {
     }
 }
 
-extension OfficeHoursException {
-    public init(from decoder: Decoder) throws {
+public extension OfficeHoursException {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.officeHoursScheduleId = try container.sdkDecodeIfPresent(.officeHoursScheduleId)
-        self.exceptionDate = try container.sdkDecodeIfPresent(.exceptionDate)
-        self.exceptionType = try container.sdkDecodeIfPresent(.exceptionType)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
-        self.recurringAnnually = try container.sdkDecodeIfPresent(.recurringAnnually)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.exceptionDate {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        officeHoursScheduleId = try container.sdkDecodeIfPresent(.officeHoursScheduleId)
+        exceptionDate = try container.sdkDecodeIfPresent(.exceptionDate)
+        exceptionType = try container.sdkDecodeIfPresent(.exceptionType)
+        name = try container.sdkDecodeIfPresent(.name)
+        timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
+        recurringAnnually = try container.sdkDecodeIfPresent(.recurringAnnually)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = exceptionDate {
             try sdkValidateDate("exception_date", value)
         }
     }

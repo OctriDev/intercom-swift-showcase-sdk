@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TicketsMethods {
+public extension TicketsMethods {
     /// Submits a reply to a ticket as an admin or on behalf of a contact, or adds an admin note. Choose a supported
     /// `message_type` and provide the author details for the corresponding reply type. Include `body` for comments and
     /// notes, or `reply_options` for quick replies.
@@ -17,7 +17,7 @@ extension TicketsMethods {
     /// - Parameters:
     ///   - skipNotifications: Option to disable notifications when replying to a
     ///     Ticket.
-    public static func replyTicket(
+    static func replyTicket(
         config: ClientConfig,
         ticketId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -35,7 +35,8 @@ extension TicketsMethods {
             operationId: "replyTicket",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -45,6 +46,6 @@ struct ReplyTicketRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.skipNotifications, forKey: SdkCodingKey("skip_notifications"))
+        try keyedContainer.encodeIfPresent(skipNotifications, forKey: SdkCodingKey("skip_notifications"))
     }
 }

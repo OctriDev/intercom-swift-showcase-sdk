@@ -9,12 +9,12 @@ import Foundation
 
 public enum SubscriptionTypesMethods {}
 
-extension SubscriptionTypesMethods {
+public extension SubscriptionTypesMethods {
     /// Lists the subscription types associated with your workspace. Use this endpoint to retrieve the available
     /// communication consent types and their translations.
     ///
     /// You can list all subscription types. A list of subscription type objects will be returned.
-    public static func listSubscriptionTypes(
+    static func listSubscriptionTypes(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -27,7 +27,8 @@ extension SubscriptionTypesMethods {
             operationId: "listSubscriptionTypes",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -13,14 +13,11 @@ public indirect enum RedactConversationRequest {
 }
 
 extension RedactConversationRequest: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -57,12 +54,12 @@ extension RedactConversationRequest {
         if let value = try? container.decode(
             RedactConversationRequestRedactConversationPartRequest.self
         ) {
-            return             .redactConversationRequestRedactConversationPartRequest(value)
+            return .redactConversationRequestRedactConversationPartRequest(value)
         }
         if let value = try? container.decode(
             RedactConversationRequestRedactConversationSourceRequest.self
         ) {
-            return             .redactConversationRequestRedactConversationSourceRequest(value)
+            return .redactConversationRequestRedactConversationSourceRequest(value)
         }
         return nil
     }
@@ -94,25 +91,25 @@ public struct RedactConversationRequestRedactConversationPartRequest: Codable {
         self.type = type
         self.conversationId = conversationId
         self.conversationPartId = conversationPartId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RedactConversationRequestRedactConversationPartRequestType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RedactConversationRequestRedactConversationPartRequestType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RedactConversationRequestRedactConversationPartRequest {
-    public init(from decoder: Decoder) throws {
+public extension RedactConversationRequestRedactConversationPartRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.conversationId = try container.sdkDecodeRequired(.conversationId)
-        self.conversationPartId = try container.sdkDecodeRequired(.conversationPartId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RedactConversationRequestRedactConversationPartRequestType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        conversationId = try container.sdkDecodeRequired(.conversationId)
+        conversationPartId = try container.sdkDecodeRequired(.conversationPartId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RedactConversationRequestRedactConversationPartRequestType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -142,25 +139,25 @@ public struct RedactConversationRequestRedactConversationSourceRequest: Codable 
         self.type = type
         self.conversationId = conversationId
         self.sourceId = sourceId
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RedactConversationRequestRedactConversationSourceRequestType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            RedactConversationRequestRedactConversationSourceRequestType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension RedactConversationRequestRedactConversationSourceRequest {
-    public init(from decoder: Decoder) throws {
+public extension RedactConversationRequestRedactConversationSourceRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.conversationId = try container.sdkDecodeRequired(.conversationId)
-        self.sourceId = try container.sdkDecodeRequired(.sourceId)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                RedactConversationRequestRedactConversationSourceRequestType.allCases.map(\.rawValue)
-            )
+        type = try container.sdkDecodeRequired(.type)
+        conversationId = try container.sdkDecodeRequired(.conversationId)
+        sourceId = try container.sdkDecodeRequired(.sourceId)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            RedactConversationRequestRedactConversationSourceRequestType.allCases.map(\.rawValue)
+        )
     }
 }
 

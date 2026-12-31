@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InternalArticlesMethods {
+public extension InternalArticlesMethods {
     /// Retrieves the details of a specific internal article. Use `internal_article_id` to identify the article whose
     /// details you need.
     ///
@@ -17,7 +17,7 @@ extension InternalArticlesMethods {
     /// - Parameters:
     ///   - internalArticleId: The unique identifier for the article which is given by
     ///     Intercom.
-    public static func retrieveInternalArticle(
+    static func retrieveInternalArticle(
         config: ClientConfig,
         internalArticleId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension InternalArticlesMethods {
             operationId: "retrieveInternalArticle",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

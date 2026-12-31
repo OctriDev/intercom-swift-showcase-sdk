@@ -20,15 +20,15 @@ public struct UpdateDataConnectorVersionRequest: Codable {
     }
 }
 
-extension UpdateDataConnectorVersionRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDataConnectorVersionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 
-extension UpdateDataConnectorVersionRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateDataConnectorVersionRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(note, forKey: .note)
     }

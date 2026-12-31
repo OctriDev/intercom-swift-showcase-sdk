@@ -13,7 +13,6 @@ public indirect enum ContentSearchResult {
 }
 
 extension ContentSearchResult: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -42,15 +41,15 @@ extension ContentSearchResult {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "content_snippet":
-        return .contentSearchDefaultItem(try ContentSearchDefaultItem(from: decoder))
+            try .contentSearchDefaultItem(ContentSearchDefaultItem(from: decoder))
         case "external_content":
-        return .contentSearchDefaultItem(try ContentSearchDefaultItem(from: decoder))
+            try .contentSearchDefaultItem(ContentSearchDefaultItem(from: decoder))
         case "file_source_content":
-        return .contentSearchDefaultItem(try ContentSearchDefaultItem(from: decoder))
+            try .contentSearchDefaultItem(ContentSearchDefaultItem(from: decoder))
         case "internal_article":
-        return .contentSearchDefaultItem(try ContentSearchDefaultItem(from: decoder))
-        case "article": return .contentSearchArticleItem(try ContentSearchArticleItem(from: decoder))
-        default: return nil
+            try .contentSearchDefaultItem(ContentSearchDefaultItem(from: decoder))
+        case "article": try .contentSearchArticleItem(ContentSearchArticleItem(from: decoder))
+        default: nil
         }
     }
 }
@@ -78,17 +77,17 @@ public struct ContentSearchDefaultItem: Codable {
         self.type = type
         self.id = id
         self.title = title
-            try sdkValidateRawEnum("type", self.type, ContentSearchDefaultItemType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ContentSearchDefaultItemType.allCases.map(\.rawValue))
     }
 }
 
-extension ContentSearchDefaultItem {
-    public init(from decoder: Decoder) throws {
+public extension ContentSearchDefaultItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.title = try container.sdkDecodeIfPresent(.title)
-            try sdkValidateRawEnum("type", self.type, ContentSearchDefaultItemType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        title = try container.sdkDecodeIfPresent(.title)
+        try sdkValidateRawEnum("type", type, ContentSearchDefaultItemType.allCases.map(\.rawValue))
     }
 }
 
@@ -127,13 +126,13 @@ public struct ContentSearchArticleContentItem: Codable {
     }
 }
 
-extension ContentSearchArticleContentItem {
-    public init(from decoder: Decoder) throws {
+public extension ContentSearchArticleContentItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        title = try container.sdkDecodeIfPresent(.title)
+        locale = try container.sdkDecodeIfPresent(.locale)
     }
 }
 
@@ -189,19 +188,19 @@ public struct ContentSearchResponsePages: Codable {
     }
 }
 
-extension ContentSearchResponsePages {
-    public init(from decoder: Decoder) throws {
+public extension ContentSearchResponsePages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.totalPages = try container.sdkDecodeIfPresent(.totalPages)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.prev = try container.sdkDecodeIfPresent(.prev)
-        if let value = self.next {
+        type = try container.sdkDecodeIfPresent(.type)
+        page = try container.sdkDecodeIfPresent(.page)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        totalPages = try container.sdkDecodeIfPresent(.totalPages)
+        next = try container.sdkDecodeIfPresent(.next)
+        prev = try container.sdkDecodeIfPresent(.prev)
+        if let value = next {
             try sdkValidateUri("next", value)
         }
-        if let value = self.prev {
+        if let value = prev {
             try sdkValidateUri("prev", value)
         }
     }
@@ -238,18 +237,18 @@ public struct ContentSearchArticleItem: Codable {
         self.id = id
         self.title = title
         self.contents = contents
-            try sdkValidateRawEnum("type", self.type, ContentSearchArticleItemType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ContentSearchArticleItemType.allCases.map(\.rawValue))
     }
 }
 
-extension ContentSearchArticleItem {
-    public init(from decoder: Decoder) throws {
+public extension ContentSearchArticleItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.contents = try container.sdkDecodeIfPresent(.contents)
-            try sdkValidateRawEnum("type", self.type, ContentSearchArticleItemType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        title = try container.sdkDecodeIfPresent(.title)
+        contents = try container.sdkDecodeIfPresent(.contents)
+        try sdkValidateRawEnum("type", type, ContentSearchArticleItemType.allCases.map(\.rawValue))
     }
 }
 
@@ -287,13 +286,13 @@ public struct ContentSearchResponse: Codable, SdkResource {
     }
 }
 
-extension ContentSearchResponse {
-    public init(from decoder: Decoder) throws {
+public extension ContentSearchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 

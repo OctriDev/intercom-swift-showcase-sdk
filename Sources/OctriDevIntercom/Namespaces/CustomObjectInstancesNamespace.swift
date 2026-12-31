@@ -13,9 +13,10 @@ public class CustomObjectInstancesNamespace {
         self.config = config
     }
 
-/// Creates or updates an instance of a custom object type. Supply `custom_attributes` and, when available, the
-/// instance's external identifier and external-system timestamps. The response contains the instance's Intercom-defined
-/// identifier and its custom attributes.
+    /// Creates or updates an instance of a custom object type. Supply `custom_attributes` and, when available, the
+    /// instance's external identifier and external-system timestamps. The response contains the instance's
+    /// Intercom-defined
+    /// identifier and its custom attributes.
     ///
     /// Create or update a custom object instance
     public func create(
@@ -27,7 +28,7 @@ public class CustomObjectInstancesNamespace {
         customAttributes: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstance {
-        return try await CustomObjectInstancesMethods.createCustomObjectInstances(
+        try await CustomObjectInstancesMethods.createCustomObjectInstances(
             config: config,
             customObjectTypeIdentifier: customObjectTypeIdentifier,
             intercomVersion: intercomVersion,
@@ -39,9 +40,10 @@ public class CustomObjectInstancesNamespace {
         )
     }
 
-/// Lists instances of a custom object type, with optional filtering by contact or conversation. Supply
-/// `references_contact_id` or `references_conversation_id` to return associated instances, or `external_id` to retrieve
-/// one matching instance instead of a list. Use `page` and `per_page` to paginate the results.
+    /// Lists instances of a custom object type, with optional filtering by contact or conversation. Supply
+    /// `references_contact_id` or `references_conversation_id` to return associated instances, or `external_id` to
+    /// retrieve
+    /// one matching instance instead of a list. Use `page` and `per_page` to paginate the results.
     ///
     /// List instances of a custom object type. Three modes are supported: - **No filter** — returns all instances for
     /// the type. - **`references_contact_id`** — returns instances associated with the given contact. -
@@ -57,7 +59,7 @@ public class CustomObjectInstancesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstancesPaginatedList {
-        return try await CustomObjectInstancesMethods.listCustomObjectInstances(
+        try await CustomObjectInstancesMethods.listCustomObjectInstances(
             config: config,
             customObjectTypeIdentifier: customObjectTypeIdentifier,
             referencesContactId: referencesContactId,
@@ -70,8 +72,8 @@ public class CustomObjectInstancesNamespace {
         )
     }
 
-/// Deletes a custom object instance using its external identifier. Supply the custom object type identifier and the
-/// instance's `external_id` to select the instance. The response confirms whether the instance was deleted.
+    /// Deletes a custom object instance using its external identifier. Supply the custom object type identifier and the
+    /// instance's `external_id` to select the instance. The response confirms whether the instance was deleted.
     ///
     /// Delete a single Custom Object instance by external_id.
     public func deleteById(
@@ -80,7 +82,7 @@ public class CustomObjectInstancesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstanceDeleted {
-        return try await CustomObjectInstancesMethods.deleteCustomObjectInstancesById(
+        try await CustomObjectInstancesMethods.deleteCustomObjectInstancesById(
             config: config,
             customObjectTypeIdentifier: customObjectTypeIdentifier,
             externalId: externalId,
@@ -89,8 +91,8 @@ public class CustomObjectInstancesNamespace {
         )
     }
 
-/// Retrieves a custom object instance by ID. Supply the custom object type identifier and an instance identifier to
-/// select the record. The instance identifier can be either the Intercom-defined ID or the external ID.
+    /// Retrieves a custom object instance by ID. Supply the custom object type identifier and an instance identifier to
+    /// select the record. The instance identifier can be either the Intercom-defined ID or the external ID.
     ///
     /// Fetch a Custom Object Instance by id.
     public func getById(
@@ -99,7 +101,7 @@ public class CustomObjectInstancesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstance {
-        return try await CustomObjectInstancesMethods.getCustomObjectInstancesById(
+        try await CustomObjectInstancesMethods.getCustomObjectInstancesById(
             config: config,
             customObjectTypeIdentifier: customObjectTypeIdentifier,
             customObjectInstanceId: customObjectInstanceId,
@@ -108,8 +110,9 @@ public class CustomObjectInstancesNamespace {
         )
     }
 
-/// Deletes a custom object instance by its Intercom-defined ID. Supply the custom object type identifier and instance
-/// ID to identify the record to remove. The response confirms whether the instance was deleted.
+    /// Deletes a custom object instance by its Intercom-defined ID. Supply the custom object type identifier and
+    /// instance
+    /// ID to identify the record to remove. The response confirms whether the instance was deleted.
     ///
     /// Delete a single Custom Object instance using the Intercom defined id.
     public func deleteByExternalId(
@@ -118,7 +121,7 @@ public class CustomObjectInstancesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstanceDeleted {
-        return try await CustomObjectInstancesMethods.deleteCustomObjectInstancesByExternalId(
+        try await CustomObjectInstancesMethods.deleteCustomObjectInstancesByExternalId(
             config: config,
             customObjectTypeIdentifier: customObjectTypeIdentifier,
             customObjectInstanceId: customObjectInstanceId,

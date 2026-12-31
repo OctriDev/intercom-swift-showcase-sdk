@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VisitorsMethods {
+public extension VisitorsMethods {
     /// Converts a visitor into a contact with the `lead` or `user` role. Provide the visitor's identifier and the
     /// identifiers to retain for the resulting contact; if the contact already exists, the visitor is merged into it
     /// and deleted. If the contact does not exist, the visitor is converted into a contact.
@@ -21,7 +21,7 @@ extension VisitorsMethods {
     ///   - type: Represents the role of the Contact model. Accepts `lead` or `user`.
     ///   - user: The unique identifiers retained after converting or merging.
     ///   - visitor: The unique identifiers to convert a single Visitor.
-    public static func convertVisitor(
+    static func convertVisitor(
         config: ClientConfig,
         type: String,
         user: ConvertVisitorRequestUser,
@@ -40,7 +40,8 @@ extension VisitorsMethods {
             operationId: "convertVisitor",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -52,8 +53,8 @@ struct ConvertVisitorRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.user, forKey: SdkCodingKey("user"))
-        try keyedContainer.encode(self.visitor, forKey: SdkCodingKey("visitor"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encode(visitor, forKey: SdkCodingKey("visitor"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Lists the subscription types whose preferences a contact has explicitly set. Use the `contact_id` path parameter
     /// to retrieve the contact's opt-in and opt-out subscriptions; subscriptions left in their default state are not
     /// included.
@@ -23,7 +23,7 @@ extension ContactsMethods {
     /// - Parameters:
     ///   - contactId: The unique identifier for the contact which is given by
     ///     Intercom
-    public static func listContactsSubscriptions(
+    static func listContactsSubscriptions(
         config: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -37,7 +37,8 @@ extension ContactsMethods {
             operationId: "listContactsSubscriptions",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

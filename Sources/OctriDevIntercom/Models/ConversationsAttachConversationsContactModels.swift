@@ -14,14 +14,11 @@ public indirect enum AttachContactToConversationRequestCustomer {
 }
 
 extension AttachContactToConversationRequestCustomer: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -47,11 +44,11 @@ extension AttachContactToConversationRequestCustomer {
             return .attachContactToConversationRequestCustomerIntercomUserId(value)
         }
         if let value = try? container.decode(AttachContactToConversationRequestCustomerUserID.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .attachContactToConversationRequestCustomerUserId(value)
         }
         if let value = try? container.decode(AttachContactToConversationRequestCustomerEmail.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .attachContactToConversationRequestCustomerEmail(value)
         }
         return nil
@@ -63,17 +60,17 @@ extension AttachContactToConversationRequestCustomer {
         if let value = try? container.decode(
             AttachContactToConversationRequestCustomerIntercomUserID.self
         ) {
-            return             .attachContactToConversationRequestCustomerIntercomUserId(value)
+            return .attachContactToConversationRequestCustomerIntercomUserId(value)
         }
         if let value = try? container.decode(
             AttachContactToConversationRequestCustomerUserID.self
         ) {
-            return             .attachContactToConversationRequestCustomerUserId(value)
+            return .attachContactToConversationRequestCustomerUserId(value)
         }
         if let value = try? container.decode(
             AttachContactToConversationRequestCustomerEmail.self
         ) {
-            return             .attachContactToConversationRequestCustomerEmail(value)
+            return .attachContactToConversationRequestCustomerEmail(value)
         }
         return nil
     }
@@ -86,14 +83,11 @@ public indirect enum CustomerRequest {
 }
 
 extension CustomerRequest: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -132,8 +126,12 @@ extension CustomerRequest {
         if let value = try? container.decode(CustomerRequestIntercomUserID.self) {
             return .customerRequestIntercomUserId(value)
         }
-        if let value = try? container.decode(CustomerRequestUserID.self) { return .customerRequestUserId(value) }
-        if let value = try? container.decode(CustomerRequestEmail.self) { return .customerRequestEmail(value) }
+        if let value = try? container.decode(CustomerRequestUserID.self) {
+            return .customerRequestUserId(value)
+        }
+        if let value = try? container.decode(CustomerRequestEmail.self) {
+            return .customerRequestEmail(value)
+        }
         return nil
     }
 }
@@ -153,10 +151,10 @@ public struct CustomerRequestIntercomUserID: Codable {
     }
 }
 
-extension CustomerRequestIntercomUserID {
-    public init(from decoder: Decoder) throws {
+public extension CustomerRequestIntercomUserID {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.intercomUserId = try container.sdkDecodeRequired(.intercomUserId)
+        intercomUserId = try container.sdkDecodeRequired(.intercomUserId)
     }
 }
 
@@ -187,16 +185,16 @@ public struct AttachContactToConversationRequestCustomerIntercomUserID: Codable 
     }
 }
 
-extension AttachContactToConversationRequestCustomerIntercomUserID {
-    public init(from decoder: Decoder) throws {
+public extension AttachContactToConversationRequestCustomerIntercomUserID {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.intercomUserId = try container.sdkDecodeRequired(.intercomUserId)
-        self.customer = try container.sdkDecodeIfPresent(.customer)
+        intercomUserId = try container.sdkDecodeRequired(.intercomUserId)
+        customer = try container.sdkDecodeIfPresent(.customer)
     }
 }
 
-extension AttachContactToConversationRequestCustomerIntercomUserID {
-    public func encode(to encoder: Encoder) throws {
+public extension AttachContactToConversationRequestCustomerIntercomUserID {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(intercomUserId, forKey: .intercomUserId)
         try container.encodeIfPresent(customer, forKey: .customer)
@@ -219,10 +217,10 @@ public struct CustomerRequestEmail: Codable {
     }
 }
 
-extension CustomerRequestEmail {
-    public init(from decoder: Decoder) throws {
+public extension CustomerRequestEmail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
+        email = try container.sdkDecodeRequired(.email)
     }
 }
 
@@ -253,16 +251,16 @@ public struct AttachContactToConversationRequestCustomerEmail: Codable {
     }
 }
 
-extension AttachContactToConversationRequestCustomerEmail {
-    public init(from decoder: Decoder) throws {
+public extension AttachContactToConversationRequestCustomerEmail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.customer = try container.sdkDecodeIfPresent(.customer)
+        email = try container.sdkDecodeRequired(.email)
+        customer = try container.sdkDecodeIfPresent(.customer)
     }
 }
 
-extension AttachContactToConversationRequestCustomerEmail {
-    public func encode(to encoder: Encoder) throws {
+public extension AttachContactToConversationRequestCustomerEmail {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(email, forKey: .email)
         try container.encodeIfPresent(customer, forKey: .customer)
@@ -297,16 +295,16 @@ public struct AttachContactToConversationRequestCustomerUserID: Codable {
     }
 }
 
-extension AttachContactToConversationRequestCustomerUserID {
-    public init(from decoder: Decoder) throws {
+public extension AttachContactToConversationRequestCustomerUserID {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.customer = try container.sdkDecodeIfPresent(.customer)
+        userId = try container.sdkDecodeRequired(.userId)
+        customer = try container.sdkDecodeIfPresent(.customer)
     }
 }
 
-extension AttachContactToConversationRequestCustomerUserID {
-    public func encode(to encoder: Encoder) throws {
+public extension AttachContactToConversationRequestCustomerUserID {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(userId, forKey: .userId)
         try container.encodeIfPresent(customer, forKey: .customer)
@@ -333,11 +331,11 @@ public struct AttachContactToConversationRequest: Codable {
     }
 }
 
-extension AttachContactToConversationRequest {
-    public init(from decoder: Decoder) throws {
+public extension AttachContactToConversationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.adminId = try container.sdkDecodeIfPresent(.adminId)
-        self.customer = try container.sdkDecodeIfPresent(.customer)
+        adminId = try container.sdkDecodeIfPresent(.adminId)
+        customer = try container.sdkDecodeIfPresent(.customer)
     }
 }
 
@@ -356,9 +354,9 @@ public struct CustomerRequestUserID: Codable {
     }
 }
 
-extension CustomerRequestUserID {
-    public init(from decoder: Decoder) throws {
+public extension CustomerRequestUserID {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeRequired(.userId)
+        userId = try container.sdkDecodeRequired(.userId)
     }
 }

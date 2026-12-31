@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MessagesMethods {
+public extension MessagesMethods {
     /// Lists paginated status events for WhatsApp messages sent from the Outbound module. Use `ruleset_id` to select
     /// the messages and `starting_after` to continue from a pagination cursor.
     ///
@@ -21,7 +21,7 @@ extension MessagesMethods {
     ///   - perPage: Number of results per page (default 50, max 100)
     ///   - startingAfter: Cursor for pagination, used to fetch the next page of
     ///     results
-    public static func getWhatsAppMessageStatus(
+    static func getWhatsAppMessageStatus(
         config: ClientConfig,
         rulesetId: String,
         perPage: Int? = nil,
@@ -29,7 +29,7 @@ extension MessagesMethods {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WhatsappMessageStatusList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), max: 100)
         }
 
@@ -45,7 +45,8 @@ extension MessagesMethods {
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["400": ApiError.self, "401": ApiError.self, "403": ApiError.self, "500": ApiError.self])
+            errors: ["400": ApiError.self, "401": ApiError.self, "403": ApiError.self, "500": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

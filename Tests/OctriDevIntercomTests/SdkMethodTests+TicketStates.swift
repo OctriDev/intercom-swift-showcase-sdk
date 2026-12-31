@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listTicketStates")
         let actual = try await client.ticketStates.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listTicketStates", "401")
         await example.expectError(401) {
-        try await client.ticketStates.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.ticketStates.list(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

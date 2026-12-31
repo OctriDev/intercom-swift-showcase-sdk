@@ -13,8 +13,9 @@ public class HelpCenterNamespace {
         self.config = config
     }
 
-/// Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in descending order. Use
-/// `page` and `per_page` to paginate the results. Access requires the `read_help_center_redirects_scope` OAuth scope.
+    /// Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in descending order. Use
+    /// `page` and `per_page` to paginate the results. Access requires the `read_help_center_redirects_scope` OAuth
+    /// scope.
     ///
     /// You can fetch a list of all URL redirects for a help center by making a GET request to
     /// `https://api.intercom.io/help_center/help_centers/{help_center_id}/redirects`. Redirects are returned in
@@ -26,7 +27,7 @@ public class HelpCenterNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HelpCenterRedirectList {
-        return try await HelpCenterMethods.listHelpCenterRedirects(
+        try await HelpCenterMethods.listHelpCenterRedirects(
             config: config,
             helpCenterId: helpCenterId,
             page: page,
@@ -36,9 +37,10 @@ public class HelpCenterNamespace {
         )
     }
 
-/// Creates a redirect that maps a source URL to an article or collection in a help center. Supply `from_url`, `locale`,
-/// `target_type`, and `target_id`; the target must belong to the help center. The operation requires the
-/// `read_write_help_center_redirects_scope` OAuth scope.
+    /// Creates a redirect that maps a source URL to an article or collection in a help center. Supply `from_url`,
+    /// `locale`,
+    /// `target_type`, and `target_id`; the target must belong to the help center. The operation requires the
+    /// `read_write_help_center_redirects_scope` OAuth scope.
     ///
     /// You can create a new URL redirect by making a POST request to
     /// `https://api.intercom.io/help_center/help_centers/{help_center_id}/redirects`. Requires the
@@ -52,7 +54,7 @@ public class HelpCenterNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HelpCenterRedirect {
-        return try await HelpCenterMethods.createHelpCenterRedirect(
+        try await HelpCenterMethods.createHelpCenterRedirect(
             config: config,
             helpCenterId: helpCenterId,
             fromUrl: fromUrl,
@@ -64,8 +66,8 @@ public class HelpCenterNamespace {
         )
     }
 
-/// Retrieves a single redirect from a help center. Use `help_center_id` and `id` to identify the help center and
-/// redirect whose details you need. The operation requires the `read_help_center_redirects_scope` OAuth scope.
+    /// Retrieves a single redirect from a help center. Use `help_center_id` and `id` to identify the help center and
+    /// redirect whose details you need. The operation requires the `read_help_center_redirects_scope` OAuth scope.
     ///
     /// You can fetch the details of a single redirect by making a GET request to `api. Requires the
     /// `read_help_center_redirects_scope` OAuth scope.
@@ -75,7 +77,7 @@ public class HelpCenterNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HelpCenterRedirect {
-        return try await HelpCenterMethods.retrieveHelpCenterRedirect(
+        try await HelpCenterMethods.retrieveHelpCenterRedirect(
             config: config,
             helpCenterId: helpCenterId,
             id: id,
@@ -84,8 +86,8 @@ public class HelpCenterNamespace {
         )
     }
 
-/// Deletes a specific redirect from a help center. Identify the help center and redirect with `help_center_id` and
-/// `id`. The operation requires the `read_write_help_center_redirects_scope` OAuth scope.
+    /// Deletes a specific redirect from a help center. Identify the help center and redirect with `help_center_id` and
+    /// `id`. The operation requires the `read_write_help_center_redirects_scope` OAuth scope.
     ///
     /// You can delete a single redirect by making a DELETE request to `api. Requires the
     /// `read_write_help_center_redirects_scope` OAuth scope.
@@ -95,7 +97,7 @@ public class HelpCenterNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedHelpCenterRedirectObject {
-        return try await HelpCenterMethods.deleteHelpCenterRedirect(
+        try await HelpCenterMethods.deleteHelpCenterRedirect(
             config: config,
             helpCenterId: helpCenterId,
             id: id,
@@ -104,8 +106,9 @@ public class HelpCenterNamespace {
         )
     }
 
-/// Lists collections available in the Help Center. Results are ordered by `updated_at` in descending order, with the
-/// most recently updated collections first. The response includes pagination metadata for navigating the results.
+    /// Lists collections available in the Help Center. Results are ordered by `updated_at` in descending order, with
+    /// the
+    /// most recently updated collections first. The response includes pagination metadata for navigating the results.
     ///
     /// You can fetch a list of all collections by making a GET request to
     /// `https://api.intercom.io/help_center/collections`. Collections will be returned in descending order on the
@@ -115,16 +118,17 @@ public class HelpCenterNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CollectionList {
-        return try await HelpCenterMethods.listAllCollections(
+        try await HelpCenterMethods.listAllCollections(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a collection in a Help Center. Supply `name`; you can also set its description, parent collection, Help
-/// Center, and translated content. If `help_center_id` is null, the collection is created in the default Help Center,
-/// and if `parent_id` is null, it is created at the top level.
+    /// Creates a collection in a Help Center. Supply `name`; you can also set its description, parent collection, Help
+    /// Center, and translated content. If `help_center_id` is null, the collection is created in the default Help
+    /// Center,
+    /// and if `parent_id` is null, it is created at the top level.
     ///
     /// You can create a new collection by making a POST request to `https://api.intercom.io/help_center/collections.`
     public func createCollection(
@@ -136,7 +140,7 @@ public class HelpCenterNamespace {
         helpCenterId: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Collection {
-        return try await HelpCenterMethods.createCollection(
+        try await HelpCenterMethods.createCollection(
             config: config,
             name: name,
             intercomVersion: intercomVersion,
@@ -148,8 +152,9 @@ public class HelpCenterNamespace {
         )
     }
 
-/// Retrieves a collection from the Help Center. Use `collection_id` to identify the collection whose details you need.
-/// The response includes collection details such as its name, description, parent, translations, and URL.
+    /// Retrieves a collection from the Help Center. Use `collection_id` to identify the collection whose details you
+    /// need.
+    /// The response includes collection details such as its name, description, parent, translations, and URL.
     ///
     /// You can fetch the details of a single collection by making a GET request to
     /// `https://api.intercom.io/help_center/collections/<id>`.
@@ -158,7 +163,7 @@ public class HelpCenterNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Collection {
-        return try await HelpCenterMethods.retrieveCollection(
+        try await HelpCenterMethods.retrieveCollection(
             config: config,
             collectionId: collectionId,
             intercomVersion: intercomVersion,
@@ -166,9 +171,10 @@ public class HelpCenterNamespace {
         )
     }
 
-/// Replaces collection details in the Help Center. Use `collection_id` to select the collection, and provide the fields
-/// you want to change, such as its name, description, parent, or translated content. The operation requires
-/// authorization to update the collection.
+    /// Replaces collection details in the Help Center. Use `collection_id` to select the collection, and provide the
+    /// fields
+    /// you want to change, such as its name, description, parent, or translated content. The operation requires
+    /// authorization to update the collection.
     ///
     /// You can update the details of a single collection by making a PUT request to
     /// `https://api.intercom.io/collections/<id>`.
@@ -181,7 +187,7 @@ public class HelpCenterNamespace {
         parentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Collection {
-        return try await HelpCenterMethods.updateCollection(
+        try await HelpCenterMethods.updateCollection(
             config: config,
             collectionId: collectionId,
             intercomVersion: intercomVersion,
@@ -194,17 +200,18 @@ public class HelpCenterNamespace {
     }
 }
 
-extension HelpCenterNamespace {
-/// Deletes a collection from the Help Center. Identify the collection with `collection_id`. Use this operation when you
-/// need to remove the collection rather than change its details.
+public extension HelpCenterNamespace {
+    /// Deletes a collection from the Help Center. Identify the collection with `collection_id`. Use this operation when
+    /// you
+    /// need to remove the collection rather than change its details.
     ///
     /// You can delete a single collection by making a DELETE request to `https://api.intercom.io/collections/<id>`.
-    public func deleteCollection(
+    func deleteCollection(
         collectionId: Int,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedCollectionObject {
-        return try await HelpCenterMethods.deleteCollection(
+        try await HelpCenterMethods.deleteCollection(
             config: config,
             collectionId: collectionId,
             intercomVersion: intercomVersion,
@@ -212,17 +219,18 @@ extension HelpCenterNamespace {
         )
     }
 
-/// Retrieves details for a Help Center. Use `help_center_id` to select the Help Center whose settings and public-facing
-/// details you need. The response includes its identifier, locales, URL, custom domain, and whether it is enabled.
+    /// Retrieves details for a Help Center. Use `help_center_id` to select the Help Center whose settings and
+    /// public-facing
+    /// details you need. The response includes its identifier, locales, URL, custom domain, and whether it is enabled.
     ///
     /// You can fetch the details of a single Help Center by making a GET request to
     /// `https://api.intercom.io/help_center/help_center/<id>`.
-    public func retrieve(
+    func retrieve(
         helpCenterId: Int,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HelpCenter {
-        return try await HelpCenterMethods.retrieveHelpCenter(
+        try await HelpCenterMethods.retrieveHelpCenter(
             config: config,
             helpCenterId: helpCenterId,
             intercomVersion: intercomVersion,
@@ -230,15 +238,16 @@ extension HelpCenterNamespace {
         )
     }
 
-/// Lists the help centers belonging to the app. Use the results to review each help center's identifier, URL, display
-/// name, configured locales, and availability. The response contains a list of help center objects.
+    /// Lists the help centers belonging to the app. Use the results to review each help center's identifier, URL,
+    /// display
+    /// name, configured locales, and availability. The response contains a list of help center objects.
     ///
     /// You can list all Help Centers by making a GET request to `https://api.intercom.io/help_center/help_centers`.
-    public func list(
+    func list(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HelpCenterList {
-        return try await HelpCenterMethods.listHelpCenters(
+        try await HelpCenterMethods.listHelpCenters(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions

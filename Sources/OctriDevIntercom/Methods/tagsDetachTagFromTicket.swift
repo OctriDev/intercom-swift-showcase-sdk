@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TagsMethods {
+public extension TagsMethods {
     /// Removes a tag from a specific ticket and returns the tag that was removed. Provide the ticket and tag
     /// identifiers in the path, and identify the admin performing the removal in the body.
     ///
@@ -18,7 +18,7 @@ extension TagsMethods {
     ///   - ticketId: ticket_id
     ///   - tagId: The unique identifier for the tag which is given by Intercom
     ///   - adminId: The unique identifier for the admin which is given by Intercom.
-    public static func detachTagFromTicket(
+    static func detachTagFromTicket(
         config: ClientConfig,
         ticketId: String,
         tagId: String,
@@ -34,7 +34,7 @@ extension TagsMethods {
                 "/tickets/",
                 sdkPathParameter("ticket_id", ticketId),
                 "/tags/",
-                sdkPathParameter("tag_id", tagId)
+                sdkPathParameter("tag_id", tagId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -42,7 +42,8 @@ extension TagsMethods {
             operationId: "detachTagFromTicket",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -52,6 +53,6 @@ struct DetachTagFromTicketRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.adminId, forKey: SdkCodingKey("admin_id"))
+        try keyedContainer.encode(adminId, forKey: SdkCodingKey("admin_id"))
     }
 }

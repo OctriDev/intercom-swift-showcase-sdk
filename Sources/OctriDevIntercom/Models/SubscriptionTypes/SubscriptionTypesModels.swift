@@ -58,16 +58,16 @@ public struct SubscriptionType: Codable, SdkResource {
     }
 }
 
-extension SubscriptionType {
-    public init(from decoder: Decoder) throws {
+public extension SubscriptionType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.defaultTranslation = try container.sdkDecodeIfPresent(.defaultTranslation)
-        self.translations = try container.sdkDecodeIfPresent(.translations)
-        self.consentType = try container.sdkDecodeIfPresent(.consentType)
-        self.contentTypes = try container.sdkDecodeIfPresent(.contentTypes)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        state = try container.sdkDecodeIfPresent(.state)
+        defaultTranslation = try container.sdkDecodeIfPresent(.defaultTranslation)
+        translations = try container.sdkDecodeIfPresent(.translations)
+        consentType = try container.sdkDecodeIfPresent(.consentType)
+        contentTypes = try container.sdkDecodeIfPresent(.contentTypes)
     }
 }
 

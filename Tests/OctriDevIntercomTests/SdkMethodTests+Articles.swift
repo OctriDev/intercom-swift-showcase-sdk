@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("attachArticlesTag")
         let actual = try await client.articles.attachTag(
-                    articleId: 123,
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion"),
-                    adminId: example.argument("adminId")
-                )
+            articleId: 123,
+            id: "7522907",
+            intercomVersion: example.argument("intercomVersion"),
+            adminId: example.argument("adminId")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("attachArticlesTag", "401")
         await example.expectError(401) {
-        try await client.articles.attachTag(
-                    articleId: 123,
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion"),
-                    adminId: example.argument("adminId")
-                )
+            try await client.articles.attachTag(
+                articleId: 123,
+                id: "7522907",
+                intercomVersion: example.argument("intercomVersion"),
+                adminId: example.argument("adminId")
+            )
         }
     }
 
@@ -35,26 +35,26 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createArticle")
         let actual = try await client.articles.create(
-                    options: ArticlesMethods.CreateArticleOptions(
-                        title: "Thanks for everything",
-                        authorId: 991267497,
-                        intercomVersion: example.argument("intercomVersion"),
-                        description: "Description of the Article",
-                        body: "Body of the Article",
-                        bodyMarkdown: example.argument("bodyMarkdown"),
-                        state: example.argument("state"),
-                        parentId: 145,
-                        parentType: "collection",
-                        translatedContent: example.argument("translatedContent"),
-                        folderId: example.argument("bodyMarkdown"),
-                        audienceIds: example.argument("bodyMarkdown"),
-                        aiChatbotAvailability: example.argument("bodyMarkdown"),
-                        aiCopilotAvailability: example.argument("bodyMarkdown"),
-                        aiSalesAgentAvailability: example.argument("bodyMarkdown"),
-                        scheduledPublishAt: example.argument("bodyMarkdown"),
-                        scheduledUnpublishAt: example.argument("bodyMarkdown")
-                    )
-                )
+            options: ArticlesMethods.CreateArticleOptions(
+                title: "Thanks for everything",
+                authorId: 991_267_497,
+                intercomVersion: example.argument("intercomVersion"),
+                description: "Description of the Article",
+                body: "Body of the Article",
+                bodyMarkdown: example.argument("bodyMarkdown"),
+                state: example.argument("state"),
+                parentId: 145,
+                parentType: "collection",
+                translatedContent: example.argument("translatedContent"),
+                folderId: example.argument("bodyMarkdown"),
+                audienceIds: example.argument("bodyMarkdown"),
+                aiChatbotAvailability: example.argument("bodyMarkdown"),
+                aiCopilotAvailability: example.argument("bodyMarkdown"),
+                aiSalesAgentAvailability: example.argument("bodyMarkdown"),
+                scheduledPublishAt: example.argument("bodyMarkdown"),
+                scheduledUnpublishAt: example.argument("bodyMarkdown")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -62,27 +62,27 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createArticle", "400")
         await example.expectError(400) {
-        try await client.articles.create(
-                    options: ArticlesMethods.CreateArticleOptions(
-                        title: "Thanks for everything",
-                        authorId: 991267497,
-                        intercomVersion: example.argument("intercomVersion"),
-                        description: "Description of the Article",
-                        body: "Body of the Article",
-                        bodyMarkdown: example.argument("bodyMarkdown"),
-                        state: example.argument("state"),
-                        parentId: 145,
-                        parentType: "collection",
-                        translatedContent: example.argument("translatedContent"),
-                        folderId: example.argument("bodyMarkdown"),
-                        audienceIds: example.argument("bodyMarkdown"),
-                        aiChatbotAvailability: example.argument("bodyMarkdown"),
-                        aiCopilotAvailability: example.argument("bodyMarkdown"),
-                        aiSalesAgentAvailability: example.argument("bodyMarkdown"),
-                        scheduledPublishAt: example.argument("bodyMarkdown"),
-                        scheduledUnpublishAt: example.argument("bodyMarkdown")
-                    )
+            try await client.articles.create(
+                options: ArticlesMethods.CreateArticleOptions(
+                    title: "Thanks for everything",
+                    authorId: 991_267_497,
+                    intercomVersion: example.argument("intercomVersion"),
+                    description: "Description of the Article",
+                    body: "Body of the Article",
+                    bodyMarkdown: example.argument("bodyMarkdown"),
+                    state: example.argument("state"),
+                    parentId: 145,
+                    parentType: "collection",
+                    translatedContent: example.argument("translatedContent"),
+                    folderId: example.argument("bodyMarkdown"),
+                    audienceIds: example.argument("bodyMarkdown"),
+                    aiChatbotAvailability: example.argument("bodyMarkdown"),
+                    aiCopilotAvailability: example.argument("bodyMarkdown"),
+                    aiSalesAgentAvailability: example.argument("bodyMarkdown"),
+                    scheduledPublishAt: example.argument("bodyMarkdown"),
+                    scheduledUnpublishAt: example.argument("bodyMarkdown")
                 )
+            )
         }
     }
 
@@ -90,9 +90,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteArticle")
         let actual = try await client.articles.delete(
-                    articleId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            articleId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -100,10 +100,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteArticle", "401")
         await example.expectError(401) {
-        try await client.articles.delete(
-                    articleId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.articles.delete(
+                articleId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -111,10 +111,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("detachArticlesTag")
         let actual = try await client.articles.detachTag(
-                    articleId: 123,
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            articleId: 123,
+            id: "7522907",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -122,11 +122,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("detachArticlesTag", "401")
         await example.expectError(401) {
-        try await client.articles.detachTag(
-                    articleId: 123,
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.articles.detachTag(
+                articleId: 123,
+                id: "7522907",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -134,8 +134,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listArticles")
         let actual = try await client.articles.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -143,9 +143,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listArticles", "401")
         await example.expectError(401) {
-        try await client.articles.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.articles.list(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -153,12 +153,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listArticleVersions")
         let actual = try await client.articles.listVersions(
-                    articleId: 123,
-                    page: 1,
-                    perPage: 25,
-                    locale: "en",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            articleId: 123,
+            page: 1,
+            perPage: 25,
+            locale: "en",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -166,13 +166,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listArticleVersions", "400")
         await example.expectError(400) {
-        try await client.articles.listVersions(
-                    articleId: 123,
-                    page: 1,
-                    perPage: 25,
-                    locale: "en",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.articles.listVersions(
+                articleId: 123,
+                page: 1,
+                perPage: 25,
+                locale: "en",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -180,10 +180,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("publishArticleDraft")
         let actual = try await client.articles.publishDraft(
-                    id: 123,
-                    intercomVersion: example.argument("intercomVersion"),
-                    locales: ["en", "fr"]
-                )
+            id: 123,
+            intercomVersion: example.argument("intercomVersion"),
+            locales: ["en", "fr"]
+        )
         try example.expect(actual)
     }
 
@@ -191,11 +191,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("publishArticleDraft", "401")
         await example.expectError(401) {
-        try await client.articles.publishDraft(
-                    id: 123,
-                    intercomVersion: example.argument("intercomVersion"),
-                    locales: ["en", "fr"]
-                )
+            try await client.articles.publishDraft(
+                id: 123,
+                intercomVersion: example.argument("intercomVersion"),
+                locales: ["en", "fr"]
+            )
         }
     }
 
@@ -203,9 +203,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveArticle")
         let actual = try await client.articles.retrieve(
-                    articleId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            articleId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -213,10 +213,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveArticle", "401")
         await example.expectError(401) {
-        try await client.articles.retrieve(
-                    articleId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.articles.retrieve(
+                articleId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -224,9 +224,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveArticleDraft")
         let actual = try await client.articles.retrieveDraft(
-                    id: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -234,10 +234,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveArticleDraft", "401")
         await example.expectError(401) {
-        try await client.articles.retrieveDraft(
-                    id: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.articles.retrieveDraft(
+                id: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -245,11 +245,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveArticleVersion")
         let actual = try await client.articles.retrieveVersion(
-                    articleId: 123,
-                    id: "301",
-                    locale: "en",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            articleId: 123,
+            id: "301",
+            locale: "en",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -257,12 +257,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("retrieveArticleVersion", "400")
         await example.expectError(400) {
-        try await client.articles.retrieveVersion(
-                    articleId: 123,
-                    id: "301",
-                    locale: "en",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.articles.retrieveVersion(
+                articleId: 123,
+                id: "301",
+                locale: "en",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -270,12 +270,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchArticles")
         let actual = try await client.articles.search(
-                    phrase: "Getting started",
-                    state: "published",
-                    helpCenterId: 123,
-                    highlight: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            phrase: "Getting started",
+            state: "published",
+            helpCenterId: 123,
+            highlight: false,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -283,13 +283,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("searchArticles", "401")
         await example.expectError(401) {
-        try await client.articles.search(
-                    phrase: "Getting started",
-                    state: "published",
-                    helpCenterId: 123,
-                    highlight: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.articles.search(
+                phrase: "Getting started",
+                state: "published",
+                helpCenterId: 123,
+                highlight: false,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -297,27 +297,27 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("stageArticleDraft")
         let actual = try await client.articles.stageDraft(
-                    options: ArticlesMethods.StageArticleDraftOptions(
-                        id: 123,
-                        intercomVersion: example.argument("intercomVersion"),
-                        title: "Christmas is here!",
-                        description: example.argument("description"),
-                        body: "<p>New gifts in store for the jolly season</p>",
-                        bodyMarkdown: example.argument("description"),
-                        authorId: example.argument("description"),
-                        state: example.argument("description"),
-                        parentId: example.argument("description"),
-                        parentType: example.argument("description"),
-                        translatedContent: example.argument("description"),
-                        folderId: example.argument("description"),
-                        audienceIds: example.argument("description"),
-                        aiChatbotAvailability: example.argument("description"),
-                        aiCopilotAvailability: example.argument("description"),
-                        aiSalesAgentAvailability: example.argument("description"),
-                        scheduledPublishAt: example.argument("description"),
-                        scheduledUnpublishAt: example.argument("description")
-                    )
-                )
+            options: ArticlesMethods.StageArticleDraftOptions(
+                id: 123,
+                intercomVersion: example.argument("intercomVersion"),
+                title: "Christmas is here!",
+                description: example.argument("description"),
+                body: "<p>New gifts in store for the jolly season</p>",
+                bodyMarkdown: example.argument("description"),
+                authorId: example.argument("description"),
+                state: example.argument("description"),
+                parentId: example.argument("description"),
+                parentType: example.argument("description"),
+                translatedContent: example.argument("description"),
+                folderId: example.argument("description"),
+                audienceIds: example.argument("description"),
+                aiChatbotAvailability: example.argument("description"),
+                aiCopilotAvailability: example.argument("description"),
+                aiSalesAgentAvailability: example.argument("description"),
+                scheduledPublishAt: example.argument("description"),
+                scheduledUnpublishAt: example.argument("description")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -325,28 +325,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("stageArticleDraft", "401")
         await example.expectError(401) {
-        try await client.articles.stageDraft(
-                    options: ArticlesMethods.StageArticleDraftOptions(
-                        id: 123,
-                        intercomVersion: example.argument("intercomVersion"),
-                        title: "Christmas is here!",
-                        description: example.argument("description"),
-                        body: "<p>New gifts in store for the jolly season</p>",
-                        bodyMarkdown: example.argument("description"),
-                        authorId: example.argument("description"),
-                        state: example.argument("description"),
-                        parentId: example.argument("description"),
-                        parentType: example.argument("description"),
-                        translatedContent: example.argument("description"),
-                        folderId: example.argument("description"),
-                        audienceIds: example.argument("description"),
-                        aiChatbotAvailability: example.argument("description"),
-                        aiCopilotAvailability: example.argument("description"),
-                        aiSalesAgentAvailability: example.argument("description"),
-                        scheduledPublishAt: example.argument("description"),
-                        scheduledUnpublishAt: example.argument("description")
-                    )
+            try await client.articles.stageDraft(
+                options: ArticlesMethods.StageArticleDraftOptions(
+                    id: 123,
+                    intercomVersion: example.argument("intercomVersion"),
+                    title: "Christmas is here!",
+                    description: example.argument("description"),
+                    body: "<p>New gifts in store for the jolly season</p>",
+                    bodyMarkdown: example.argument("description"),
+                    authorId: example.argument("description"),
+                    state: example.argument("description"),
+                    parentId: example.argument("description"),
+                    parentType: example.argument("description"),
+                    translatedContent: example.argument("description"),
+                    folderId: example.argument("description"),
+                    audienceIds: example.argument("description"),
+                    aiChatbotAvailability: example.argument("description"),
+                    aiCopilotAvailability: example.argument("description"),
+                    aiSalesAgentAvailability: example.argument("description"),
+                    scheduledPublishAt: example.argument("description"),
+                    scheduledUnpublishAt: example.argument("description")
                 )
+            )
         }
     }
 
@@ -354,27 +354,27 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateArticle")
         let actual = try await client.articles.update(
-                    options: ArticlesMethods.UpdateArticleOptions(
-                        articleId: 123,
-                        intercomVersion: example.argument("intercomVersion"),
-                        title: "Christmas is here!",
-                        description: example.argument("description"),
-                        body: "<p>New gifts in store for the jolly season</p>",
-                        bodyMarkdown: example.argument("description"),
-                        authorId: example.argument("description"),
-                        state: example.argument("description"),
-                        parentId: example.argument("description"),
-                        parentType: example.argument("description"),
-                        translatedContent: example.argument("description"),
-                        folderId: example.argument("description"),
-                        audienceIds: example.argument("description"),
-                        aiChatbotAvailability: example.argument("description"),
-                        aiCopilotAvailability: example.argument("description"),
-                        aiSalesAgentAvailability: example.argument("description"),
-                        scheduledPublishAt: example.argument("description"),
-                        scheduledUnpublishAt: example.argument("description")
-                    )
-                )
+            options: ArticlesMethods.UpdateArticleOptions(
+                articleId: 123,
+                intercomVersion: example.argument("intercomVersion"),
+                title: "Christmas is here!",
+                description: example.argument("description"),
+                body: "<p>New gifts in store for the jolly season</p>",
+                bodyMarkdown: example.argument("description"),
+                authorId: example.argument("description"),
+                state: example.argument("description"),
+                parentId: example.argument("description"),
+                parentType: example.argument("description"),
+                translatedContent: example.argument("description"),
+                folderId: example.argument("description"),
+                audienceIds: example.argument("description"),
+                aiChatbotAvailability: example.argument("description"),
+                aiCopilotAvailability: example.argument("description"),
+                aiSalesAgentAvailability: example.argument("description"),
+                scheduledPublishAt: example.argument("description"),
+                scheduledUnpublishAt: example.argument("description")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -382,28 +382,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateArticle", "401")
         await example.expectError(401) {
-        try await client.articles.update(
-                    options: ArticlesMethods.UpdateArticleOptions(
-                        articleId: 123,
-                        intercomVersion: example.argument("intercomVersion"),
-                        title: "Christmas is here!",
-                        description: example.argument("description"),
-                        body: "<p>New gifts in store for the jolly season</p>",
-                        bodyMarkdown: example.argument("description"),
-                        authorId: example.argument("description"),
-                        state: example.argument("description"),
-                        parentId: example.argument("description"),
-                        parentType: example.argument("description"),
-                        translatedContent: example.argument("description"),
-                        folderId: example.argument("description"),
-                        audienceIds: example.argument("description"),
-                        aiChatbotAvailability: example.argument("description"),
-                        aiCopilotAvailability: example.argument("description"),
-                        aiSalesAgentAvailability: example.argument("description"),
-                        scheduledPublishAt: example.argument("description"),
-                        scheduledUnpublishAt: example.argument("description")
-                    )
+            try await client.articles.update(
+                options: ArticlesMethods.UpdateArticleOptions(
+                    articleId: 123,
+                    intercomVersion: example.argument("intercomVersion"),
+                    title: "Christmas is here!",
+                    description: example.argument("description"),
+                    body: "<p>New gifts in store for the jolly season</p>",
+                    bodyMarkdown: example.argument("description"),
+                    authorId: example.argument("description"),
+                    state: example.argument("description"),
+                    parentId: example.argument("description"),
+                    parentType: example.argument("description"),
+                    translatedContent: example.argument("description"),
+                    folderId: example.argument("description"),
+                    audienceIds: example.argument("description"),
+                    aiChatbotAvailability: example.argument("description"),
+                    aiCopilotAvailability: example.argument("description"),
+                    aiSalesAgentAvailability: example.argument("description"),
+                    scheduledPublishAt: example.argument("description"),
+                    scheduledUnpublishAt: example.argument("description")
                 )
+            )
         }
     }
 }

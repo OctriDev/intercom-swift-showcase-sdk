@@ -29,11 +29,11 @@ public struct CreatePhoneSwitchRequest: Codable {
     }
 }
 
-extension CreatePhoneSwitchRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreatePhoneSwitchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.phone = try container.sdkDecodeRequired(.phone)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        phone = try container.sdkDecodeRequired(.phone)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
     }
 }
 
@@ -57,11 +57,11 @@ public struct PhoneSwitch: Codable {
     }
 }
 
-extension PhoneSwitch {
-    public init(from decoder: Decoder) throws {
+public extension PhoneSwitch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.phone = try container.sdkDecodeIfPresent(.phone)
+        type = try container.sdkDecodeIfPresent(.type)
+        phone = try container.sdkDecodeIfPresent(.phone)
     }
 }
 

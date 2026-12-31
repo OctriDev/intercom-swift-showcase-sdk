@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArticlesMethods {
+public extension ArticlesMethods {
     /// Publishes the staged draft for an article, promoting its draft content to live. On a single-language workspace,
     /// you can omit the request body; on a multilingual workspace, specify the locales to publish in `locales`. Each
     /// requested locale must have pending changes.
@@ -22,7 +22,7 @@ extension ArticlesMethods {
     ///   - id: The unique identifier for the article which is given by Intercom.
     ///   - locales: The locales whose staged drafts should be published. Required on
     ///     multilingual workspaces; each locale must have a pending draft.
-    public static func publishArticleDraft(
+    static func publishArticleDraft(
         config: ClientConfig,
         id: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -40,7 +40,8 @@ extension ArticlesMethods {
             operationId: "publishArticleDraft",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -50,6 +51,6 @@ struct PublishArticleDraftRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.locales, forKey: SdkCodingKey("locales"))
+        try keyedContainer.encodeIfPresent(locales, forKey: SdkCodingKey("locales"))
     }
 }

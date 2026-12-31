@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CompaniesMethods {
+public extension CompaniesMethods {
     /// Lists companies, ordered by `last_request_at` and descending by default. Use the pagination parameters to
     /// retrieve results in pages; companies without associated users are excluded, and this endpoint can return at most
     /// 10,000 companies.
@@ -25,7 +25,7 @@ extension CompaniesMethods {
     ///   - perPage: How many results to return per page. Defaults to 15
     ///   - order: `asc` or `desc`. Return the companies in ascending or descending
     ///     order. Defaults to desc
-    public static func listAllCompanies(
+    static func listAllCompanies(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -43,7 +43,8 @@ extension CompaniesMethods {
                 SdkQueryParameter("order", value: order),
             ], decoder: .json, operationId: "listAllCompanies", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

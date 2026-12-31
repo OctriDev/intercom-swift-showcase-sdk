@@ -44,13 +44,13 @@ public struct DataConnectorVersionDefinitionObjectMappingsItem: Codable {
     }
 }
 
-extension DataConnectorVersionDefinitionObjectMappingsItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionDefinitionObjectMappingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.responseObjectPath = try container.sdkDecodeIfPresent(.responseObjectPath)
-        self.intercomObjectType = try container.sdkDecodeIfPresent(.intercomObjectType)
-        self.attributeMappings = try container.sdkDecodeIfPresent(.attributeMappings)
-        self.referenceMappings = try container.sdkDecodeIfPresent(.referenceMappings)
+        responseObjectPath = try container.sdkDecodeIfPresent(.responseObjectPath)
+        intercomObjectType = try container.sdkDecodeIfPresent(.intercomObjectType)
+        attributeMappings = try container.sdkDecodeIfPresent(.attributeMappings)
+        referenceMappings = try container.sdkDecodeIfPresent(.referenceMappings)
     }
 }
 
@@ -80,12 +80,12 @@ public struct DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsI
     }
 }
 
-extension DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.responseAttributePath = try container.sdkDecodeIfPresent(.responseAttributePath)
-        self.intercomAttributeIdentifier = try container.sdkDecodeIfPresent(.intercomAttributeIdentifier)
-        self.mappingType = try container.sdkDecodeIfPresent(.mappingType)
+        responseAttributePath = try container.sdkDecodeIfPresent(.responseAttributePath)
+        intercomAttributeIdentifier = try container.sdkDecodeIfPresent(.intercomAttributeIdentifier)
+        mappingType = try container.sdkDecodeIfPresent(.mappingType)
     }
 }
 
@@ -120,13 +120,13 @@ public struct DataConnectorDetailObjectMappingsItem: Codable {
     }
 }
 
-extension DataConnectorDetailObjectMappingsItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorDetailObjectMappingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.responseObjectPath = try container.sdkDecodeIfPresent(.responseObjectPath)
-        self.intercomObjectType = try container.sdkDecodeIfPresent(.intercomObjectType)
-        self.attributeMappings = try container.sdkDecodeIfPresent(.attributeMappings)
-        self.referenceMappings = try container.sdkDecodeIfPresent(.referenceMappings)
+        responseObjectPath = try container.sdkDecodeIfPresent(.responseObjectPath)
+        intercomObjectType = try container.sdkDecodeIfPresent(.intercomObjectType)
+        attributeMappings = try container.sdkDecodeIfPresent(.attributeMappings)
+        referenceMappings = try container.sdkDecodeIfPresent(.referenceMappings)
     }
 }
 
@@ -261,32 +261,32 @@ public struct DataConnectorVersionDefinition: Codable {
     }
 }
 
-extension DataConnectorVersionDefinition {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionDefinition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.internalDescription = try container.sdkDecodeIfPresent(.internalDescription)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
-        self.directFinUsage = try container.sdkDecodeIfPresent(.directFinUsage)
-        self.audiences = try container.sdkDecodeIfPresent(.audiences)
-        self.executionType = try container.sdkDecodeIfPresent(.executionType)
-        self.configurationResponseType = try container.sdkDecodeIfPresent(.configurationResponseType)
-        self.dataTransformationType = try container.sdkDecodeIfPresent(.dataTransformationType)
-        self.clientFunctionName = try container.sdkDecodeIfPresent(.clientFunctionName)
-        self.clientFunctionTimeoutMs = try container.sdkDecodeIfPresent(.clientFunctionTimeoutMs)
-        self.dataInputs = try container.sdkDecodeIfPresent(.dataInputs)
-        self.responseFields = try container.sdkDecodeIfPresent(.responseFields)
-        self.objectMappings = try container.sdkDecodeIfPresent(.objectMappings)
-        self.tokenIds = try container.sdkDecodeIfPresent(.tokenIds)
-        self.customerAuthentication = try container.sdkDecodeIfPresent(.customerAuthentication)
-        self.bypassAuthentication = try container.sdkDecodeIfPresent(.bypassAuthentication)
-        self.enforceAuth = try container.sdkDecodeIfPresent(.enforceAuth)
-        self.validateMissingAttributes = try container.sdkDecodeIfPresent(.validateMissingAttributes)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        internalDescription = try container.sdkDecodeIfPresent(.internalDescription)
+        state = try container.sdkDecodeIfPresent(.state)
+        url = try container.sdkDecodeIfPresent(.url)
+        body = try container.sdkDecodeIfPresent(.body)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
+        directFinUsage = try container.sdkDecodeIfPresent(.directFinUsage)
+        audiences = try container.sdkDecodeIfPresent(.audiences)
+        executionType = try container.sdkDecodeIfPresent(.executionType)
+        configurationResponseType = try container.sdkDecodeIfPresent(.configurationResponseType)
+        dataTransformationType = try container.sdkDecodeIfPresent(.dataTransformationType)
+        clientFunctionName = try container.sdkDecodeIfPresent(.clientFunctionName)
+        clientFunctionTimeoutMs = try container.sdkDecodeIfPresent(.clientFunctionTimeoutMs)
+        dataInputs = try container.sdkDecodeIfPresent(.dataInputs)
+        responseFields = try container.sdkDecodeIfPresent(.responseFields)
+        objectMappings = try container.sdkDecodeIfPresent(.objectMappings)
+        tokenIds = try container.sdkDecodeIfPresent(.tokenIds)
+        customerAuthentication = try container.sdkDecodeIfPresent(.customerAuthentication)
+        bypassAuthentication = try container.sdkDecodeIfPresent(.bypassAuthentication)
+        enforceAuth = try container.sdkDecodeIfPresent(.enforceAuth)
+        validateMissingAttributes = try container.sdkDecodeIfPresent(.validateMissingAttributes)
     }
 }
 
@@ -311,11 +311,11 @@ public struct DataConnectorDetailObjectMappingsItemReferenceMappingsItem: Codabl
     }
 }
 
-extension DataConnectorDetailObjectMappingsItemReferenceMappingsItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorDetailObjectMappingsItemReferenceMappingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.intercomObjectType = try container.sdkDecodeIfPresent(.intercomObjectType)
-        self.intercomAttributeIdentifier = try container.sdkDecodeIfPresent(.intercomAttributeIdentifier)
+        intercomObjectType = try container.sdkDecodeIfPresent(.intercomObjectType)
+        intercomAttributeIdentifier = try container.sdkDecodeIfPresent(.intercomAttributeIdentifier)
     }
 }
 
@@ -345,13 +345,13 @@ public struct DataConnectorVersionDefinitionResponseFieldsItem: Codable {
     }
 }
 
-extension DataConnectorVersionDefinitionResponseFieldsItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionDefinitionResponseFieldsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.exampleValue = try container.sdkDecodeIfPresent(.exampleValue)
-        self.redacted = try container.sdkDecodeIfPresent(.redacted)
+        path = try container.sdkDecodeIfPresent(.path)
+        type = try container.sdkDecodeIfPresent(.type)
+        exampleValue = try container.sdkDecodeIfPresent(.exampleValue)
+        redacted = try container.sdkDecodeIfPresent(.redacted)
     }
 }
 
@@ -381,12 +381,12 @@ public struct DataConnectorDetailObjectMappingsItemAttributeMappingsItem: Codabl
     }
 }
 
-extension DataConnectorDetailObjectMappingsItemAttributeMappingsItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorDetailObjectMappingsItemAttributeMappingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.responseAttributePath = try container.sdkDecodeIfPresent(.responseAttributePath)
-        self.intercomAttributeIdentifier = try container.sdkDecodeIfPresent(.intercomAttributeIdentifier)
-        self.mappingType = try container.sdkDecodeIfPresent(.mappingType)
+        responseAttributePath = try container.sdkDecodeIfPresent(.responseAttributePath)
+        intercomAttributeIdentifier = try container.sdkDecodeIfPresent(.intercomAttributeIdentifier)
+        mappingType = try container.sdkDecodeIfPresent(.mappingType)
     }
 }
 
@@ -410,11 +410,11 @@ public struct DataConnectorVersionDefinitionHeadersItem: Codable {
     }
 }
 
-extension DataConnectorVersionDefinitionHeadersItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionDefinitionHeadersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        name = try container.sdkDecodeIfPresent(.name)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -452,13 +452,13 @@ public struct DataConnectorDetailResponseFieldsItem: Codable {
     }
 }
 
-extension DataConnectorDetailResponseFieldsItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorDetailResponseFieldsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.exampleValue = try container.sdkDecodeIfPresent(.exampleValue)
-        self.redacted = try container.sdkDecodeIfPresent(.redacted)
+        path = try container.sdkDecodeIfPresent(.path)
+        type = try container.sdkDecodeIfPresent(.type)
+        exampleValue = try container.sdkDecodeIfPresent(.exampleValue)
+        redacted = try container.sdkDecodeIfPresent(.redacted)
     }
 }
 
@@ -482,11 +482,11 @@ public struct DataConnectorVersionAuthor: Codable {
     }
 }
 
-extension DataConnectorVersionAuthor {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionAuthor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -508,11 +508,11 @@ public struct DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsI
     }
 }
 
-extension DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.intercomObjectType = try container.sdkDecodeIfPresent(.intercomObjectType)
-        self.intercomAttributeIdentifier = try container.sdkDecodeIfPresent(.intercomAttributeIdentifier)
+        intercomObjectType = try container.sdkDecodeIfPresent(.intercomObjectType)
+        intercomAttributeIdentifier = try container.sdkDecodeIfPresent(.intercomAttributeIdentifier)
     }
 }
 
@@ -536,11 +536,11 @@ public struct DataConnectorDetailHeadersItem: Codable {
     }
 }
 
-extension DataConnectorDetailHeadersItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorDetailHeadersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        name = try container.sdkDecodeIfPresent(.name)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -580,13 +580,13 @@ public struct DataConnectorVersionDefinitionDataInputsItem: Codable {
     }
 }
 
-extension DataConnectorVersionDefinitionDataInputsItem {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionDefinitionDataInputsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
     }
 }

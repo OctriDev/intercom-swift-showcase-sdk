@@ -9,7 +9,7 @@ import Foundation
 
 public enum ContentMethods {}
 
-extension ContentMethods {
+public extension ContentMethods {
     /// Triggers a bulk action on up to 1,000 Knowledge Hub content items, including publishing, deleting, changing
     /// availability or audiences, and updating tags. Supply `action` and `content_ids`; include the action-specific
     /// `audience`, `availability`, or `tags` object when required. Work is enqueued asynchronously, and the 202
@@ -47,7 +47,7 @@ extension ContentMethods {
     ///     `remove_tag_ids` combined. Tag IDs must reference existing, non-archived
     ///     tags; exceeding the limit or referencing unknown or archived IDs is rejected
     ///     with `parameter_invalid` (HTTP 422).
-    public static func bulkContentActions(
+    static func bulkContentActions(
         config: ClientConfig,
         action: ContentBulkActionRequestAction,
         contentIds: [ContentBulkActionRequestContentIdsItem],
@@ -76,7 +76,8 @@ extension ContentMethods {
             operationId: "bulkContentActions",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -90,10 +91,10 @@ struct BulkContentActionsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.action, forKey: SdkCodingKey("action"))
-        try keyedContainer.encode(self.contentIds, forKey: SdkCodingKey("content_ids"))
-        try keyedContainer.encodeIfPresent(self.availability, forKey: SdkCodingKey("availability"))
-        try keyedContainer.encodeIfPresent(self.audience, forKey: SdkCodingKey("audience"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encode(action, forKey: SdkCodingKey("action"))
+        try keyedContainer.encode(contentIds, forKey: SdkCodingKey("content_ids"))
+        try keyedContainer.encodeIfPresent(availability, forKey: SdkCodingKey("availability"))
+        try keyedContainer.encodeIfPresent(audience, forKey: SdkCodingKey("audience"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
     }
 }

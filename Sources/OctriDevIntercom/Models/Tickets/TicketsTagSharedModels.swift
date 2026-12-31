@@ -128,28 +128,28 @@ public struct Ticket: Codable {
     }
 }
 
-extension Ticket {
-    public init(from decoder: Decoder) throws {
+public extension Ticket {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.ticketId = try container.sdkDecodeIfPresent(.ticketId)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.channel = try container.sdkDecodeIfPresent(.channel)
-        self.ticketAttributes = try container.sdkDecodeIfPresent(.ticketAttributes)
-        self.ticketState = try container.sdkDecodeIfPresent(.ticketState)
-        self.ticketType = try container.sdkDecodeIfPresent(.ticketType)
-        self.contacts = try container.sdkDecodeIfPresent(.contacts)
-        self.adminAssigneeId = try container.sdkDecodeIfPresent(.adminAssigneeId)
-        self.teamAssigneeId = try container.sdkDecodeIfPresent(.teamAssigneeId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.open = try container.sdkDecodeIfPresent(.open)
-        self.snoozedUntil = try container.sdkDecodeIfPresent(.snoozedUntil)
-        self.linkedObjects = try container.sdkDecodeIfPresent(.linkedObjects)
-        self.ticketParts = try container.sdkDecodeIfPresent(.ticketParts)
-        self.isShared = try container.sdkDecodeIfPresent(.isShared)
-        self.previousTicketStateId = try container.sdkDecodeIfPresent(.previousTicketStateId)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        ticketId = try container.sdkDecodeIfPresent(.ticketId)
+        category = try container.sdkDecodeIfPresent(.category)
+        channel = try container.sdkDecodeIfPresent(.channel)
+        ticketAttributes = try container.sdkDecodeIfPresent(.ticketAttributes)
+        ticketState = try container.sdkDecodeIfPresent(.ticketState)
+        ticketType = try container.sdkDecodeIfPresent(.ticketType)
+        contacts = try container.sdkDecodeIfPresent(.contacts)
+        adminAssigneeId = try container.sdkDecodeIfPresent(.adminAssigneeId)
+        teamAssigneeId = try container.sdkDecodeIfPresent(.teamAssigneeId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        open = try container.sdkDecodeIfPresent(.open)
+        snoozedUntil = try container.sdkDecodeIfPresent(.snoozedUntil)
+        linkedObjects = try container.sdkDecodeIfPresent(.linkedObjects)
+        ticketParts = try container.sdkDecodeIfPresent(.ticketParts)
+        isShared = try container.sdkDecodeIfPresent(.isShared)
+        previousTicketStateId = try container.sdkDecodeIfPresent(.previousTicketStateId)
     }
 }
 
@@ -180,12 +180,12 @@ public struct TicketPartUpdatedAttributeDataValue: Codable {
     }
 }
 
-extension TicketPartUpdatedAttributeDataValue {
-    public init(from decoder: Decoder) throws {
+public extension TicketPartUpdatedAttributeDataValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.label = try container.sdkDecodeRequired(.label)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        label = try container.sdkDecodeRequired(.label)
     }
 }
 
@@ -195,7 +195,6 @@ public indirect enum TicketPartUpdatedAttributeDataValueLabel {
 }
 
 extension TicketPartUpdatedAttributeDataValueLabel: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -245,11 +244,11 @@ public struct TicketTypeTicketStates: Codable {
     }
 }
 
-extension TicketTypeTicketStates {
-    public init(from decoder: Decoder) throws {
+public extension TicketTypeTicketStates {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -379,27 +378,27 @@ public struct TicketPart: Codable {
     }
 }
 
-extension TicketPart {
-    public init(from decoder: Decoder) throws {
+public extension TicketPart {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.partType = try container.sdkDecodeIfPresent(.partType)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.previousTicketState = try container.sdkDecodeIfPresent(.previousTicketState)
-        self.ticketState = try container.sdkDecodeIfPresent(.ticketState)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.assignedTo = try container.sdkDecodeIfPresent(.assignedTo)
-        self.adminAssigneeId = try container.sdkDecodeIfPresent(.adminAssigneeId)
-        self.teamAssigneeId = try container.sdkDecodeIfPresent(.teamAssigneeId)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.attachments = try container.sdkDecodeIfPresent(.attachments)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.redacted = try container.sdkDecodeIfPresent(.redacted)
-        self.appPackageCode = try container.sdkDecodeIfPresent(.appPackageCode)
-        self.translations = try container.sdkDecodeIfPresent(.translations)
-        self.updatedAttributeData = try container.sdkDecodeIfPresent(.updatedAttributeData)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        partType = try container.sdkDecodeIfPresent(.partType)
+        body = try container.sdkDecodeIfPresent(.body)
+        previousTicketState = try container.sdkDecodeIfPresent(.previousTicketState)
+        ticketState = try container.sdkDecodeIfPresent(.ticketState)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        assignedTo = try container.sdkDecodeIfPresent(.assignedTo)
+        adminAssigneeId = try container.sdkDecodeIfPresent(.adminAssigneeId)
+        teamAssigneeId = try container.sdkDecodeIfPresent(.teamAssigneeId)
+        author = try container.sdkDecodeIfPresent(.author)
+        attachments = try container.sdkDecodeIfPresent(.attachments)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        redacted = try container.sdkDecodeIfPresent(.redacted)
+        appPackageCode = try container.sdkDecodeIfPresent(.appPackageCode)
+        translations = try container.sdkDecodeIfPresent(.translations)
+        updatedAttributeData = try container.sdkDecodeIfPresent(.updatedAttributeData)
     }
 }
 
@@ -428,12 +427,12 @@ public struct TicketPartUpdatedAttributeDataAttribute: Codable {
     }
 }
 
-extension TicketPartUpdatedAttributeDataAttribute {
-    public init(from decoder: Decoder) throws {
+public extension TicketPartUpdatedAttributeDataAttribute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.label = try container.sdkDecodeRequired(.label)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        label = try container.sdkDecodeRequired(.label)
     }
 }
 
@@ -443,7 +442,6 @@ public indirect enum TicketPartUpdatedAttributeDataValueId {
 }
 
 extension TicketPartUpdatedAttributeDataValueId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -548,21 +546,21 @@ public struct TicketType: Codable {
     }
 }
 
-extension TicketType {
-    public init(from decoder: Decoder) throws {
+public extension TicketType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.icon = try container.sdkDecodeIfPresent(.icon)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-        self.ticketTypeAttributes = try container.sdkDecodeIfPresent(.ticketTypeAttributes)
-        self.ticketStates = try container.sdkDecodeIfPresent(.ticketStates)
-        self.archived = try container.sdkDecodeIfPresent(.archived)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        category = try container.sdkDecodeIfPresent(.category)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        icon = try container.sdkDecodeIfPresent(.icon)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        ticketTypeAttributes = try container.sdkDecodeIfPresent(.ticketTypeAttributes)
+        ticketStates = try container.sdkDecodeIfPresent(.ticketStates)
+        archived = try container.sdkDecodeIfPresent(.archived)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -585,16 +583,16 @@ public struct TicketPartTranslations: Codable {
     }
 }
 
-extension TicketPartTranslations {
-    public init(from decoder: Decoder) throws {
+public extension TicketPartTranslations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.original = try container.sdkDecodeRequired(.original)
+        original = try container.sdkDecodeRequired(.original)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension TicketPartTranslations {
-    public func encode(to encoder: Encoder) throws {
+public extension TicketPartTranslations {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(original, forKey: .original)

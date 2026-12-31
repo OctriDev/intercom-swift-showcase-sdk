@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("collectFinVoiceCallByExternalId")
         let actual = try await client.calls.collectFinVoiceByExternalId(
-                    externalId: "external-1"
-                )
+            externalId: "external-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("collectFinVoiceCallByExternalId", "404")
         await example.expectError(404) {
-        try await client.calls.collectFinVoiceByExternalId(
-                    externalId: "external-1"
-                )
+            try await client.calls.collectFinVoiceByExternalId(
+                externalId: "external-1"
+            )
         }
     }
 
@@ -29,8 +29,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("collectFinVoiceCallById")
         let actual = try await client.calls.collectFinVoiceById(
-                    id: 1
-                )
+            id: 1
+        )
         try example.expect(actual)
     }
 
@@ -38,9 +38,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("collectFinVoiceCallById", "404")
         await example.expectError(404) {
-        try await client.calls.collectFinVoiceById(
-                    id: 1
-                )
+            try await client.calls.collectFinVoiceById(
+                id: 1
+            )
         }
     }
 
@@ -48,8 +48,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("collectFinVoiceCallByPhoneNumber")
         let actual = try await client.calls.collectFinVoiceByPhoneNumber(
-                    phoneNumber: "+15555550100"
-                )
+            phoneNumber: "+15555550100"
+        )
         try example.expect(actual)
     }
 
@@ -57,9 +57,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("collectFinVoiceCallByPhoneNumber", "401")
         await example.expectError(401) {
-        try await client.calls.collectFinVoiceByPhoneNumber(
-                    phoneNumber: "+15555550100"
-                )
+            try await client.calls.collectFinVoiceByPhoneNumber(
+                phoneNumber: "+15555550100"
+            )
         }
     }
 
@@ -67,8 +67,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("collectFinVoiceCallsByConversationId")
         let actual = try await client.calls.collectFinVoiceByConversationId(
-                    conversationId: "conversation-1"
-                )
+            conversationId: "conversation-1"
+        )
         try example.expect(actual)
     }
 
@@ -76,9 +76,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("collectFinVoiceCallsByConversationId", "401")
         await example.expectError(401) {
-        try await client.calls.collectFinVoiceByConversationId(
-                    conversationId: "conversation-1"
-                )
+            try await client.calls.collectFinVoiceByConversationId(
+                conversationId: "conversation-1"
+            )
         }
     }
 
@@ -86,10 +86,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listCalls")
         let actual = try await client.calls.list(
-                    page: 1,
-                    perPage: 25,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            page: 1,
+            perPage: 25,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -97,11 +97,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listCalls", "401")
         await example.expectError(401) {
-        try await client.calls.list(
-                    page: 1,
-                    perPage: 25,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.calls.list(
+                page: 1,
+                perPage: 25,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -109,9 +109,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listCallsWithTranscripts")
         let actual = try await client.calls.listWithTranscripts(
-                    conversationIds: ["64619700005694", "64619700005695"],
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            conversationIds: ["64619700005694", "64619700005695"],
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -119,10 +119,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listCallsWithTranscripts", "400")
         await example.expectError(400) {
-        try await client.calls.listWithTranscripts(
-                    conversationIds: ["64619700005694", "64619700005695"],
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.calls.listWithTranscripts(
+                conversationIds: ["64619700005694", "64619700005695"],
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -130,11 +130,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registerFinVoiceCall")
         let actual = try await client.calls.registerFinVoice(
-                    phoneNumber: "+1234567890",
-                    callId: "call-123-abc",
-                    source: example.argument("source"),
-                    data: example.argument("data")
-                )
+            phoneNumber: "+1234567890",
+            callId: "call-123-abc",
+            source: example.argument("source"),
+            data: example.argument("data")
+        )
         try example.expect(actual)
     }
 
@@ -142,12 +142,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("registerFinVoiceCall", "400")
         await example.expectError(400) {
-        try await client.calls.registerFinVoice(
-                    phoneNumber: "+1234567890",
-                    callId: "call-123-abc",
-                    source: example.argument("source"),
-                    data: example.argument("data")
-                )
+            try await client.calls.registerFinVoice(
+                phoneNumber: "+1234567890",
+                callId: "call-123-abc",
+                source: example.argument("source"),
+                data: example.argument("data")
+            )
         }
     }
 
@@ -155,9 +155,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("showCall")
         let actual = try await client.calls.show(
-                    callId: "call-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            callId: "call-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -165,10 +165,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("showCall", "401")
         await example.expectError(401) {
-        try await client.calls.show(
-                    callId: "call-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.calls.show(
+                callId: "call-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -176,9 +176,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("showCallTranscript")
         let actual = try await client.calls.showTranscript(
-                    callId: "call-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            callId: "call-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -186,10 +186,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("showCallTranscript", "404")
         await example.expectError(404) {
-        try await client.calls.showTranscript(
-                    callId: "call-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.calls.showTranscript(
+                callId: "call-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

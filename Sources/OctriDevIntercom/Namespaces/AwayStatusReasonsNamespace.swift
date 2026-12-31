@@ -13,15 +13,16 @@ public class AwayStatusReasonsNamespace {
         self.config = config
     }
 
-/// Lists the away status reasons configured for the workspace, including reasons marked as deleted. Use this endpoint
-/// to retrieve reason labels and their associated identifiers, ordering, and status information.
+    /// Lists the away status reasons configured for the workspace, including reasons marked as deleted. Use this
+    /// endpoint
+    /// to retrieve reason labels and their associated identifiers, ordering, and status information.
     ///
     /// Returns a list of all away status reasons configured for the workspace, including deleted ones.
     public func list(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AwayStatusReasonList {
-        return try await AwayStatusReasonsMethods.listAwayStatusReasons(
+        try await AwayStatusReasonsMethods.listAwayStatusReasons(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
