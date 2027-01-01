@@ -25,7 +25,7 @@ public final class DataConnectorsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorList {
-        return try await DataConnectorsMethods.listDataConnectors(
+        try await DataConnectorsMethods.listDataConnectors(
             config: config,
             perPage: perPage,
             startingAfter: startingAfter,
@@ -44,7 +44,7 @@ public final class DataConnectorsNamespace: Sendable {
         options: DataConnectorsMethods.CreateDataConnectorOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorDetail {
-        return try await DataConnectorsMethods.createDataConnector(
+        try await DataConnectorsMethods.createDataConnector(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -63,7 +63,7 @@ public final class DataConnectorsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorDetail {
-        return try await DataConnectorsMethods.retrieveDataConnector(
+        try await DataConnectorsMethods.retrieveDataConnector(
             config: config,
             id: id,
             stateVersion: stateVersion,
@@ -82,7 +82,7 @@ public final class DataConnectorsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedDataConnectorObject {
-        return try await DataConnectorsMethods.deleteDataConnector(
+        try await DataConnectorsMethods.deleteDataConnector(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -100,7 +100,7 @@ public final class DataConnectorsNamespace: Sendable {
         options: DataConnectorsMethods.UpdateDataConnectorOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorDetail {
-        return try await DataConnectorsMethods.updateDataConnector(
+        try await DataConnectorsMethods.updateDataConnector(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -118,7 +118,7 @@ public final class DataConnectorsNamespace: Sendable {
         options: DataConnectorsMethods.ListDataConnectorExecutionResultsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorExecutionResultList {
-        return try await DataConnectorsMethods.listDataConnectorExecutionResults(
+        try await DataConnectorsMethods.listDataConnectorExecutionResults(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -137,7 +137,7 @@ public final class DataConnectorsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorExecutionResult {
-        return try await DataConnectorsMethods.showDataConnectorExecutionResult(
+        try await DataConnectorsMethods.showDataConnectorExecutionResult(
             config: config,
             dataConnectorId: dataConnectorId,
             id: id,
@@ -161,7 +161,7 @@ public final class DataConnectorsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorVersionList {
-        return try await DataConnectorsMethods.listDataConnectorVersions(
+        try await DataConnectorsMethods.listDataConnectorVersions(
             config: config,
             id: id,
             perPage: perPage,
@@ -172,20 +172,20 @@ public final class DataConnectorsNamespace: Sendable {
     }
 }
 
-extension DataConnectorsNamespace {
+public extension DataConnectorsNamespace {
     /// Retrieves a point-in-time snapshot of a data connector's configuration, including the version's current status
     /// and optional note. Use `version_id` from the connector's version history to select the snapshot. You need the
     /// `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope to access this operation.
     ///
     /// Retrieve a single version of a data connector, including the connector configuration as it was at that version.
     /// Requires the `read_data_connector_versions` or `read_write_data_connector_versions` OAuth scope.
-    public func retrieveVersion(
+    func retrieveVersion(
         id: String,
         versionId: Int,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorVersion {
-        return try await DataConnectorsMethods.retrieveDataConnectorVersion(
+        try await DataConnectorsMethods.retrieveDataConnectorVersion(
             config: config,
             id: id,
             versionId: versionId,
@@ -201,14 +201,14 @@ extension DataConnectorsNamespace {
     /// Update the note on a data connector version. The note is the only field that can be changed. This does not
     /// publish the version or roll the connector back to it. Send an empty string to clear the note. Requires the
     /// `read_write_data_connector_versions` OAuth scope.
-    public func updateVersion(
+    func updateVersion(
         id: String,
         versionId: Int,
         note: String?,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataConnectorVersion {
-        return try await DataConnectorsMethods.updateDataConnectorVersion(
+        try await DataConnectorsMethods.updateDataConnectorVersion(
             config: config,
             id: id,
             versionId: versionId,

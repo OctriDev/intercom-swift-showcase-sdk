@@ -32,7 +32,8 @@ public enum WorkflowsMethods {
             operationId: "exportWorkflow",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

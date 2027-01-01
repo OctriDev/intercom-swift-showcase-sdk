@@ -57,15 +57,15 @@ public struct Team: Codable, Sendable, SdkResource {
     }
 }
 
-extension Team {
-    public init(from decoder: Decoder) throws {
+public extension Team {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.adminIds = try container.sdkDecodeIfPresent(.adminIds)
-        self.adminPriorityLevel = try container.sdkDecodeIfPresent(.adminPriorityLevel)
-        self.assignmentLimit = try container.sdkDecodeIfPresent(.assignmentLimit)
-        self.distributionMethod = try container.sdkDecodeIfPresent(.distributionMethod)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        adminIds = try container.sdkDecodeIfPresent(.adminIds)
+        adminPriorityLevel = try container.sdkDecodeIfPresent(.adminPriorityLevel)
+        assignmentLimit = try container.sdkDecodeIfPresent(.assignmentLimit)
+        distributionMethod = try container.sdkDecodeIfPresent(.distributionMethod)
     }
 }

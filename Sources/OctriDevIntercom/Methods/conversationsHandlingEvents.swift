@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Lists pause and resume events recorded for a conversation, showing when teammates paused or resumed handling it.
     /// Use this operation when you need the handling history for a conversation. Your access token must include the
     /// `read_conversations` OAuth scope.
@@ -17,7 +17,7 @@ extension ConversationsMethods {
     ///
     /// - Parameters:
     ///   - id: The identifier for the conversation as given by Intercom.
-    public static func listHandlingEvents(
+    static func listHandlingEvents(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension ConversationsMethods {
             operationId: "listHandlingEvents",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Deletes a single contact from the workspace. Use the contact's ID to identify the record to remove. The response
     /// includes a contact reference and indicates whether the contact was deleted.
     ///
@@ -15,7 +15,7 @@ extension ContactsMethods {
     ///
     /// - Parameters:
     ///   - contactId: contact_id
-    public static func deleteContact(
+    static func deleteContact(
         config: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension ContactsMethods {
             operationId: "DeleteContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -47,7 +48,7 @@ extension ContactsMethods {
     /// - Parameters:
     ///   - includeMergeHistory: Pass `true` to include a `merge_history` array on
     ///     each contact in the response. Only returned for contacts with a `user` role.
-    public static func listContacts(
+    static func listContacts(
         config: ClientConfig,
         includeMergeHistory: Bool? = nil,
         intercomVersion: IntercomVersion? = nil,
@@ -61,7 +62,8 @@ extension ContactsMethods {
                 SdkQueryParameter("include_merge_history", value: includeMergeHistory),
             ], decoder: .json, operationId: "ListContacts", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -70,7 +72,7 @@ extension ContactsMethods {
     /// the created contact and its available details.
     ///
     /// You can create a new contact (ie. user or lead).
-    public static func createContact(
+    static func createContact(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         body: CreateContactRequestBody? = nil,
@@ -80,12 +82,13 @@ extension ContactsMethods {
             "POST",
             "/contacts",
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "CreateContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

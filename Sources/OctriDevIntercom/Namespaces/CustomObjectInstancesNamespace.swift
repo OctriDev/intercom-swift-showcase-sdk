@@ -27,7 +27,7 @@ public final class CustomObjectInstancesNamespace: Sendable {
         customAttributes: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstance {
-        return try await CustomObjectInstancesMethods.createCustomObjectInstances(
+        try await CustomObjectInstancesMethods.createCustomObjectInstances(
             config: config,
             customObjectTypeIdentifier: customObjectTypeIdentifier,
             intercomVersion: intercomVersion,
@@ -57,7 +57,7 @@ public final class CustomObjectInstancesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstancesPaginatedList {
-        return try await CustomObjectInstancesMethods.listCustomObjectInstances(
+        try await CustomObjectInstancesMethods.listCustomObjectInstances(
             config: config,
             customObjectTypeIdentifier: customObjectTypeIdentifier,
             referencesContactId: referencesContactId,
@@ -80,7 +80,7 @@ public final class CustomObjectInstancesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstanceDeleted {
-        return try await CustomObjectInstancesMethods.deleteCustomObjectInstancesById(
+        try await CustomObjectInstancesMethods.deleteCustomObjectInstancesById(
             config: config,
             customObjectTypeIdentifier: customObjectTypeIdentifier,
             externalId: externalId,
@@ -99,7 +99,7 @@ public final class CustomObjectInstancesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstance {
-        return try await CustomObjectInstancesMethods.getCustomObjectInstancesById(
+        try await CustomObjectInstancesMethods.getCustomObjectInstancesById(
             config: config,
             customObjectTypeIdentifier: customObjectTypeIdentifier,
             customObjectInstanceId: customObjectInstanceId,
@@ -118,7 +118,7 @@ public final class CustomObjectInstancesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomObjectInstanceDeleted {
-        return try await CustomObjectInstancesMethods.deleteCustomObjectInstancesByExternalId(
+        try await CustomObjectInstancesMethods.deleteCustomObjectInstancesByExternalId(
             config: config,
             customObjectTypeIdentifier: customObjectTypeIdentifier,
             customObjectInstanceId: customObjectInstanceId,

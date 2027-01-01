@@ -199,43 +199,43 @@ public struct Visitor: Codable, Sendable {
     }
 }
 
-extension Visitor {
-    public init(from decoder: Decoder) throws {
+public extension Visitor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.anonymous = try container.sdkDecodeIfPresent(.anonymous)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.phone = try container.sdkDecodeIfPresent(.phone)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.pseudonym = try container.sdkDecodeIfPresent(.pseudonym)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
-        self.companies = try container.sdkDecodeIfPresent(.companies)
-        self.locationData = try container.sdkDecodeIfPresent(.locationData)
-        self.lasRequestAt = try container.sdkDecodeIfPresent(.lasRequestAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.remoteCreatedAt = try container.sdkDecodeIfPresent(.remoteCreatedAt)
-        self.signedUpAt = try container.sdkDecodeIfPresent(.signedUpAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.sessionCount = try container.sdkDecodeIfPresent(.sessionCount)
-        self.socialProfiles = try container.sdkDecodeIfPresent(.socialProfiles)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.unsubscribedFromEmails = try container.sdkDecodeIfPresent(.unsubscribedFromEmails)
-        self.markedEmailAsSpam = try container.sdkDecodeIfPresent(.markedEmailAsSpam)
-        self.hasHardBounced = try container.sdkDecodeIfPresent(.hasHardBounced)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.segments = try container.sdkDecodeIfPresent(.segments)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
-        self.referrer = try container.sdkDecodeIfPresent(.referrer)
-        self.utmCampaign = try container.sdkDecodeIfPresent(.utmCampaign)
-        self.utmContent = try container.sdkDecodeIfPresent(.utmContent)
-        self.utmMedium = try container.sdkDecodeIfPresent(.utmMedium)
-        self.utmSource = try container.sdkDecodeIfPresent(.utmSource)
-        self.utmTerm = try container.sdkDecodeIfPresent(.utmTerm)
-        self.doNotTrack = try container.sdkDecodeIfPresent(.doNotTrack)
-        if let value = self.email {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        anonymous = try container.sdkDecodeIfPresent(.anonymous)
+        email = try container.sdkDecodeIfPresent(.email)
+        phone = try container.sdkDecodeIfPresent(.phone)
+        name = try container.sdkDecodeIfPresent(.name)
+        pseudonym = try container.sdkDecodeIfPresent(.pseudonym)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        appId = try container.sdkDecodeIfPresent(.appId)
+        companies = try container.sdkDecodeIfPresent(.companies)
+        locationData = try container.sdkDecodeIfPresent(.locationData)
+        lasRequestAt = try container.sdkDecodeIfPresent(.lasRequestAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        remoteCreatedAt = try container.sdkDecodeIfPresent(.remoteCreatedAt)
+        signedUpAt = try container.sdkDecodeIfPresent(.signedUpAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        sessionCount = try container.sdkDecodeIfPresent(.sessionCount)
+        socialProfiles = try container.sdkDecodeIfPresent(.socialProfiles)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        unsubscribedFromEmails = try container.sdkDecodeIfPresent(.unsubscribedFromEmails)
+        markedEmailAsSpam = try container.sdkDecodeIfPresent(.markedEmailAsSpam)
+        hasHardBounced = try container.sdkDecodeIfPresent(.hasHardBounced)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        segments = try container.sdkDecodeIfPresent(.segments)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        referrer = try container.sdkDecodeIfPresent(.referrer)
+        utmCampaign = try container.sdkDecodeIfPresent(.utmCampaign)
+        utmContent = try container.sdkDecodeIfPresent(.utmContent)
+        utmMedium = try container.sdkDecodeIfPresent(.utmMedium)
+        utmSource = try container.sdkDecodeIfPresent(.utmSource)
+        utmTerm = try container.sdkDecodeIfPresent(.utmTerm)
+        doNotTrack = try container.sdkDecodeIfPresent(.doNotTrack)
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
     }
@@ -265,12 +265,12 @@ public struct VisitorTagsTagsItem: Codable, Sendable {
     }
 }
 
-extension VisitorTagsTagsItem {
-    public init(from decoder: Decoder) throws {
+public extension VisitorTagsTagsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -291,11 +291,11 @@ public struct VisitorCompanies: Codable, Sendable {
     }
 }
 
-extension VisitorCompanies {
-    public init(from decoder: Decoder) throws {
+public extension VisitorCompanies {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.companies = try container.sdkDecodeIfPresent(.companies)
+        type = try container.sdkDecodeIfPresent(.type)
+        companies = try container.sdkDecodeIfPresent(.companies)
     }
 }
 
@@ -316,11 +316,11 @@ public struct VisitorSocialProfiles: Codable, Sendable {
     }
 }
 
-extension VisitorSocialProfiles {
-    public init(from decoder: Decoder) throws {
+public extension VisitorSocialProfiles {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.socialProfiles = try container.sdkDecodeIfPresent(.socialProfiles)
+        type = try container.sdkDecodeIfPresent(.type)
+        socialProfiles = try container.sdkDecodeIfPresent(.socialProfiles)
     }
 }
 
@@ -341,11 +341,11 @@ public struct VisitorSegments: Codable, Sendable {
     }
 }
 
-extension VisitorSegments {
-    public init(from decoder: Decoder) throws {
+public extension VisitorSegments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.segments = try container.sdkDecodeIfPresent(.segments)
+        type = try container.sdkDecodeIfPresent(.type)
+        segments = try container.sdkDecodeIfPresent(.segments)
     }
 }
 
@@ -406,17 +406,17 @@ public struct VisitorLocationData: Codable, Sendable {
     }
 }
 
-extension VisitorLocationData {
-    public init(from decoder: Decoder) throws {
+public extension VisitorLocationData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.cityName = try container.sdkDecodeIfPresent(.cityName)
-        self.continentCode = try container.sdkDecodeIfPresent(.continentCode)
-        self.countryCode = try container.sdkDecodeIfPresent(.countryCode)
-        self.countryName = try container.sdkDecodeIfPresent(.countryName)
-        self.postalCode = try container.sdkDecodeIfPresent(.postalCode)
-        self.regionName = try container.sdkDecodeIfPresent(.regionName)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
+        type = try container.sdkDecodeIfPresent(.type)
+        cityName = try container.sdkDecodeIfPresent(.cityName)
+        continentCode = try container.sdkDecodeIfPresent(.continentCode)
+        countryCode = try container.sdkDecodeIfPresent(.countryCode)
+        countryName = try container.sdkDecodeIfPresent(.countryName)
+        postalCode = try container.sdkDecodeIfPresent(.postalCode)
+        regionName = try container.sdkDecodeIfPresent(.regionName)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
     }
 }
 
@@ -441,12 +441,12 @@ public struct VisitorAvatar: Codable, Sendable {
     }
 }
 
-extension VisitorAvatar {
-    public init(from decoder: Decoder) throws {
+public extension VisitorAvatar {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        if let value = self.imageUrl {
+        type = try container.sdkDecodeIfPresent(.type)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        if let value = imageUrl {
             try sdkValidateUri("image_url", value)
         }
     }
@@ -469,11 +469,11 @@ public struct VisitorTags: Codable, Sendable {
     }
 }
 
-extension VisitorTags {
-    public init(from decoder: Decoder) throws {
+public extension VisitorTags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        type = try container.sdkDecodeIfPresent(.type)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 

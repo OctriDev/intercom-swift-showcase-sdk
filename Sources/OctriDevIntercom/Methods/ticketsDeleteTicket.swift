@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TicketsMethods {
+public extension TicketsMethods {
     /// Deletes a ticket permanently from the inbox, including its replies, attributes, uploads, and related content.
     /// Use `ticket_id` to identify the ticket by its internal API ID, not the number displayed in the Inbox. Deletion
     /// cannot be reversed, and the ticket may still appear in reporting with incomplete data.
@@ -23,7 +23,7 @@ extension TicketsMethods {
     ///     internal `id` field from the API response, not the `ticket_id` displayed in
     ///     the Intercom Inbox (e.g., #12345). Use the `id` value from the ticket object
     ///     returned by the API. {% /admonition %}
-    public static func deleteTicket(
+    static func deleteTicket(
         config: ClientConfig,
         ticketId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -37,7 +37,8 @@ extension TicketsMethods {
             operationId: "deleteTicket",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

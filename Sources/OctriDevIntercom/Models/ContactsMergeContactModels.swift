@@ -28,11 +28,11 @@ public struct MergeContactsRequest: Codable, Sendable {
     }
 }
 
-extension MergeContactsRequest {
-    public init(from decoder: Decoder) throws {
+public extension MergeContactsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.into = try container.sdkDecodeRequired(.into)
-        self.skipDuplicateValidation = try container.sdkDecodeIfPresent(.skipDuplicateValidation)
+        from = try container.sdkDecodeRequired(.from)
+        into = try container.sdkDecodeRequired(.into)
+        skipDuplicateValidation = try container.sdkDecodeIfPresent(.skipDuplicateValidation)
     }
 }

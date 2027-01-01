@@ -31,7 +31,7 @@ public final class MessagesNamespace: Sendable {
         options: MessagesMethods.CreateMessageOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Message {
-        return try await MessagesMethods.createMessage(config: config, options: options, requestOptions: requestOptions)
+        try await MessagesMethods.createMessage(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves the delivery status and related details for a specific WhatsApp message. Use `message_id` to identify
@@ -44,7 +44,7 @@ public final class MessagesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WhatsappMessageStatus {
-        return try await MessagesMethods.retrieveWhatsAppMessageStatus(
+        try await MessagesMethods.retrieveWhatsAppMessageStatus(
             config: config,
             messageId: messageId,
             intercomVersion: intercomVersion,
@@ -65,7 +65,7 @@ public final class MessagesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WhatsappMessageStatusList {
-        return try await MessagesMethods.getWhatsAppMessageStatus(
+        try await MessagesMethods.getWhatsAppMessageStatus(
             config: config,
             rulesetId: rulesetId,
             perPage: perPage,

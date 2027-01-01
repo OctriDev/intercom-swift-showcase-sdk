@@ -23,7 +23,7 @@ public final class AudiencesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AudienceList {
-        return try await AudiencesMethods.listAudiences(
+        try await AudiencesMethods.listAudiences(
             config: config,
             page: page,
             perPage: perPage,
@@ -42,7 +42,7 @@ public final class AudiencesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Audience, Swift.Error> {
-        return AudiencesMethods.listAudiencesPaginated(
+        AudiencesMethods.listAudiencesPaginated(
             config: config,
             page: page,
             perPage: perPage,
@@ -63,7 +63,7 @@ public final class AudiencesNamespace: Sendable {
         rolePredicates: [Predicate]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Audience {
-        return try await AudiencesMethods.createAudience(
+        try await AudiencesMethods.createAudience(
             config: config,
             name: name,
             intercomVersion: intercomVersion,
@@ -83,7 +83,7 @@ public final class AudiencesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Audience {
-        return try await AudiencesMethods.retrieveAudience(
+        try await AudiencesMethods.retrieveAudience(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -104,7 +104,7 @@ public final class AudiencesNamespace: Sendable {
         rolePredicates: [Predicate]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Audience {
-        return try await AudiencesMethods.updateAudience(
+        try await AudiencesMethods.updateAudience(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -125,7 +125,7 @@ public final class AudiencesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AudiencesMethods.deleteAudience(
+        try await AudiencesMethods.deleteAudience(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

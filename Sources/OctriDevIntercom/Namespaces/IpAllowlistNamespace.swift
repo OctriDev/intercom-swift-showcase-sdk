@@ -21,7 +21,7 @@ public final class IpAllowlistNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> IpAllowlist {
-        return try await IpAllowlistMethods.getIpAllowlist(
+        try await IpAllowlistMethods.getIpAllowlist(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -42,7 +42,7 @@ public final class IpAllowlistNamespace: Sendable {
         ipAllowlist: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> IpAllowlist {
-        return try await IpAllowlistMethods.updateIpAllowlist(
+        try await IpAllowlistMethods.updateIpAllowlist(
             config: config,
             intercomVersion: intercomVersion,
             type: type,

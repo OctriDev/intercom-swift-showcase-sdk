@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataExportMethods {
+public extension DataExportMethods {
     /// Cancels a content data export job. Use the `job_identifier` returned when you created the job to identify which
     /// export to cancel. You can check the job's status afterward to see its current state.
     ///
@@ -15,7 +15,7 @@ extension DataExportMethods {
     ///
     /// - Parameters:
     ///   - jobIdentifier: job_identifier
-    public static func cancelDataExport(
+    static func cancelDataExport(
         config: ClientConfig,
         jobIdentifier: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension DataExportMethods {
             operationId: "cancelDataExport",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

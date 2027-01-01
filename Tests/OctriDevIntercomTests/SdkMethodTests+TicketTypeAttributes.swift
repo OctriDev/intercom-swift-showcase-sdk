@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createTicketTypeAttribute")
         let actual = try await client.ticketTypeAttributes.create(
-                    options: TicketTypeAttributesMethods.CreateTicketTypeAttributeOptions(
-                        ticketTypeId: "ticket_type-1",
-                        name: "Attribute Title",
-                        description: "Attribute Description",
-                        dataType: example.argument("dataType"),
-                        intercomVersion: example.argument("intercomVersion"),
-                        requiredToCreate: false,
-                        requiredToCreateForContacts: example.argument("requiredToCreateForContacts"),
-                        visibleOnCreate: example.argument("requiredToCreateForContacts"),
-                        visibleToContacts: example.argument("requiredToCreateForContacts"),
-                        multiline: example.argument("requiredToCreateForContacts"),
-                        listItems: example.argument("requiredToCreateForContacts"),
-                        allowMultipleValues: example.argument("requiredToCreateForContacts")
-                    )
-                )
+            options: TicketTypeAttributesMethods.CreateTicketTypeAttributeOptions(
+                ticketTypeId: "ticket_type-1",
+                name: "Attribute Title",
+                description: "Attribute Description",
+                dataType: example.argument("dataType"),
+                intercomVersion: example.argument("intercomVersion"),
+                requiredToCreate: false,
+                requiredToCreateForContacts: example.argument("requiredToCreateForContacts"),
+                visibleOnCreate: example.argument("requiredToCreateForContacts"),
+                visibleToContacts: example.argument("requiredToCreateForContacts"),
+                multiline: example.argument("requiredToCreateForContacts"),
+                listItems: example.argument("requiredToCreateForContacts"),
+                allowMultipleValues: example.argument("requiredToCreateForContacts")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -32,22 +32,22 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createTicketTypeAttribute", "401")
         await example.expectError(401) {
-        try await client.ticketTypeAttributes.create(
-                    options: TicketTypeAttributesMethods.CreateTicketTypeAttributeOptions(
-                        ticketTypeId: "ticket_type-1",
-                        name: "Attribute Title",
-                        description: "Attribute Description",
-                        dataType: example.argument("dataType"),
-                        intercomVersion: example.argument("intercomVersion"),
-                        requiredToCreate: false,
-                        requiredToCreateForContacts: example.argument("requiredToCreateForContacts"),
-                        visibleOnCreate: example.argument("requiredToCreateForContacts"),
-                        visibleToContacts: example.argument("requiredToCreateForContacts"),
-                        multiline: example.argument("requiredToCreateForContacts"),
-                        listItems: example.argument("requiredToCreateForContacts"),
-                        allowMultipleValues: example.argument("requiredToCreateForContacts")
-                    )
+            try await client.ticketTypeAttributes.create(
+                options: TicketTypeAttributesMethods.CreateTicketTypeAttributeOptions(
+                    ticketTypeId: "ticket_type-1",
+                    name: "Attribute Title",
+                    description: "Attribute Description",
+                    dataType: example.argument("dataType"),
+                    intercomVersion: example.argument("intercomVersion"),
+                    requiredToCreate: false,
+                    requiredToCreateForContacts: example.argument("requiredToCreateForContacts"),
+                    visibleOnCreate: example.argument("requiredToCreateForContacts"),
+                    visibleToContacts: example.argument("requiredToCreateForContacts"),
+                    multiline: example.argument("requiredToCreateForContacts"),
+                    listItems: example.argument("requiredToCreateForContacts"),
+                    allowMultipleValues: example.argument("requiredToCreateForContacts")
                 )
+            )
         }
     }
 
@@ -55,22 +55,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateTicketTypeAttribute")
         let actual = try await client.ticketTypeAttributes.update(
-                    options: TicketTypeAttributesMethods.UpdateTicketTypeAttributeOptions(
-                        ticketTypeId: "ticket_type-1",
-                        attributeId: "attribute-1",
-                        intercomVersion: example.argument("intercomVersion"),
-                        name: example.argument("name"),
-                        description: "New Attribute Description",
-                        requiredToCreate: example.argument("name"),
-                        requiredToCreateForContacts: example.argument("name"),
-                        visibleOnCreate: example.argument("name"),
-                        visibleToContacts: example.argument("name"),
-                        multiline: example.argument("name"),
-                        listItems: example.argument("name"),
-                        allowMultipleValues: example.argument("name"),
-                        archived: example.argument("name")
-                    )
-                )
+            options: TicketTypeAttributesMethods.UpdateTicketTypeAttributeOptions(
+                ticketTypeId: "ticket_type-1",
+                attributeId: "attribute-1",
+                intercomVersion: example.argument("intercomVersion"),
+                name: example.argument("name"),
+                description: "New Attribute Description",
+                requiredToCreate: example.argument("name"),
+                requiredToCreateForContacts: example.argument("name"),
+                visibleOnCreate: example.argument("name"),
+                visibleToContacts: example.argument("name"),
+                multiline: example.argument("name"),
+                listItems: example.argument("name"),
+                allowMultipleValues: example.argument("name"),
+                archived: example.argument("name")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -78,23 +78,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateTicketTypeAttribute", "401")
         await example.expectError(401) {
-        try await client.ticketTypeAttributes.update(
-                    options: TicketTypeAttributesMethods.UpdateTicketTypeAttributeOptions(
-                        ticketTypeId: "ticket_type-1",
-                        attributeId: "attribute-1",
-                        intercomVersion: example.argument("intercomVersion"),
-                        name: example.argument("name"),
-                        description: "New Attribute Description",
-                        requiredToCreate: example.argument("name"),
-                        requiredToCreateForContacts: example.argument("name"),
-                        visibleOnCreate: example.argument("name"),
-                        visibleToContacts: example.argument("name"),
-                        multiline: example.argument("name"),
-                        listItems: example.argument("name"),
-                        allowMultipleValues: example.argument("name"),
-                        archived: example.argument("name")
-                    )
+            try await client.ticketTypeAttributes.update(
+                options: TicketTypeAttributesMethods.UpdateTicketTypeAttributeOptions(
+                    ticketTypeId: "ticket_type-1",
+                    attributeId: "attribute-1",
+                    intercomVersion: example.argument("intercomVersion"),
+                    name: example.argument("name"),
+                    description: "New Attribute Description",
+                    requiredToCreate: example.argument("name"),
+                    requiredToCreateForContacts: example.argument("name"),
+                    visibleOnCreate: example.argument("name"),
+                    visibleToContacts: example.argument("name"),
+                    multiline: example.argument("name"),
+                    listItems: example.argument("name"),
+                    allowMultipleValues: example.argument("name"),
+                    archived: example.argument("name")
                 )
+            )
         }
     }
 }

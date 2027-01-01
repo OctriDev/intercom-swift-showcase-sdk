@@ -9,7 +9,7 @@ import Foundation
 
 public enum DataAttributesMethods {}
 
-extension DataAttributesMethods {
+public extension DataAttributesMethods {
     /// Lists data attributes belonging to the workspace for contacts or companies. Use `model` to select one of those
     /// models and `include_archived` to include archived attributes. Conversation attributes are not returned here;
     /// retrieve them from `GET /conversations/attributes` instead.
@@ -24,7 +24,7 @@ extension DataAttributesMethods {
     ///     attributes, use GET /conversations/attributes instead.
     ///   - includeArchived: Include archived attributes in the list. By default we
     ///     return only non archived data attributes.
-    public static func listDataAttributes(
+    static func listDataAttributes(
         config: ClientConfig,
         model: ListDataAttributesModel? = nil,
         includeArchived: Bool? = nil,
@@ -40,7 +40,8 @@ extension DataAttributesMethods {
                 SdkQueryParameter("include_archived", value: includeArchived),
             ], decoder: .json, operationId: "listDataAttributes", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -54,7 +55,7 @@ extension DataAttributesMethods {
     ///   - model: The model that the data attribute belongs to.
     ///   - description: The readable description you see in the UI for the attribute.
     ///   - messengerWritable: Can this attribute be updated by the Messenger
-    public static func createDataAttribute(
+    static func createDataAttribute(
         config: ClientConfig,
         name: String,
         model: CreateDataAttributeRequestModel,
@@ -79,7 +80,8 @@ extension DataAttributesMethods {
             operationId: "createDataAttribute",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -92,9 +94,9 @@ struct CreateDataAttributeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.messengerWritable, forKey: SdkCodingKey("messenger_writable"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(messengerWritable, forKey: SdkCodingKey("messenger_writable"))
     }
 }

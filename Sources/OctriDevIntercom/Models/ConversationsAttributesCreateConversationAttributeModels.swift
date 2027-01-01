@@ -17,7 +17,6 @@ public indirect enum CreateConversationAttributeRequest: Sendable {
 }
 
 extension CreateConversationAttributeRequest: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "data_type"
     }
@@ -51,32 +50,32 @@ extension CreateConversationAttributeRequest: Codable {
 extension CreateConversationAttributeRequest {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "string": return .createConversationAttributeStringRequest(
-            try CreateConversationAttributeStringRequest(from: decoder)
-        )
-        case "integer": return .createConversationAttributeIntegerRequest(
-            try CreateConversationAttributeIntegerRequest(from: decoder)
-        )
-        case "list": return .createConversationAttributeListRequest(
-            try CreateConversationAttributeListRequest(from: decoder)
-        )
-        case "decimal": return .createConversationAttributeDecimalRequest(
-            try CreateConversationAttributeDecimalRequest(from: decoder)
-        )
-        case "boolean": return .createConversationAttributeBooleanRequest(
-            try CreateConversationAttributeBooleanRequest(from: decoder)
-        )
-        case "datetime": return .createConversationAttributeDatetimeRequest(
-            try CreateConversationAttributeDatetimeRequest(from: decoder)
-        )
+        case "string": try .createConversationAttributeStringRequest(
+                CreateConversationAttributeStringRequest(from: decoder)
+            )
+        case "integer": try .createConversationAttributeIntegerRequest(
+                CreateConversationAttributeIntegerRequest(from: decoder)
+            )
+        case "list": try .createConversationAttributeListRequest(
+                CreateConversationAttributeListRequest(from: decoder)
+            )
+        case "decimal": try .createConversationAttributeDecimalRequest(
+                CreateConversationAttributeDecimalRequest(from: decoder)
+            )
+        case "boolean": try .createConversationAttributeBooleanRequest(
+                CreateConversationAttributeBooleanRequest(from: decoder)
+            )
+        case "datetime": try .createConversationAttributeDatetimeRequest(
+                CreateConversationAttributeDatetimeRequest(from: decoder)
+            )
         case "relationship":
-        return .createConversationAttributeRelationshipRequest(
-            try CreateConversationAttributeRelationshipRequest(from: decoder)
-        )
-        case "files": return .createConversationAttributeFilesRequest(
-            try CreateConversationAttributeFilesRequest(from: decoder)
-        )
-        default: return nil
+            try .createConversationAttributeRelationshipRequest(
+                CreateConversationAttributeRelationshipRequest(from: decoder)
+            )
+        case "files": try .createConversationAttributeFilesRequest(
+                CreateConversationAttributeFilesRequest(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -118,27 +117,27 @@ public struct CreateConversationAttributeRequestBase: Codable, Sendable {
         self.description = description
         self.required = required
         self.visibleToTeamIds = visibleToTeamIds
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeRequestBaseDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "data_type",
+            self.dataType,
+            CreateConversationAttributeRequestBaseDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateConversationAttributeRequestBase {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationAttributeRequestBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeRequestBaseDataType.allCases.map(\.rawValue)
-            )
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
+        try sdkValidateRawEnum(
+            "data_type",
+            dataType,
+            CreateConversationAttributeRequestBaseDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -176,27 +175,27 @@ public struct CreateConversationAttributeBooleanRequest: Codable, Sendable {
         self.description = description
         self.required = required
         self.visibleToTeamIds = visibleToTeamIds
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeBooleanRequestDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "data_type",
+            self.dataType,
+            CreateConversationAttributeBooleanRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateConversationAttributeBooleanRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationAttributeBooleanRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeBooleanRequestDataType.allCases.map(\.rawValue)
-            )
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
+        try sdkValidateRawEnum(
+            "data_type",
+            dataType,
+            CreateConversationAttributeBooleanRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -234,27 +233,27 @@ public struct CreateConversationAttributeIntegerRequest: Codable, Sendable {
         self.description = description
         self.required = required
         self.visibleToTeamIds = visibleToTeamIds
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeIntegerRequestDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "data_type",
+            self.dataType,
+            CreateConversationAttributeIntegerRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateConversationAttributeIntegerRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationAttributeIntegerRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeIntegerRequestDataType.allCases.map(\.rawValue)
-            )
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
+        try sdkValidateRawEnum(
+            "data_type",
+            dataType,
+            CreateConversationAttributeIntegerRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -292,27 +291,27 @@ public struct CreateConversationAttributeDatetimeRequest: Codable, Sendable {
         self.description = description
         self.required = required
         self.visibleToTeamIds = visibleToTeamIds
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeDatetimeRequestDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "data_type",
+            self.dataType,
+            CreateConversationAttributeDatetimeRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateConversationAttributeDatetimeRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationAttributeDatetimeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeDatetimeRequestDataType.allCases.map(\.rawValue)
-            )
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
+        try sdkValidateRawEnum(
+            "data_type",
+            dataType,
+            CreateConversationAttributeDatetimeRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -350,27 +349,27 @@ public struct CreateConversationAttributeDecimalRequest: Codable, Sendable {
         self.description = description
         self.required = required
         self.visibleToTeamIds = visibleToTeamIds
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeDecimalRequestDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "data_type",
+            self.dataType,
+            CreateConversationAttributeDecimalRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateConversationAttributeDecimalRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationAttributeDecimalRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeDecimalRequestDataType.allCases.map(\.rawValue)
-            )
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
+        try sdkValidateRawEnum(
+            "data_type",
+            dataType,
+            CreateConversationAttributeDecimalRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -413,28 +412,28 @@ public struct CreateConversationAttributeStringRequest: Codable, Sendable {
         self.required = required
         self.visibleToTeamIds = visibleToTeamIds
         self.multiline = multiline
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeStringRequestDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "data_type",
+            self.dataType,
+            CreateConversationAttributeStringRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateConversationAttributeStringRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationAttributeStringRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
-        self.multiline = try container.sdkDecodeIfPresent(.multiline)
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeStringRequestDataType.allCases.map(\.rawValue)
-            )
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
+        multiline = try container.sdkDecodeIfPresent(.multiline)
+        try sdkValidateRawEnum(
+            "data_type",
+            dataType,
+            CreateConversationAttributeStringRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -477,28 +476,28 @@ public struct CreateConversationAttributeRelationshipRequest: Codable, Sendable 
         self.required = required
         self.visibleToTeamIds = visibleToTeamIds
         self.reference = reference
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeRelationshipRequestDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "data_type",
+            self.dataType,
+            CreateConversationAttributeRelationshipRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateConversationAttributeRelationshipRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationAttributeRelationshipRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
-        self.reference = try container.sdkDecodeIfPresent(.reference)
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeRelationshipRequestDataType.allCases.map(\.rawValue)
-            )
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
+        reference = try container.sdkDecodeIfPresent(.reference)
+        try sdkValidateRawEnum(
+            "data_type",
+            dataType,
+            CreateConversationAttributeRelationshipRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -541,27 +540,27 @@ public struct CreateConversationAttributeListRequest: Codable, Sendable {
         self.required = required
         self.visibleToTeamIds = visibleToTeamIds
         self.options = options
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeListRequestDataType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "data_type",
+            self.dataType,
+            CreateConversationAttributeListRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CreateConversationAttributeListRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationAttributeListRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
-        self.options = try container.sdkDecodeIfPresent(.options)
-            try sdkValidateRawEnum(
-                "data_type",
-                self.dataType,
-                CreateConversationAttributeListRequestDataType.allCases.map(\.rawValue)
-            )
+        name = try container.sdkDecodeRequired(.name)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
+        options = try container.sdkDecodeIfPresent(.options)
+        try sdkValidateRawEnum(
+            "data_type",
+            dataType,
+            CreateConversationAttributeListRequestDataType.allCases.map(\.rawValue)
+        )
     }
 }

@@ -119,26 +119,26 @@ public struct DataAttribute: Codable, Sendable, SdkResource {
     }
 }
 
-extension DataAttribute {
-    public init(from decoder: Decoder) throws {
+public extension DataAttribute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.fullName = try container.sdkDecodeIfPresent(.fullName)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.dataType = try container.sdkDecodeIfPresent(.dataType)
-        self.options = try container.sdkDecodeIfPresent(.options)
-        self.apiWritable = try container.sdkDecodeIfPresent(.apiWritable)
-        self.messengerWritable = try container.sdkDecodeIfPresent(.messengerWritable)
-        self.uiWritable = try container.sdkDecodeIfPresent(.uiWritable)
-        self.custom = try container.sdkDecodeIfPresent(.custom)
-        self.archived = try container.sdkDecodeIfPresent(.archived)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.adminId = try container.sdkDecodeIfPresent(.adminId)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        model = try container.sdkDecodeIfPresent(.model)
+        name = try container.sdkDecodeIfPresent(.name)
+        fullName = try container.sdkDecodeIfPresent(.fullName)
+        label = try container.sdkDecodeIfPresent(.label)
+        description = try container.sdkDecodeIfPresent(.description)
+        dataType = try container.sdkDecodeIfPresent(.dataType)
+        options = try container.sdkDecodeIfPresent(.options)
+        apiWritable = try container.sdkDecodeIfPresent(.apiWritable)
+        messengerWritable = try container.sdkDecodeIfPresent(.messengerWritable)
+        uiWritable = try container.sdkDecodeIfPresent(.uiWritable)
+        custom = try container.sdkDecodeIfPresent(.custom)
+        archived = try container.sdkDecodeIfPresent(.archived)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        adminId = try container.sdkDecodeIfPresent(.adminId)
     }
 }
 

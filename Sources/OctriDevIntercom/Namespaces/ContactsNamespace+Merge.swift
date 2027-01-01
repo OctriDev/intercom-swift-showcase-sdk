@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Merges a lead contact into a user contact. Supply the source contact in `from` and the destination contact in
     /// `into`; set `skip_duplicate_validation` to true only when merging contacts that do not share a matching email or
     /// phone. After the merge, use the target contact's identifier because the source contact is removed from the
@@ -21,7 +21,7 @@ extension ContactsNamespace {
     /// `updated_at`. - **GET /contacts** — The source contact will not appear in list results. Only the target contact
     /// (`into`) remains accessible. If your application stores contact IDs, update them to use the target contact's ID
     /// after a merge. {% /admonition %}
-    public func merge(
+    func merge(
         from: String,
         into: String,
         includeMergeHistory: Bool? = nil,
@@ -29,7 +29,7 @@ extension ContactsNamespace {
         skipDuplicateValidation: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MergeContactResponse {
-        return try await ContactsMethods.mergeContact(
+        try await ContactsMethods.mergeContact(
             config: config,
             from: from,
             into: into,
@@ -64,7 +64,7 @@ extension ContactsNamespace {
     /// itself. | | `invalid_merge_role_pair` | The `from`/`into` roles aren't mergeable. `into` must be a user. | |
     /// `no_shared_identifier` | The contacts share no email or phone. Set `skip_duplicate_validation` to preview
     /// anyway. | |…
-    public func previewMerge(
+    func previewMerge(
         from: String,
         into: String,
         intercomVersion: IntercomVersion? = nil,
@@ -72,7 +72,7 @@ extension ContactsNamespace {
         customAttributeNames: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MergePreviewResponse {
-        return try await ContactsMethods.previewMergeContact(
+        try await ContactsMethods.previewMergeContact(
             config: config,
             from: from,
             into: into,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Creates a conversation initiated by a contact and returns the message created for it. Provide `from` and `body`;
     /// the message can be an in-app message, and using a visitor identifier in `from` converts that visitor to a lead
     /// contact.
@@ -30,7 +30,7 @@ extension ConversationsMethods {
     ///     Intercom.
     ///   - brandId: The unique identifier of the brand to associate with this
     ///     conversation.
-    public static func createConversation(
+    static func createConversation(
         config: ClientConfig,
         from: CreateConversationRequestFrom,
         body: String,
@@ -41,7 +41,7 @@ extension ConversationsMethods {
         brandId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateConversationResponse {
-        if let attachmentUrls = attachmentUrls {
+        if let attachmentUrls {
             try validateItems("attachment_urls", attachmentUrls, max: 10)
         }
 
@@ -63,7 +63,8 @@ extension ConversationsMethods {
             operationId: "createConversation",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -78,11 +79,11 @@ struct CreateConversationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.from, forKey: SdkCodingKey("from"))
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-        try keyedContainer.encodeIfPresent(self.attachmentUrls, forKey: SdkCodingKey("attachment_urls"))
-        try keyedContainer.encodeIfPresent(self.createdAt, forKey: SdkCodingKey("created_at"))
-        try keyedContainer.encodeIfPresent(self.brandId, forKey: SdkCodingKey("brand_id"))
+        try keyedContainer.encode(from, forKey: SdkCodingKey("from"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+        try keyedContainer.encodeIfPresent(attachmentUrls, forKey: SdkCodingKey("attachment_urls"))
+        try keyedContainer.encodeIfPresent(createdAt, forKey: SdkCodingKey("created_at"))
+        try keyedContainer.encodeIfPresent(brandId, forKey: SdkCodingKey("brand_id"))
     }
 }

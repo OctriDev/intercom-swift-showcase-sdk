@@ -9,7 +9,7 @@ import Foundation
 
 public enum VisitorsMethods {}
 
-extension VisitorsMethods {
+public extension VisitorsMethods {
     /// Updates an existing visitor's name or custom attributes. Identify the visitor with `id` or `user_id` in the
     /// request body, and provide only the fields you want to update. The response returns the updated visitor.
     ///
@@ -22,7 +22,7 @@ extension VisitorsMethods {
     ///   - userId: A unique identified for the visitor which is given by you.
     ///   - name: The visitor's name.
     ///   - customAttributes: The custom attributes which are set for the visitor.
-    public static func updateVisitor(
+    static func updateVisitor(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         id: String? = nil,
@@ -47,7 +47,8 @@ extension VisitorsMethods {
             operationId: "updateVisitor",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -58,7 +59,7 @@ extension VisitorsMethods {
     ///
     /// - Parameters:
     ///   - userId: The user_id of the Visitor you want to retrieve.
-    public static func retrieveVisitorWithUserId(
+    static func retrieveVisitorWithUserId(
         config: ClientConfig,
         userId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -81,9 +82,9 @@ struct UpdateVisitorRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.id, forKey: SdkCodingKey("id"))
-        try keyedContainer.encodeIfPresent(self.userId, forKey: SdkCodingKey("user_id"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.customAttributes, forKey: SdkCodingKey("custom_attributes"))
+        try keyedContainer.encodeIfPresent(id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encodeIfPresent(userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(customAttributes, forKey: SdkCodingKey("custom_attributes"))
     }
 }

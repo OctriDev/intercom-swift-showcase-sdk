@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FinAgentMethods {
+public extension FinAgentMethods {
     /// Submits a customer's satisfaction rating for a conversation, with an optional free-text remark. Use the rating
     /// option provided in Fin's `csat_requested` event; submitting a remark locks the rating against further changes.
     ///
@@ -30,7 +30,7 @@ extension FinAgentMethods {
     ///   - remark: Optional free-text comment the user left alongside the rating. Can
     ///     be added to an already-rated survey, but only once — the rating locks after
     ///     a remark is recorded.
-    public static func submitFinCsat(
+    static func submitFinCsat(
         config: ClientConfig,
         conversationId: String,
         rating: SubmitFinCsatRequestBodyRating,
@@ -51,7 +51,8 @@ extension FinAgentMethods {
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["401": ApiError.self, "422": SubmitFinCsatUnprocessableEntityError.self])
+            errors: ["401": ApiError.self, "422": SubmitFinCsatUnprocessableEntityError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -76,8 +77,8 @@ struct SubmitFinCsatRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.conversationId, forKey: SdkCodingKey("conversation_id"))
-        try keyedContainer.encode(self.rating, forKey: SdkCodingKey("rating"))
-        try keyedContainer.encodeIfPresent(self.remark, forKey: SdkCodingKey("remark"))
+        try keyedContainer.encode(conversationId, forKey: SdkCodingKey("conversation_id"))
+        try keyedContainer.encode(rating, forKey: SdkCodingKey("rating"))
+        try keyedContainer.encodeIfPresent(remark, forKey: SdkCodingKey("remark"))
     }
 }

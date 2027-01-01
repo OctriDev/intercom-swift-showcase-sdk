@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("attachContentSnippetsTag")
         let actual = try await client.contentSnippets.attachTag(
-                    contentSnippetId: "123",
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion"),
-                    adminId: example.argument("adminId")
-                )
+            contentSnippetId: "123",
+            id: "7522907",
+            intercomVersion: example.argument("intercomVersion"),
+            adminId: example.argument("adminId")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("attachContentSnippetsTag", "401")
         await example.expectError(401) {
-        try await client.contentSnippets.attachTag(
-                    contentSnippetId: "123",
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion"),
-                    adminId: example.argument("adminId")
-                )
+            try await client.contentSnippets.attachTag(
+                contentSnippetId: "123",
+                id: "7522907",
+                intercomVersion: example.argument("intercomVersion"),
+                adminId: example.argument("adminId")
+            )
         }
     }
 
@@ -35,18 +35,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createContentSnippet")
         let actual = try await client.contentSnippets.create(
-                    options: ContentSnippetsMethods.CreateContentSnippetOptions(
-                        title: "How to reset your password",
-                        intercomVersion: example.argument("intercomVersion"),
-                        jsonBlocks: example.argument("jsonBlocks"),
-                        bodyMarkdown: example.argument("bodyMarkdown"),
-                        locale: "en",
-                        audienceIds: [1, 2],
-                        aiChatbotAvailability: example.argument("bodyMarkdown"),
-                        aiCopilotAvailability: example.argument("bodyMarkdown"),
-                        aiSalesAgentAvailability: example.argument("bodyMarkdown")
-                    )
-                )
+            options: ContentSnippetsMethods.CreateContentSnippetOptions(
+                title: "How to reset your password",
+                intercomVersion: example.argument("intercomVersion"),
+                jsonBlocks: example.argument("jsonBlocks"),
+                bodyMarkdown: example.argument("bodyMarkdown"),
+                locale: "en",
+                audienceIds: [1, 2],
+                aiChatbotAvailability: example.argument("bodyMarkdown"),
+                aiCopilotAvailability: example.argument("bodyMarkdown"),
+                aiSalesAgentAvailability: example.argument("bodyMarkdown")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -54,19 +54,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("createContentSnippet", "404")
         await example.expectError(404) {
-        try await client.contentSnippets.create(
-                    options: ContentSnippetsMethods.CreateContentSnippetOptions(
-                        title: "How to reset your password",
-                        intercomVersion: example.argument("intercomVersion"),
-                        jsonBlocks: example.argument("jsonBlocks"),
-                        bodyMarkdown: example.argument("bodyMarkdown"),
-                        locale: "en",
-                        audienceIds: [1, 2],
-                        aiChatbotAvailability: example.argument("bodyMarkdown"),
-                        aiCopilotAvailability: example.argument("bodyMarkdown"),
-                        aiSalesAgentAvailability: example.argument("bodyMarkdown")
-                    )
+            try await client.contentSnippets.create(
+                options: ContentSnippetsMethods.CreateContentSnippetOptions(
+                    title: "How to reset your password",
+                    intercomVersion: example.argument("intercomVersion"),
+                    jsonBlocks: example.argument("jsonBlocks"),
+                    bodyMarkdown: example.argument("bodyMarkdown"),
+                    locale: "en",
+                    audienceIds: [1, 2],
+                    aiChatbotAvailability: example.argument("bodyMarkdown"),
+                    aiCopilotAvailability: example.argument("bodyMarkdown"),
+                    aiSalesAgentAvailability: example.argument("bodyMarkdown")
                 )
+            )
         }
     }
 
@@ -74,19 +74,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteContentSnippet")
         _ = try await client.contentSnippets.delete(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
     }
 
     func testDeleteContentSnippet404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("deleteContentSnippet", "404")
         await example.expectError(404) {
-        try await client.contentSnippets.delete(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contentSnippets.delete(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -94,10 +94,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("detachContentSnippetsTag")
         let actual = try await client.contentSnippets.detachTag(
-                    contentSnippetId: "123",
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contentSnippetId: "123",
+            id: "7522907",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -105,11 +105,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("detachContentSnippetsTag", "401")
         await example.expectError(401) {
-        try await client.contentSnippets.detachTag(
-                    contentSnippetId: "123",
-                    id: "7522907",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contentSnippets.detachTag(
+                contentSnippetId: "123",
+                id: "7522907",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -117,9 +117,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getContentSnippet")
         let actual = try await client.contentSnippets.get(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -127,10 +127,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getContentSnippet", "404")
         await example.expectError(404) {
-        try await client.contentSnippets.get(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contentSnippets.get(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -138,10 +138,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listContentSnippets")
         let actual = try await client.contentSnippets.list(
-                    page: 1,
-                    perPage: 20,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            page: 1,
+            perPage: 20,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -149,19 +149,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateContentSnippet")
         let actual = try await client.contentSnippets.update(
-                    options: ContentSnippetsMethods.UpdateContentSnippetOptions(
-                        id: "123",
-                        intercomVersion: example.argument("intercomVersion"),
-                        title: "How to reset your password (updated)",
-                        jsonBlocks: example.argument("jsonBlocks"),
-                        bodyMarkdown: example.argument("bodyMarkdown"),
-                        locale: example.argument("bodyMarkdown"),
-                        audienceIds: [1, 2],
-                        aiChatbotAvailability: example.argument("bodyMarkdown"),
-                        aiCopilotAvailability: example.argument("bodyMarkdown"),
-                        aiSalesAgentAvailability: example.argument("bodyMarkdown")
-                    )
-                )
+            options: ContentSnippetsMethods.UpdateContentSnippetOptions(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion"),
+                title: "How to reset your password (updated)",
+                jsonBlocks: example.argument("jsonBlocks"),
+                bodyMarkdown: example.argument("bodyMarkdown"),
+                locale: example.argument("bodyMarkdown"),
+                audienceIds: [1, 2],
+                aiChatbotAvailability: example.argument("bodyMarkdown"),
+                aiCopilotAvailability: example.argument("bodyMarkdown"),
+                aiSalesAgentAvailability: example.argument("bodyMarkdown")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -169,20 +169,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("updateContentSnippet", "404")
         await example.expectError(404) {
-        try await client.contentSnippets.update(
-                    options: ContentSnippetsMethods.UpdateContentSnippetOptions(
-                        id: "123",
-                        intercomVersion: example.argument("intercomVersion"),
-                        title: "How to reset your password (updated)",
-                        jsonBlocks: example.argument("jsonBlocks"),
-                        bodyMarkdown: example.argument("bodyMarkdown"),
-                        locale: example.argument("bodyMarkdown"),
-                        audienceIds: [1, 2],
-                        aiChatbotAvailability: example.argument("bodyMarkdown"),
-                        aiCopilotAvailability: example.argument("bodyMarkdown"),
-                        aiSalesAgentAvailability: example.argument("bodyMarkdown")
-                    )
+            try await client.contentSnippets.update(
+                options: ContentSnippetsMethods.UpdateContentSnippetOptions(
+                    id: "123",
+                    intercomVersion: example.argument("intercomVersion"),
+                    title: "How to reset your password (updated)",
+                    jsonBlocks: example.argument("jsonBlocks"),
+                    bodyMarkdown: example.argument("bodyMarkdown"),
+                    locale: example.argument("bodyMarkdown"),
+                    audienceIds: [1, 2],
+                    aiChatbotAvailability: example.argument("bodyMarkdown"),
+                    aiCopilotAvailability: example.argument("bodyMarkdown"),
+                    aiSalesAgentAvailability: example.argument("bodyMarkdown")
                 )
+            )
         }
     }
 }

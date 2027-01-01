@@ -25,7 +25,7 @@ public final class WorkflowsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkflowExport {
-        return try await WorkflowsMethods.exportWorkflow(
+        try await WorkflowsMethods.exportWorkflow(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

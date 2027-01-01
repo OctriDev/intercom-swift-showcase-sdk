@@ -9,12 +9,12 @@ import Foundation
 
 public enum AiContentMethods {}
 
-extension AiContentMethods {
+public extension AiContentMethods {
     /// Lists the content import sources configured for the workspace. Use the pagination links in the response to
     /// navigate through the source list. Each source represents an external source added to the Fin Content Library.
     ///
     /// You can retrieve a list of all content import sources for a workspace.
-    public static func listContentImportSources(
+    static func listContentImportSources(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -27,7 +27,8 @@ extension AiContentMethods {
             operationId: "listContentImportSources",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -43,7 +44,7 @@ extension AiContentMethods {
     ///   - status: The status of the content import source.
     ///   - audienceIds: The unique identifiers for the audiences to associate with
     ///     this content import source. Can be a single integer or an array of integers.
-    public static func createContentImportSource(
+    static func createContentImportSource(
         config: ClientConfig,
         syncBehavior: CreateContentImportSourceRequestSyncBehavior,
         url: String,
@@ -68,7 +69,8 @@ extension AiContentMethods {
             operationId: "createContentImportSource",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -84,10 +86,10 @@ extension AiContentMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.syncBehavior, forKey: SdkCodingKey("sync_behavior"))
-            try keyedContainer.encode(self.url, forKey: SdkCodingKey("url"))
-            try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-            try keyedContainer.encodeIfPresent(self.audienceIds, forKey: SdkCodingKey("audience_ids"))
+            try keyedContainer.encode(syncBehavior, forKey: SdkCodingKey("sync_behavior"))
+            try keyedContainer.encode(url, forKey: SdkCodingKey("url"))
+            try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+            try keyedContainer.encodeIfPresent(audienceIds, forKey: SdkCodingKey("audience_ids"))
         }
     }
 }

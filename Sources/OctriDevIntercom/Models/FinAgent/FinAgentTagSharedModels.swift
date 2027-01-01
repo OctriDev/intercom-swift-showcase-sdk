@@ -18,10 +18,10 @@ public struct FinAgentAttributeErrorsUser: Codable, Sendable {
     }
 }
 
-extension FinAgentAttributeErrorsUser {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentAttributeErrorsUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
     }
 }
 
@@ -40,10 +40,10 @@ public struct FinAgentAttributeErrorsConversation: Codable, Sendable {
     }
 }
 
-extension FinAgentAttributeErrorsConversation {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentAttributeErrorsConversation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
     }
 }
 
@@ -92,15 +92,15 @@ public struct FinAgentAttachment: Codable, Sendable {
     }
 }
 
-extension FinAgentAttachment {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentAttachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        if let value = self.url {
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeIfPresent(.url)
+        name = try container.sdkDecodeIfPresent(.name)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        data = try container.sdkDecodeIfPresent(.data)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -160,21 +160,21 @@ public struct FinAgentRepliedEvent: Codable, Sendable {
         self.status = status
         self.createdAtMs = createdAtMs
         self.streamId = streamId
-            try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
+        try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
     }
 }
 
-extension FinAgentRepliedEvent {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentRepliedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventName = try container.sdkDecodeRequired(.eventName)
-        self.conversationId = try container.sdkDecodeRequired(.conversationId)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAtMs = try container.sdkDecodeRequired(.createdAtMs)
-        self.streamId = try container.sdkDecodeIfPresent(.streamId)
-            try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
+        eventName = try container.sdkDecodeRequired(.eventName)
+        conversationId = try container.sdkDecodeRequired(.conversationId)
+        userId = try container.sdkDecodeRequired(.userId)
+        message = try container.sdkDecodeRequired(.message)
+        status = try container.sdkDecodeRequired(.status)
+        createdAtMs = try container.sdkDecodeRequired(.createdAtMs)
+        streamId = try container.sdkDecodeIfPresent(.streamId)
+        try sdkValidateDateTime("created_at_ms", sdkWireString(createdAtMs))
     }
 }
 
@@ -221,19 +221,19 @@ public struct FinAgentCsatRequestedEvent: Codable, Sendable {
         self.userId = userId
         self.csat = csat
         self.createdAtMs = createdAtMs
-            try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
+        try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
     }
 }
 
-extension FinAgentCsatRequestedEvent {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentCsatRequestedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventName = try container.sdkDecodeRequired(.eventName)
-        self.conversationId = try container.sdkDecodeRequired(.conversationId)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.csat = try container.sdkDecodeRequired(.csat)
-        self.createdAtMs = try container.sdkDecodeRequired(.createdAtMs)
-            try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
+        eventName = try container.sdkDecodeRequired(.eventName)
+        conversationId = try container.sdkDecodeRequired(.conversationId)
+        userId = try container.sdkDecodeRequired(.userId)
+        csat = try container.sdkDecodeRequired(.csat)
+        createdAtMs = try container.sdkDecodeRequired(.createdAtMs)
+        try sdkValidateDateTime("created_at_ms", sdkWireString(createdAtMs))
     }
 }
 
@@ -261,12 +261,12 @@ public struct FinAgentConversationMetadata: Codable, Sendable {
     }
 }
 
-extension FinAgentConversationMetadata {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentConversationMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.history = try container.sdkDecodeIfPresent(.history)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        if let value = self.history {
+        history = try container.sdkDecodeIfPresent(.history)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        if let value = history {
             try validateItems("history", value, min: nil, max: 10)
         }
     }
@@ -296,12 +296,12 @@ public struct FinAgentRepliedEventMessageSourcesItem: Codable, Sendable {
     }
 }
 
-extension FinAgentRepliedEventMessageSourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentRepliedEventMessageSourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.url = try container.sdkDecodeRequired(.url)
+        title = try container.sdkDecodeRequired(.title)
+        type = try container.sdkDecodeRequired(.type)
+        url = try container.sdkDecodeRequired(.url)
     }
 }
 
@@ -335,22 +335,22 @@ public struct FinAgentMessage: Codable, Sendable {
         self.body = body
         self.timestamp = timestamp
         self.timestampMs = timestampMs
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
         if let value = self.timestampMs {
             try sdkValidateDateTime("timestamp_ms", sdkWireString(value))
         }
     }
 }
 
-extension FinAgentMessage {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.timestampMs = try container.sdkDecodeIfPresent(.timestampMs)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
-        if let value = self.timestampMs {
+        author = try container.sdkDecodeRequired(.author)
+        body = try container.sdkDecodeRequired(.body)
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        timestampMs = try container.sdkDecodeIfPresent(.timestampMs)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
+        if let value = timestampMs {
             try sdkValidateDateTime("timestamp_ms", sdkWireString(value))
         }
     }
@@ -411,21 +411,21 @@ public struct FinAgentReplyChunkEvent: Codable, Sendable {
         self.chunkText = chunkText
         self.createdAtMs = createdAtMs
         self.status = status
-            try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
+        try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
     }
 }
 
-extension FinAgentReplyChunkEvent {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentReplyChunkEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventName = try container.sdkDecodeRequired(.eventName)
-        self.conversationId = try container.sdkDecodeRequired(.conversationId)
-        self.streamId = try container.sdkDecodeRequired(.streamId)
-        self.chunkIndex = try container.sdkDecodeRequired(.chunkIndex)
-        self.chunkText = try container.sdkDecodeRequired(.chunkText)
-        self.createdAtMs = try container.sdkDecodeRequired(.createdAtMs)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try sdkValidateDateTime("created_at_ms", sdkWireString(self.createdAtMs))
+        eventName = try container.sdkDecodeRequired(.eventName)
+        conversationId = try container.sdkDecodeRequired(.conversationId)
+        streamId = try container.sdkDecodeRequired(.streamId)
+        chunkIndex = try container.sdkDecodeRequired(.chunkIndex)
+        chunkText = try container.sdkDecodeRequired(.chunkText)
+        createdAtMs = try container.sdkDecodeRequired(.createdAtMs)
+        status = try container.sdkDecodeIfPresent(.status)
+        try sdkValidateDateTime("created_at_ms", sdkWireString(createdAtMs))
     }
 }
 
@@ -470,19 +470,19 @@ public struct FinAgentRepliedEventMessage: Codable, Sendable {
         self.timestampMs = timestampMs
         self.id = id
         self.sources = sources
-            try sdkValidateDateTime("timestamp_ms", sdkWireString(self.timestampMs))
+        try sdkValidateDateTime("timestamp_ms", sdkWireString(self.timestampMs))
     }
 }
 
-extension FinAgentRepliedEventMessage {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentRepliedEventMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.author = try container.sdkDecodeRequired(.author)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.timestampMs = try container.sdkDecodeRequired(.timestampMs)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.sources = try container.sdkDecodeIfPresent(.sources)
-            try sdkValidateDateTime("timestamp_ms", sdkWireString(self.timestampMs))
+        author = try container.sdkDecodeRequired(.author)
+        body = try container.sdkDecodeRequired(.body)
+        timestampMs = try container.sdkDecodeRequired(.timestampMs)
+        id = try container.sdkDecodeIfPresent(.id)
+        sources = try container.sdkDecodeIfPresent(.sources)
+        try sdkValidateDateTime("timestamp_ms", sdkWireString(timestampMs))
     }
 }
 
@@ -511,12 +511,12 @@ public struct FinAgentCsatRequestedEventCsatOptionsItem: Codable, Sendable {
     }
 }
 
-extension FinAgentCsatRequestedEventCsatOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentCsatRequestedEventCsatOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.emoji = try container.sdkDecodeRequired(.emoji)
-        self.label = try container.sdkDecodeRequired(.label)
+        key = try container.sdkDecodeRequired(.key)
+        emoji = try container.sdkDecodeRequired(.emoji)
+        label = try container.sdkDecodeRequired(.label)
     }
 }
 
@@ -535,10 +535,10 @@ public struct FinAgentCsatRequestedEventCsat: Codable, Sendable {
     }
 }
 
-extension FinAgentCsatRequestedEventCsat {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentCsatRequestedEventCsat {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.options = try container.sdkDecodeRequired(.options)
+        options = try container.sdkDecodeRequired(.options)
     }
 }
 
@@ -577,14 +577,14 @@ public struct FinAgentUser: Codable, Sendable {
     }
 }
 
-extension FinAgentUser {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        if let value = self.email {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
     }
@@ -608,10 +608,10 @@ public struct FinAgentAttributeErrors: Codable, Sendable {
     }
 }
 
-extension FinAgentAttributeErrors {
-    public init(from decoder: Decoder) throws {
+public extension FinAgentAttributeErrors {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.conversation = try container.sdkDecodeIfPresent(.conversation)
+        user = try container.sdkDecodeIfPresent(.user)
+        conversation = try container.sdkDecodeIfPresent(.conversation)
     }
 }

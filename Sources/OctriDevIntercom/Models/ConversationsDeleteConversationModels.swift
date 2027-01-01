@@ -29,12 +29,12 @@ public struct ConversationDeleted: Codable, Sendable, SdkResource {
     }
 }
 
-extension ConversationDeleted {
-    public init(from decoder: Decoder) throws {
+public extension ConversationDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 

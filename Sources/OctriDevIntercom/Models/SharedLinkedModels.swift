@@ -36,13 +36,13 @@ public struct LinkedObjectList: Codable, Sendable {
     }
 }
 
-extension LinkedObjectList {
-    public init(from decoder: Decoder) throws {
+public extension LinkedObjectList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -71,12 +71,12 @@ public struct LinkedObject: Codable, Sendable {
     }
 }
 
-extension LinkedObject {
-    public init(from decoder: Decoder) throws {
+public extension LinkedObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.category = try container.sdkDecodeIfPresent(.category)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        category = try container.sdkDecodeIfPresent(.category)
     }
 }
 

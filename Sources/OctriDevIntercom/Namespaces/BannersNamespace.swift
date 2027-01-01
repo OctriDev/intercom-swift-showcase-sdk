@@ -27,7 +27,7 @@ public final class BannersNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BannerList {
-        return try await BannersMethods.listContactBanners(
+        try await BannersMethods.listContactBanners(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -48,7 +48,7 @@ public final class BannersNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BannerDismiss {
-        return try await BannersMethods.dismissContactBanner(
+        try await BannersMethods.dismissContactBanner(
             config: config,
             id: id,
             viewId: viewId,

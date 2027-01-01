@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Archives a single contact. Supply the `contact_id` of the contact to archive. The response includes the contact
     /// reference and an `archived` flag.
     ///
@@ -15,7 +15,7 @@ extension ContactsMethods {
     ///
     /// - Parameters:
     ///   - contactId: contact_id
-    public static func archiveContact(
+    static func archiveContact(
         config: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension ContactsMethods {
             operationId: "ArchiveContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

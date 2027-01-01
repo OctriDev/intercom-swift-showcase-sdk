@@ -22,10 +22,10 @@ public struct RunFinProcedureRequestBodyConversationMetadata: Codable, Sendable 
     }
 }
 
-extension RunFinProcedureRequestBodyConversationMetadata {
-    public init(from decoder: Decoder) throws {
+public extension RunFinProcedureRequestBodyConversationMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
     }
 }
 
@@ -94,18 +94,18 @@ public struct RunFinProcedureResponse: Codable, Sendable {
     }
 }
 
-extension RunFinProcedureResponse {
-    public init(from decoder: Decoder) throws {
+public extension RunFinProcedureResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
-        self.intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.procedureId = try container.sdkDecodeIfPresent(.procedureId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAtMs = try container.sdkDecodeIfPresent(.createdAtMs)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
-        self.sseSubscriptionUrl = try container.sdkDecodeIfPresent(.sseSubscriptionUrl)
-        if let value = self.createdAtMs {
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        procedureId = try container.sdkDecodeIfPresent(.procedureId)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAtMs = try container.sdkDecodeIfPresent(.createdAtMs)
+        errors = try container.sdkDecodeIfPresent(.errors)
+        sseSubscriptionUrl = try container.sdkDecodeIfPresent(.sseSubscriptionUrl)
+        if let value = createdAtMs {
             try sdkValidateDateTime("created_at_ms", sdkWireString(value))
         }
     }
@@ -166,13 +166,13 @@ public struct EscalateFinConversationResponse: Codable, Sendable {
     }
 }
 
-extension EscalateFinConversationResponse {
-    public init(from decoder: Decoder) throws {
+public extension EscalateFinConversationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
-        self.intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
-        self.sseSubscriptionUrl = try container.sdkDecodeIfPresent(.sseSubscriptionUrl)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
+        sseSubscriptionUrl = try container.sdkDecodeIfPresent(.sseSubscriptionUrl)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -244,17 +244,17 @@ public struct ReplyToFinResponse: Codable, Sendable {
     }
 }
 
-extension ReplyToFinResponse {
-    public init(from decoder: Decoder) throws {
+public extension ReplyToFinResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
-        self.intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAtMs = try container.sdkDecodeIfPresent(.createdAtMs)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
-        self.sseSubscriptionUrl = try container.sdkDecodeIfPresent(.sseSubscriptionUrl)
-        if let value = self.createdAtMs {
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAtMs = try container.sdkDecodeIfPresent(.createdAtMs)
+        errors = try container.sdkDecodeIfPresent(.errors)
+        sseSubscriptionUrl = try container.sdkDecodeIfPresent(.sseSubscriptionUrl)
+        if let value = createdAtMs {
             try sdkValidateDateTime("created_at_ms", sdkWireString(value))
         }
     }
@@ -333,17 +333,17 @@ public struct AskFinResponse: Codable, Sendable {
     }
 }
 
-extension AskFinResponse {
-    public init(from decoder: Decoder) throws {
+public extension AskFinResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
-        self.intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAtMs = try container.sdkDecodeIfPresent(.createdAtMs)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
-        self.sseSubscriptionUrl = try container.sdkDecodeIfPresent(.sseSubscriptionUrl)
-        if let value = self.createdAtMs {
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAtMs = try container.sdkDecodeIfPresent(.createdAtMs)
+        errors = try container.sdkDecodeIfPresent(.errors)
+        sseSubscriptionUrl = try container.sdkDecodeIfPresent(.sseSubscriptionUrl)
+        if let value = createdAtMs {
             try sdkValidateDateTime("created_at_ms", sdkWireString(value))
         }
     }
@@ -379,11 +379,11 @@ public struct ListFinCapabilitiesResponse: Codable, Sendable {
     }
 }
 
-extension ListFinCapabilitiesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListFinCapabilitiesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        version = try container.sdkDecodeIfPresent(.version)
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
     }
 }
 
@@ -434,15 +434,15 @@ public struct ListFinCapabilitiesResponseCapabilitiesItem: Codable, Sendable {
     }
 }
 
-extension ListFinCapabilitiesResponseCapabilitiesItem {
-    public init(from decoder: Decoder) throws {
+public extension ListFinCapabilitiesResponseCapabilitiesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.method = try container.sdkDecodeIfPresent(.method)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        method = try container.sdkDecodeIfPresent(.method)
     }
 }
 
@@ -505,17 +505,17 @@ public struct StartFinConversationResponse: Codable, Sendable {
     }
 }
 
-extension StartFinConversationResponse {
-    public init(from decoder: Decoder) throws {
+public extension StartFinConversationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
-        self.intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAtMs = try container.sdkDecodeIfPresent(.createdAtMs)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
-        self.sseSubscriptionUrl = try container.sdkDecodeIfPresent(.sseSubscriptionUrl)
-        if let value = self.createdAtMs {
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        intercomConversationId = try container.sdkDecodeIfPresent(.intercomConversationId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAtMs = try container.sdkDecodeIfPresent(.createdAtMs)
+        errors = try container.sdkDecodeIfPresent(.errors)
+        sseSubscriptionUrl = try container.sdkDecodeIfPresent(.sseSubscriptionUrl)
+        if let value = createdAtMs {
             try sdkValidateDateTime("created_at_ms", sdkWireString(value))
         }
     }
@@ -563,12 +563,12 @@ public struct SubmitFinCsatResponse: Codable, Sendable {
     }
 }
 
-extension SubmitFinCsatResponse {
-    public init(from decoder: Decoder) throws {
+public extension SubmitFinCsatResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
-        self.rating = try container.sdkDecodeIfPresent(.rating)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        rating = try container.sdkDecodeIfPresent(.rating)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 

@@ -9,7 +9,6 @@ public indirect enum CreateDataAttributeRequest: Sendable {
 }
 
 extension CreateDataAttributeRequest: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension CreateDataAttributeRequest: Codable {
 
 extension CreateDataAttributeRequest {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(CreateDataAttributeRequestListAttribute.self, as: Self.createDataAttributeRequestListAttribute)
-        closest.offer(CreateDataAttributeRequestOtherType.self, as: Self.createDataAttributeRequestOtherType)
+        closest.offer(CreateDataAttributeRequestListAttribute.self, as: createDataAttributeRequestListAttribute)
+        closest.offer(CreateDataAttributeRequestOtherType.self, as: createDataAttributeRequestOtherType)
     }
 }
 
@@ -47,12 +46,12 @@ extension CreateDataAttributeRequest {
         if let value = try? container.decode(
             CreateDataAttributeRequestListAttribute.self
         ) {
-            return             .createDataAttributeRequestListAttribute(value)
+            return .createDataAttributeRequestListAttribute(value)
         }
         if let value = try? container.decode(
             CreateDataAttributeRequestOtherType.self
         ) {
-            return             .createDataAttributeRequestOtherType(value)
+            return .createDataAttributeRequestOtherType(value)
         }
         return nil
     }
@@ -64,7 +63,6 @@ public indirect enum UpdateDataAttributeRequest: Sendable {
 }
 
 extension UpdateDataAttributeRequest: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(UpdateDataAttributeRequestListAttribute.self) {
@@ -102,10 +100,10 @@ public struct UpdateDataAttributeRequestListAttribute: Codable, Sendable {
     }
 }
 
-extension UpdateDataAttributeRequestListAttribute {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDataAttributeRequestListAttribute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.options = try container.sdkDecodeRequired(.options)
+        options = try container.sdkDecodeRequired(.options)
     }
 }
 
@@ -130,11 +128,11 @@ public struct CreateDataAttributeRequestListAttribute: Codable, Sendable {
     }
 }
 
-extension CreateDataAttributeRequestListAttribute {
-    public init(from decoder: Decoder) throws {
+public extension CreateDataAttributeRequestListAttribute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.options = try container.sdkDecodeRequired(.options)
-        self.dataType = try container.sdkDecodeIfPresent(.dataType)
+        options = try container.sdkDecodeRequired(.options)
+        dataType = try container.sdkDecodeIfPresent(.dataType)
     }
 }
 
@@ -150,10 +148,10 @@ public struct CreateDataAttributeRequestListAttributeOptionsItem: Codable, Senda
     }
 }
 
-extension CreateDataAttributeRequestListAttributeOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateDataAttributeRequestListAttributeOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -169,10 +167,10 @@ public struct CreateDataAttributeRequestOtherType: Codable, Sendable {
     }
 }
 
-extension CreateDataAttributeRequestOtherType {
-    public init(from decoder: Decoder) throws {
+public extension CreateDataAttributeRequestOtherType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dataType = try container.sdkDecodeIfPresent(.dataType)
+        dataType = try container.sdkDecodeIfPresent(.dataType)
     }
 }
 
@@ -188,10 +186,10 @@ public struct UpdateDataAttributeRequestListAttributeOptionsItem: Codable, Senda
     }
 }
 
-extension UpdateDataAttributeRequestListAttributeOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDataAttributeRequestListAttributeOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -215,11 +213,11 @@ public struct DataAttributeList: Codable, Sendable, SdkResource {
     }
 }
 
-extension DataAttributeList {
-    public init(from decoder: Decoder) throws {
+public extension DataAttributeList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 

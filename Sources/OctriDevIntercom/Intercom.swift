@@ -51,6 +51,7 @@ public final class Intercom: Sendable {
     public var conversationsAttributes: ConversationsAttributesNamespace {
         ConversationsAttributesNamespace(config: config)
     }
+
     public var customObjectInstances: CustomObjectInstancesNamespace { CustomObjectInstancesNamespace(config: config) }
     public var dataAttributes: DataAttributesNamespace { DataAttributesNamespace(config: config) }
     public var dataConnectors: DataConnectorsNamespace { DataConnectorsNamespace(config: config) }

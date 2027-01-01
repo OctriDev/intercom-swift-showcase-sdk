@@ -26,7 +26,7 @@ public final class SwitchNamespace: Sendable {
         customAttributes: CustomAttributesRequest? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PhoneSwitch {
-        return try await SwitchMethods.createPhoneSwitch(
+        try await SwitchMethods.createPhoneSwitch(
             config: config,
             phone: phone,
             intercomVersion: intercomVersion,

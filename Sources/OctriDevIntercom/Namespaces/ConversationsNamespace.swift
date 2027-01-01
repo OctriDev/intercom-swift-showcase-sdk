@@ -28,7 +28,7 @@ public final class ConversationsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationList {
-        return try await ConversationsMethods.listConversations(
+        try await ConversationsMethods.listConversations(
             config: config,
             perPage: perPage,
             startingAfter: startingAfter,
@@ -58,7 +58,7 @@ public final class ConversationsNamespace: Sendable {
         brandId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateConversationResponse {
-        return try await ConversationsMethods.createConversation(
+        try await ConversationsMethods.createConversation(
             config: config,
             from: from,
             body: body,
@@ -88,7 +88,7 @@ public final class ConversationsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Conversation {
-        return try await ConversationsMethods.retrieveConversation(
+        try await ConversationsMethods.retrieveConversation(
             config: config,
             conversationId: conversationId,
             displayAs: displayAs,
@@ -125,7 +125,7 @@ public final class ConversationsNamespace: Sendable {
         companyId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Conversation {
-        return try await ConversationsMethods.updateConversation(
+        try await ConversationsMethods.updateConversation(
             config: config,
             conversationId: conversationId,
             displayAs: displayAs,
@@ -156,7 +156,7 @@ public final class ConversationsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationDeleted {
-        return try await ConversationsMethods.deleteConversation(
+        try await ConversationsMethods.deleteConversation(
             config: config,
             conversationId: conversationId,
             retainMetrics: retainMetrics,
@@ -195,7 +195,7 @@ public final class ConversationsNamespace: Sendable {
         pagination: StartingAfterPaging? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationList {
-        return try await ConversationsMethods.searchConversations(
+        try await ConversationsMethods.searchConversations(
             config: config,
             query: query,
             includeMonitors: includeMonitors,
@@ -224,7 +224,7 @@ public final class ConversationsNamespace: Sendable {
         body: ReplyConversationRequest? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Conversation {
-        return try await ConversationsMethods.replyConversation(
+        try await ConversationsMethods.replyConversation(
             config: config,
             conversationId: conversationId,
             intercomVersion: intercomVersion,
@@ -247,7 +247,7 @@ public final class ConversationsNamespace: Sendable {
         body: ManageConversationRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Conversation {
-        return try await ConversationsMethods.manageConversation(
+        try await ConversationsMethods.manageConversation(
             config: config,
             conversationId: conversationId,
             intercomVersion: intercomVersion,
@@ -257,7 +257,7 @@ public final class ConversationsNamespace: Sendable {
     }
 }
 
-extension ConversationsNamespace {
+public extension ConversationsNamespace {
     /// Adds a contact as a participant in a conversation on behalf of an admin or another contact. Provide a contact
     /// identifier in `customer` to select the participant; if you identify the contact by email and no matching user or
     /// lead exists, the API creates a lead. The response lists the conversation participants after the change.
@@ -266,14 +266,14 @@ extension ConversationsNamespace {
     /// admonition type="warning" name="Contacts without an email" %} If you add a contact via the email parameter and
     /// there is no user/lead found on that workspace with he given email, then we will create a new contact with `role`
     /// set to `lead`. {% /admonition %}
-    public func attachContact(
+    func attachContact(
         conversationId: String,
         intercomVersion: IntercomVersion? = nil,
         adminId: String? = nil,
         customer: AttachContactToConversationRequestCustomer? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationParticipantsResponse {
-        return try await ConversationsMethods.attachConversationsContact(
+        try await ConversationsMethods.attachConversationsContact(
             config: config,
             conversationId: conversationId,
             intercomVersion: intercomVersion,
@@ -290,14 +290,14 @@ extension ConversationsNamespace {
     /// You can remove participants who are contacts from a group conversation, on behalf of an admin. {% admonition
     /// type="warning" name="Removing the last participant" %} You cannot remove the last remaining contact from a
     /// conversation. {% /admonition %}
-    public func detachContact(
+    func detachContact(
         conversationId: String,
         contactId: String,
         adminId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationParticipantsResponse {
-        return try await ConversationsMethods.detachConversationsContact(
+        try await ConversationsMethods.detachConversationsContact(
             config: config,
             conversationId: conversationId,
             contactId: contactId,
@@ -313,12 +313,12 @@ extension ConversationsNamespace {
     ///
     /// List all pause/resume events for a conversation. These events track when teammates paused or resumed handling a
     /// conversation. Requires the `read_conversations` OAuth scope.
-    public func listHandlingEvents(
+    func listHandlingEvents(
         id: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HandlingEventList {
-        return try await ConversationsMethods.listHandlingEvents(
+        try await ConversationsMethods.listHandlingEvents(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -336,7 +336,8 @@ extension ConversationsNamespace {
     /// over. Each consultation is returned as a series of events, oldest first, across every consultation on the
     /// conversation. Requires the `read_conversations` OAuth scope, and the caller must be able to access the
     /// conversation. Events are only recorded once a consultation has ended, so a consultation still awaiting a
-    /// teammate does not appear. Which fields appear in `data` depends on `event_type`: | `event_type` | `data` fields | |---|---| |
+    /// teammate does not appear. Which fields appear in `data` depends on `event_type`: | `event_type` | `data` fields
+    /// | |---|---| |
     /// `fin_consultation_started` | `channel`, `rule_threshold_percent`, `confidence_percent`, `sharp_ask`,
     /// `ask_rationale`, `issue_summary`, `customer_question` | | `fin_draft_proposed` | `draft` | |
     /// `fin_teammate_input_received` | `round_index`, `teammate_input`, `reviewer_admin_id`, `regeneration_outcome` | |
@@ -350,12 +351,12 @@ extension ConversationsNamespace {
     /// conversation can hold several consultations — a consultation that replaces an outstanding one finishes with an
     /// `outcome` of `superseded`. - `conversation_part_id` links an event to a conversation part where one exists. It
     /// is `null` in ordinary cases: teammate feedback given through the…
-    public func listHitlEvents(
+    func listHitlEvents(
         id: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HitlEventList {
-        return try await ConversationsMethods.listHitlEvents(
+        try await ConversationsMethods.listHitlEvents(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -370,14 +371,14 @@ extension ConversationsNamespace {
     /// List side conversations for a given conversation. Side conversations are internal threads created by teammates
     /// from within a conversation. Each side conversation includes its conversation parts (messages). Results are
     /// paginated. Requires the `read_conversations` OAuth scope.
-    public func listSide(
+    func listSide(
         id: String,
         page: Int? = nil,
         perPage: Int? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SideConversationList {
-        return try await ConversationsMethods.listSideConversations(
+        try await ConversationsMethods.listSideConversations(
             config: config,
             id: id,
             page: page,
@@ -395,12 +396,12 @@ extension ConversationsNamespace {
     /// admonition type="info" name="Redacting parts and messages" %} If you are redacting a conversation part, it must
     /// have a `body`. If you are redacting a source message, it must have been created by a contact. We will return a
     /// `conversation_part_not_redactable` error if these criteria are not met. {% /admonition %}
-    public func redact(
+    func redact(
         intercomVersion: IntercomVersion? = nil,
         body: RedactConversationRequest? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Conversation {
-        return try await ConversationsMethods.redactConversation(
+        try await ConversationsMethods.redactConversation(
             config: config,
             intercomVersion: intercomVersion,
             body: body,
@@ -417,13 +418,13 @@ extension ConversationsNamespace {
     /// closed and linked to the primary, which becomes the surviving thread. Returns the primary conversation on
     /// success. Requires `write_conversations` OAuth scope. When the secondary is a ticket, `write_tickets` scope is
     /// also required.
-    public func merge(
+    func merge(
         id: String,
         mergeIntoConversationId: Int,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Conversation {
-        return try await ConversationsMethods.mergeConversation(
+        try await ConversationsMethods.mergeConversation(
             config: config,
             id: id,
             mergeIntoConversationId: mergeIntoConversationId,
@@ -436,7 +437,7 @@ extension ConversationsNamespace {
     /// ticket attributes or a ticket state.
     ///
     /// You can convert a conversation to a ticket.
-    public func convertToTicket(
+    func convertToTicket(
         conversationId: Int,
         ticketTypeId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -444,7 +445,7 @@ extension ConversationsNamespace {
         attributes: TicketRequestCustomAttributes? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Ticket {
-        return try await ConversationsMethods.convertConversationToTicket(
+        try await ConversationsMethods.convertConversationToTicket(
             config: config,
             conversationId: conversationId,
             ticketTypeId: ticketTypeId,
@@ -456,21 +457,21 @@ extension ConversationsNamespace {
     }
 }
 
-extension ConversationsNamespace {
+public extension ConversationsNamespace {
     /// Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained. Use `page` and
     /// `per_page` to paginate the results; `order` controls the sort direction and defaults to descending.
     ///
     /// List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can use pagination to
     /// limit the number of results returned. The default is `20` results per page. You can navigate to next pages using
     /// the `page` param. {% /admonition %}
-    public func listDeletedIds(
+    func listDeletedIds(
         page: Int? = nil,
         perPage: Int? = nil,
         order: String? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedConversationList {
-        return try await ConversationsMethods.listDeletedConversationIds(
+        try await ConversationsMethods.listDeletedConversationIds(
             config: config,
             page: page,
             perPage: perPage,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NewsMethods {
+public extension NewsMethods {
     /// Lists the live news items assigned to a specific newsfeed. Supply `newsfeed_id` to select the feed whose items
     /// you want to retrieve. The response includes cursor-based page metadata and a total count.
     ///
@@ -16,7 +16,7 @@ extension NewsMethods {
     /// - Parameters:
     ///   - newsfeedId: The unique identifier for the news feed item which is given by
     ///     Intercom.
-    public static func listLiveNewsfeedItems(
+    static func listLiveNewsfeedItems(
         config: ClientConfig,
         newsfeedId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension NewsMethods {
             operationId: "listLiveNewsfeedItems",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -38,7 +39,7 @@ extension NewsMethods {
     /// results. The response includes a total count and an array of newsfeed objects.
     ///
     /// You can fetch a list of all newsfeeds
-    public static func listNewsfeeds(
+    static func listNewsfeeds(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -51,7 +52,8 @@ extension NewsMethods {
             operationId: "listNewsfeeds",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +65,7 @@ extension NewsMethods {
     /// - Parameters:
     ///   - newsfeedId: The unique identifier for the news feed item which is given by
     ///     Intercom.
-    public static func retrieveNewsfeed(
+    static func retrieveNewsfeed(
         config: ClientConfig,
         newsfeedId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -77,7 +79,8 @@ extension NewsMethods {
             operationId: "retrieveNewsfeed",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

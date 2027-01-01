@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DynamicContentMethods {
+public extension DynamicContentMethods {
     /// Updates an existing dynamic content item; only the fields you provide are changed. Supply `name`,
     /// `default_locale`, or the full set of `variations` to update, noting that omitted existing variations are deleted
     /// when you provide `variations`.
@@ -24,7 +24,7 @@ extension DynamicContentMethods {
     ///     variation for this locale that applies to all brands.
     ///   - variations: The full set of variations. Existing variations that aren't
     ///     included are deleted.
-    public static func updateDynamicContent(
+    static func updateDynamicContent(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -33,11 +33,11 @@ extension DynamicContentMethods {
         variations: [DynamicContentVariationRequest]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DynamicContent {
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 255)
         }
 
-        if let variations = variations {
+        if let variations {
             try validateItems("variations", variations, min: 1)
         }
 
@@ -58,7 +58,8 @@ extension DynamicContentMethods {
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -70,8 +71,8 @@ struct UpdateDynamicContentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.defaultLocale, forKey: SdkCodingKey("default_locale"))
-        try keyedContainer.encodeIfPresent(self.variations, forKey: SdkCodingKey("variations"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(defaultLocale, forKey: SdkCodingKey("default_locale"))
+        try keyedContainer.encodeIfPresent(variations, forKey: SdkCodingKey("variations"))
     }
 }

@@ -27,12 +27,12 @@ public struct UpdateOfficeHoursScheduleRequest: Codable, Sendable {
     }
 }
 
-extension UpdateOfficeHoursScheduleRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateOfficeHoursScheduleRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.timeZoneName = try container.sdkDecodeIfPresent(.timeZoneName)
-        self.timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
+        name = try container.sdkDecodeIfPresent(.name)
+        timeZoneName = try container.sdkDecodeIfPresent(.timeZoneName)
+        timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
     }
 }
 
@@ -79,15 +79,15 @@ public struct UpdateOfficeHoursExceptionRequest: Codable, Sendable {
     }
 }
 
-extension UpdateOfficeHoursExceptionRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateOfficeHoursExceptionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exceptionDate = try container.sdkDecodeIfPresent(.exceptionDate)
-        self.exceptionType = try container.sdkDecodeIfPresent(.exceptionType)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
-        self.recurringAnnually = try container.sdkDecodeIfPresent(.recurringAnnually)
-        if let value = self.exceptionDate {
+        exceptionDate = try container.sdkDecodeIfPresent(.exceptionDate)
+        exceptionType = try container.sdkDecodeIfPresent(.exceptionType)
+        name = try container.sdkDecodeIfPresent(.name)
+        timeIntervals = try container.sdkDecodeIfPresent(.timeIntervals)
+        recurringAnnually = try container.sdkDecodeIfPresent(.recurringAnnually)
+        if let value = exceptionDate {
             try sdkValidateDate("exception_date", value)
         }
     }

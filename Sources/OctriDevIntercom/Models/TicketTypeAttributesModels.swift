@@ -70,19 +70,19 @@ public struct CreateTicketTypeAttributeRequest: Codable, Sendable {
     }
 }
 
-extension CreateTicketTypeAttributeRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateTicketTypeAttributeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.dataType = try container.sdkDecodeRequired(.dataType)
-        self.requiredToCreate = try container.sdkDecodeIfPresent(.requiredToCreate)
-        self.requiredToCreateForContacts = try container.sdkDecodeIfPresent(.requiredToCreateForContacts)
-        self.visibleOnCreate = try container.sdkDecodeIfPresent(.visibleOnCreate)
-        self.visibleToContacts = try container.sdkDecodeIfPresent(.visibleToContacts)
-        self.multiline = try container.sdkDecodeIfPresent(.multiline)
-        self.listItems = try container.sdkDecodeIfPresent(.listItems)
-        self.allowMultipleValues = try container.sdkDecodeIfPresent(.allowMultipleValues)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        dataType = try container.sdkDecodeRequired(.dataType)
+        requiredToCreate = try container.sdkDecodeIfPresent(.requiredToCreate)
+        requiredToCreateForContacts = try container.sdkDecodeIfPresent(.requiredToCreateForContacts)
+        visibleOnCreate = try container.sdkDecodeIfPresent(.visibleOnCreate)
+        visibleToContacts = try container.sdkDecodeIfPresent(.visibleToContacts)
+        multiline = try container.sdkDecodeIfPresent(.multiline)
+        listItems = try container.sdkDecodeIfPresent(.listItems)
+        allowMultipleValues = try container.sdkDecodeIfPresent(.allowMultipleValues)
     }
 }
 
@@ -153,19 +153,19 @@ public struct UpdateTicketTypeAttributeRequest: Codable, Sendable {
     }
 }
 
-extension UpdateTicketTypeAttributeRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTicketTypeAttributeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.requiredToCreate = try container.sdkDecodeIfPresent(.requiredToCreate)
-        self.requiredToCreateForContacts = try container.sdkDecodeIfPresent(.requiredToCreateForContacts)
-        self.visibleOnCreate = try container.sdkDecodeIfPresent(.visibleOnCreate)
-        self.visibleToContacts = try container.sdkDecodeIfPresent(.visibleToContacts)
-        self.multiline = try container.sdkDecodeIfPresent(.multiline)
-        self.listItems = try container.sdkDecodeIfPresent(.listItems)
-        self.allowMultipleValues = try container.sdkDecodeIfPresent(.allowMultipleValues)
-        self.archived = try container.sdkDecodeIfPresent(.archived)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        requiredToCreate = try container.sdkDecodeIfPresent(.requiredToCreate)
+        requiredToCreateForContacts = try container.sdkDecodeIfPresent(.requiredToCreateForContacts)
+        visibleOnCreate = try container.sdkDecodeIfPresent(.visibleOnCreate)
+        visibleToContacts = try container.sdkDecodeIfPresent(.visibleToContacts)
+        multiline = try container.sdkDecodeIfPresent(.multiline)
+        listItems = try container.sdkDecodeIfPresent(.listItems)
+        allowMultipleValues = try container.sdkDecodeIfPresent(.allowMultipleValues)
+        archived = try container.sdkDecodeIfPresent(.archived)
     }
 }
 

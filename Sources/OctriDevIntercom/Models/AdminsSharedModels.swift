@@ -23,11 +23,11 @@ public struct ActivityLogMetadataTeam: Codable, Sendable {
     }
 }
 
-extension ActivityLogMetadataTeam {
-    public init(from decoder: Decoder) throws {
+public extension ActivityLogMetadataTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -61,13 +61,13 @@ public struct ActivityLogPerformedBy: Codable, Sendable {
     }
 }
 
-extension ActivityLogPerformedBy {
-    public init(from decoder: Decoder) throws {
+public extension ActivityLogPerformedBy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.ip = try container.sdkDecodeIfPresent(.ip)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        email = try container.sdkDecodeIfPresent(.email)
+        ip = try container.sdkDecodeIfPresent(.ip)
     }
 }
 
@@ -88,11 +88,11 @@ public struct ActivityLogMetadataChangesValue: Codable, Sendable {
     }
 }
 
-extension ActivityLogMetadataChangesValue {
-    public init(from decoder: Decoder) throws {
+public extension ActivityLogMetadataChangesValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.before = try container.sdkDecodeIfPresent(.before)
-        self.after = try container.sdkDecodeIfPresent(.after)
+        before = try container.sdkDecodeIfPresent(.before)
+        after = try container.sdkDecodeIfPresent(.after)
     }
 }
 
@@ -140,15 +140,15 @@ public struct ActivityLog: Codable, Sendable {
     }
 }
 
-extension ActivityLog {
-    public init(from decoder: Decoder) throws {
+public extension ActivityLog {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.performedBy = try container.sdkDecodeIfPresent(.performedBy)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.activityType = try container.sdkDecodeIfPresent(.activityType)
-        self.activityDescription = try container.sdkDecodeIfPresent(.activityDescription)
+        id = try container.sdkDecodeIfPresent(.id)
+        performedBy = try container.sdkDecodeIfPresent(.performedBy)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        activityType = try container.sdkDecodeIfPresent(.activityType)
+        activityDescription = try container.sdkDecodeIfPresent(.activityDescription)
     }
 }
 
@@ -178,12 +178,12 @@ public struct ActivityLogList: Codable, Sendable, SdkResource {
     }
 }
 
-extension ActivityLogList {
-    public init(from decoder: Decoder) throws {
+public extension ActivityLogList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.activityLogs = try container.sdkDecodeIfPresent(.activityLogs)
+        type = try container.sdkDecodeIfPresent(.type)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        activityLogs = try container.sdkDecodeIfPresent(.activityLogs)
     }
 }
 
@@ -356,36 +356,36 @@ public struct ActivityLogMetadata: Codable, Sendable {
     }
 }
 
-extension ActivityLogMetadata {
-    public init(from decoder: Decoder) throws {
+public extension ActivityLogMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.signInMethod = try container.sdkDecodeIfPresent(.signInMethod)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.awayMode = try container.sdkDecodeIfPresent(.awayMode)
-        self.awayStatusReason = try container.sdkDecodeIfPresent(.awayStatusReason)
-        self.reassignConversations = try container.sdkDecodeIfPresent(.reassignConversations)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.autoChanged = try container.sdkDecodeIfPresent(.autoChanged)
-        self.updateBy = try container.sdkDecodeIfPresent(.updateBy)
-        self.updateByName = try container.sdkDecodeIfPresent(.updateByName)
-        self.previousState = try container.sdkDecodeIfPresent(.previousState)
-        self.newState = try container.sdkDecodeIfPresent(.newState)
-        self.thresholdMinutes = try container.sdkDecodeIfPresent(.thresholdMinutes)
-        self.lastActivityAt = try container.sdkDecodeIfPresent(.lastActivityAt)
-        self.auto = try container.sdkDecodeIfPresent(.auto)
-        self.settingType = try container.sdkDecodeIfPresent(.settingType)
-        self.changes = try container.sdkDecodeIfPresent(.changes)
-        self.conversationAssignmentLimit = try container.sdkDecodeIfPresent(.conversationAssignmentLimit)
-        self.ticketAssignmentLimit = try container.sdkDecodeIfPresent(.ticketAssignmentLimit)
-        self.team = try container.sdkDecodeIfPresent(.team)
-        self.teamAssignmentLimit = try container.sdkDecodeIfPresent(.teamAssignmentLimit)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.consentId = try container.sdkDecodeIfPresent(.consentId)
-        self.expiredAt = try container.sdkDecodeIfPresent(.expiredAt)
-        self.before = try container.sdkDecodeIfPresent(.before)
-        self.after = try container.sdkDecodeIfPresent(.after)
-        if let value = self.expiredAt {
+        signInMethod = try container.sdkDecodeIfPresent(.signInMethod)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        awayMode = try container.sdkDecodeIfPresent(.awayMode)
+        awayStatusReason = try container.sdkDecodeIfPresent(.awayStatusReason)
+        reassignConversations = try container.sdkDecodeIfPresent(.reassignConversations)
+        source = try container.sdkDecodeIfPresent(.source)
+        autoChanged = try container.sdkDecodeIfPresent(.autoChanged)
+        updateBy = try container.sdkDecodeIfPresent(.updateBy)
+        updateByName = try container.sdkDecodeIfPresent(.updateByName)
+        previousState = try container.sdkDecodeIfPresent(.previousState)
+        newState = try container.sdkDecodeIfPresent(.newState)
+        thresholdMinutes = try container.sdkDecodeIfPresent(.thresholdMinutes)
+        lastActivityAt = try container.sdkDecodeIfPresent(.lastActivityAt)
+        auto = try container.sdkDecodeIfPresent(.auto)
+        settingType = try container.sdkDecodeIfPresent(.settingType)
+        changes = try container.sdkDecodeIfPresent(.changes)
+        conversationAssignmentLimit = try container.sdkDecodeIfPresent(.conversationAssignmentLimit)
+        ticketAssignmentLimit = try container.sdkDecodeIfPresent(.ticketAssignmentLimit)
+        team = try container.sdkDecodeIfPresent(.team)
+        teamAssignmentLimit = try container.sdkDecodeIfPresent(.teamAssignmentLimit)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        consentId = try container.sdkDecodeIfPresent(.consentId)
+        expiredAt = try container.sdkDecodeIfPresent(.expiredAt)
+        before = try container.sdkDecodeIfPresent(.before)
+        after = try container.sdkDecodeIfPresent(.after)
+        if let value = expiredAt {
             try sdkValidateDateTime("expired_at", sdkWireString(value))
         }
     }

@@ -32,12 +32,12 @@ public struct SalesAgent: Codable, Sendable {
     }
 }
 
-extension SalesAgent {
-    public init(from decoder: Decoder) throws {
+public extension SalesAgent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.outcome = try container.sdkDecodeIfPresent(.outcome)
-        self.routingOutcome = try container.sdkDecodeIfPresent(.routingOutcome)
-        self.collectedData = try container.sdkDecodeIfPresent(.collectedData)
+        outcome = try container.sdkDecodeIfPresent(.outcome)
+        routingOutcome = try container.sdkDecodeIfPresent(.routingOutcome)
+        collectedData = try container.sdkDecodeIfPresent(.collectedData)
     }
 }
 

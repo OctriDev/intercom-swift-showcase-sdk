@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataEventsMethods {
+public extension DataEventsMethods {
     /// Creates event summaries that track how often an event occurred and when it first and last occurred for a user.
     /// Supply the user's `user_id` and an `event_summaries` object containing event names, counts, and timestamps. Use
     /// past-tense verb-noun event names, such as `updated-plan`.
@@ -21,7 +21,7 @@ extension DataEventsMethods {
     ///     should contain the event name, the time the event occurred, and the number
     ///     of times the event occurred. The event name should be a past tense
     ///     'verb-noun' combination, to improve readability, for example `updated-plan`.
-    public static func dataEventSummaries(
+    static func dataEventSummaries(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         userId: String? = nil,
@@ -39,7 +39,8 @@ extension DataEventsMethods {
             operationId: "dataEventSummaries",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -50,7 +51,7 @@ struct DataEventSummariesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.userId, forKey: SdkCodingKey("user_id"))
-        try keyedContainer.encodeIfPresent(self.eventSummaries, forKey: SdkCodingKey("event_summaries"))
+        try keyedContainer.encodeIfPresent(userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encodeIfPresent(eventSummaries, forKey: SdkCodingKey("event_summaries"))
     }
 }

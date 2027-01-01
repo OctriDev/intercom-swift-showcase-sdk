@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HelpCenterMethods {
+public extension HelpCenterMethods {
     /// Deletes a collection from the Help Center. Identify the collection with `collection_id`. Use this operation when
     /// you need to remove the collection rather than change its details.
     ///
@@ -16,7 +16,7 @@ extension HelpCenterMethods {
     /// - Parameters:
     ///   - collectionId: The unique identifier for the collection which is given by
     ///     Intercom.
-    public static func deleteCollection(
+    static func deleteCollection(
         config: ClientConfig,
         collectionId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension HelpCenterMethods {
             operationId: "deleteCollection",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

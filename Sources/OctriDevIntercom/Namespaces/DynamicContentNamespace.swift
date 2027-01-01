@@ -24,7 +24,7 @@ public final class DynamicContentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DynamicContentList {
-        return try await DynamicContentMethods.listDynamicContents(
+        try await DynamicContentMethods.listDynamicContents(
             config: config,
             page: page,
             perPage: perPage,
@@ -44,7 +44,7 @@ public final class DynamicContentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DynamicContent, Swift.Error> {
-        return DynamicContentMethods.listDynamicContentsPaginated(
+        DynamicContentMethods.listDynamicContentsPaginated(
             config: config,
             page: page,
             perPage: perPage,
@@ -66,7 +66,7 @@ public final class DynamicContentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DynamicContent {
-        return try await DynamicContentMethods.createDynamicContent(
+        try await DynamicContentMethods.createDynamicContent(
             config: config,
             name: name,
             contentType: contentType,
@@ -86,7 +86,7 @@ public final class DynamicContentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DynamicContent {
-        return try await DynamicContentMethods.getDynamicContent(
+        try await DynamicContentMethods.getDynamicContent(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -108,7 +108,7 @@ public final class DynamicContentNamespace: Sendable {
         variations: [DynamicContentVariationRequest]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DynamicContent {
-        return try await DynamicContentMethods.updateDynamicContent(
+        try await DynamicContentMethods.updateDynamicContent(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -130,7 +130,7 @@ public final class DynamicContentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DynamicContentMethods.deleteDynamicContent(
+        try await DynamicContentMethods.deleteDynamicContent(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("changeTicketType")
         let actual = try await client.tickets.changeType(
-                    ticketId: "ticket-1",
-                    ticketTypeId: "1234",
-                    ticketStateId: "5678",
-                    intercomVersion: example.argument("intercomVersion"),
-                    ticketAttributes: example.argument("ticketAttributes")
-                )
+            ticketId: "ticket-1",
+            ticketTypeId: "1234",
+            ticketStateId: "5678",
+            intercomVersion: example.argument("intercomVersion"),
+            ticketAttributes: example.argument("ticketAttributes")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("changeTicketType", "400")
         await example.expectError(400) {
-        try await client.tickets.changeType(
-                    ticketId: "ticket-1",
-                    ticketTypeId: "1234",
-                    ticketStateId: "5678",
-                    intercomVersion: example.argument("intercomVersion"),
-                    ticketAttributes: example.argument("ticketAttributes")
-                )
+            try await client.tickets.changeType(
+                ticketId: "ticket-1",
+                ticketTypeId: "1234",
+                ticketStateId: "5678",
+                intercomVersion: example.argument("intercomVersion"),
+                ticketAttributes: example.argument("ticketAttributes")
+            )
         }
     }
 
@@ -37,19 +37,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createTicket")
         let actual = try await client.tickets.create(
-                    options: TicketsMethods.CreateTicketOptions(
-                        ticketTypeId: "1234",
-                        contacts: example.argument("contacts"),
-                        intercomVersion: example.argument("intercomVersion"),
-                        conversationToLinkId: example.argument("conversationToLinkId"),
-                        companyId: example.argument("conversationToLinkId"),
-                        createdAt: example.argument("conversationToLinkId"),
-                        ticketAttributes: example.argument("ticketAttributes"),
-                        assignment: example.argument("conversationToLinkId"),
-                        channel: example.argument("channel"),
-                        skipNotifications: example.argument("conversationToLinkId")
-                    )
-                )
+            options: TicketsMethods.CreateTicketOptions(
+                ticketTypeId: "1234",
+                contacts: example.argument("contacts"),
+                intercomVersion: example.argument("intercomVersion"),
+                conversationToLinkId: example.argument("conversationToLinkId"),
+                companyId: example.argument("conversationToLinkId"),
+                createdAt: example.argument("conversationToLinkId"),
+                ticketAttributes: example.argument("ticketAttributes"),
+                assignment: example.argument("conversationToLinkId"),
+                channel: example.argument("channel"),
+                skipNotifications: example.argument("conversationToLinkId")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -57,20 +57,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createTicket", "401")
         await example.expectError(401) {
-        try await client.tickets.create(
-                    options: TicketsMethods.CreateTicketOptions(
-                        ticketTypeId: "1234",
-                        contacts: example.argument("contacts"),
-                        intercomVersion: example.argument("intercomVersion"),
-                        conversationToLinkId: example.argument("conversationToLinkId"),
-                        companyId: example.argument("conversationToLinkId"),
-                        createdAt: example.argument("conversationToLinkId"),
-                        ticketAttributes: example.argument("ticketAttributes"),
-                        assignment: example.argument("conversationToLinkId"),
-                        channel: example.argument("channel"),
-                        skipNotifications: example.argument("conversationToLinkId")
-                    )
+            try await client.tickets.create(
+                options: TicketsMethods.CreateTicketOptions(
+                    ticketTypeId: "1234",
+                    contacts: example.argument("contacts"),
+                    intercomVersion: example.argument("intercomVersion"),
+                    conversationToLinkId: example.argument("conversationToLinkId"),
+                    companyId: example.argument("conversationToLinkId"),
+                    createdAt: example.argument("conversationToLinkId"),
+                    ticketAttributes: example.argument("ticketAttributes"),
+                    assignment: example.argument("conversationToLinkId"),
+                    channel: example.argument("channel"),
+                    skipNotifications: example.argument("conversationToLinkId")
                 )
+            )
         }
     }
 
@@ -78,9 +78,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteTicket")
         let actual = try await client.tickets.delete(
-                    ticketId: "ticket-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            ticketId: "ticket-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -88,10 +88,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteTicket", "401")
         await example.expectError(401) {
-        try await client.tickets.delete(
-                    ticketId: "ticket-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tickets.delete(
+                ticketId: "ticket-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -99,19 +99,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("enqueueCreateTicket")
         let actual = try await client.tickets.enqueueCreate(
-                    options: TicketsMethods.EnqueueCreateTicketOptions(
-                        ticketTypeId: "1234",
-                        contacts: example.argument("contacts"),
-                        intercomVersion: example.argument("intercomVersion"),
-                        conversationToLinkId: example.argument("conversationToLinkId"),
-                        companyId: example.argument("conversationToLinkId"),
-                        createdAt: example.argument("conversationToLinkId"),
-                        ticketAttributes: example.argument("ticketAttributes"),
-                        assignment: example.argument("conversationToLinkId"),
-                        channel: example.argument("channel"),
-                        skipNotifications: example.argument("conversationToLinkId")
-                    )
-                )
+            options: TicketsMethods.EnqueueCreateTicketOptions(
+                ticketTypeId: "1234",
+                contacts: example.argument("contacts"),
+                intercomVersion: example.argument("intercomVersion"),
+                conversationToLinkId: example.argument("conversationToLinkId"),
+                companyId: example.argument("conversationToLinkId"),
+                createdAt: example.argument("conversationToLinkId"),
+                ticketAttributes: example.argument("ticketAttributes"),
+                assignment: example.argument("conversationToLinkId"),
+                channel: example.argument("channel"),
+                skipNotifications: example.argument("conversationToLinkId")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -119,20 +119,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("enqueueCreateTicket", "400")
         await example.expectError(400) {
-        try await client.tickets.enqueueCreate(
-                    options: TicketsMethods.EnqueueCreateTicketOptions(
-                        ticketTypeId: "1234",
-                        contacts: example.argument("contacts"),
-                        intercomVersion: example.argument("intercomVersion"),
-                        conversationToLinkId: example.argument("conversationToLinkId"),
-                        companyId: example.argument("conversationToLinkId"),
-                        createdAt: example.argument("conversationToLinkId"),
-                        ticketAttributes: example.argument("ticketAttributes"),
-                        assignment: example.argument("conversationToLinkId"),
-                        channel: example.argument("channel"),
-                        skipNotifications: example.argument("conversationToLinkId")
-                    )
+            try await client.tickets.enqueueCreate(
+                options: TicketsMethods.EnqueueCreateTicketOptions(
+                    ticketTypeId: "1234",
+                    contacts: example.argument("contacts"),
+                    intercomVersion: example.argument("intercomVersion"),
+                    conversationToLinkId: example.argument("conversationToLinkId"),
+                    companyId: example.argument("conversationToLinkId"),
+                    createdAt: example.argument("conversationToLinkId"),
+                    ticketAttributes: example.argument("ticketAttributes"),
+                    assignment: example.argument("conversationToLinkId"),
+                    channel: example.argument("channel"),
+                    skipNotifications: example.argument("conversationToLinkId")
                 )
+            )
         }
     }
 
@@ -140,9 +140,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getTicket")
         let actual = try await client.tickets.get(
-                    ticketId: "ticket-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            ticketId: "ticket-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -150,10 +150,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getTicket", "401")
         await example.expectError(401) {
-        try await client.tickets.get(
-                    ticketId: "ticket-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tickets.get(
+                ticketId: "ticket-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -161,10 +161,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("linkTicketsConversation")
         let actual = try await client.tickets.linkConversation(
-                    ticketId: "64619700005694",
-                    conversationId: "204",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            ticketId: "64619700005694",
+            conversationId: "204",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -172,11 +172,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("linkTicketsConversation", "400")
         await example.expectError(400) {
-        try await client.tickets.linkConversation(
-                    ticketId: "64619700005694",
-                    conversationId: "204",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tickets.linkConversation(
+                ticketId: "64619700005694",
+                conversationId: "204",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -184,10 +184,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("replyTicket")
         let actual = try await client.tickets.reply(
-                    ticketId: "123",
-                    intercomVersion: example.argument("intercomVersion"),
-                    skipNotifications: example.argument("skipNotifications")
-                )
+            ticketId: "123",
+            intercomVersion: example.argument("intercomVersion"),
+            skipNotifications: example.argument("skipNotifications")
+        )
         try example.expect(actual)
     }
 
@@ -195,11 +195,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("replyTicket", "400")
         await example.expectError(400) {
-        try await client.tickets.reply(
-                    ticketId: "123",
-                    intercomVersion: example.argument("intercomVersion"),
-                    skipNotifications: example.argument("skipNotifications")
-                )
+            try await client.tickets.reply(
+                ticketId: "123",
+                intercomVersion: example.argument("intercomVersion"),
+                skipNotifications: example.argument("skipNotifications")
+            )
         }
     }
 
@@ -207,10 +207,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchTickets")
         let actual = try await client.tickets.search(
-                    query: example.argument("query"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    pagination: example.argument("pagination")
-                )
+            query: example.argument("query"),
+            intercomVersion: example.argument("intercomVersion"),
+            pagination: example.argument("pagination")
+        )
         try example.expect(actual)
     }
 
@@ -218,10 +218,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("unlinkTicketConversation")
         let actual = try await client.tickets.unlinkConversation(
-                    ticketId: "64619700005694",
-                    id: "204",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            ticketId: "64619700005694",
+            id: "204",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -229,11 +229,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("unlinkTicketConversation", "400")
         await example.expectError(400) {
-        try await client.tickets.unlinkConversation(
-                    ticketId: "64619700005694",
-                    id: "204",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.tickets.unlinkConversation(
+                ticketId: "64619700005694",
+                id: "204",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -241,20 +241,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateTicket")
         let actual = try await client.tickets.update(
-                    options: TicketsMethods.UpdateTicketOptions(
-                        ticketId: "ticket-1",
-                        intercomVersion: example.argument("intercomVersion"),
-                        ticketAttributes: example.argument("ticketAttributes"),
-                        ticketStateId: "123",
-                        companyId: example.argument("companyId"),
-                        open: true,
-                        isShared: example.argument("companyId"),
-                        snoozedUntil: 1673609604,
-                        adminId: 991268011,
-                        assigneeId: "123",
-                        skipNotifications: example.argument("companyId")
-                    )
-                )
+            options: TicketsMethods.UpdateTicketOptions(
+                ticketId: "ticket-1",
+                intercomVersion: example.argument("intercomVersion"),
+                ticketAttributes: example.argument("ticketAttributes"),
+                ticketStateId: "123",
+                companyId: example.argument("companyId"),
+                open: true,
+                isShared: example.argument("companyId"),
+                snoozedUntil: 1_673_609_604,
+                adminId: 991_268_011,
+                assigneeId: "123",
+                skipNotifications: example.argument("companyId")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -262,21 +262,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateTicket", "401")
         await example.expectError(401) {
-        try await client.tickets.update(
-                    options: TicketsMethods.UpdateTicketOptions(
-                        ticketId: "ticket-1",
-                        intercomVersion: example.argument("intercomVersion"),
-                        ticketAttributes: example.argument("ticketAttributes"),
-                        ticketStateId: "123",
-                        companyId: example.argument("companyId"),
-                        open: true,
-                        isShared: example.argument("companyId"),
-                        snoozedUntil: 1673609604,
-                        adminId: 991268011,
-                        assigneeId: "123",
-                        skipNotifications: example.argument("companyId")
-                    )
+            try await client.tickets.update(
+                options: TicketsMethods.UpdateTicketOptions(
+                    ticketId: "ticket-1",
+                    intercomVersion: example.argument("intercomVersion"),
+                    ticketAttributes: example.argument("ticketAttributes"),
+                    ticketStateId: "123",
+                    companyId: example.argument("companyId"),
+                    open: true,
+                    isShared: example.argument("companyId"),
+                    snoozedUntil: 1_673_609_604,
+                    adminId: 991_268_011,
+                    assigneeId: "123",
+                    skipNotifications: example.argument("companyId")
                 )
+            )
         }
     }
 }

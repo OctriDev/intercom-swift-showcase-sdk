@@ -26,7 +26,7 @@ public final class AdminsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AdminWithApp {
-        return try await AdminsMethods.identifyAdmin(
+        try await AdminsMethods.identifyAdmin(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -46,7 +46,7 @@ public final class AdminsNamespace: Sendable {
         awayStatusReasonId: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Admin {
-        return try await AdminsMethods.setAwayAdmin(
+        try await AdminsMethods.setAwayAdmin(
             config: config,
             adminId: adminId,
             awayModeEnabled: awayModeEnabled,
@@ -67,7 +67,7 @@ public final class AdminsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityLogList {
-        return try await AdminsMethods.listActivityLogs(
+        try await AdminsMethods.listActivityLogs(
             config: config,
             createdAtAfter: createdAtAfter,
             createdAtBefore: createdAtBefore,
@@ -91,7 +91,7 @@ public final class AdminsNamespace: Sendable {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityLogList {
-        return try await AdminsMethods.searchActivityLogs(
+        try await AdminsMethods.searchActivityLogs(
             config: config,
             createdAtAfter: createdAtAfter,
             intercomVersion: intercomVersion,
@@ -112,7 +112,7 @@ public final class AdminsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityLogEventTypeList {
-        return try await AdminsMethods.listActivityLogEventTypes(
+        try await AdminsMethods.listActivityLogEventTypes(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -128,7 +128,7 @@ public final class AdminsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AdminList {
-        return try await AdminsMethods.listAdmins(
+        try await AdminsMethods.listAdmins(
             config: config,
             displayAvatar: displayAvatar,
             intercomVersion: intercomVersion,
@@ -145,7 +145,7 @@ public final class AdminsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Admin {
-        return try await AdminsMethods.retrieveAdmin(
+        try await AdminsMethods.retrieveAdmin(
             config: config,
             adminId: adminId,
             intercomVersion: intercomVersion,

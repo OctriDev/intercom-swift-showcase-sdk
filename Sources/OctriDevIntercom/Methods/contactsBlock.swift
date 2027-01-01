@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Blocks a single contact. Supply the `contact_id` of the contact to block. Blocking the contact also archives the
     /// contact's conversations.
     ///
@@ -16,7 +16,7 @@ extension ContactsMethods {
     ///
     /// - Parameters:
     ///   - contactId: contact_id
-    public static func blockContact(
+    static func blockContact(
         config: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension ContactsMethods {
             operationId: "BlockContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }

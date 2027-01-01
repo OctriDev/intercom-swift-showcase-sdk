@@ -22,7 +22,7 @@ public final class InternalArticlesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InternalArticleList {
-        return try await InternalArticlesMethods.listInternalArticles(
+        try await InternalArticlesMethods.listInternalArticles(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -38,7 +38,7 @@ public final class InternalArticlesNamespace: Sendable {
         options: InternalArticlesMethods.CreateInternalArticleOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> InternalArticle {
-        return try await InternalArticlesMethods.createInternalArticle(
+        try await InternalArticlesMethods.createInternalArticle(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -55,7 +55,7 @@ public final class InternalArticlesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InternalArticle {
-        return try await InternalArticlesMethods.retrieveInternalArticle(
+        try await InternalArticlesMethods.retrieveInternalArticle(
             config: config,
             internalArticleId: internalArticleId,
             intercomVersion: intercomVersion,
@@ -73,7 +73,7 @@ public final class InternalArticlesNamespace: Sendable {
         options: InternalArticlesMethods.UpdateInternalArticleOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> InternalArticle {
-        return try await InternalArticlesMethods.updateInternalArticle(
+        try await InternalArticlesMethods.updateInternalArticle(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -90,7 +90,7 @@ public final class InternalArticlesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedInternalArticleObject {
-        return try await InternalArticlesMethods.deleteInternalArticle(
+        try await InternalArticlesMethods.deleteInternalArticle(
             config: config,
             internalArticleId: internalArticleId,
             intercomVersion: intercomVersion,
@@ -113,7 +113,7 @@ public final class InternalArticlesNamespace: Sendable {
         adminId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await InternalArticlesMethods.attachInternalArticlesTag(
+        try await InternalArticlesMethods.attachInternalArticlesTag(
             config: config,
             internalArticleId: internalArticleId,
             id: id,
@@ -136,7 +136,7 @@ public final class InternalArticlesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await InternalArticlesMethods.detachInternalArticlesTag(
+        try await InternalArticlesMethods.detachInternalArticlesTag(
             config: config,
             internalArticleId: internalArticleId,
             id: id,
@@ -155,7 +155,7 @@ public final class InternalArticlesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InternalArticleSearchResponse {
-        return try await InternalArticlesMethods.searchInternalArticles(
+        try await InternalArticlesMethods.searchInternalArticles(
             config: config,
             folderId: folderId,
             intercomVersion: intercomVersion,

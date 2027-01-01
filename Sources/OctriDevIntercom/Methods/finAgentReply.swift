@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FinAgentMethods {
+public extension FinAgentMethods {
     /// Sends a user's reply to an existing Fin conversation after Fin has returned a response and the conversation is
     /// awaiting a user reply. Supply the conversation ID, the new message, and the user details, with optional
     /// attachments for additional context. Fin continues the conversation and reports its status through the configured
@@ -24,7 +24,7 @@ extension FinAgentMethods {
     ///   - user: A user object representing the user in a Fin Agent conversation.
     ///   - attachments: An array of attachments to include with the message. Maximum
     ///     of 10 attachments.
-    public static func replyToFin(
+    static func replyToFin(
         config: ClientConfig,
         conversationId: String,
         message: FinAgentMessage,
@@ -33,7 +33,7 @@ extension FinAgentMethods {
         attachments: [FinAgentAttachment]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReplyToFinResponse {
-        if let attachments = attachments {
+        if let attachments {
             try validateItems("attachments", attachments, max: 10)
         }
 
@@ -53,7 +53,8 @@ extension FinAgentMethods {
             operationId: "replyToFin",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -66,9 +67,9 @@ struct ReplyToFinRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.conversationId, forKey: SdkCodingKey("conversation_id"))
-        try keyedContainer.encode(self.message, forKey: SdkCodingKey("message"))
-        try keyedContainer.encode(self.user, forKey: SdkCodingKey("user"))
-        try keyedContainer.encodeIfPresent(self.attachments, forKey: SdkCodingKey("attachments"))
+        try keyedContainer.encode(conversationId, forKey: SdkCodingKey("conversation_id"))
+        try keyedContainer.encode(message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encode(user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encodeIfPresent(attachments, forKey: SdkCodingKey("attachments"))
     }
 }

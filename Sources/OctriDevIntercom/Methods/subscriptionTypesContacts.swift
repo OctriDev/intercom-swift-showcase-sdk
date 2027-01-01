@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SubscriptionTypesMethods {
+public extension SubscriptionTypesMethods {
     /// Adds a subscription type preference to a contact. Provide the subscription type `id` and `consent_type` to opt
     /// the contact in or out of messages for that subscription. The response contains the subscription type added to
     /// the contact.
@@ -23,7 +23,7 @@ extension SubscriptionTypesMethods {
     ///     Intercom
     ///   - id: The unique identifier for the subscription which is given by Intercom
     ///   - consentType: The consent_type of a subscription, opt_out or opt_in.
-    public static func attachSubscriptionTypeToContact(
+    static func attachSubscriptionTypeToContact(
         config: ClientConfig,
         contactId: String,
         id: String,
@@ -42,7 +42,8 @@ extension SubscriptionTypesMethods {
             operationId: "attachSubscriptionTypeToContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -57,7 +58,7 @@ extension SubscriptionTypesMethods {
     ///     Intercom
     ///   - subscriptionId: The unique identifier for the subscription type which is
     ///     given by Intercom
-    public static func detachSubscriptionTypeToContact(
+    static func detachSubscriptionTypeToContact(
         config: ClientConfig,
         contactId: String,
         subscriptionId: String,
@@ -70,14 +71,15 @@ extension SubscriptionTypesMethods {
                 "/contacts/",
                 sdkPathParameter("contact_id", contactId),
                 "/subscriptions/",
-                sdkPathParameter("subscription_id", subscriptionId)
+                sdkPathParameter("subscription_id", subscriptionId),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "detachSubscriptionTypeToContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -88,7 +90,7 @@ struct AttachSubscriptionTypeToContactRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
-        try keyedContainer.encode(self.consentType, forKey: SdkCodingKey("consent_type"))
+        try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encode(consentType, forKey: SdkCodingKey("consent_type"))
     }
 }

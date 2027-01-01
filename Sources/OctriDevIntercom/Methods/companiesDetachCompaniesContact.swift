@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CompaniesMethods {
+public extension CompaniesMethods {
     /// Removes the association between a contact and a company. Identify both records with `contact_id` and
     /// `company_id` to detach the company from the contact. The response returns the company object.
     ///
@@ -18,7 +18,7 @@ extension CompaniesMethods {
     ///     Intercom
     ///   - companyId: The unique identifier for the company which is given by
     ///     Intercom
-    public static func detachCompaniesContact(
+    static func detachCompaniesContact(
         config: ClientConfig,
         contactId: String,
         companyId: String,
@@ -31,14 +31,15 @@ extension CompaniesMethods {
                 "/contacts/",
                 sdkPathParameter("contact_id", contactId),
                 "/companies/",
-                sdkPathParameter("company_id", companyId)
+                sdkPathParameter("company_id", companyId),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "detachCompaniesContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

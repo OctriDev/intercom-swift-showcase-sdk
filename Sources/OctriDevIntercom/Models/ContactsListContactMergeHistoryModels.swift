@@ -38,13 +38,13 @@ public struct MergeHistoryList: Codable, Sendable, SdkResource {
     }
 }
 
-extension MergeHistoryList {
-    public init(from decoder: Decoder) throws {
+public extension MergeHistoryList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
     }
 }
 

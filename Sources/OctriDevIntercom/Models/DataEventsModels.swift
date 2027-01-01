@@ -10,7 +10,6 @@ public indirect enum ListDataEventsFilter: Sendable {
 }
 
 extension ListDataEventsFilter: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,12 +38,12 @@ extension ListDataEventsFilter: Codable {
 
 extension ListDataEventsFilter {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ListDataEventsFilterUserIdQueryParameter.self, as: Self.listDataEventsFilterUserIdQueryParameter)
+        closest.offer(ListDataEventsFilterUserIdQueryParameter.self, as: listDataEventsFilterUserIdQueryParameter)
         closest.offer(
             ListDataEventsFilterIntercomUserIdQueryParameter.self,
-            as: Self.listDataEventsFilterIntercomUserIdQueryParameter
+            as: listDataEventsFilterIntercomUserIdQueryParameter
         )
-        closest.offer(ListDataEventsFilterEmailQueryParameter.self, as: Self.listDataEventsFilterEmailQueryParameter)
+        closest.offer(ListDataEventsFilterEmailQueryParameter.self, as: listDataEventsFilterEmailQueryParameter)
     }
 }
 
@@ -53,17 +52,17 @@ extension ListDataEventsFilter {
         if let value = try? container.decode(
             ListDataEventsFilterUserIdQueryParameter.self
         ) {
-            return             .listDataEventsFilterUserIdQueryParameter(value)
+            return .listDataEventsFilterUserIdQueryParameter(value)
         }
         if let value = try? container.decode(
             ListDataEventsFilterIntercomUserIdQueryParameter.self
         ) {
-            return             .listDataEventsFilterIntercomUserIdQueryParameter(value)
+            return .listDataEventsFilterIntercomUserIdQueryParameter(value)
         }
         if let value = try? container.decode(
             ListDataEventsFilterEmailQueryParameter.self
         ) {
-            return             .listDataEventsFilterEmailQueryParameter(value)
+            return .listDataEventsFilterEmailQueryParameter(value)
         }
         return nil
     }
@@ -102,13 +101,13 @@ public struct CreateDataEventSummariesRequestEventSummaries: Codable, Sendable {
     }
 }
 
-extension CreateDataEventSummariesRequestEventSummaries {
-    public init(from decoder: Decoder) throws {
+public extension CreateDataEventSummariesRequestEventSummaries {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventName = try container.sdkDecodeIfPresent(.eventName)
-        self.count = try container.sdkDecodeIfPresent(.count)
-        self.first = try container.sdkDecodeIfPresent(.first)
-        self.last = try container.sdkDecodeIfPresent(.last)
+        eventName = try container.sdkDecodeIfPresent(.eventName)
+        count = try container.sdkDecodeIfPresent(.count)
+        first = try container.sdkDecodeIfPresent(.first)
+        last = try container.sdkDecodeIfPresent(.last)
     }
 }
 
@@ -124,10 +123,10 @@ public struct ListDataEventsFilterIntercomUserIdQueryParameter: Codable, Sendabl
     }
 }
 
-extension ListDataEventsFilterIntercomUserIdQueryParameter {
-    public init(from decoder: Decoder) throws {
+public extension ListDataEventsFilterIntercomUserIdQueryParameter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.intercomUserId = try container.sdkDecodeRequired(.intercomUserId)
+        intercomUserId = try container.sdkDecodeRequired(.intercomUserId)
     }
 }
 
@@ -143,10 +142,10 @@ public struct ListDataEventsFilterEmailQueryParameter: Codable, Sendable {
     }
 }
 
-extension ListDataEventsFilterEmailQueryParameter {
-    public init(from decoder: Decoder) throws {
+public extension ListDataEventsFilterEmailQueryParameter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
+        email = try container.sdkDecodeRequired(.email)
     }
 }
 
@@ -173,11 +172,11 @@ public struct CreateDataEventSummariesRequest: Codable, Sendable {
     }
 }
 
-extension CreateDataEventSummariesRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateDataEventSummariesRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.eventSummaries = try container.sdkDecodeIfPresent(.eventSummaries)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        eventSummaries = try container.sdkDecodeIfPresent(.eventSummaries)
     }
 }
 
@@ -222,14 +221,14 @@ public struct DataEventSummaryItem: Codable, Sendable {
     }
 }
 
-extension DataEventSummaryItem {
-    public init(from decoder: Decoder) throws {
+public extension DataEventSummaryItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.first = try container.sdkDecodeIfPresent(.first)
-        self.last = try container.sdkDecodeIfPresent(.last)
-        self.count = try container.sdkDecodeIfPresent(.count)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        name = try container.sdkDecodeIfPresent(.name)
+        first = try container.sdkDecodeIfPresent(.first)
+        last = try container.sdkDecodeIfPresent(.last)
+        count = try container.sdkDecodeIfPresent(.count)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -245,10 +244,10 @@ public struct ListDataEventsFilterUserIdQueryParameter: Codable, Sendable {
     }
 }
 
-extension ListDataEventsFilterUserIdQueryParameter {
-    public init(from decoder: Decoder) throws {
+public extension ListDataEventsFilterUserIdQueryParameter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeRequired(.userId)
+        userId = try container.sdkDecodeRequired(.userId)
     }
 }
 
@@ -293,14 +292,14 @@ public struct DataEventSummary: Codable, Sendable, SdkResource {
     }
 }
 
-extension DataEventSummary {
-    public init(from decoder: Decoder) throws {
+public extension DataEventSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.intercomUserId = try container.sdkDecodeIfPresent(.intercomUserId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.events = try container.sdkDecodeIfPresent(.events)
+        type = try container.sdkDecodeIfPresent(.type)
+        email = try container.sdkDecodeIfPresent(.email)
+        intercomUserId = try container.sdkDecodeIfPresent(.intercomUserId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        events = try container.sdkDecodeIfPresent(.events)
     }
 }
 
@@ -353,15 +352,15 @@ public struct CreateDataEventRequest: Codable, Sendable {
     }
 }
 
-extension CreateDataEventRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateDataEventRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventName = try container.sdkDecodeIfPresent(.eventName)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        eventName = try container.sdkDecodeIfPresent(.eventName)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        id = try container.sdkDecodeIfPresent(.id)
+        email = try container.sdkDecodeIfPresent(.email)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 

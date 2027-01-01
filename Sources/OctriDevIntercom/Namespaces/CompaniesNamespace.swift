@@ -27,7 +27,7 @@ public final class CompaniesNamespace: Sendable {
         options: CompaniesMethods.CreateOrUpdateCompanyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Company {
-        return try await CompaniesMethods.createOrUpdateCompany(
+        try await CompaniesMethods.createOrUpdateCompany(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -52,7 +52,7 @@ public final class CompaniesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyList {
-        return try await CompaniesMethods.retrieveCompany(
+        try await CompaniesMethods.retrieveCompany(
             config: config,
             name: name,
             companyId: companyId,
@@ -75,7 +75,7 @@ public final class CompaniesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Company {
-        return try await CompaniesMethods.retrieveCompaniesById(
+        try await CompaniesMethods.retrieveCompaniesById(
             config: config,
             companyId: companyId,
             intercomVersion: intercomVersion,
@@ -94,7 +94,7 @@ public final class CompaniesNamespace: Sendable {
         options: CompaniesMethods.UpdateCompanyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Company {
-        return try await CompaniesMethods.updateCompany(
+        try await CompaniesMethods.updateCompany(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -117,7 +117,7 @@ public final class CompaniesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedCompanyObject {
-        return try await CompaniesMethods.deleteCompany(
+        try await CompaniesMethods.deleteCompany(
             config: config,
             companyId: companyId,
             intercomVersion: intercomVersion,
@@ -134,7 +134,7 @@ public final class CompaniesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyAttachedContacts {
-        return try await CompaniesMethods.listAttachedContacts(
+        try await CompaniesMethods.listAttachedContacts(
             config: config,
             companyId: companyId,
             intercomVersion: intercomVersion,
@@ -151,7 +151,7 @@ public final class CompaniesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyAttachedSegments {
-        return try await CompaniesMethods.listCompaniesAttachedSegments(
+        try await CompaniesMethods.listCompaniesAttachedSegments(
             config: config,
             companyId: companyId,
             intercomVersion: intercomVersion,
@@ -176,9 +176,11 @@ public final class CompaniesNamespace: Sendable {
     /// limit of max 15 filters for each AND or OR group ### Accepted Fields Most keys listed as part of the Companies
     /// Model are searchable. The value you search for has to match the accepted type, otherwise the query will fail
     /// (ie. as `created_at` accepts a date, the `value` cannot be a string such as `"foobar"`). | Field | Type | |
-    /// ---------------------------------- | ------------------------------ | | company_id | String | | name | String | |
+    /// ---------------------------------- | ------------------------------ | | company_id | String | | name | String |
+    /// |
     /// created_at | Date (UNIX Timestamp) | | updated_at | Date (UNIX Timestamp) | | remote_created_at | Date (UNIX
-    /// Timestamp) | | last_request_at | Date (UNIX Timestamp) | | monthly_spend | Integer | | session_count | Integer | |
+    /// Timestamp) | | last_request_at | Date (UNIX Timestamp) | | monthly_spend | Integer | | session_count | Integer |
+    /// |
     /// user_count | Integer | | tag_id | String | | custom_attributes.{attribute_name} | String | The…
     public func search(
         query: CompanySearchRequestQuery,
@@ -187,7 +189,7 @@ public final class CompaniesNamespace: Sendable {
         sort: CompanySearchRequestSort? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyList {
-        return try await CompaniesMethods.searchCompanies(
+        try await CompaniesMethods.searchCompanies(
             config: config,
             query: query,
             intercomVersion: intercomVersion,
@@ -198,7 +200,7 @@ public final class CompaniesNamespace: Sendable {
     }
 }
 
-extension CompaniesNamespace {
+public extension CompaniesNamespace {
     /// Lists companies, ordered by `last_request_at` and descending by default. Use the pagination parameters to
     /// retrieve results in pages; companies without associated users are excluded, and this endpoint can return at most
     /// 10,000 companies.
@@ -210,14 +212,14 @@ extension CompaniesNamespace {
     /// than 10,000 Companies, please use the Scroll API. {% admonition type="warning" name="Pagination" %} You can use
     /// pagination to limit the number of results returned. The default is `20` results per page. See the pagination
     /// section for more details on how to use the `starting_after` param. {% /admonition %}
-    public func listAll(
+    func listAll(
         page: Int? = nil,
         perPage: Int? = nil,
         order: String? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyList {
-        return try await CompaniesMethods.listAllCompanies(
+        try await CompaniesMethods.listAllCompanies(
             config: config,
             page: page,
             perPage: perPage,
@@ -243,12 +245,12 @@ extension CompaniesNamespace {
     /// occurs you will see a HTTP 500 error with the following message: "Request failed due to an internal network
     /// error. Please restart the scroll operation." If this happens, you will need to restart your scroll query: It is
     /// not possible to continue from a specific point when using scroll. {% /admonition %}
-    public func scrollOverAll(
+    func scrollOverAll(
         scrollParam: String? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CompanyScroll {
-        return try await CompaniesMethods.scrollOverAllCompanies(
+        try await CompaniesMethods.scrollOverAllCompanies(
             config: config,
             scrollParam: scrollParam,
             intercomVersion: intercomVersion,
@@ -260,13 +262,13 @@ extension CompaniesNamespace {
     /// field `id`. The response returns the attached company object.
     ///
     /// You can attach a company to a single contact.
-    public func attachContact(
+    func attachContact(
         contactId: String,
         id: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Company {
-        return try await CompaniesMethods.attachCompaniesContact(
+        try await CompaniesMethods.attachCompaniesContact(
             config: config,
             contactId: contactId,
             id: id,
@@ -279,13 +281,13 @@ extension CompaniesNamespace {
     /// `company_id` to detach the company from the contact. The response returns the company object.
     ///
     /// You can detach a company from a single contact.
-    public func detachContact(
+    func detachContact(
         contactId: String,
         companyId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Company {
-        return try await CompaniesMethods.detachCompaniesContact(
+        try await CompaniesMethods.detachCompaniesContact(
             config: config,
             contactId: contactId,
             companyId: companyId,

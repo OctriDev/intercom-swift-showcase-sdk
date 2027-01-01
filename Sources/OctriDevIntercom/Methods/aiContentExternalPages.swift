@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiContentMethods {
+public extension AiContentMethods {
     /// Lists external pages in your workspace's Fin Content Library. Use the returned page data to review each page and
     /// its source, while the pagination object provides links and details for navigating the results.
     ///
     /// You can retrieve a list of all external pages for a workspace.
-    public static func listExternalPages(
+    static func listExternalPages(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -25,7 +25,8 @@ extension AiContentMethods {
             operationId: "listExternalPages",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

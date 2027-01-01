@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DynamicContentMethods {
+public extension DynamicContentMethods {
     /// Creates reusable dynamic content that you can insert into Help Center articles. Provide a unique `name`, choose
     /// `inline` or `block` for `content_type`, and include at least one variation with a locale that matches
     /// `default_locale` and applies to all brands.
@@ -25,7 +25,7 @@ extension DynamicContentMethods {
     ///   - variations: The variations of the dynamic content, one per locale and
     ///     optionally per brand. Set `brand_id` on a variation to override the
     ///     all-brands value for that brand. At least one is required.
-    public static func createDynamicContent(
+    static func createDynamicContent(
         config: ClientConfig,
         name: String,
         contentType: DynamicContentCreateRequestContentType,
@@ -54,7 +54,8 @@ extension DynamicContentMethods {
             operationId: "createDynamicContent",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -67,9 +68,9 @@ struct CreateDynamicContentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.contentType, forKey: SdkCodingKey("content_type"))
-        try keyedContainer.encode(self.defaultLocale, forKey: SdkCodingKey("default_locale"))
-        try keyedContainer.encode(self.variations, forKey: SdkCodingKey("variations"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(contentType, forKey: SdkCodingKey("content_type"))
+        try keyedContainer.encode(defaultLocale, forKey: SdkCodingKey("default_locale"))
+        try keyedContainer.encode(variations, forKey: SdkCodingKey("variations"))
     }
 }

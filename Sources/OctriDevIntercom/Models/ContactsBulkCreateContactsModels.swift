@@ -19,10 +19,10 @@ public struct BulkCreateContactsRequestContactsItemTags: Codable, Sendable {
     }
 }
 
-extension BulkCreateContactsRequestContactsItemTags {
-    public init(from decoder: Decoder) throws {
+public extension BulkCreateContactsRequestContactsItemTags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.add = try container.sdkDecodeIfPresent(.add)
+        add = try container.sdkDecodeIfPresent(.add)
     }
 }
 
@@ -45,11 +45,11 @@ public struct BulkCreateContactsRequestContactsItemCompaniesItem: Codable, Senda
     }
 }
 
-extension BulkCreateContactsRequestContactsItemCompaniesItem {
-    public init(from decoder: Decoder) throws {
+public extension BulkCreateContactsRequestContactsItemCompaniesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.companyId = try container.sdkDecodeRequired(.companyId)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        companyId = try container.sdkDecodeRequired(.companyId)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -67,10 +67,10 @@ public struct BulkCreateContactsRequestContactsItemTagsAddItem: Codable, Sendabl
     }
 }
 
-extension BulkCreateContactsRequestContactsItemTagsAddItem {
-    public init(from decoder: Decoder) throws {
+public extension BulkCreateContactsRequestContactsItemTagsAddItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -89,10 +89,10 @@ public struct BulkCreateContactsRequestJob: Codable, Sendable {
     }
 }
 
-extension BulkCreateContactsRequestJob {
-    public init(from decoder: Decoder) throws {
+public extension BulkCreateContactsRequestJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -111,16 +111,16 @@ public struct BulkCreateContactsRequest: Codable, Sendable {
     public init(contacts: [BulkCreateContactsRequestContactsItem], job: BulkCreateContactsRequestJob? = nil) throws {
         self.contacts = contacts
         self.job = job
-            try validateItems("contacts", self.contacts, min: nil, max: 100)
+        try validateItems("contacts", self.contacts, min: nil, max: 100)
     }
 }
 
-extension BulkCreateContactsRequest {
-    public init(from decoder: Decoder) throws {
+public extension BulkCreateContactsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contacts = try container.sdkDecodeRequired(.contacts)
-        self.job = try container.sdkDecodeIfPresent(.job)
-            try validateItems("contacts", self.contacts, min: nil, max: 100)
+        contacts = try container.sdkDecodeRequired(.contacts)
+        job = try container.sdkDecodeIfPresent(.job)
+        try validateItems("contacts", contacts, min: nil, max: 100)
     }
 }
 
@@ -234,29 +234,29 @@ public struct BulkCreateContactsRequestContactsItem: Codable, Sendable {
     }
 }
 
-extension BulkCreateContactsRequestContactsItem {
-    public init(from decoder: Decoder) throws {
+public extension BulkCreateContactsRequestContactsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.emailVerified = try container.sdkDecodeIfPresent(.emailVerified)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.phone = try container.sdkDecodeIfPresent(.phone)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.languageOverride = try container.sdkDecodeIfPresent(.languageOverride)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
-        self.signedUpAt = try container.sdkDecodeIfPresent(.signedUpAt)
-        self.lastSeenAt = try container.sdkDecodeIfPresent(.lastSeenAt)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.unsubscribedFromEmails = try container.sdkDecodeIfPresent(.unsubscribedFromEmails)
-        self.companies = try container.sdkDecodeIfPresent(.companies)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        email = try container.sdkDecodeIfPresent(.email)
+        emailVerified = try container.sdkDecodeIfPresent(.emailVerified)
+        name = try container.sdkDecodeIfPresent(.name)
+        role = try container.sdkDecodeIfPresent(.role)
+        phone = try container.sdkDecodeIfPresent(.phone)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        languageOverride = try container.sdkDecodeIfPresent(.languageOverride)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        signedUpAt = try container.sdkDecodeIfPresent(.signedUpAt)
+        lastSeenAt = try container.sdkDecodeIfPresent(.lastSeenAt)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        unsubscribedFromEmails = try container.sdkDecodeIfPresent(.unsubscribedFromEmails)
+        companies = try container.sdkDecodeIfPresent(.companies)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
-extension BulkCreateContactsRequestContactsItem {
-    public func encode(to encoder: Encoder) throws {
+public extension BulkCreateContactsRequestContactsItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(externalId, forKey: .externalId)
         try container.encodeIfPresent(email, forKey: .email)

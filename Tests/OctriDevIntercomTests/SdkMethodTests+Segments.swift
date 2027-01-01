@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSegments")
         let actual = try await client.segments.list(
-                    includeCount: true,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            includeCount: true,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listSegments", "401")
         await example.expectError(401) {
-        try await client.segments.list(
-                    includeCount: true,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.segments.list(
+                includeCount: true,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -31,9 +31,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveSegment")
         let actual = try await client.segments.retrieve(
-                    segmentId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            segmentId: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -41,10 +41,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveSegment", "401")
         await example.expectError(401) {
-        try await client.segments.retrieve(
-                    segmentId: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.segments.retrieve(
+                segmentId: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

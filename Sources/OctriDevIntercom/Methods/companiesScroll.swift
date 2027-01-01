@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CompaniesMethods {
+public extension CompaniesMethods {
     /// Lists companies by using a cursor-based scroll to iterate through a large dataset. Omit `scroll_param` to start
     /// a scroll, then pass the returned value on subsequent requests; only one scroll can be open per app at a time,
     /// and an unused scroll expires after one minute.
@@ -24,7 +24,7 @@ extension CompaniesMethods {
     /// occurs you will see a HTTP 500 error with the following message: "Request failed due to an internal network
     /// error. Please restart the scroll operation." If this happens, you will need to restart your scroll query: It is
     /// not possible to continue from a specific point when using scroll. {% /admonition %}
-    public static func scrollOverAllCompanies(
+    static func scrollOverAllCompanies(
         config: ClientConfig,
         scrollParam: String? = nil,
         intercomVersion: IntercomVersion? = nil,
@@ -38,7 +38,8 @@ extension CompaniesMethods {
                 SdkQueryParameter("scroll_param", value: scrollParam),
             ], decoder: .json, operationId: "scrollOverAllCompanies", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsAttributesMethods {
+public extension ConversationsAttributesMethods {
     /// Archives a conversation attribute without permanently deleting it. Supply the attribute's `id` to select the
     /// attribute to archive.
     ///
@@ -15,7 +15,7 @@ extension ConversationsAttributesMethods {
     ///
     /// - Parameters:
     ///   - id: The conversation attribute id
-    public static func deleteConversationAttribute(
+    static func deleteConversationAttribute(
         config: ClientConfig,
         id: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension ConversationsAttributesMethods {
             operationId: "deleteConversationAttribute",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

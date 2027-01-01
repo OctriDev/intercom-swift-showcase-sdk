@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AdminsMethods {
+public extension AdminsMethods {
     /// Lists the event type values available for filtering admin activity logs. Use the returned values with the
     /// `event_types` filter when searching activity logs.
     ///
     /// You can get a list of all activity log event types. This is useful for discovering valid values to use with the
     /// `event_types` filter on the List all activity logs endpoint.
-    public static func listActivityLogEventTypes(
+    static func listActivityLogEventTypes(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -26,7 +26,8 @@ extension AdminsMethods {
             operationId: "listActivityLogEventTypes",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

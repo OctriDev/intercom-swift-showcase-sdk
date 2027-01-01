@@ -48,7 +48,7 @@ extension CustomObjectInstancesMethods {
             "POST",
             [
                 "/custom_object_instances/",
-                sdkPathParameter("custom_object_type_identifier", customObjectTypeIdentifier)
+                sdkPathParameter("custom_object_type_identifier", customObjectTypeIdentifier),
             ].joined(),
             config: config,
             body: requestBody,
@@ -56,7 +56,8 @@ extension CustomObjectInstancesMethods {
             operationId: "createCustomObjectInstances",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -74,10 +75,10 @@ extension CustomObjectInstancesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("external_id"))
-            try keyedContainer.encodeIfPresent(self.externalCreatedAt, forKey: SdkCodingKey("external_created_at"))
-            try keyedContainer.encodeIfPresent(self.externalUpdatedAt, forKey: SdkCodingKey("external_updated_at"))
-            try keyedContainer.encodeIfPresent(self.customAttributes, forKey: SdkCodingKey("custom_attributes"))
+            try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("external_id"))
+            try keyedContainer.encodeIfPresent(externalCreatedAt, forKey: SdkCodingKey("external_created_at"))
+            try keyedContainer.encodeIfPresent(externalUpdatedAt, forKey: SdkCodingKey("external_updated_at"))
+            try keyedContainer.encodeIfPresent(customAttributes, forKey: SdkCodingKey("custom_attributes"))
         }
     }
 }

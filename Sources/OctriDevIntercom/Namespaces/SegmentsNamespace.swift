@@ -22,7 +22,7 @@ public final class SegmentsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SegmentList {
-        return try await SegmentsMethods.listSegments(
+        try await SegmentsMethods.listSegments(
             config: config,
             includeCount: includeCount,
             intercomVersion: intercomVersion,
@@ -39,7 +39,7 @@ public final class SegmentsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Segment {
-        return try await SegmentsMethods.retrieveSegment(
+        try await SegmentsMethods.retrieveSegment(
             config: config,
             segmentId: segmentId,
             intercomVersion: intercomVersion,

@@ -34,9 +34,11 @@ public enum BannersMethods {
             operationId: "listContactBanners",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
+
     /// Records that a contact has dismissed a banner, with dismissals shared across surfaces for that contact. Supply
     /// the banner's `view_id` from the list banners response. Dismissing a banner that is already dismissed succeeds
     /// and returns the same response.
@@ -63,14 +65,15 @@ public enum BannersMethods {
                 sdkPathParameter("id", id),
                 "/banners/",
                 sdkPathParameter("view_id", viewId),
-                "/dismiss"
+                "/dismiss",
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "dismissContactBanner",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

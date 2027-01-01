@@ -9,12 +9,12 @@ import Foundation
 
 public enum TicketTypesMethods {}
 
-extension TicketTypesMethods {
+public extension TicketTypesMethods {
     /// Lists the ticket types associated with the workspace. Use the returned ticket type details to review their
     /// attributes, states, and archive status.
     ///
     /// You can get a list of all ticket types for a workspace.
-    public static func listTicketTypes(
+    static func listTicketTypes(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -27,7 +27,8 @@ extension TicketTypesMethods {
             operationId: "listTicketTypes",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -48,7 +49,7 @@ extension TicketTypesMethods {
     ///   - isInternal: Whether the tickets associated with this ticket type are
     ///     intended for internal use only or will be shared with customers. This is
     ///     currently a limited attribute.
-    public static func createTicketType(
+    static func createTicketType(
         config: ClientConfig,
         name: String,
         intercomVersion: IntercomVersion? = nil,
@@ -75,7 +76,8 @@ extension TicketTypesMethods {
             operationId: "createTicketType",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -89,10 +91,10 @@ struct CreateTicketTypeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.category, forKey: SdkCodingKey("category"))
-        try keyedContainer.encodeIfPresent(self.icon, forKey: SdkCodingKey("icon"))
-        try keyedContainer.encodeIfPresent(self.isInternal, forKey: SdkCodingKey("is_internal"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(category, forKey: SdkCodingKey("category"))
+        try keyedContainer.encodeIfPresent(icon, forKey: SdkCodingKey("icon"))
+        try keyedContainer.encodeIfPresent(isInternal, forKey: SdkCodingKey("is_internal"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataExportMethods {
+public extension DataExportMethods {
     /// Downloads the data for a completed content export job as a continuously streamed, gzipped CSV file. Use the
     /// `job_identifier` for a job with a completed status and send the `Accept: application/octet-stream` header.
     /// Download the file within two days of the job completing.
@@ -19,7 +19,7 @@ extension DataExportMethods {
     ///
     /// - Parameters:
     ///   - jobIdentifier: job_identifier
-    public static func downloadDataExport(
+    static func downloadDataExport(
         config: ClientConfig,
         jobIdentifier: String,
         intercomVersion: IntercomVersion? = nil,
@@ -33,7 +33,8 @@ extension DataExportMethods {
             operationId: "downloadDataExport",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

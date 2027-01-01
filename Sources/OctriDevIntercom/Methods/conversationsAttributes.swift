@@ -9,7 +9,7 @@ import Foundation
 
 public enum ConversationsAttributesMethods {}
 
-extension ConversationsAttributesMethods {
+public extension ConversationsAttributesMethods {
     /// Lists conversation attributes belonging to the workspace. Set `include_archived` to include archived attributes;
     /// it defaults to false when omitted.
     ///
@@ -17,7 +17,7 @@ extension ConversationsAttributesMethods {
     ///
     /// - Parameters:
     ///   - includeArchived: Include archived attributes in the list. Default `false`.
-    public static func listConversationAttributes(
+    static func listConversationAttributes(
         config: ClientConfig,
         includeArchived: Bool? = nil,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension ConversationsAttributesMethods {
                 SdkQueryParameter("include_archived", value: includeArchived),
             ], decoder: .json, operationId: "listConversationAttributes", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -39,7 +40,7 @@ extension ConversationsAttributesMethods {
     /// also include attribute details such as its description, team visibility, and type-specific configuration.
     ///
     /// Create a new conversation attribute.
-    public static func createConversationAttribute(
+    static func createConversationAttribute(
         config: ClientConfig,
         body: CreateConversationAttributeRequest,
         intercomVersion: IntercomVersion? = nil,
@@ -49,12 +50,13 @@ extension ConversationsAttributesMethods {
             "POST",
             "/conversations/attributes",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "createConversationAttribute",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -64,7 +66,7 @@ extension ConversationsAttributesMethods {
     ///
     /// - Parameters:
     ///   - id: The conversation attribute id
-    public static func getConversationAttribute(
+    static func getConversationAttribute(
         config: ClientConfig,
         id: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -78,7 +80,8 @@ extension ConversationsAttributesMethods {
             operationId: "getConversationAttribute",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

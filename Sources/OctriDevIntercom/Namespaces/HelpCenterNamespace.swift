@@ -27,7 +27,7 @@ public final class HelpCenterNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HelpCenterRedirectList {
-        return try await HelpCenterMethods.listHelpCenterRedirects(
+        try await HelpCenterMethods.listHelpCenterRedirects(
             config: config,
             helpCenterId: helpCenterId,
             page: page,
@@ -53,7 +53,7 @@ public final class HelpCenterNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HelpCenterRedirect {
-        return try await HelpCenterMethods.createHelpCenterRedirect(
+        try await HelpCenterMethods.createHelpCenterRedirect(
             config: config,
             helpCenterId: helpCenterId,
             fromUrl: fromUrl,
@@ -76,7 +76,7 @@ public final class HelpCenterNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HelpCenterRedirect {
-        return try await HelpCenterMethods.retrieveHelpCenterRedirect(
+        try await HelpCenterMethods.retrieveHelpCenterRedirect(
             config: config,
             helpCenterId: helpCenterId,
             id: id,
@@ -96,7 +96,7 @@ public final class HelpCenterNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedHelpCenterRedirectObject {
-        return try await HelpCenterMethods.deleteHelpCenterRedirect(
+        try await HelpCenterMethods.deleteHelpCenterRedirect(
             config: config,
             helpCenterId: helpCenterId,
             id: id,
@@ -117,7 +117,7 @@ public final class HelpCenterNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CollectionList {
-        return try await HelpCenterMethods.listAllCollections(
+        try await HelpCenterMethods.listAllCollections(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -138,7 +138,7 @@ public final class HelpCenterNamespace: Sendable {
         helpCenterId: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Collection {
-        return try await HelpCenterMethods.createCollection(
+        try await HelpCenterMethods.createCollection(
             config: config,
             name: name,
             intercomVersion: intercomVersion,
@@ -160,7 +160,7 @@ public final class HelpCenterNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Collection {
-        return try await HelpCenterMethods.retrieveCollection(
+        try await HelpCenterMethods.retrieveCollection(
             config: config,
             collectionId: collectionId,
             intercomVersion: intercomVersion,
@@ -183,7 +183,7 @@ public final class HelpCenterNamespace: Sendable {
         parentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Collection {
-        return try await HelpCenterMethods.updateCollection(
+        try await HelpCenterMethods.updateCollection(
             config: config,
             collectionId: collectionId,
             intercomVersion: intercomVersion,
@@ -196,17 +196,17 @@ public final class HelpCenterNamespace: Sendable {
     }
 }
 
-extension HelpCenterNamespace {
+public extension HelpCenterNamespace {
     /// Deletes a collection from the Help Center. Identify the collection with `collection_id`. Use this operation when
     /// you need to remove the collection rather than change its details.
     ///
     /// You can delete a single collection by making a DELETE request to `https://api.intercom.io/collections/<id>`.
-    public func deleteCollection(
+    func deleteCollection(
         collectionId: Int,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedCollectionObject {
-        return try await HelpCenterMethods.deleteCollection(
+        try await HelpCenterMethods.deleteCollection(
             config: config,
             collectionId: collectionId,
             intercomVersion: intercomVersion,
@@ -220,12 +220,12 @@ extension HelpCenterNamespace {
     ///
     /// You can fetch the details of a single Help Center by making a GET request to
     /// `https://api.intercom.io/help_center/help_center/<id>`.
-    public func retrieve(
+    func retrieve(
         helpCenterId: Int,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HelpCenter {
-        return try await HelpCenterMethods.retrieveHelpCenter(
+        try await HelpCenterMethods.retrieveHelpCenter(
             config: config,
             helpCenterId: helpCenterId,
             intercomVersion: intercomVersion,
@@ -237,11 +237,11 @@ extension HelpCenterNamespace {
     /// display name, configured locales, and availability. The response contains a list of help center objects.
     ///
     /// You can list all Help Centers by making a GET request to `https://api.intercom.io/help_center/help_centers`.
-    public func list(
+    func list(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HelpCenterList {
-        return try await HelpCenterMethods.listHelpCenters(
+        try await HelpCenterMethods.listHelpCenters(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions

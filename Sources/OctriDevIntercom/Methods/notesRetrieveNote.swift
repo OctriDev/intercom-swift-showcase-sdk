@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NotesMethods {
+public extension NotesMethods {
     /// Retrieves the details of a single note by its unique identifier. Use this operation to inspect the note body,
     /// its author, and whether it is attached to a contact or company. A note is attached to either a contact or a
     /// company, never both.
@@ -16,7 +16,7 @@ extension NotesMethods {
     ///
     /// - Parameters:
     ///   - noteId: The unique identifier of a given note
-    public static func retrieveNote(
+    static func retrieveNote(
         config: ClientConfig,
         noteId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension NotesMethods {
             operationId: "retrieveNote",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -41,7 +42,7 @@ extension NotesMethods {
     ///
     /// - Parameters:
     ///   - noteId: The unique identifier of a given note
-    public static func deleteNote(
+    static func deleteNote(
         config: ClientConfig,
         noteId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -55,7 +56,8 @@ extension NotesMethods {
             operationId: "deleteNote",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Retrieves a conversation and its conversation parts. The response includes at most the 500 most recent parts;
     /// use the optional query parameters to request plaintext, translations, QA monitor evaluations, or scorecards.
     ///
@@ -30,7 +30,7 @@ extension ConversationsMethods {
     ///     conversation.
     ///   - includeScorecards: If set to true, the response will include a
     ///     `scorecards` array with any QA scorecard results for this conversation.
-    public static func retrieveConversation(
+    static func retrieveConversation(
         config: ClientConfig,
         conversationId: Int,
         displayAs: String? = nil,
@@ -51,7 +51,8 @@ extension ConversationsMethods {
                 SdkQueryParameter("include_scorecards", value: includeScorecards),
             ], decoder: .json, operationId: "retrieveConversation", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

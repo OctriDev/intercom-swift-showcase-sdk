@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dismissContactBanner")
         let actual = try await client.banners.dismiss(
-                    id: "id-1",
-                    viewId: "view-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "id-1",
+            viewId: "view-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("dismissContactBanner", "404")
         await example.expectError(404) {
-        try await client.banners.dismiss(
-                    id: "id-1",
-                    viewId: "view-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.banners.dismiss(
+                id: "id-1",
+                viewId: "view-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -33,9 +33,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listContactBanners")
         let actual = try await client.banners.list(
-                    id: "id-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "id-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -43,10 +43,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("listContactBanners", "404")
         await example.expectError(404) {
-        try await client.banners.list(
-                    id: "id-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.banners.list(
+                id: "id-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

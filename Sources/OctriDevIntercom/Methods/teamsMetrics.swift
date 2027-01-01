@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Lists real-time activity metrics for admins in a specified team, including counts of open, idle, and snoozed
     /// conversations. Use `idle_threshold` to set how many seconds must pass before an open conversation is considered
     /// idle; this feature requires `realtime_monitoring` to be enabled for the workspace.
@@ -22,7 +22,7 @@ extension TeamsMethods {
     ///   - idleThreshold: The number of seconds after which an open conversation is
     ///     considered idle. Clamped to the range 1–86400. Defaults to 1800 (30
     ///     minutes).
-    public static func getTeamMetrics(
+    static func getTeamMetrics(
         config: ClientConfig,
         teamId: String,
         idleThreshold: Int? = nil,
@@ -37,7 +37,8 @@ extension TeamsMethods {
                 SdkQueryParameter("idle_threshold", value: idleThreshold),
             ], decoder: .json, operationId: "getTeamMetrics", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

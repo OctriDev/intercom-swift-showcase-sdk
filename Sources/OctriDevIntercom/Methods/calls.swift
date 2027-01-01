@@ -9,7 +9,7 @@ import Foundation
 
 public enum CallsMethods {}
 
-extension CallsMethods {
+public extension CallsMethods {
     /// Lists calls in a paginated result set. Use `page` and `per_page` to paginate the results; `per_page` defaults to
     /// 25 and cannot exceed 25.
     ///
@@ -18,7 +18,7 @@ extension CallsMethods {
     /// - Parameters:
     ///   - page: The page of results to fetch. Defaults to first page
     ///   - perPage: How many results to display per page. Defaults to 25. Max 25.
-    public static func listCalls(
+    static func listCalls(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -41,7 +41,7 @@ extension CallsMethods {
     ///
     /// - Parameters:
     ///   - callId: The id of the call to retrieve
-    public static func showCall(
+    static func showCall(
         config: ClientConfig,
         callId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -55,7 +55,8 @@ extension CallsMethods {
             operationId: "showCall",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

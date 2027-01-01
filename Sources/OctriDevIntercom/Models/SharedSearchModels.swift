@@ -9,7 +9,6 @@ public indirect enum SearchRequestQuery: Sendable {
 }
 
 extension SearchRequestQuery: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension SearchRequestQuery: Codable {
 
 extension SearchRequestQuery {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(SingleFilterSearchRequest.self, as: Self.singleFilterSearchRequest)
-        closest.offer(MultipleFilterSearchRequest.self, as: Self.multipleFilterSearchRequest)
+        closest.offer(SingleFilterSearchRequest.self, as: singleFilterSearchRequest)
+        closest.offer(MultipleFilterSearchRequest.self, as: multipleFilterSearchRequest)
     }
 }
 
@@ -79,16 +78,16 @@ public struct SearchRequest: Codable, Sendable {
     }
 }
 
-extension SearchRequest {
-    public init(from decoder: Decoder) throws {
+public extension SearchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        query = try container.sdkDecodeRequired(.query)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
-extension SearchRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension SearchRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(query, forKey: .query)
         try container.encodeIfPresent(pagination, forKey: .pagination)

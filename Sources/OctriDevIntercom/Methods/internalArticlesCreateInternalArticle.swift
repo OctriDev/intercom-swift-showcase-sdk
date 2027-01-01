@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InternalArticlesMethods {
-    public struct CreateInternalArticleOptions: Codable, Sendable {
+public extension InternalArticlesMethods {
+    struct CreateInternalArticleOptions: Codable, Sendable {
         public var title: String
         public var authorId: Int
         public var ownerId: Int
@@ -74,7 +74,7 @@ extension InternalArticlesMethods {
     ///     for AI Copilot. Defaults to false.
     ///   - aiSalesAgentAvailability: Whether the internal article should be available
     ///     for AI Sales Agent. Defaults to false.
-    public static func createInternalArticle(
+    static func createInternalArticle(
         config: ClientConfig,
         options: CreateInternalArticleOptions,
         requestOptions: RequestOptions? = nil
@@ -90,7 +90,8 @@ extension InternalArticlesMethods {
             operationId: "createInternalArticle",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -113,38 +114,38 @@ extension InternalArticlesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.title, forKey: SdkCodingKey("title"))
-            try keyedContainer.encode(self.authorId, forKey: SdkCodingKey("author_id"))
-            try keyedContainer.encode(self.ownerId, forKey: SdkCodingKey("owner_id"))
-            try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-            try keyedContainer.encodeIfPresent(self.bodyMarkdown, forKey: SdkCodingKey("body_markdown"))
-            try keyedContainer.encodeIfPresent(self.folderId, forKey: SdkCodingKey("folder_id"))
-            try keyedContainer.encodeIfPresent(self.audienceIds, forKey: SdkCodingKey("audience_ids"))
+            try keyedContainer.encode(title, forKey: SdkCodingKey("title"))
+            try keyedContainer.encode(authorId, forKey: SdkCodingKey("author_id"))
+            try keyedContainer.encode(ownerId, forKey: SdkCodingKey("owner_id"))
+            try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+            try keyedContainer.encodeIfPresent(bodyMarkdown, forKey: SdkCodingKey("body_markdown"))
+            try keyedContainer.encodeIfPresent(folderId, forKey: SdkCodingKey("folder_id"))
+            try keyedContainer.encodeIfPresent(audienceIds, forKey: SdkCodingKey("audience_ids"))
             try keyedContainer.encodeIfPresent(
-                self.aiChatbotAvailability,
+                aiChatbotAvailability,
                 forKey: SdkCodingKey("ai_chatbot_availability")
             )
             try keyedContainer.encodeIfPresent(
-                self.aiCopilotAvailability,
+                aiCopilotAvailability,
                 forKey: SdkCodingKey("ai_copilot_availability")
             )
             try keyedContainer.encodeIfPresent(
-                self.aiSalesAgentAvailability,
+                aiSalesAgentAvailability,
                 forKey: SdkCodingKey("ai_sales_agent_availability")
             )
         }
 
         init(options: CreateInternalArticleOptions) {
-            self.title = options.title
-            self.authorId = options.authorId
-            self.ownerId = options.ownerId
-            self.body = options.body
-            self.bodyMarkdown = options.bodyMarkdown
-            self.folderId = options.folderId
-            self.audienceIds = options.audienceIds
-            self.aiChatbotAvailability = options.aiChatbotAvailability
-            self.aiCopilotAvailability = options.aiCopilotAvailability
-            self.aiSalesAgentAvailability = options.aiSalesAgentAvailability
+            title = options.title
+            authorId = options.authorId
+            ownerId = options.ownerId
+            body = options.body
+            bodyMarkdown = options.bodyMarkdown
+            folderId = options.folderId
+            audienceIds = options.audienceIds
+            aiChatbotAvailability = options.aiChatbotAvailability
+            aiCopilotAvailability = options.aiCopilotAvailability
+            aiSalesAgentAvailability = options.aiSalesAgentAvailability
         }
     }
 }

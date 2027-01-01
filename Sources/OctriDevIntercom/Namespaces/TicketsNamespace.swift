@@ -24,7 +24,7 @@ public final class TicketsNamespace: Sendable {
         skipNotifications: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketReply {
-        return try await TicketsMethods.replyTicket(
+        try await TicketsMethods.replyTicket(
             config: config,
             ticketId: ticketId,
             intercomVersion: intercomVersion,
@@ -49,7 +49,7 @@ public final class TicketsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Conversation {
-        return try await TicketsMethods.linkTicketsConversation(
+        try await TicketsMethods.linkTicketsConversation(
             config: config,
             ticketId: ticketId,
             conversationId: conversationId,
@@ -71,7 +71,7 @@ public final class TicketsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Conversation {
-        return try await TicketsMethods.unlinkTicketConversation(
+        try await TicketsMethods.unlinkTicketConversation(
             config: config,
             ticketId: ticketId,
             id: id,
@@ -89,7 +89,7 @@ public final class TicketsNamespace: Sendable {
         options: TicketsMethods.CreateTicketOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Ticket {
-        return try await TicketsMethods.createTicket(config: config, options: options, requestOptions: requestOptions)
+        try await TicketsMethods.createTicket(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Submits a ticket creation job for asynchronous processing. Provide `ticket_type_id` and `contacts`; the API
@@ -103,7 +103,7 @@ public final class TicketsNamespace: Sendable {
         options: TicketsMethods.EnqueueCreateTicketOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Jobs {
-        return try await TicketsMethods.enqueueCreateTicket(
+        try await TicketsMethods.enqueueCreateTicket(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -119,7 +119,7 @@ public final class TicketsNamespace: Sendable {
         options: TicketsMethods.UpdateTicketOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Ticket {
-        return try await TicketsMethods.updateTicket(config: config, options: options, requestOptions: requestOptions)
+        try await TicketsMethods.updateTicket(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves the details of a single ticket. Use `ticket_id` to look up a ticket by its internal API ID, rather
@@ -132,7 +132,7 @@ public final class TicketsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Ticket {
-        return try await TicketsMethods.getTicket(
+        try await TicketsMethods.getTicket(
             config: config,
             ticketId: ticketId,
             intercomVersion: intercomVersion,
@@ -153,7 +153,7 @@ public final class TicketsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketDeleted {
-        return try await TicketsMethods.deleteTicket(
+        try await TicketsMethods.deleteTicket(
             config: config,
             ticketId: ticketId,
             intercomVersion: intercomVersion,
@@ -162,7 +162,7 @@ public final class TicketsNamespace: Sendable {
     }
 }
 
-extension TicketsNamespace {
+public extension TicketsNamespace {
     /// Changes the type of a ticket and sets its state for the new type. Supply `ticket_type_id` and `ticket_state_id`;
     /// the new type must be in the same category as the current type. Attributes with matching names and types transfer
     /// automatically, and supplied `ticket_attributes` override transferred values.
@@ -170,7 +170,7 @@ extension TicketsNamespace {
     /// You can change the type of a ticket. The new ticket type must be in the same category as the current type.
     /// Attributes matching by name and type are automatically transferred from the old type; values provided in
     /// ticket_attributes override transferred values.
-    public func changeType(
+    func changeType(
         ticketId: String,
         ticketTypeId: String,
         ticketStateId: String,
@@ -178,7 +178,7 @@ extension TicketsNamespace {
         ticketAttributes: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Ticket {
-        return try await TicketsMethods.changeTicketType(
+        try await TicketsMethods.changeTicketType(
             config: config,
             ticketId: ticketId,
             ticketTypeId: ticketTypeId,
@@ -211,13 +211,13 @@ extension TicketsNamespace {
     /// for a conversation with a `"I need support"` body - the query should contain a `=` operator with the value
     /// `"support"` for such conversation to be returned. A query with a `=` operator and a `"need support"` value will
     /// not yield a result. | Field | Type | | :---------------------------------------- |…
-    public func search(
+    func search(
         query: SearchRequestQuery,
         intercomVersion: IntercomVersion? = nil,
         pagination: StartingAfterPaging? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketList {
-        return try await TicketsMethods.searchTickets(
+        try await TicketsMethods.searchTickets(
             config: config,
             query: query,
             intercomVersion: intercomVersion,

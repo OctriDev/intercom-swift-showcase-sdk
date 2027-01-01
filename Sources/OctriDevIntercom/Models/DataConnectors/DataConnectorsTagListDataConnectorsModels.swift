@@ -91,25 +91,25 @@ public struct DataConnector: Codable, Sendable {
     }
 }
 
-extension DataConnector {
-    public init(from decoder: Decoder) throws {
+public extension DataConnector {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
-        self.directFinUsage = try container.sdkDecodeIfPresent(.directFinUsage)
-        self.createdByAdminId = try container.sdkDecodeIfPresent(.createdByAdminId)
-        self.updatedByAdminId = try container.sdkDecodeIfPresent(.updatedByAdminId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.executionResultsUrl = try container.sdkDecodeIfPresent(.executionResultsUrl)
-        if let value = self.createdAt {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        state = try container.sdkDecodeIfPresent(.state)
+        httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
+        directFinUsage = try container.sdkDecodeIfPresent(.directFinUsage)
+        createdByAdminId = try container.sdkDecodeIfPresent(.createdByAdminId)
+        updatedByAdminId = try container.sdkDecodeIfPresent(.updatedByAdminId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        executionResultsUrl = try container.sdkDecodeIfPresent(.executionResultsUrl)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

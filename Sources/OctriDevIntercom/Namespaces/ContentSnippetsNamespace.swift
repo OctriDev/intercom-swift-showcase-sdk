@@ -23,7 +23,7 @@ public final class ContentSnippetsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentSnippetList {
-        return try await ContentSnippetsMethods.listContentSnippets(
+        try await ContentSnippetsMethods.listContentSnippets(
             config: config,
             page: page,
             perPage: perPage,
@@ -42,7 +42,7 @@ public final class ContentSnippetsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ContentSnippet, Swift.Error> {
-        return ContentSnippetsMethods.listContentSnippetsPaginated(
+        ContentSnippetsMethods.listContentSnippetsPaginated(
             config: config,
             page: page,
             perPage: perPage,
@@ -60,7 +60,7 @@ public final class ContentSnippetsNamespace: Sendable {
         options: ContentSnippetsMethods.CreateContentSnippetOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentSnippet {
-        return try await ContentSnippetsMethods.createContentSnippet(
+        try await ContentSnippetsMethods.createContentSnippet(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -76,7 +76,7 @@ public final class ContentSnippetsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentSnippet {
-        return try await ContentSnippetsMethods.getContentSnippet(
+        try await ContentSnippetsMethods.getContentSnippet(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -92,7 +92,7 @@ public final class ContentSnippetsNamespace: Sendable {
         options: ContentSnippetsMethods.UpdateContentSnippetOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentSnippet {
-        return try await ContentSnippetsMethods.updateContentSnippet(
+        try await ContentSnippetsMethods.updateContentSnippet(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -109,7 +109,7 @@ public final class ContentSnippetsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ContentSnippetsMethods.deleteContentSnippet(
+        try await ContentSnippetsMethods.deleteContentSnippet(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -131,7 +131,7 @@ public final class ContentSnippetsNamespace: Sendable {
         adminId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await ContentSnippetsMethods.attachContentSnippetsTag(
+        try await ContentSnippetsMethods.attachContentSnippetsTag(
             config: config,
             contentSnippetId: contentSnippetId,
             id: id,
@@ -153,7 +153,7 @@ public final class ContentSnippetsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await ContentSnippetsMethods.detachContentSnippetsTag(
+        try await ContentSnippetsMethods.detachContentSnippetsTag(
             config: config,
             contentSnippetId: contentSnippetId,
             id: id,

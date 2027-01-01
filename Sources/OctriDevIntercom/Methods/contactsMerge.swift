@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Merges a lead contact into a user contact. Supply the source contact in `from` and the destination contact in
     /// `into`; set `skip_duplicate_validation` to true only when merging contacts that do not share a matching email or
     /// phone. After the merge, use the target contact's identifier because the source contact is removed from the
@@ -31,7 +31,7 @@ extension ContactsMethods {
     ///     role.
     ///   - skipDuplicateValidation: Set to `true` to merge two contacts that are not
     ///     duplicates (they share no matching email or phone).
-    public static func mergeContact(
+    static func mergeContact(
         config: ClientConfig,
         from: String,
         into: String,
@@ -54,7 +54,8 @@ extension ContactsMethods {
                 SdkQueryParameter("include_merge_history", value: includeMergeHistory),
             ], body: requestBody, decoder: .json, operationId: "MergeContact", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -66,10 +67,10 @@ struct MergeContactRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.from, forKey: SdkCodingKey("from"))
-        try keyedContainer.encode(self.into, forKey: SdkCodingKey("into"))
+        try keyedContainer.encode(from, forKey: SdkCodingKey("from"))
+        try keyedContainer.encode(into, forKey: SdkCodingKey("into"))
         try keyedContainer.encodeIfPresent(
-            self.skipDuplicateValidation,
+            skipDuplicateValidation,
             forKey: SdkCodingKey("skip_duplicate_validation")
         )
     }

@@ -22,11 +22,11 @@ public struct NoteContact: Codable, Sendable {
     }
 }
 
-extension NoteContact {
-    public init(from decoder: Decoder) throws {
+public extension NoteContact {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -50,11 +50,11 @@ public struct CompanyNoteCompany: Codable, Sendable {
     }
 }
 
-extension CompanyNoteCompany {
-    public init(from decoder: Decoder) throws {
+public extension CompanyNoteCompany {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -110,16 +110,16 @@ public struct Note: Codable, Sendable, SdkResource {
     }
 }
 
-extension Note {
-    public init(from decoder: Decoder) throws {
+public extension Note {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.contact = try container.sdkDecodeIfPresent(.contact)
-        self.company = try container.sdkDecodeIfPresent(.company)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.body = try container.sdkDecodeIfPresent(.body)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        contact = try container.sdkDecodeIfPresent(.contact)
+        company = try container.sdkDecodeIfPresent(.company)
+        author = try container.sdkDecodeIfPresent(.author)
+        body = try container.sdkDecodeIfPresent(.body)
     }
 }
 
@@ -168,15 +168,15 @@ public struct CompanyNote: Codable, Sendable {
     }
 }
 
-extension CompanyNote {
-    public init(from decoder: Decoder) throws {
+public extension CompanyNote {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.company = try container.sdkDecodeIfPresent(.company)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.body = try container.sdkDecodeIfPresent(.body)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        company = try container.sdkDecodeIfPresent(.company)
+        author = try container.sdkDecodeIfPresent(.author)
+        body = try container.sdkDecodeIfPresent(.body)
     }
 }
 
@@ -199,10 +199,10 @@ public struct NoteCompany: Codable, Sendable {
     }
 }
 
-extension NoteCompany {
-    public init(from decoder: Decoder) throws {
+public extension NoteCompany {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }

@@ -19,7 +19,6 @@ public indirect enum CustomAttributesValue: Sendable {
 }
 
 extension CustomAttributesValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -53,23 +52,39 @@ extension CustomAttributesValue: Codable {
 
 extension CustomAttributesValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(Datetime.self, as: Self.datetime)
-        closest.offer(CustomObjectInstanceList.self, as: Self.customObjectInstanceList)
-        closest.offer(AiTopicSubtopicList.self, as: Self.aiTopicSubtopicList)
-        closest.offer(CxScoreReasonList.self, as: Self.cxScoreReasonList)
+        closest.offer(Datetime.self, as: datetime)
+        closest.offer(CustomObjectInstanceList.self, as: customObjectInstanceList)
+        closest.offer(AiTopicSubtopicList.self, as: aiTopicSubtopicList)
+        closest.offer(CxScoreReasonList.self, as: cxScoreReasonList)
     }
 }
 
 extension CustomAttributesValue {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(Int.self) { return .intValue(value) }
-        if let value = try? container.decode(Double.self) { return .doubleValue(value) }
-        if let value = try? container.decode(Bool.self) { return .boolValue(value) }
-        if let value = try? container.decode(Datetime.self) { return .datetime(value) }
-        if let value = try? container.decode(CustomObjectInstanceList.self) { return .customObjectInstanceList(value) }
-        if let value = try? container.decode(AiTopicSubtopicList.self) { return .aiTopicSubtopicList(value) }
-        if let value = try? container.decode(CxScoreReasonList.self) { return .cxScoreReasonList(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(Int.self) {
+            return .intValue(value)
+        }
+        if let value = try? container.decode(Double.self) {
+            return .doubleValue(value)
+        }
+        if let value = try? container.decode(Bool.self) {
+            return .boolValue(value)
+        }
+        if let value = try? container.decode(Datetime.self) {
+            return .datetime(value)
+        }
+        if let value = try? container.decode(CustomObjectInstanceList.self) {
+            return .customObjectInstanceList(value)
+        }
+        if let value = try? container.decode(AiTopicSubtopicList.self) {
+            return .aiTopicSubtopicList(value)
+        }
+        if let value = try? container.decode(CxScoreReasonList.self) {
+            return .cxScoreReasonList(value)
+        }
         return nil
     }
 }
@@ -105,10 +120,10 @@ public struct CustomActionStarted: Codable, Sendable {
     }
 }
 
-extension CustomActionStarted {
-    public init(from decoder: Decoder) throws {
+public extension CustomActionStarted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -126,10 +141,10 @@ public struct CustomActionStartedAction: Codable, Sendable {
     }
 }
 
-extension CustomActionStartedAction {
-    public init(from decoder: Decoder) throws {
+public extension CustomActionStartedAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -146,10 +161,10 @@ public struct CustomActionFinished: Codable, Sendable {
     }
 }
 
-extension CustomActionFinished {
-    public init(from decoder: Decoder) throws {
+public extension CustomActionFinished {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -171,11 +186,11 @@ public struct CustomObjectInstanceList: Codable, Sendable {
     }
 }
 
-extension CustomObjectInstanceList {
-    public init(from decoder: Decoder) throws {
+public extension CustomObjectInstanceList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.instances = try container.sdkDecodeIfPresent(.instances)
+        type = try container.sdkDecodeIfPresent(.type)
+        instances = try container.sdkDecodeIfPresent(.instances)
     }
 }
 
@@ -198,11 +213,11 @@ public struct CustomActionFinishedAction: Codable, Sendable {
     }
 }
 
-extension CustomActionFinishedAction {
-    public init(from decoder: Decoder) throws {
+public extension CustomActionFinishedAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.result = try container.sdkDecodeIfPresent(.result)
+        name = try container.sdkDecodeIfPresent(.name)
+        result = try container.sdkDecodeIfPresent(.result)
     }
 }
 
@@ -216,7 +231,6 @@ public indirect enum CustomAttributesRequestValue: Sendable {
 }
 
 extension CustomAttributesRequestValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -248,19 +262,31 @@ extension CustomAttributesRequestValue: Codable {
 
 extension CustomAttributesRequestValue {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(Datetime.self, as: Self.datetime)
-        closest.offer(CustomObjectInstanceList.self, as: Self.customObjectInstanceList)
+        closest.offer(Datetime.self, as: datetime)
+        closest.offer(CustomObjectInstanceList.self, as: customObjectInstanceList)
     }
 }
 
 extension CustomAttributesRequestValue {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(Int.self) { return .intValue(value) }
-        if let value = try? container.decode(Double.self) { return .doubleValue(value) }
-        if let value = try? container.decode(Bool.self) { return .boolValue(value) }
-        if let value = try? container.decode(Datetime.self) { return .datetime(value) }
-        if let value = try? container.decode(CustomObjectInstanceList.self) { return .customObjectInstanceList(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(Int.self) {
+            return .intValue(value)
+        }
+        if let value = try? container.decode(Double.self) {
+            return .doubleValue(value)
+        }
+        if let value = try? container.decode(Bool.self) {
+            return .boolValue(value)
+        }
+        if let value = try? container.decode(Datetime.self) {
+            return .datetime(value)
+        }
+        if let value = try? container.decode(CustomObjectInstanceList.self) {
+            return .customObjectInstanceList(value)
+        }
         return nil
     }
 }

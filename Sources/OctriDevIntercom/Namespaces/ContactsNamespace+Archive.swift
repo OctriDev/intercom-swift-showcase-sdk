@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Archives a single contact. Supply the `contact_id` of the contact to archive. The response includes the contact
     /// reference and an `archived` flag.
     ///
     /// You can archive a single contact.
-    public func archive(
+    func archive(
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactArchived {
-        return try await ContactsMethods.archiveContact(
+        try await ContactsMethods.archiveContact(
             config: config,
             contactId: contactId,
             intercomVersion: intercomVersion,

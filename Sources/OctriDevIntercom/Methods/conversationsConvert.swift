@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Converts a conversation into a ticket. Supply `ticket_type_id` to select the ticket type, and optionally provide
     /// ticket attributes or a ticket state.
     ///
@@ -27,7 +27,7 @@ extension ConversationsMethods {
     ///     type has an attribute called `priority` of type `list`, the key should be
     ///     `priority` and the value of the attribute should be the guid of the list
     ///     item (e.g. `de1825a0-0164-4070-8ca6-13e22462fa7e`).
-    public static func convertConversationToTicket(
+    static func convertConversationToTicket(
         config: ClientConfig,
         conversationId: Int,
         ticketTypeId: String,
@@ -51,7 +51,8 @@ extension ConversationsMethods {
             operationId: "convertConversationToTicket",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -63,8 +64,8 @@ struct ConvertConversationToTicketRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.ticketTypeId, forKey: SdkCodingKey("ticket_type_id"))
-        try keyedContainer.encodeIfPresent(self.ticketStateId, forKey: SdkCodingKey("ticket_state_id"))
-        try keyedContainer.encodeIfPresent(self.attributes, forKey: SdkCodingKey("attributes"))
+        try keyedContainer.encode(ticketTypeId, forKey: SdkCodingKey("ticket_type_id"))
+        try keyedContainer.encodeIfPresent(ticketStateId, forKey: SdkCodingKey("ticket_state_id"))
+        try keyedContainer.encodeIfPresent(attributes, forKey: SdkCodingKey("attributes"))
     }
 }

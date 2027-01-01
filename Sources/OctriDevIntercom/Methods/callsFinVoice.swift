@@ -7,9 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsMethods {
+public extension CallsMethods {
     /// Register a Fin Voice call with Intercom. This endpoint creates an external reference that links an external call
-    /// identifier to an Intercom call and conversation. The call can be from different sources: - AWS Connect (default) -
+    /// identifier to an Intercom call and conversation. The call can be from different sources: - AWS Connect (default)
+    /// -
     /// Five9 - Zoom Phone
     ///
     /// - Parameters:
@@ -18,7 +19,7 @@ extension CallsMethods {
     ///   - source: Source of the call. Can be "five9", "zoom_phone", or defaults to
     ///     "aws_connect"
     ///   - data: Additional metadata about the call
-    public static func registerFinVoiceCall(
+    static func registerFinVoiceCall(
         config: ClientConfig,
         phoneNumber: String,
         callId: String,
@@ -58,10 +59,10 @@ extension CallsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.phoneNumber, forKey: SdkCodingKey("phone_number"))
-            try keyedContainer.encode(self.callId, forKey: SdkCodingKey("call_id"))
-            try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
-            try keyedContainer.encodeIfPresent(self.data, forKey: SdkCodingKey("data"))
+            try keyedContainer.encode(phoneNumber, forKey: SdkCodingKey("phone_number"))
+            try keyedContainer.encode(callId, forKey: SdkCodingKey("call_id"))
+            try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
+            try keyedContainer.encodeIfPresent(data, forKey: SdkCodingKey("data"))
         }
     }
 
@@ -69,7 +70,7 @@ extension CallsMethods {
     ///
     /// - Parameters:
     ///   - id: The external reference ID
-    public static func collectFinVoiceCallById(
+    static func collectFinVoiceCallById(
         config: ClientConfig,
         id: Int,
         requestOptions: RequestOptions? = nil

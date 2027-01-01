@@ -24,25 +24,25 @@ public struct SnoozeConversationRequest: Codable, Sendable {
         self.messageType = messageType
         self.adminId = adminId
         self.snoozedUntil = snoozedUntil
-            try sdkValidateRawEnum(
-                "message_type",
-                self.messageType,
-                SnoozeConversationRequestMessageType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "message_type",
+            self.messageType,
+            SnoozeConversationRequestMessageType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension SnoozeConversationRequest {
-    public init(from decoder: Decoder) throws {
+public extension SnoozeConversationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.adminId = try container.sdkDecodeRequired(.adminId)
-        self.snoozedUntil = try container.sdkDecodeRequired(.snoozedUntil)
-            try sdkValidateRawEnum(
-                "message_type",
-                self.messageType,
-                SnoozeConversationRequestMessageType.allCases.map(\.rawValue)
-            )
+        messageType = try container.sdkDecodeRequired(.messageType)
+        adminId = try container.sdkDecodeRequired(.adminId)
+        snoozedUntil = try container.sdkDecodeRequired(.snoozedUntil)
+        try sdkValidateRawEnum(
+            "message_type",
+            messageType,
+            SnoozeConversationRequestMessageType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -62,24 +62,24 @@ public struct OpenConversationRequest: Codable, Sendable {
     public init(messageType: OpenConversationRequestMessageType, adminId: String) throws {
         self.messageType = messageType
         self.adminId = adminId
-            try sdkValidateRawEnum(
-                "message_type",
-                self.messageType,
-                OpenConversationRequestMessageType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "message_type",
+            self.messageType,
+            OpenConversationRequestMessageType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension OpenConversationRequest {
-    public init(from decoder: Decoder) throws {
+public extension OpenConversationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.adminId = try container.sdkDecodeRequired(.adminId)
-            try sdkValidateRawEnum(
-                "message_type",
-                self.messageType,
-                OpenConversationRequestMessageType.allCases.map(\.rawValue)
-            )
+        messageType = try container.sdkDecodeRequired(.messageType)
+        adminId = try container.sdkDecodeRequired(.adminId)
+        try sdkValidateRawEnum(
+            "message_type",
+            messageType,
+            OpenConversationRequestMessageType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -128,28 +128,28 @@ public struct AssignConversationRequest: Codable, Sendable {
         self.assigneeId = assigneeId
         self.body = body
         self.skipReopen = skipReopen
-            try sdkValidateRawEnum(
-                "message_type",
-                self.messageType,
-                AssignConversationRequestMessageType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "message_type",
+            self.messageType,
+            AssignConversationRequestMessageType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension AssignConversationRequest {
-    public init(from decoder: Decoder) throws {
+public extension AssignConversationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.adminId = try container.sdkDecodeRequired(.adminId)
-        self.assigneeId = try container.sdkDecodeRequired(.assigneeId)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.skipReopen = try container.sdkDecodeIfPresent(.skipReopen)
-            try sdkValidateRawEnum(
-                "message_type",
-                self.messageType,
-                AssignConversationRequestMessageType.allCases.map(\.rawValue)
-            )
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        adminId = try container.sdkDecodeRequired(.adminId)
+        assigneeId = try container.sdkDecodeRequired(.assigneeId)
+        body = try container.sdkDecodeIfPresent(.body)
+        skipReopen = try container.sdkDecodeIfPresent(.skipReopen)
+        try sdkValidateRawEnum(
+            "message_type",
+            messageType,
+            AssignConversationRequestMessageType.allCases.map(\.rawValue)
+        )
     }
 }
 
@@ -184,26 +184,26 @@ public struct CloseConversationRequest: Codable, Sendable {
         self.type = type
         self.adminId = adminId
         self.body = body
-            try sdkValidateRawEnum(
-                "message_type",
-                self.messageType,
-                CloseConversationRequestMessageType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "message_type",
+            self.messageType,
+            CloseConversationRequestMessageType.allCases.map(\.rawValue)
+        )
     }
 }
 
-extension CloseConversationRequest {
-    public init(from decoder: Decoder) throws {
+public extension CloseConversationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.adminId = try container.sdkDecodeRequired(.adminId)
-        self.body = try container.sdkDecodeIfPresent(.body)
-            try sdkValidateRawEnum(
-                "message_type",
-                self.messageType,
-                CloseConversationRequestMessageType.allCases.map(\.rawValue)
-            )
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        adminId = try container.sdkDecodeRequired(.adminId)
+        body = try container.sdkDecodeIfPresent(.body)
+        try sdkValidateRawEnum(
+            "message_type",
+            messageType,
+            CloseConversationRequestMessageType.allCases.map(\.rawValue)
+        )
     }
 }
 

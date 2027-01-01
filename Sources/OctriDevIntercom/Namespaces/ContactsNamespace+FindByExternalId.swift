@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Retrieves a user contact by its external identifier; this endpoint does not retrieve leads. Use
     /// `include_merge_history` to request merge history for the contact. If the user has been merged, the response
     /// includes a `Link` header pointing to the canonical contact.
@@ -16,13 +16,13 @@ extension ContactsNamespace {
     /// not leads. {% admonition type="info" name="Merged contacts return 410 Gone" %} If the contact with this external
     /// ID has been merged into another contact, the API returns **HTTP 410 Gone** with a `Link` header pointing to the
     /// canonical (merged-into) contact. See `GET /contacts/{id}` for details on the response format. {% /admonition %}
-    public func showByExternalId(
+    func showByExternalId(
         externalId: String,
         includeMergeHistory: Bool? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ShowContactByExternalIdResponse {
-        return try await ContactsMethods.showContactByExternalId(
+        try await ContactsMethods.showContactByExternalId(
             config: config,
             externalId: externalId,
             includeMergeHistory: includeMergeHistory,

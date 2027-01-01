@@ -10,7 +10,6 @@ public indirect enum ContactReplyTicketRequest: Sendable {
 }
 
 extension ContactReplyTicketRequest: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension ContactReplyTicketRequest: Codable {
 
 extension ContactReplyTicketRequest {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ContactReplyTicketIntercomUserIdRequest.self, as: Self.contactReplyTicketIntercomUserIdRequest)
-        closest.offer(ContactReplyTicketUserIdRequest.self, as: Self.contactReplyTicketUserIdRequest)
-        closest.offer(ContactReplyTicketEmailRequest.self, as: Self.contactReplyTicketEmailRequest)
+        closest.offer(ContactReplyTicketIntercomUserIdRequest.self, as: contactReplyTicketIntercomUserIdRequest)
+        closest.offer(ContactReplyTicketUserIdRequest.self, as: contactReplyTicketUserIdRequest)
+        closest.offer(ContactReplyTicketEmailRequest.self, as: contactReplyTicketEmailRequest)
     }
 }
 
@@ -50,7 +49,7 @@ extension ContactReplyTicketRequest {
         if let value = try? container.decode(
             ContactReplyTicketIntercomUserIdRequest.self
         ) {
-            return             .contactReplyTicketIntercomUserIdRequest(value)
+            return .contactReplyTicketIntercomUserIdRequest(value)
         }
         if let value = try? container.decode(ContactReplyTicketUserIdRequest.self) {
             return .contactReplyTicketUserIdRequest(value)
@@ -111,17 +110,17 @@ public struct ContactReplyTicketUserIdRequest: Codable, Sendable {
     }
 }
 
-extension ContactReplyTicketUserIdRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyTicketUserIdRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
-        self.replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
-        if let value = self.attachmentUrls {
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        body = try container.sdkDecodeRequired(.body)
+        userId = try container.sdkDecodeRequired(.userId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
+        replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
+        if let value = attachmentUrls {
             try validateItems("attachment_urls", value, min: nil, max: 10)
         }
     }
@@ -176,17 +175,17 @@ public struct ContactReplyTicketIntercomUserIdRequest: Codable, Sendable {
     }
 }
 
-extension ContactReplyTicketIntercomUserIdRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyTicketIntercomUserIdRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.intercomUserId = try container.sdkDecodeRequired(.intercomUserId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
-        self.replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
-        if let value = self.attachmentUrls {
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        body = try container.sdkDecodeRequired(.body)
+        intercomUserId = try container.sdkDecodeRequired(.intercomUserId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
+        replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
+        if let value = attachmentUrls {
             try validateItems("attachment_urls", value, min: nil, max: 10)
         }
     }
@@ -206,16 +205,16 @@ public struct ContactReplyTicketIntercomUserIdRequestReplyOptionsItem: Codable, 
     public init(text: String, uuid: String) throws {
         self.text = text
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension ContactReplyTicketIntercomUserIdRequestReplyOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyTicketIntercomUserIdRequestReplyOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        text = try container.sdkDecodeRequired(.text)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -233,16 +232,16 @@ public struct ContactReplyTicketEmailRequestReplyOptionsItem: Codable, Sendable 
     public init(text: String, uuid: String) throws {
         self.text = text
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension ContactReplyTicketEmailRequestReplyOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyTicketEmailRequestReplyOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        text = try container.sdkDecodeRequired(.text)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -317,19 +316,19 @@ public struct TicketReply: Codable, Sendable, SdkResource {
     }
 }
 
-extension TicketReply {
-    public init(from decoder: Decoder) throws {
+public extension TicketReply {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.partType = try container.sdkDecodeIfPresent(.partType)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.attachments = try container.sdkDecodeIfPresent(.attachments)
-        self.redacted = try container.sdkDecodeIfPresent(.redacted)
-        self.translations = try container.sdkDecodeIfPresent(.translations)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        partType = try container.sdkDecodeIfPresent(.partType)
+        body = try container.sdkDecodeIfPresent(.body)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        author = try container.sdkDecodeIfPresent(.author)
+        attachments = try container.sdkDecodeIfPresent(.attachments)
+        redacted = try container.sdkDecodeIfPresent(.redacted)
+        translations = try container.sdkDecodeIfPresent(.translations)
     }
 }
 
@@ -348,16 +347,16 @@ public struct AdminReplyTicketRequestReplyOptionsItem: Codable, Sendable {
     public init(text: String, uuid: String) throws {
         self.text = text
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension AdminReplyTicketRequestReplyOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension AdminReplyTicketRequestReplyOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        text = try container.sdkDecodeRequired(.text)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -375,16 +374,16 @@ public struct ContactReplyTicketUserIdRequestReplyOptionsItem: Codable, Sendable
     public init(text: String, uuid: String) throws {
         self.text = text
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension ContactReplyTicketUserIdRequestReplyOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyTicketUserIdRequestReplyOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        text = try container.sdkDecodeRequired(.text)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -459,22 +458,22 @@ public struct AdminReplyTicketRequest: Codable, Sendable {
     }
 }
 
-extension AdminReplyTicketRequest {
-    public init(from decoder: Decoder) throws {
+public extension AdminReplyTicketRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.adminId = try container.sdkDecodeRequired(.adminId)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
-        self.attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
-        self.attachmentFiles = try container.sdkDecodeIfPresent(.attachmentFiles)
-        self.crossPost = try container.sdkDecodeIfPresent(.crossPost)
-        if let value = self.attachmentUrls {
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        adminId = try container.sdkDecodeRequired(.adminId)
+        body = try container.sdkDecodeIfPresent(.body)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
+        attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
+        attachmentFiles = try container.sdkDecodeIfPresent(.attachmentFiles)
+        crossPost = try container.sdkDecodeIfPresent(.crossPost)
+        if let value = attachmentUrls {
             try validateItems("attachment_urls", value, min: nil, max: 10)
         }
-        if let value = self.attachmentFiles {
+        if let value = attachmentFiles {
             try validateItems("attachment_files", value, min: nil, max: 10)
         }
     }
@@ -529,17 +528,17 @@ public struct ContactReplyTicketEmailRequest: Codable, Sendable {
     }
 }
 
-extension ContactReplyTicketEmailRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyTicketEmailRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
-        self.replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
-        if let value = self.attachmentUrls {
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        body = try container.sdkDecodeRequired(.body)
+        email = try container.sdkDecodeRequired(.email)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
+        replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
+        if let value = attachmentUrls {
             try validateItems("attachment_urls", value, min: nil, max: 10)
         }
     }
@@ -564,16 +563,16 @@ public struct TicketReplyTranslations: Codable, Sendable {
     }
 }
 
-extension TicketReplyTranslations {
-    public init(from decoder: Decoder) throws {
+public extension TicketReplyTranslations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.original = try container.sdkDecodeRequired(.original)
+        original = try container.sdkDecodeRequired(.original)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension TicketReplyTranslations {
-    public func encode(to encoder: Encoder) throws {
+public extension TicketReplyTranslations {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(original, forKey: .original)

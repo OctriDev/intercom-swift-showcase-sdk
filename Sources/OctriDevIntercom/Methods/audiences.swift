@@ -9,7 +9,7 @@ import Foundation
 
 public enum AudiencesMethods {}
 
-extension AudiencesMethods {
+public extension AudiencesMethods {
     /// Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
     /// represents a group of contacts that can be targeted by Fin.
     ///
@@ -19,14 +19,14 @@ extension AudiencesMethods {
     ///   - page: The page of results to fetch. Defaults to first page.
     ///   - perPage: The number of results to return per page. Defaults to 50. Maximum
     ///     is 50.
-    public static func listAudiences(
+    static func listAudiences(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AudienceList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), max: 50)
         }
 
@@ -39,7 +39,8 @@ extension AudiencesMethods {
                 SdkQueryParameter("per_page", value: perPage),
             ], decoder: .json, operationId: "listAudiences", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension AudiencesMethods {
     ///   - page: The page of results to fetch. Defaults to first page.
     ///   - perPage: The number of results to return per page. Defaults to 50. Maximum
     ///     is 50.
-    public static func listAudiencesPaginated(
+    static func listAudiencesPaginated(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -70,20 +71,20 @@ extension AudiencesMethods {
         ) { $0.items }
     }
 
-    public struct ListAudiencesPage: Sendable {
+    struct ListAudiencesPage: Sendable {
         public let data: AudienceList
         public let items: [Audience]
         public let hasMore: Bool
     }
 
-    public static func listAudiencesPages(
+    static func listAudiencesPages(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListAudiencesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await listAudiences(
@@ -94,10 +95,14 @@ extension AudiencesMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.data ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.totalPages == nil || pageNumber + 1 <= pageResponse.totalPages!
                 pageContinuation.yield(ListAudiencesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

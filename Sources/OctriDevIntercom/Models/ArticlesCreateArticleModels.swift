@@ -150,36 +150,36 @@ public struct CreateArticleRequestRequest: Codable, Sendable {
     }
 }
 
-extension CreateArticleRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateArticleRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.authorId = try container.sdkDecodeRequired(.authorId)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.parentType = try container.sdkDecodeIfPresent(.parentType)
-        self.translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
-        self.folderId = try container.sdkDecodeIfPresent(.folderId)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
-        self.aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
-        self.aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
-        self.aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
-        self.scheduledPublishAt = try container.sdkDecodeIfPresent(.scheduledPublishAt)
-        self.scheduledUnpublishAt = try container.sdkDecodeIfPresent(.scheduledUnpublishAt)
-        if let value = self.scheduledPublishAt {
+        title = try container.sdkDecodeRequired(.title)
+        authorId = try container.sdkDecodeRequired(.authorId)
+        description = try container.sdkDecodeIfPresent(.description)
+        body = try container.sdkDecodeIfPresent(.body)
+        bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
+        state = try container.sdkDecodeIfPresent(.state)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        parentType = try container.sdkDecodeIfPresent(.parentType)
+        translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
+        folderId = try container.sdkDecodeIfPresent(.folderId)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
+        aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
+        aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
+        scheduledPublishAt = try container.sdkDecodeIfPresent(.scheduledPublishAt)
+        scheduledUnpublishAt = try container.sdkDecodeIfPresent(.scheduledUnpublishAt)
+        if let value = scheduledPublishAt {
             try sdkValidateDateTime("scheduled_publish_at", sdkWireString(value))
         }
-        if let value = self.scheduledUnpublishAt {
+        if let value = scheduledUnpublishAt {
             try sdkValidateDateTime("scheduled_unpublish_at", sdkWireString(value))
         }
     }
 }
 
-extension CreateArticleRequestRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateArticleRequestRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(title, forKey: .title)
         try container.encode(authorId, forKey: .authorId)

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsAttributesMethods {
+public extension ConversationsAttributesMethods {
     /// Archives an option on a list-type conversation attribute without permanently deleting it. The option remains in
     /// the attribute response with `archived` set to true, and the response includes the updated options array.
     ///
@@ -18,7 +18,7 @@ extension ConversationsAttributesMethods {
     ///   - id: The conversation attribute id
     ///   - optionId: The UUID of the list option to archive (from the `id` field in
     ///     the options array)
-    public static func deleteConversationAttributeOption(
+    static func deleteConversationAttributeOption(
         config: ClientConfig,
         id: Int,
         optionId: String,
@@ -31,14 +31,15 @@ extension ConversationsAttributesMethods {
                 "/conversations/attributes/",
                 sdkPathParameter("id", id),
                 "/options/",
-                sdkPathParameter("option_id", optionId)
+                sdkPathParameter("option_id", optionId),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "deleteConversationAttributeOption",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

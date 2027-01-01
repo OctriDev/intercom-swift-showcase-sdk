@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("convertVisitor")
         let actual = try await client.visitors.convert(
-                    type: "user",
-                    user: example.argument("user"),
-                    visitor: example.argument("visitor"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            type: "user",
+            user: example.argument("user"),
+            visitor: example.argument("visitor"),
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("convertVisitor", "401")
         await example.expectError(401) {
-        try await client.visitors.convert(
-                    type: "user",
-                    user: example.argument("user"),
-                    visitor: example.argument("visitor"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.visitors.convert(
+                type: "user",
+                user: example.argument("user"),
+                visitor: example.argument("visitor"),
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -35,9 +35,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveVisitorWithUserId")
         let actual = try await client.visitors.retrieveWithUserId(
-                    userId: "user-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            userId: "user-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -45,10 +45,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveVisitorWithUserId", "401")
         await example.expectError(401) {
-        try await client.visitors.retrieveWithUserId(
-                    userId: "user-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.visitors.retrieveWithUserId(
+                userId: "user-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -56,12 +56,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateVisitor")
         let actual = try await client.visitors.update(
-                    intercomVersion: example.argument("intercomVersion"),
-                    id: "6762f30c1bb69f9f2193bc5e",
-                    userId: example.argument("userId"),
-                    name: "Gareth Bale",
-                    customAttributes: example.argument("userId")
-                )
+            intercomVersion: example.argument("intercomVersion"),
+            id: "6762f30c1bb69f9f2193bc5e",
+            userId: example.argument("userId"),
+            name: "Gareth Bale",
+            customAttributes: example.argument("userId")
+        )
         try example.expect(actual)
     }
 
@@ -69,13 +69,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateVisitor", "401")
         await example.expectError(401) {
-        try await client.visitors.update(
-                    intercomVersion: example.argument("intercomVersion"),
-                    id: "6762f30c1bb69f9f2193bc5e",
-                    userId: example.argument("userId"),
-                    name: "Gareth Bale",
-                    customAttributes: example.argument("userId")
-                )
+            try await client.visitors.update(
+                intercomVersion: example.argument("intercomVersion"),
+                id: "6762f30c1bb69f9f2193bc5e",
+                userId: example.argument("userId"),
+                name: "Gareth Bale",
+                customAttributes: example.argument("userId")
+            )
         }
     }
 }

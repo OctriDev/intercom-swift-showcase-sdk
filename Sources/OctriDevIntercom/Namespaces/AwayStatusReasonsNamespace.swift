@@ -21,7 +21,7 @@ public final class AwayStatusReasonsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AwayStatusReasonList {
-        return try await AwayStatusReasonsMethods.listAwayStatusReasons(
+        try await AwayStatusReasonsMethods.listAwayStatusReasons(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions

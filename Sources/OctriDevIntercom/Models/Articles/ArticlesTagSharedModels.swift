@@ -207,38 +207,38 @@ public struct Article: Codable, Sendable, SdkResource {
     }
 }
 
-extension Article {
-    public init(from decoder: Decoder) throws {
+public extension Article {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
-        self.authorId = try container.sdkDecodeIfPresent(.authorId)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.hasUnpublishedChanges = try container.sdkDecodeIfPresent(.hasUnpublishedChanges)
-        self.draftUpdatedAt = try container.sdkDecodeIfPresent(.draftUpdatedAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.parentIds = try container.sdkDecodeIfPresent(.parentIds)
-        self.aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
-        self.aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
-        self.aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
-        self.createdById = try container.sdkDecodeIfPresent(.createdById)
-        self.updatedById = try container.sdkDecodeIfPresent(.updatedById)
-        self.excludeFromArticleSuggestions = try container.sdkDecodeIfPresent(.excludeFromArticleSuggestions)
-        self.helpCenterAudience = try container.sdkDecodeIfPresent(.helpCenterAudience)
-        self.scheduledPublishAt = try container.sdkDecodeIfPresent(.scheduledPublishAt)
-        self.scheduledUnpublishAt = try container.sdkDecodeIfPresent(.scheduledUnpublishAt)
-        self.defaultLocale = try container.sdkDecodeIfPresent(.defaultLocale)
-        self.translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.folderId = try container.sdkDecodeIfPresent(.folderId)
-        self.statistics = try container.sdkDecodeIfPresent(.statistics)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        body = try container.sdkDecodeIfPresent(.body)
+        bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
+        authorId = try container.sdkDecodeIfPresent(.authorId)
+        state = try container.sdkDecodeIfPresent(.state)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        hasUnpublishedChanges = try container.sdkDecodeIfPresent(.hasUnpublishedChanges)
+        draftUpdatedAt = try container.sdkDecodeIfPresent(.draftUpdatedAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        parentIds = try container.sdkDecodeIfPresent(.parentIds)
+        aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
+        aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
+        aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
+        createdById = try container.sdkDecodeIfPresent(.createdById)
+        updatedById = try container.sdkDecodeIfPresent(.updatedById)
+        excludeFromArticleSuggestions = try container.sdkDecodeIfPresent(.excludeFromArticleSuggestions)
+        helpCenterAudience = try container.sdkDecodeIfPresent(.helpCenterAudience)
+        scheduledPublishAt = try container.sdkDecodeIfPresent(.scheduledPublishAt)
+        scheduledUnpublishAt = try container.sdkDecodeIfPresent(.scheduledUnpublishAt)
+        defaultLocale = try container.sdkDecodeIfPresent(.defaultLocale)
+        translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        folderId = try container.sdkDecodeIfPresent(.folderId)
+        statistics = try container.sdkDecodeIfPresent(.statistics)
     }
 }
 
@@ -344,24 +344,24 @@ public struct InternalArticle: Codable, Sendable, SdkResource {
     }
 }
 
-extension InternalArticle {
-    public init(from decoder: Decoder) throws {
+public extension InternalArticle {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.authorId = try container.sdkDecodeIfPresent(.authorId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
-        self.folderId = try container.sdkDecodeIfPresent(.folderId)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
-        self.aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
-        self.aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
-        self.aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        title = try container.sdkDecodeIfPresent(.title)
+        body = try container.sdkDecodeIfPresent(.body)
+        bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        authorId = try container.sdkDecodeIfPresent(.authorId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        locale = try container.sdkDecodeIfPresent(.locale)
+        folderId = try container.sdkDecodeIfPresent(.folderId)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
+        aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
+        aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
     }
 }
 

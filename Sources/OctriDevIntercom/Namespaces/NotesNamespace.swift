@@ -22,7 +22,7 @@ public final class NotesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NoteList {
-        return try await NotesMethods.listCompanyNotes(
+        try await NotesMethods.listCompanyNotes(
             config: config,
             companyId: companyId,
             intercomVersion: intercomVersion,
@@ -42,7 +42,7 @@ public final class NotesNamespace: Sendable {
         adminId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Note {
-        return try await NotesMethods.createCompanyNote(
+        try await NotesMethods.createCompanyNote(
             config: config,
             companyId: companyId,
             body: body,
@@ -61,7 +61,7 @@ public final class NotesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NoteList {
-        return try await NotesMethods.listNotes(
+        try await NotesMethods.listNotes(
             config: config,
             contactId: contactId,
             intercomVersion: intercomVersion,
@@ -80,7 +80,7 @@ public final class NotesNamespace: Sendable {
         adminId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Note {
-        return try await NotesMethods.createNote(
+        try await NotesMethods.createNote(
             config: config,
             contactId: contactId,
             body: body,
@@ -100,7 +100,7 @@ public final class NotesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Note {
-        return try await NotesMethods.retrieveNote(
+        try await NotesMethods.retrieveNote(
             config: config,
             noteId: noteId,
             intercomVersion: intercomVersion,
@@ -117,7 +117,7 @@ public final class NotesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedNoteObject {
-        return try await NotesMethods.deleteNote(
+        try await NotesMethods.deleteNote(
             config: config,
             noteId: noteId,
             intercomVersion: intercomVersion,

@@ -55,7 +55,8 @@ extension AiContentMethods {
             operationId: "updateContentImportSource",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -72,12 +73,12 @@ extension AiContentMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.syncBehavior, forKey: SdkCodingKey("sync_behavior"))
-            try keyedContainer.encode(self.url, forKey: SdkCodingKey("url"))
-            try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-            try keyedContainer.encodeIfPresent(self.audienceIds, forKey: SdkCodingKey("audience_ids"))
+            try keyedContainer.encode(syncBehavior, forKey: SdkCodingKey("sync_behavior"))
+            try keyedContainer.encode(url, forKey: SdkCodingKey("url"))
+            try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+            try keyedContainer.encodeIfPresent(audienceIds, forKey: SdkCodingKey("audience_ids"))
             try keyedContainer.encodeIfPresent(
-                self.applyAudienceToExistingContent,
+                applyAudienceToExistingContent,
                 forKey: SdkCodingKey("apply_audience_to_existing_content")
             )
         }

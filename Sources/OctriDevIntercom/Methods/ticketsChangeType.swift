@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TicketsMethods {
+public extension TicketsMethods {
     /// Changes the type of a ticket and sets its state for the new type. Supply `ticket_type_id` and `ticket_state_id`;
     /// the new type must be in the same category as the current type. Attributes with matching names and types transfer
     /// automatically, and supplied `ticket_attributes` override transferred values.
@@ -24,7 +24,7 @@ extension TicketsMethods {
     ///   - ticketAttributes: The attributes to set on the ticket for the new type.
     ///     Attributes matching by name and type are transferred automatically from the
     ///     old type; values provided here override the transferred values.
-    public static func changeTicketType(
+    static func changeTicketType(
         config: ClientConfig,
         ticketId: String,
         ticketTypeId: String,
@@ -48,7 +48,8 @@ extension TicketsMethods {
             operationId: "changeTicketType",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -60,8 +61,8 @@ struct ChangeTicketTypeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.ticketTypeId, forKey: SdkCodingKey("ticket_type_id"))
-        try keyedContainer.encode(self.ticketStateId, forKey: SdkCodingKey("ticket_state_id"))
-        try keyedContainer.encodeIfPresent(self.ticketAttributes, forKey: SdkCodingKey("ticket_attributes"))
+        try keyedContainer.encode(ticketTypeId, forKey: SdkCodingKey("ticket_type_id"))
+        try keyedContainer.encode(ticketStateId, forKey: SdkCodingKey("ticket_state_id"))
+        try keyedContainer.encodeIfPresent(ticketAttributes, forKey: SdkCodingKey("ticket_attributes"))
     }
 }

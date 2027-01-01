@@ -38,14 +38,14 @@ public struct TeamMetric: Codable, Sendable {
     }
 }
 
-extension TeamMetric {
-    public init(from decoder: Decoder) throws {
+public extension TeamMetric {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.adminId = try container.sdkDecodeIfPresent(.adminId)
-        self.open = try container.sdkDecodeIfPresent(.open)
-        self.idle = try container.sdkDecodeIfPresent(.idle)
-        self.snoozed = try container.sdkDecodeIfPresent(.snoozed)
+        type = try container.sdkDecodeIfPresent(.type)
+        adminId = try container.sdkDecodeIfPresent(.adminId)
+        open = try container.sdkDecodeIfPresent(.open)
+        idle = try container.sdkDecodeIfPresent(.idle)
+        snoozed = try container.sdkDecodeIfPresent(.snoozed)
     }
 }
 
@@ -67,11 +67,11 @@ public struct TeamMetricList: Codable, Sendable, SdkResource {
     }
 }
 
-extension TeamMetricList {
-    public init(from decoder: Decoder) throws {
+public extension TeamMetricList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -95,11 +95,11 @@ public struct TeamList: Codable, Sendable, SdkResource {
     }
 }
 
-extension TeamList {
-    public init(from decoder: Decoder) throws {
+public extension TeamList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.teams = try container.sdkDecodeIfPresent(.teams)
+        type = try container.sdkDecodeIfPresent(.type)
+        teams = try container.sdkDecodeIfPresent(.teams)
     }
 }
 
@@ -123,11 +123,11 @@ public struct AdminPriorityLevel: Codable, Sendable {
     }
 }
 
-extension AdminPriorityLevel {
-    public init(from decoder: Decoder) throws {
+public extension AdminPriorityLevel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.primaryAdminIds = try container.sdkDecodeIfPresent(.primaryAdminIds)
-        self.secondaryAdminIds = try container.sdkDecodeIfPresent(.secondaryAdminIds)
+        primaryAdminIds = try container.sdkDecodeIfPresent(.primaryAdminIds)
+        secondaryAdminIds = try container.sdkDecodeIfPresent(.secondaryAdminIds)
     }
 }
 

@@ -41,14 +41,14 @@ public struct WorkflowExport: Codable, Sendable, SdkResource {
     }
 }
 
-extension WorkflowExport {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowExport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exportVersion = try container.sdkDecodeIfPresent(.exportVersion)
-        self.exportedAt = try container.sdkDecodeIfPresent(.exportedAt)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
-        self.workflow = try container.sdkDecodeIfPresent(.workflow)
-        if let value = self.exportedAt {
+        exportVersion = try container.sdkDecodeIfPresent(.exportVersion)
+        exportedAt = try container.sdkDecodeIfPresent(.exportedAt)
+        appId = try container.sdkDecodeIfPresent(.appId)
+        workflow = try container.sdkDecodeIfPresent(.workflow)
+        if let value = exportedAt {
             try sdkValidateDateTime("exported_at", sdkWireString(value))
         }
     }
@@ -145,26 +145,26 @@ public struct WorkflowExportWorkflow: Codable, Sendable {
     }
 }
 
-extension WorkflowExportWorkflow {
-    public init(from decoder: Decoder) throws {
+public extension WorkflowExportWorkflow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.triggerType = try container.sdkDecodeIfPresent(.triggerType)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.targetChannels = try container.sdkDecodeIfPresent(.targetChannels)
-        self.preferredDevices = try container.sdkDecodeIfPresent(.preferredDevices)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.targeting = try container.sdkDecodeIfPresent(.targeting)
-        self.snapshot = try container.sdkDecodeIfPresent(.snapshot)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        self.embeddedRules = try container.sdkDecodeIfPresent(.embeddedRules)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        triggerType = try container.sdkDecodeIfPresent(.triggerType)
+        state = try container.sdkDecodeIfPresent(.state)
+        targetChannels = try container.sdkDecodeIfPresent(.targetChannels)
+        preferredDevices = try container.sdkDecodeIfPresent(.preferredDevices)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        targeting = try container.sdkDecodeIfPresent(.targeting)
+        snapshot = try container.sdkDecodeIfPresent(.snapshot)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        embeddedRules = try container.sdkDecodeIfPresent(.embeddedRules)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

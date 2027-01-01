@@ -22,7 +22,7 @@ public final class JobsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Jobs {
-        return try await JobsMethods.jobsStatus(
+        try await JobsMethods.jobsStatus(
             config: config,
             jobId: jobId,
             intercomVersion: intercomVersion,

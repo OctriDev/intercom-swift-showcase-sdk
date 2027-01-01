@@ -18,10 +18,10 @@ public struct DataConnectorVersionListPagesNext: Codable, Sendable {
     }
 }
 
-extension DataConnectorVersionListPagesNext {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionListPagesNext {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startingAfter = try container.sdkDecodeIfPresent(.startingAfter)
+        startingAfter = try container.sdkDecodeIfPresent(.startingAfter)
     }
 }
 
@@ -53,12 +53,12 @@ public struct DataConnectorVersionList: Codable, Sendable, SdkResource {
     }
 }
 
-extension DataConnectorVersionList {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -89,12 +89,12 @@ public struct DataConnectorVersionListPages: Codable, Sendable {
     }
 }
 
-extension DataConnectorVersionListPages {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorVersionListPages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        type = try container.sdkDecodeIfPresent(.type)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 

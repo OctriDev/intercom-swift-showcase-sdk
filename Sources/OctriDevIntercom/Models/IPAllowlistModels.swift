@@ -30,11 +30,11 @@ public struct IpAllowlist: Codable, Sendable, SdkResource {
     }
 }
 
-extension IpAllowlist {
-    public init(from decoder: Decoder) throws {
+public extension IpAllowlist {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.ipAllowlist = try container.sdkDecodeIfPresent(.ipAllowlist)
+        type = try container.sdkDecodeIfPresent(.type)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        ipAllowlist = try container.sdkDecodeIfPresent(.ipAllowlist)
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum FoldersMethods {}
 
-extension FoldersMethods {
+public extension FoldersMethods {
     /// Lists folders used to organize content. Use `parent_folder_id` to list only the direct children of a specific
     /// folder, and use `page` and `per_page` to paginate the results.
     ///
@@ -21,7 +21,7 @@ extension FoldersMethods {
     ///   - perPage: Number of results per page
     ///   - parentFolderId: Filter folders by parent folder ID. Use this to list only
     ///     direct children of a specific folder.
-    public static func listFolders(
+    static func listFolders(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -39,7 +39,8 @@ extension FoldersMethods {
                 SdkQueryParameter("parent_folder_id", value: parentFolderId),
             ], decoder: .json, operationId: "listFolders", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -48,7 +49,7 @@ extension FoldersMethods {
     ///
     /// You can create a new folder for organizing content by making a POST request to
     /// `https://api.intercom.io/folders`.
-    public static func createFolder(
+    static func createFolder(
         config: ClientConfig,
         folder: CreateFolderRequestBodyFolder,
         intercomVersion: IntercomVersion? = nil,
@@ -65,7 +66,8 @@ extension FoldersMethods {
             operationId: "createFolder",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -75,6 +77,6 @@ struct CreateFolderRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.folder, forKey: SdkCodingKey("folder"))
+        try keyedContainer.encode(folder, forKey: SdkCodingKey("folder"))
     }
 }

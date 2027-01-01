@@ -23,10 +23,10 @@ public struct TicketStateList: Codable, Sendable, SdkResource {
     }
 }
 
-extension TicketStateList {
-    public init(from decoder: Decoder) throws {
+public extension TicketStateList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }

@@ -27,7 +27,7 @@ public final class DataAttributesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataAttributeList {
-        return try await DataAttributesMethods.listDataAttributes(
+        try await DataAttributesMethods.listDataAttributes(
             config: config,
             model: model,
             includeArchived: includeArchived,
@@ -48,7 +48,7 @@ public final class DataAttributesNamespace: Sendable {
         messengerWritable: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataAttribute {
-        return try await DataAttributesMethods.createDataAttribute(
+        try await DataAttributesMethods.createDataAttribute(
             config: config,
             name: name,
             model: model,
@@ -74,7 +74,7 @@ public final class DataAttributesNamespace: Sendable {
         messengerWritable: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataAttribute {
-        return try await DataAttributesMethods.updateDataAttribute(
+        try await DataAttributesMethods.updateDataAttribute(
             config: config,
             dataAttributeId: dataAttributeId,
             intercomVersion: intercomVersion,

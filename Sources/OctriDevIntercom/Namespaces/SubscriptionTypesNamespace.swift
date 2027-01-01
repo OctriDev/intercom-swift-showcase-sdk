@@ -29,7 +29,7 @@ public final class SubscriptionTypesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionType {
-        return try await SubscriptionTypesMethods.attachSubscriptionTypeToContact(
+        try await SubscriptionTypesMethods.attachSubscriptionTypeToContact(
             config: config,
             contactId: contactId,
             id: id,
@@ -50,7 +50,7 @@ public final class SubscriptionTypesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionType {
-        return try await SubscriptionTypesMethods.detachSubscriptionTypeToContact(
+        try await SubscriptionTypesMethods.detachSubscriptionTypeToContact(
             config: config,
             contactId: contactId,
             subscriptionId: subscriptionId,
@@ -67,7 +67,7 @@ public final class SubscriptionTypesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionTypeList {
-        return try await SubscriptionTypesMethods.listSubscriptionTypes(
+        try await SubscriptionTypesMethods.listSubscriptionTypes(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions

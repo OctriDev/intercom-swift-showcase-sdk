@@ -9,7 +9,6 @@ public indirect enum ContactSearchRequestQuery: Sendable {
 }
 
 extension ContactSearchRequestQuery: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension ContactSearchRequestQuery: Codable {
 
 extension ContactSearchRequestQuery {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(SingleFilterSearchRequest.self, as: Self.singleFilterSearchRequest)
-        closest.offer(MultipleFilterSearchRequest.self, as: Self.multipleFilterSearchRequest)
+        closest.offer(SingleFilterSearchRequest.self, as: singleFilterSearchRequest)
+        closest.offer(MultipleFilterSearchRequest.self, as: multipleFilterSearchRequest)
     }
 }
 
@@ -75,11 +74,11 @@ public struct ContactSearchRequestSort: Codable, Sendable {
     }
 }
 
-extension ContactSearchRequestSort {
-    public init(from decoder: Decoder) throws {
+public extension ContactSearchRequestSort {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.field = try container.sdkDecodeIfPresent(.field)
-        self.order = try container.sdkDecodeIfPresent(.order)
+        field = try container.sdkDecodeIfPresent(.field)
+        order = try container.sdkDecodeIfPresent(.order)
     }
 }
 
@@ -117,17 +116,17 @@ public struct ContactSearchRequest: Codable, Sendable {
     }
 }
 
-extension ContactSearchRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContactSearchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
-        self.sort = try container.sdkDecodeIfPresent(.sort)
+        query = try container.sdkDecodeRequired(.query)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
+        sort = try container.sdkDecodeIfPresent(.sort)
     }
 }
 
-extension ContactSearchRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ContactSearchRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(query, forKey: .query)
         try container.encodeIfPresent(pagination, forKey: .pagination)

@@ -26,11 +26,11 @@ public struct EnqueueCreateTicketRequestBodyAssignment: Codable, Sendable {
     }
 }
 
-extension EnqueueCreateTicketRequestBodyAssignment {
-    public init(from decoder: Decoder) throws {
+public extension EnqueueCreateTicketRequestBodyAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.adminAssigneeId = try container.sdkDecodeIfPresent(.adminAssigneeId)
-        self.teamAssigneeId = try container.sdkDecodeIfPresent(.teamAssigneeId)
+        adminAssigneeId = try container.sdkDecodeIfPresent(.adminAssigneeId)
+        teamAssigneeId = try container.sdkDecodeIfPresent(.teamAssigneeId)
     }
 }
 
@@ -53,10 +53,10 @@ public struct CreateTicketRequestBodyAssignment: Codable, Sendable {
     }
 }
 
-extension CreateTicketRequestBodyAssignment {
-    public init(from decoder: Decoder) throws {
+public extension CreateTicketRequestBodyAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.adminAssigneeId = try container.sdkDecodeIfPresent(.adminAssigneeId)
-        self.teamAssigneeId = try container.sdkDecodeIfPresent(.teamAssigneeId)
+        adminAssigneeId = try container.sdkDecodeIfPresent(.adminAssigneeId)
+        teamAssigneeId = try container.sdkDecodeIfPresent(.teamAssigneeId)
     }
 }

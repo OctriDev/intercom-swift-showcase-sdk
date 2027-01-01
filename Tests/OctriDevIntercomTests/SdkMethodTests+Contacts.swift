@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ArchiveContact")
         let actual = try await client.contacts.archive(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -20,9 +20,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("BlockContact")
         let actual = try await client.contacts.block(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -30,10 +30,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("BulkCreateContacts")
         let actual = try await client.contacts.bulkCreate(
-                    contacts: example.argument("contacts"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    job: example.argument("job")
-                )
+            contacts: example.argument("contacts"),
+            intercomVersion: example.argument("intercomVersion"),
+            job: example.argument("job")
+        )
         try example.expect(actual)
     }
 
@@ -41,11 +41,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("BulkCreateContacts", "401")
         await example.expectError(401) {
-        try await client.contacts.bulkCreate(
-                    contacts: example.argument("contacts"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    job: example.argument("job")
-                )
+            try await client.contacts.bulkCreate(
+                contacts: example.argument("contacts"),
+                intercomVersion: example.argument("intercomVersion"),
+                job: example.argument("job")
+            )
         }
     }
 
@@ -53,10 +53,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("BulkDeleteContacts")
         let actual = try await client.contacts.bulkDelete(
-                    contacts: example.argument("contacts"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    job: example.argument("job")
-                )
+            contacts: example.argument("contacts"),
+            intercomVersion: example.argument("intercomVersion"),
+            job: example.argument("job")
+        )
         try example.expect(actual)
     }
 
@@ -64,11 +64,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("BulkDeleteContacts", "401")
         await example.expectError(401) {
-        try await client.contacts.bulkDelete(
-                    contacts: example.argument("contacts"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    job: example.argument("job")
-                )
+            try await client.contacts.bulkDelete(
+                contacts: example.argument("contacts"),
+                intercomVersion: example.argument("intercomVersion"),
+                job: example.argument("job")
+            )
         }
     }
 
@@ -76,10 +76,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("BulkUpdateContacts")
         let actual = try await client.contacts.bulkUpdate(
-                    contacts: example.argument("contacts"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    job: example.argument("job")
-                )
+            contacts: example.argument("contacts"),
+            intercomVersion: example.argument("intercomVersion"),
+            job: example.argument("job")
+        )
         try example.expect(actual)
     }
 
@@ -87,11 +87,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("BulkUpdateContacts", "401")
         await example.expectError(401) {
-        try await client.contacts.bulkUpdate(
-                    contacts: example.argument("contacts"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    job: example.argument("job")
-                )
+            try await client.contacts.bulkUpdate(
+                contacts: example.argument("contacts"),
+                intercomVersion: example.argument("intercomVersion"),
+                job: example.argument("job")
+            )
         }
     }
 
@@ -99,9 +99,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateContact")
         let actual = try await client.contacts.create(
-                    intercomVersion: example.argument("intercomVersion"),
-                    body: example.argument("body")
-                )
+            intercomVersion: example.argument("intercomVersion"),
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -109,10 +109,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("CreateContact", "401")
         await example.expectError(401) {
-        try await client.contacts.create(
-                    intercomVersion: example.argument("intercomVersion"),
-                    body: example.argument("body")
-                )
+            try await client.contacts.create(
+                intercomVersion: example.argument("intercomVersion"),
+                body: example.argument("body")
+            )
         }
     }
 
@@ -120,9 +120,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteContact")
         let actual = try await client.contacts.delete(
-                    contactId: "contact-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "contact-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -130,10 +130,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("DeleteContact", "401")
         await example.expectError(401) {
-        try await client.contacts.delete(
-                    contactId: "contact-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.delete(
+                contactId: "contact-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -141,10 +141,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListContactActivities")
         let actual = try await client.contacts.listActivities(
-                    perPage: 50,
-                    startingAfter: "starting_after",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            perPage: 50,
+            startingAfter: "starting_after",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -152,11 +152,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListContactActivities", "401")
         await example.expectError(401) {
-        try await client.contacts.listActivities(
-                    perPage: 50,
-                    startingAfter: "starting_after",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.listActivities(
+                perPage: 50,
+                startingAfter: "starting_after",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -164,12 +164,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListContactMergeHistory")
         let actual = try await client.contacts.listMergeHistory(
-                    id: "63a07ddf05a32042dffac965",
-                    cursor: "cursor",
-                    perPage: 50,
-                    order: example.argument("order"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "63a07ddf05a32042dffac965",
+            cursor: "cursor",
+            perPage: 50,
+            order: example.argument("order"),
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -177,13 +177,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListContactMergeHistory", "401")
         await example.expectError(401) {
-        try await client.contacts.listMergeHistory(
-                    id: "63a07ddf05a32042dffac965",
-                    cursor: "cursor",
-                    perPage: 50,
-                    order: example.argument("order"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.listMergeHistory(
+                id: "63a07ddf05a32042dffac965",
+                cursor: "cursor",
+                perPage: 50,
+                order: example.argument("order"),
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -191,9 +191,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListContacts")
         let actual = try await client.contacts.list(
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            includeMergeHistory: false,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -201,10 +201,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListContacts", "401")
         await example.expectError(401) {
-        try await client.contacts.list(
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.list(
+                includeMergeHistory: false,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -212,9 +212,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listContactsCompanies")
         let actual = try await client.contacts.listCompanies(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -222,10 +222,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listContactsCompanies", "401")
         await example.expectError(401) {
-        try await client.contacts.listCompanies(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.listCompanies(
+                contactId: "63a07ddf05a32042dffac965",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -233,9 +233,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listContactsSegments")
         let actual = try await client.contacts.listSegments(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -243,10 +243,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listContactsSegments", "401")
         await example.expectError(401) {
-        try await client.contacts.listSegments(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.listSegments(
+                contactId: "63a07ddf05a32042dffac965",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -254,9 +254,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listContactsSubscriptions")
         let actual = try await client.contacts.listSubscriptions(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -264,10 +264,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listContactsSubscriptions", "401")
         await example.expectError(401) {
-        try await client.contacts.listSubscriptions(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.listSubscriptions(
+                contactId: "63a07ddf05a32042dffac965",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -275,9 +275,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listContactsTags")
         let actual = try await client.contacts.listTags(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -285,10 +285,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listContactsTags", "401")
         await example.expectError(401) {
-        try await client.contacts.listTags(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.listTags(
+                contactId: "63a07ddf05a32042dffac965",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -296,10 +296,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listDeletedContacts")
         let actual = try await client.contacts.listDeleted(
-                    perPage: 10,
-                    page: 1,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            perPage: 10,
+            page: 1,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -307,11 +307,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listDeletedContacts", "400")
         await example.expectError(400) {
-        try await client.contacts.listDeleted(
-                    perPage: 10,
-                    page: 1,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.listDeleted(
+                perPage: 10,
+                page: 1,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -319,12 +319,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("MergeContact")
         let actual = try await client.contacts.merge(
-                    from: "6762f0d51bb69f9f2193bb7f",
-                    into: "6762f0d51bb69f9f2193bb80",
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion"),
-                    skipDuplicateValidation: example.argument("skipDuplicateValidation")
-                )
+            from: "6762f0d51bb69f9f2193bb7f",
+            into: "6762f0d51bb69f9f2193bb80",
+            includeMergeHistory: false,
+            intercomVersion: example.argument("intercomVersion"),
+            skipDuplicateValidation: example.argument("skipDuplicateValidation")
+        )
         try example.expect(actual)
     }
 
@@ -332,13 +332,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("MergeContact", "400")
         await example.expectError(400) {
-        try await client.contacts.merge(
-                    from: "6762f0d51bb69f9f2193bb7f",
-                    into: "6762f0d51bb69f9f2193bb80",
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion"),
-                    skipDuplicateValidation: example.argument("skipDuplicateValidation")
-                )
+            try await client.contacts.merge(
+                from: "6762f0d51bb69f9f2193bb7f",
+                into: "6762f0d51bb69f9f2193bb80",
+                includeMergeHistory: false,
+                intercomVersion: example.argument("intercomVersion"),
+                skipDuplicateValidation: example.argument("skipDuplicateValidation")
+            )
         }
     }
 
@@ -346,12 +346,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("PreviewMergeContact")
         let actual = try await client.contacts.previewMerge(
-                    from: "6762f0d51bb69f9f2193bb7f",
-                    into: "6762f0d51bb69f9f2193bb80",
-                    intercomVersion: example.argument("intercomVersion"),
-                    skipDuplicateValidation: example.argument("skipDuplicateValidation"),
-                    customAttributeNames: example.argument("skipDuplicateValidation")
-                )
+            from: "6762f0d51bb69f9f2193bb7f",
+            into: "6762f0d51bb69f9f2193bb80",
+            intercomVersion: example.argument("intercomVersion"),
+            skipDuplicateValidation: example.argument("skipDuplicateValidation"),
+            customAttributeNames: example.argument("skipDuplicateValidation")
+        )
         try example.expect(actual)
     }
 
@@ -359,13 +359,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("PreviewMergeContact", "401")
         await example.expectError(401) {
-        try await client.contacts.previewMerge(
-                    from: "6762f0d51bb69f9f2193bb7f",
-                    into: "6762f0d51bb69f9f2193bb80",
-                    intercomVersion: example.argument("intercomVersion"),
-                    skipDuplicateValidation: example.argument("skipDuplicateValidation"),
-                    customAttributeNames: example.argument("skipDuplicateValidation")
-                )
+            try await client.contacts.previewMerge(
+                from: "6762f0d51bb69f9f2193bb7f",
+                into: "6762f0d51bb69f9f2193bb80",
+                intercomVersion: example.argument("intercomVersion"),
+                skipDuplicateValidation: example.argument("skipDuplicateValidation"),
+                customAttributeNames: example.argument("skipDuplicateValidation")
+            )
         }
     }
 
@@ -373,12 +373,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("SearchContacts")
         let actual = try await client.contacts.search(
-                    query: example.argument("query"),
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion"),
-                    pagination: example.argument("pagination"),
-                    sort: example.argument("sort")
-                )
+            query: example.argument("query"),
+            includeMergeHistory: false,
+            intercomVersion: example.argument("intercomVersion"),
+            pagination: example.argument("pagination"),
+            sort: example.argument("sort")
+        )
         try example.expect(actual)
     }
 
@@ -386,13 +386,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("SearchContacts", "400")
         await example.expectError(400) {
-        try await client.contacts.search(
-                    query: example.argument("query"),
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion"),
-                    pagination: example.argument("pagination"),
-                    sort: example.argument("sort")
-                )
+            try await client.contacts.search(
+                query: example.argument("query"),
+                includeMergeHistory: false,
+                intercomVersion: example.argument("intercomVersion"),
+                pagination: example.argument("pagination"),
+                sort: example.argument("sort")
+            )
         }
     }
 
@@ -400,9 +400,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ShowBulkUpdateContactsJob")
         let actual = try await client.contacts.showBulkUpdateJob(
-                    id: "job_v2_1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "job_v2_1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -410,10 +410,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ShowBulkUpdateContactsJob", "401")
         await example.expectError(401) {
-        try await client.contacts.showBulkUpdateJob(
-                    id: "job_v2_1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.showBulkUpdateJob(
+                id: "job_v2_1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -421,10 +421,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ShowContact")
         let actual = try await client.contacts.show(
-                    contactId: "63a07ddf05a32042dffac965",
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            includeMergeHistory: false,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -432,11 +432,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ShowContact", "401")
         await example.expectError(401) {
-        try await client.contacts.show(
-                    contactId: "63a07ddf05a32042dffac965",
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.show(
+                contactId: "63a07ddf05a32042dffac965",
+                includeMergeHistory: false,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -444,10 +444,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ShowContactByExternalId")
         let actual = try await client.contacts.showByExternalId(
-                    externalId: "cdd29344-5e0c-4ef0-ac56-f9ba2979bc27",
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            externalId: "cdd29344-5e0c-4ef0-ac56-f9ba2979bc27",
+            includeMergeHistory: false,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -455,11 +455,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ShowContactByExternalId", "401")
         await example.expectError(401) {
-        try await client.contacts.showByExternalId(
-                    externalId: "cdd29344-5e0c-4ef0-ac56-f9ba2979bc27",
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.contacts.showByExternalId(
+                externalId: "cdd29344-5e0c-4ef0-ac56-f9ba2979bc27",
+                includeMergeHistory: false,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -467,9 +467,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UnarchiveContact")
         let actual = try await client.contacts.unarchive(
-                    contactId: "63a07ddf05a32042dffac965",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -477,11 +477,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateContact")
         let actual = try await client.contacts.update(
-                    contactId: "63a07ddf05a32042dffac965",
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion"),
-                    body: example.argument("body")
-                )
+            contactId: "63a07ddf05a32042dffac965",
+            includeMergeHistory: false,
+            intercomVersion: example.argument("intercomVersion"),
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -489,12 +489,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("UpdateContact", "401")
         await example.expectError(401) {
-        try await client.contacts.update(
-                    contactId: "63a07ddf05a32042dffac965",
-                    includeMergeHistory: false,
-                    intercomVersion: example.argument("intercomVersion"),
-                    body: example.argument("body")
-                )
+            try await client.contacts.update(
+                contactId: "63a07ddf05a32042dffac965",
+                includeMergeHistory: false,
+                intercomVersion: example.argument("intercomVersion"),
+                body: example.argument("body")
+            )
         }
     }
 }

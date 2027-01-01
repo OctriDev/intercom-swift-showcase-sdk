@@ -21,7 +21,7 @@ public final class TicketTypesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketTypeList {
-        return try await TicketTypesMethods.listTicketTypes(
+        try await TicketTypesMethods.listTicketTypes(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -45,7 +45,7 @@ public final class TicketTypesNamespace: Sendable {
         isInternal: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketType {
-        return try await TicketTypesMethods.createTicketType(
+        try await TicketTypesMethods.createTicketType(
             config: config,
             name: name,
             intercomVersion: intercomVersion,
@@ -66,7 +66,7 @@ public final class TicketTypesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketType {
-        return try await TicketTypesMethods.getTicketType(
+        try await TicketTypesMethods.getTicketType(
             config: config,
             ticketTypeId: ticketTypeId,
             intercomVersion: intercomVersion,
@@ -84,7 +84,7 @@ public final class TicketTypesNamespace: Sendable {
         options: TicketTypesMethods.UpdateTicketTypeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketType {
-        return try await TicketTypesMethods.updateTicketType(
+        try await TicketTypesMethods.updateTicketType(
             config: config,
             options: options,
             requestOptions: requestOptions

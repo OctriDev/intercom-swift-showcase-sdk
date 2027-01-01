@@ -22,11 +22,11 @@ public struct ConversationTeammates: Codable, Sendable {
     }
 }
 
-extension ConversationTeammates {
-    public init(from decoder: Decoder) throws {
+public extension ConversationTeammates {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.teammates = try container.sdkDecodeIfPresent(.teammates)
+        type = try container.sdkDecodeIfPresent(.type)
+        teammates = try container.sdkDecodeIfPresent(.teammates)
     }
 }
 
@@ -49,11 +49,11 @@ public struct ConversationAttributeUpdatedByUserValue: Codable, Sendable {
     }
 }
 
-extension ConversationAttributeUpdatedByUserValue {
-    public init(from decoder: Decoder) throws {
+public extension ConversationAttributeUpdatedByUserValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.previous = try container.sdkDecodeIfPresent(.previous)
+        name = try container.sdkDecodeIfPresent(.name)
+        previous = try container.sdkDecodeIfPresent(.previous)
     }
 }
 
@@ -82,12 +82,12 @@ public struct ConversationAttachmentFiles: Codable, Sendable {
     }
 }
 
-extension ConversationAttachmentFiles {
-    public init(from decoder: Decoder) throws {
+public extension ConversationAttachmentFiles {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        data = try container.sdkDecodeIfPresent(.data)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -105,10 +105,10 @@ public struct ConversationAttributeUpdatedByWorkflowWorkflow: Codable, Sendable 
     }
 }
 
-extension ConversationAttributeUpdatedByWorkflowWorkflow {
-    public init(from decoder: Decoder) throws {
+public extension ConversationAttributeUpdatedByWorkflowWorkflow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -137,11 +137,11 @@ public struct ConversationExternalReference: Codable, Sendable {
     }
 }
 
-extension ConversationExternalReference {
-    public init(from decoder: Decoder) throws {
+public extension ConversationExternalReference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -165,17 +165,17 @@ public struct ConversationPartMetadataQuickReplyOptionsItem: Codable, Sendable {
         self.text = text
         self.uuid = uuid
         self.translations = translations
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension ConversationPartMetadataQuickReplyOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ConversationPartMetadataQuickReplyOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-        self.translations = try container.sdkDecodeIfPresent(.translations)
-            try sdkValidateUuid("uuid", self.uuid)
+        text = try container.sdkDecodeRequired(.text)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        translations = try container.sdkDecodeIfPresent(.translations)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -204,12 +204,12 @@ public struct ConversationPartMetadata: Codable, Sendable {
     }
 }
 
-extension ConversationPartMetadata {
-    public init(from decoder: Decoder) throws {
+public extension ConversationPartMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.quickReplyOptions = try container.sdkDecodeIfPresent(.quickReplyOptions)
-        self.quickReplyUuid = try container.sdkDecodeIfPresent(.quickReplyUuid)
-        if let value = self.quickReplyUuid {
+        quickReplyOptions = try container.sdkDecodeIfPresent(.quickReplyOptions)
+        quickReplyUuid = try container.sdkDecodeIfPresent(.quickReplyUuid)
+        if let value = quickReplyUuid {
             try sdkValidateUuid("quick_reply_uuid", value)
         }
     }
@@ -229,10 +229,10 @@ public struct ConversationAttributeUpdatedByWorkflowAttribute: Codable, Sendable
     }
 }
 
-extension ConversationAttributeUpdatedByWorkflowAttribute {
-    public init(from decoder: Decoder) throws {
+public extension ConversationAttributeUpdatedByWorkflowAttribute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -264,12 +264,12 @@ public struct ConversationParts: Codable, Sendable {
     }
 }
 
-extension ConversationParts {
-    public init(from decoder: Decoder) throws {
+public extension ConversationParts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.conversationParts = try container.sdkDecodeIfPresent(.conversationParts)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        type = try container.sdkDecodeIfPresent(.type)
+        conversationParts = try container.sdkDecodeIfPresent(.conversationParts)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
     }
 }
 
@@ -298,12 +298,12 @@ public struct ConversationResponseTime: Codable, Sendable {
     }
 }
 
-extension ConversationResponseTime {
-    public init(from decoder: Decoder) throws {
+public extension ConversationResponseTime {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.teamName = try container.sdkDecodeIfPresent(.teamName)
-        self.responseTime = try container.sdkDecodeIfPresent(.responseTime)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        teamName = try container.sdkDecodeIfPresent(.teamName)
+        responseTime = try container.sdkDecodeIfPresent(.responseTime)
     }
 }
 
@@ -321,10 +321,10 @@ public struct ConversationAttributeUpdatedByUserAttribute: Codable, Sendable {
     }
 }
 
-extension ConversationAttributeUpdatedByUserAttribute {
-    public init(from decoder: Decoder) throws {
+public extension ConversationAttributeUpdatedByUserAttribute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -348,11 +348,11 @@ public struct ConversationAttributeUpdatedByAdmin: Codable, Sendable {
     }
 }
 
-extension ConversationAttributeUpdatedByAdmin {
-    public init(from decoder: Decoder) throws {
+public extension ConversationAttributeUpdatedByAdmin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.attribute = try container.sdkDecodeIfPresent(.attribute)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        attribute = try container.sdkDecodeIfPresent(.attribute)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -435,21 +435,21 @@ public struct ConversationSource: Codable, Sendable {
     }
 }
 
-extension ConversationSource {
-    public init(from decoder: Decoder) throws {
+public extension ConversationSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.deliveredAs = try container.sdkDecodeIfPresent(.deliveredAs)
-        self.recipients = try container.sdkDecodeIfPresent(.recipients)
-        self.replyTo = try container.sdkDecodeIfPresent(.replyTo)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.author = try container.sdkDecodeIfPresent(.author)
-        self.attachments = try container.sdkDecodeIfPresent(.attachments)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.redacted = try container.sdkDecodeIfPresent(.redacted)
-        self.emailMessageMetadata = try container.sdkDecodeIfPresent(.emailMessageMetadata)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        deliveredAs = try container.sdkDecodeIfPresent(.deliveredAs)
+        recipients = try container.sdkDecodeIfPresent(.recipients)
+        replyTo = try container.sdkDecodeIfPresent(.replyTo)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        body = try container.sdkDecodeIfPresent(.body)
+        author = try container.sdkDecodeIfPresent(.author)
+        attachments = try container.sdkDecodeIfPresent(.attachments)
+        url = try container.sdkDecodeIfPresent(.url)
+        redacted = try container.sdkDecodeIfPresent(.redacted)
+        emailMessageMetadata = try container.sdkDecodeIfPresent(.emailMessageMetadata)
     }
 }
 
@@ -467,10 +467,10 @@ public struct ConversationAttributeUpdatedByWorkflowValue: Codable, Sendable {
     }
 }
 
-extension ConversationAttributeUpdatedByWorkflowValue {
-    public init(from decoder: Decoder) throws {
+public extension ConversationAttributeUpdatedByWorkflowValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -496,12 +496,12 @@ public struct ConversationSourceReplyToItem: Codable, Sendable {
     }
 }
 
-extension ConversationSourceReplyToItem {
-    public init(from decoder: Decoder) throws {
+public extension ConversationSourceReplyToItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        if let value = self.email {
+        email = try container.sdkDecodeIfPresent(.email)
+        name = try container.sdkDecodeIfPresent(.name)
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
     }
@@ -529,10 +529,10 @@ public struct ConversationChannel: Codable, Sendable {
     }
 }
 
-extension ConversationChannel {
-    public init(from decoder: Decoder) throws {
+public extension ConversationChannel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.initial = try container.sdkDecodeIfPresent(.initial)
-        self.current = try container.sdkDecodeIfPresent(.current)
+        initial = try container.sdkDecodeIfPresent(.initial)
+        current = try container.sdkDecodeIfPresent(.current)
     }
 }

@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("askFin")
         let actual = try await client.finAgent.askFin(
-                    conversationId: "ext-123",
-                    message: example.argument("message"),
-                    user: example.argument("user"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    conversationMetadata: example.argument("conversationMetadata"),
-                    attachments: example.argument("conversationMetadata"),
-                    environment: example.argument("conversationMetadata")
-                )
+            conversationId: "ext-123",
+            message: example.argument("message"),
+            user: example.argument("user"),
+            intercomVersion: example.argument("intercomVersion"),
+            conversationMetadata: example.argument("conversationMetadata"),
+            attachments: example.argument("conversationMetadata"),
+            environment: example.argument("conversationMetadata")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("askFin", "400")
         await example.expectError(400) {
-        try await client.finAgent.askFin(
-                    conversationId: "ext-123",
-                    message: example.argument("message"),
-                    user: example.argument("user"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    conversationMetadata: example.argument("conversationMetadata"),
-                    attachments: example.argument("conversationMetadata"),
-                    environment: example.argument("conversationMetadata")
-                )
+            try await client.finAgent.askFin(
+                conversationId: "ext-123",
+                message: example.argument("message"),
+                user: example.argument("user"),
+                intercomVersion: example.argument("intercomVersion"),
+                conversationMetadata: example.argument("conversationMetadata"),
+                attachments: example.argument("conversationMetadata"),
+                environment: example.argument("conversationMetadata")
+            )
         }
     }
 
@@ -41,11 +41,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("escalateFinConversation")
         let actual = try await client.finAgent.escalateFinConversation(
-                    intercomVersion: example.argument("intercomVersion"),
-                    conversationId: "ext-123",
-                    user: example.argument("user"),
-                    context: "Customer is requesting a refund and is frustrated."
-                )
+            intercomVersion: example.argument("intercomVersion"),
+            conversationId: "ext-123",
+            user: example.argument("user"),
+            context: "Customer is requesting a refund and is frustrated."
+        )
         try example.expect(actual)
     }
 
@@ -53,12 +53,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("escalateFinConversation", "400")
         await example.expectError(400) {
-        try await client.finAgent.escalateFinConversation(
-                    intercomVersion: example.argument("intercomVersion"),
-                    conversationId: "ext-123",
-                    user: example.argument("user"),
-                    context: "Customer is requesting a refund and is frustrated."
-                )
+            try await client.finAgent.escalateFinConversation(
+                intercomVersion: example.argument("intercomVersion"),
+                conversationId: "ext-123",
+                user: example.argument("user"),
+                context: "Customer is requesting a refund and is frustrated."
+            )
         }
     }
 
@@ -66,9 +66,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFinCapabilities")
         let actual = try await client.finAgent.listFinCapabilities(
-                    user: example.argument("user"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            user: example.argument("user"),
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -76,10 +76,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listFinCapabilities", "400")
         await example.expectError(400) {
-        try await client.finAgent.listFinCapabilities(
-                    user: example.argument("user"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.finAgent.listFinCapabilities(
+                user: example.argument("user"),
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -87,12 +87,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("replyToFin")
         let actual = try await client.finAgent.replyToFin(
-                    conversationId: "123456",
-                    message: example.argument("message"),
-                    user: example.argument("user"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    attachments: example.argument("attachments")
-                )
+            conversationId: "123456",
+            message: example.argument("message"),
+            user: example.argument("user"),
+            intercomVersion: example.argument("intercomVersion"),
+            attachments: example.argument("attachments")
+        )
         try example.expect(actual)
     }
 
@@ -100,13 +100,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("replyToFin", "400")
         await example.expectError(400) {
-        try await client.finAgent.replyToFin(
-                    conversationId: "123456",
-                    message: example.argument("message"),
-                    user: example.argument("user"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    attachments: example.argument("attachments")
-                )
+            try await client.finAgent.replyToFin(
+                conversationId: "123456",
+                message: example.argument("message"),
+                user: example.argument("user"),
+                intercomVersion: example.argument("intercomVersion"),
+                attachments: example.argument("attachments")
+            )
         }
     }
 
@@ -114,14 +114,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("runFinProcedure")
         let actual = try await client.finAgent.runFinProcedure(
-                    procedureId: "12345",
-                    conversationId: "ext-123",
-                    user: example.argument("user"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    message: example.argument("message"),
-                    conversationMetadata: example.argument("message"),
-                    environment: example.argument("message")
-                )
+            procedureId: "12345",
+            conversationId: "ext-123",
+            user: example.argument("user"),
+            intercomVersion: example.argument("intercomVersion"),
+            message: example.argument("message"),
+            conversationMetadata: example.argument("message"),
+            environment: example.argument("message")
+        )
         try example.expect(actual)
     }
 
@@ -129,15 +129,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("runFinProcedure", "400")
         await example.expectError(400) {
-        try await client.finAgent.runFinProcedure(
-                    procedureId: "12345",
-                    conversationId: "ext-123",
-                    user: example.argument("user"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    message: example.argument("message"),
-                    conversationMetadata: example.argument("message"),
-                    environment: example.argument("message")
-                )
+            try await client.finAgent.runFinProcedure(
+                procedureId: "12345",
+                conversationId: "ext-123",
+                user: example.argument("user"),
+                intercomVersion: example.argument("intercomVersion"),
+                message: example.argument("message"),
+                conversationMetadata: example.argument("message"),
+                environment: example.argument("message")
+            )
         }
     }
 
@@ -145,14 +145,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("startFinConversation")
         let actual = try await client.finAgent.startFinConversation(
-                    conversationId: "ext-123",
-                    message: example.argument("message"),
-                    user: example.argument("user"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    attachments: example.argument("attachments"),
-                    conversationMetadata: example.argument("attachments"),
-                    environment: example.argument("attachments")
-                )
+            conversationId: "ext-123",
+            message: example.argument("message"),
+            user: example.argument("user"),
+            intercomVersion: example.argument("intercomVersion"),
+            attachments: example.argument("attachments"),
+            conversationMetadata: example.argument("attachments"),
+            environment: example.argument("attachments")
+        )
         try example.expect(actual)
     }
 
@@ -160,15 +160,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("startFinConversation", "400")
         await example.expectError(400) {
-        try await client.finAgent.startFinConversation(
-                    conversationId: "ext-123",
-                    message: example.argument("message"),
-                    user: example.argument("user"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    attachments: example.argument("attachments"),
-                    conversationMetadata: example.argument("attachments"),
-                    environment: example.argument("attachments")
-                )
+            try await client.finAgent.startFinConversation(
+                conversationId: "ext-123",
+                message: example.argument("message"),
+                user: example.argument("user"),
+                intercomVersion: example.argument("intercomVersion"),
+                attachments: example.argument("attachments"),
+                conversationMetadata: example.argument("attachments"),
+                environment: example.argument("attachments")
+            )
         }
     }
 
@@ -176,11 +176,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("submitFinCsat")
         let actual = try await client.finAgent.submitFinCsat(
-                    conversationId: "ext-123",
-                    rating: example.argument("rating"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    remark: example.argument("remark")
-                )
+            conversationId: "ext-123",
+            rating: example.argument("rating"),
+            intercomVersion: example.argument("intercomVersion"),
+            remark: example.argument("remark")
+        )
         try example.expect(actual)
     }
 
@@ -188,12 +188,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("submitFinCsat", "401")
         await example.expectError(401) {
-        try await client.finAgent.submitFinCsat(
-                    conversationId: "ext-123",
-                    rating: example.argument("rating"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    remark: example.argument("remark")
-                )
+            try await client.finAgent.submitFinCsat(
+                conversationId: "ext-123",
+                rating: example.argument("rating"),
+                intercomVersion: example.argument("intercomVersion"),
+                remark: example.argument("remark")
+            )
         }
     }
 }

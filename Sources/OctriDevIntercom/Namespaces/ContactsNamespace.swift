@@ -28,7 +28,7 @@ public final class ContactsNamespace: Sendable {
         body: UpdateContactRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateContactResponse {
-        return try await ContactsMethods.updateContact(
+        try await ContactsMethods.updateContact(
             config: config,
             contactId: contactId,
             includeMergeHistory: includeMergeHistory,
@@ -55,7 +55,7 @@ public final class ContactsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ShowContactResponse {
-        return try await ContactsMethods.showContact(
+        try await ContactsMethods.showContact(
             config: config,
             contactId: contactId,
             includeMergeHistory: includeMergeHistory,
@@ -73,7 +73,7 @@ public final class ContactsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactDeleted {
-        return try await ContactsMethods.deleteContact(
+        try await ContactsMethods.deleteContact(
             config: config,
             contactId: contactId,
             intercomVersion: intercomVersion,
@@ -96,7 +96,7 @@ public final class ContactsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactList {
-        return try await ContactsMethods.listContacts(
+        try await ContactsMethods.listContacts(
             config: config,
             includeMergeHistory: includeMergeHistory,
             intercomVersion: intercomVersion,
@@ -114,7 +114,7 @@ public final class ContactsNamespace: Sendable {
         body: CreateContactRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateContactResponse {
-        return try await ContactsMethods.createContact(
+        try await ContactsMethods.createContact(
             config: config,
             intercomVersion: intercomVersion,
             body: body,

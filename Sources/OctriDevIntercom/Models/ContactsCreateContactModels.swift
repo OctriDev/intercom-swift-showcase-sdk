@@ -107,26 +107,26 @@ public struct CreateContactRequest: Codable, Sendable {
     }
 }
 
-extension CreateContactRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateContactRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.emailVerified = try container.sdkDecodeIfPresent(.emailVerified)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.phone = try container.sdkDecodeIfPresent(.phone)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.avatar = try container.sdkDecodeIfPresent(.avatar)
-        self.signedUpAt = try container.sdkDecodeIfPresent(.signedUpAt)
-        self.lastSeenAt = try container.sdkDecodeIfPresent(.lastSeenAt)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.unsubscribedFromEmails = try container.sdkDecodeIfPresent(.unsubscribedFromEmails)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        role = try container.sdkDecodeIfPresent(.role)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        emailVerified = try container.sdkDecodeIfPresent(.emailVerified)
+        email = try container.sdkDecodeIfPresent(.email)
+        phone = try container.sdkDecodeIfPresent(.phone)
+        name = try container.sdkDecodeIfPresent(.name)
+        avatar = try container.sdkDecodeIfPresent(.avatar)
+        signedUpAt = try container.sdkDecodeIfPresent(.signedUpAt)
+        lastSeenAt = try container.sdkDecodeIfPresent(.lastSeenAt)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        unsubscribedFromEmails = try container.sdkDecodeIfPresent(.unsubscribedFromEmails)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
     }
 }
 
-extension CreateContactRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateContactRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(role, forKey: .role)
         try container.encodeIfPresent(externalId, forKey: .externalId)

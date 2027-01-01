@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NewsMethods {
-    public struct UpdateNewsItemOptions: Codable, Sendable {
+public extension NewsMethods {
+    struct UpdateNewsItemOptions: Codable, Sendable {
         public var newsItemId: Int
         public var title: String
         public var senderId: Int
@@ -65,7 +65,7 @@ extension NewsMethods {
     ///     reactions are disabled.
     ///   - newsfeedAssignments: A list of newsfeed_assignments to assign to the
     ///     specified newsfeed.
-    public static func updateNewsItem(
+    static func updateNewsItem(
         config: ClientConfig,
         options: UpdateNewsItemOptions,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,8 @@ extension NewsMethods {
             operationId: "updateNewsItem",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -98,24 +99,24 @@ struct UpdateNewsItemRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.title, forKey: SdkCodingKey("title"))
-        try keyedContainer.encode(self.senderId, forKey: SdkCodingKey("sender_id"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encodeIfPresent(self.deliverSilently, forKey: SdkCodingKey("deliver_silently"))
-        try keyedContainer.encodeIfPresent(self.labels, forKey: SdkCodingKey("labels"))
-        try keyedContainer.encodeIfPresent(self.reactions, forKey: SdkCodingKey("reactions"))
-        try keyedContainer.encodeIfPresent(self.newsfeedAssignments, forKey: SdkCodingKey("newsfeed_assignments"))
+        try keyedContainer.encode(title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encode(senderId, forKey: SdkCodingKey("sender_id"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encodeIfPresent(deliverSilently, forKey: SdkCodingKey("deliver_silently"))
+        try keyedContainer.encodeIfPresent(labels, forKey: SdkCodingKey("labels"))
+        try keyedContainer.encodeIfPresent(reactions, forKey: SdkCodingKey("reactions"))
+        try keyedContainer.encodeIfPresent(newsfeedAssignments, forKey: SdkCodingKey("newsfeed_assignments"))
     }
 
     init(options: NewsMethods.UpdateNewsItemOptions) {
-        self.title = options.title
-        self.senderId = options.senderId
-        self.body = options.body
-        self.state = options.state
-        self.deliverSilently = options.deliverSilently
-        self.labels = options.labels
-        self.reactions = options.reactions
-        self.newsfeedAssignments = options.newsfeedAssignments
+        title = options.title
+        senderId = options.senderId
+        body = options.body
+        state = options.state
+        deliverSilently = options.deliverSilently
+        labels = options.labels
+        reactions = options.reactions
+        newsfeedAssignments = options.newsfeedAssignments
     }
 }

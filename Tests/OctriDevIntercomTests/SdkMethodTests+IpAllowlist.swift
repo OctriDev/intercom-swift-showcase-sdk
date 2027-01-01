@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getIpAllowlist")
         let actual = try await client.ipAllowlist.get(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getIpAllowlist", "401")
         await example.expectError(401) {
-        try await client.ipAllowlist.get(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.ipAllowlist.get(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -29,11 +29,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateIpAllowlist")
         let actual = try await client.ipAllowlist.update(
-                    intercomVersion: example.argument("intercomVersion"),
-                    type: example.argument("type"),
-                    enabled: true,
-                    ipAllowlist: ["192.168.1.0/24", "10.0.0.1"]
-                )
+            intercomVersion: example.argument("intercomVersion"),
+            type: example.argument("type"),
+            enabled: true,
+            ipAllowlist: ["192.168.1.0/24", "10.0.0.1"]
+        )
         try example.expect(actual)
     }
 
@@ -41,12 +41,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateIpAllowlist", "401")
         await example.expectError(401) {
-        try await client.ipAllowlist.update(
-                    intercomVersion: example.argument("intercomVersion"),
-                    type: example.argument("type"),
-                    enabled: true,
-                    ipAllowlist: ["192.168.1.0/24", "10.0.0.1"]
-                )
+            try await client.ipAllowlist.update(
+                intercomVersion: example.argument("intercomVersion"),
+                type: example.argument("type"),
+                enabled: true,
+                ipAllowlist: ["192.168.1.0/24", "10.0.0.1"]
+            )
         }
     }
 }

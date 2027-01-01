@@ -10,7 +10,6 @@ public indirect enum ContactReplyConversationRequest: Sendable {
 }
 
 extension ContactReplyConversationRequest: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension ContactReplyConversationRequest: Codable {
 
 extension ContactReplyConversationRequest {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ContactReplyIntercomUserIdRequest.self, as: Self.contactReplyIntercomUserIdRequest)
-        closest.offer(ContactReplyEmailRequest.self, as: Self.contactReplyEmailRequest)
-        closest.offer(ContactReplyUserIdRequest.self, as: Self.contactReplyUserIdRequest)
+        closest.offer(ContactReplyIntercomUserIdRequest.self, as: contactReplyIntercomUserIdRequest)
+        closest.offer(ContactReplyEmailRequest.self, as: contactReplyEmailRequest)
+        closest.offer(ContactReplyUserIdRequest.self, as: contactReplyUserIdRequest)
     }
 }
 
@@ -50,7 +49,9 @@ extension ContactReplyConversationRequest {
         if let value = try? container.decode(ContactReplyIntercomUserIdRequest.self) {
             return .contactReplyIntercomUserIdRequest(value)
         }
-        if let value = try? container.decode(ContactReplyEmailRequest.self) { return .contactReplyEmailRequest(value) }
+        if let value = try? container.decode(ContactReplyEmailRequest.self) {
+            return .contactReplyEmailRequest(value)
+        }
         if let value = try? container.decode(ContactReplyUserIdRequest.self) {
             return .contactReplyUserIdRequest(value)
         }
@@ -64,7 +65,6 @@ public indirect enum ReplyConversationRequest: Sendable {
 }
 
 extension ReplyConversationRequest: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -92,8 +92,8 @@ extension ReplyConversationRequest: Codable {
 
 extension ReplyConversationRequest {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ContactReplyConversationRequest.self, as: Self.contactReplyConversationRequest)
-        closest.offer(AdminReplyConversationRequest.self, as: Self.adminReplyConversationRequest)
+        closest.offer(ContactReplyConversationRequest.self, as: contactReplyConversationRequest)
+        closest.offer(AdminReplyConversationRequest.self, as: adminReplyConversationRequest)
     }
 }
 
@@ -123,16 +123,16 @@ public struct ContactReplyIntercomUserIdRequestReplyOptionsItem: Codable, Sendab
     public init(text: String, uuid: String) throws {
         self.text = text
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension ContactReplyIntercomUserIdRequestReplyOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyIntercomUserIdRequestReplyOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        text = try container.sdkDecodeRequired(.text)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -150,16 +150,16 @@ public struct ContactReplyUserIdRequestReplyOptionsItem: Codable, Sendable {
     public init(text: String, uuid: String) throws {
         self.text = text
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension ContactReplyUserIdRequestReplyOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyUserIdRequestReplyOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        text = try container.sdkDecodeRequired(.text)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -230,22 +230,22 @@ public struct AdminReplyConversationRequest: Codable, Sendable {
     }
 }
 
-extension AdminReplyConversationRequest {
-    public init(from decoder: Decoder) throws {
+public extension AdminReplyConversationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.adminId = try container.sdkDecodeRequired(.adminId)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
-        self.attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
-        self.attachmentFiles = try container.sdkDecodeIfPresent(.attachmentFiles)
-        self.skipNotifications = try container.sdkDecodeIfPresent(.skipNotifications)
-        if let value = self.attachmentUrls {
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        adminId = try container.sdkDecodeRequired(.adminId)
+        body = try container.sdkDecodeIfPresent(.body)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
+        attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
+        attachmentFiles = try container.sdkDecodeIfPresent(.attachmentFiles)
+        skipNotifications = try container.sdkDecodeIfPresent(.skipNotifications)
+        if let value = attachmentUrls {
             try validateItems("attachment_urls", value, min: nil, max: 10)
         }
-        if let value = self.attachmentFiles {
+        if let value = attachmentFiles {
             try validateItems("attachment_files", value, min: nil, max: 10)
         }
     }
@@ -305,18 +305,18 @@ public struct ContactReplyIntercomUserIdRequest: Codable, Sendable {
     }
 }
 
-extension ContactReplyIntercomUserIdRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyIntercomUserIdRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.intercomUserId = try container.sdkDecodeRequired(.intercomUserId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
-        self.replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
-        self.attachmentFiles = try container.sdkDecodeIfPresent(.attachmentFiles)
-        if let value = self.attachmentUrls {
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        body = try container.sdkDecodeRequired(.body)
+        intercomUserId = try container.sdkDecodeRequired(.intercomUserId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
+        replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
+        attachmentFiles = try container.sdkDecodeIfPresent(.attachmentFiles)
+        if let value = attachmentUrls {
             try validateItems("attachment_urls", value, min: nil, max: 10)
         }
     }
@@ -336,16 +336,16 @@ public struct ContactReplyEmailRequestReplyOptionsItem: Codable, Sendable {
     public init(text: String, uuid: String) throws {
         self.text = text
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension ContactReplyEmailRequestReplyOptionsItem {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyEmailRequestReplyOptionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        text = try container.sdkDecodeRequired(.text)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -406,21 +406,21 @@ public struct ContactReplyUserIdRequest: Codable, Sendable {
     }
 }
 
-extension ContactReplyUserIdRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyUserIdRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
-        self.replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
-        self.attachmentFiles = try container.sdkDecodeIfPresent(.attachmentFiles)
-        if let value = self.attachmentUrls {
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        body = try container.sdkDecodeRequired(.body)
+        userId = try container.sdkDecodeRequired(.userId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
+        replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
+        attachmentFiles = try container.sdkDecodeIfPresent(.attachmentFiles)
+        if let value = attachmentUrls {
             try validateItems("attachment_urls", value, min: nil, max: 10)
         }
-        if let value = self.attachmentFiles {
+        if let value = attachmentFiles {
             try validateItems("attachment_files", value, min: nil, max: 10)
         }
     }
@@ -441,16 +441,16 @@ public struct QuickReplyOption: Codable, Sendable {
     public init(text: String, uuid: String) throws {
         self.text = text
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension QuickReplyOption {
-    public init(from decoder: Decoder) throws {
+public extension QuickReplyOption {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        text = try container.sdkDecodeRequired(.text)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -508,18 +508,18 @@ public struct ContactReplyEmailRequest: Codable, Sendable {
     }
 }
 
-extension ContactReplyEmailRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContactReplyEmailRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
-        self.replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
-        self.attachmentFiles = try container.sdkDecodeIfPresent(.attachmentFiles)
-        if let value = self.attachmentUrls {
+        messageType = try container.sdkDecodeRequired(.messageType)
+        type = try container.sdkDecodeRequired(.type)
+        body = try container.sdkDecodeRequired(.body)
+        email = try container.sdkDecodeRequired(.email)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
+        replyOptions = try container.sdkDecodeIfPresent(.replyOptions)
+        attachmentFiles = try container.sdkDecodeIfPresent(.attachmentFiles)
+        if let value = attachmentUrls {
             try validateItems("attachment_urls", value, min: nil, max: 10)
         }
     }

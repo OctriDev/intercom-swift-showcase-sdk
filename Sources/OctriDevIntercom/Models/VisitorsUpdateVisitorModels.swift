@@ -38,12 +38,12 @@ public struct UpdateVisitorRequest: Codable, Sendable {
     }
 }
 
-extension UpdateVisitorRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateVisitorRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        id = try container.sdkDecodeIfPresent(.id)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        name = try container.sdkDecodeIfPresent(.name)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
     }
 }

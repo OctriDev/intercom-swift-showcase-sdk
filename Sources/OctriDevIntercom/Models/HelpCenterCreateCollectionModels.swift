@@ -58,19 +58,19 @@ public struct CreateCollectionRequest: Codable, Sendable {
     }
 }
 
-extension CreateCollectionRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateCollectionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.helpCenterId = try container.sdkDecodeIfPresent(.helpCenterId)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        translatedContent = try container.sdkDecodeIfPresent(.translatedContent)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        helpCenterId = try container.sdkDecodeIfPresent(.helpCenterId)
     }
 }
 
-extension CreateCollectionRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateCollectionRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)

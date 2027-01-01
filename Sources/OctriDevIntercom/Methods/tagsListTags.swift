@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TagsMethods {
+public extension TagsMethods {
     /// Lists tags in the workspace. Use this endpoint to retrieve the tags available for labeling contacts, companies,
     /// and conversations.
     ///
     /// You can fetch a list of all tags for a given workspace.
-    public static func listTags(
+    static func listTags(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -25,7 +25,8 @@ extension TagsMethods {
             operationId: "listTags",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -43,7 +44,7 @@ extension TagsMethods {
     /// the tag id and the company details as specified in "Untag Company Request Payload" described below. **5. Tag
     /// Multiple Users:** You can tag a list of users. You can tag the users by passing in the tag name and the user
     /// details as specified in "Tag Users Request Payload" described below. Each operation will return a tag object.
-    public static func createTag(
+    static func createTag(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         body: CreateTagRequestBody? = nil,
@@ -53,12 +54,13 @@ extension TagsMethods {
             "POST",
             "/tags",
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "createTag",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -69,7 +71,7 @@ extension TagsMethods {
     ///
     /// - Parameters:
     ///   - tagId: The unique identifier of a given tag
-    public static func findTag(
+    static func findTag(
         config: ClientConfig,
         tagId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -83,7 +85,8 @@ extension TagsMethods {
             operationId: "findTag",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -15,7 +15,6 @@ public indirect enum CreateTagRequestBody: Sendable {
 }
 
 extension CreateTagRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -45,19 +44,27 @@ extension CreateTagRequestBody: Codable {
 
 extension CreateTagRequestBody {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(CreateOrUpdateTagRequest.self, as: Self.createOrUpdateTagRequest)
-        closest.offer(TagCompanyRequest.self, as: Self.tagCompanyRequest)
-        closest.offer(UntagCompanyRequest.self, as: Self.untagCompanyRequest)
-        closest.offer(TagMultipleUsersRequest.self, as: Self.tagMultipleUsersRequest)
+        closest.offer(CreateOrUpdateTagRequest.self, as: createOrUpdateTagRequest)
+        closest.offer(TagCompanyRequest.self, as: tagCompanyRequest)
+        closest.offer(UntagCompanyRequest.self, as: untagCompanyRequest)
+        closest.offer(TagMultipleUsersRequest.self, as: tagMultipleUsersRequest)
     }
 }
 
 extension CreateTagRequestBody {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(CreateOrUpdateTagRequest.self) { return .createOrUpdateTagRequest(value) }
-        if let value = try? container.decode(TagCompanyRequest.self) { return .tagCompanyRequest(value) }
-        if let value = try? container.decode(UntagCompanyRequest.self) { return .untagCompanyRequest(value) }
-        if let value = try? container.decode(TagMultipleUsersRequest.self) { return .tagMultipleUsersRequest(value) }
+        if let value = try? container.decode(CreateOrUpdateTagRequest.self) {
+            return .createOrUpdateTagRequest(value)
+        }
+        if let value = try? container.decode(TagCompanyRequest.self) {
+            return .tagCompanyRequest(value)
+        }
+        if let value = try? container.decode(UntagCompanyRequest.self) {
+            return .untagCompanyRequest(value)
+        }
+        if let value = try? container.decode(TagMultipleUsersRequest.self) {
+            return .tagMultipleUsersRequest(value)
+        }
         return nil
     }
 }

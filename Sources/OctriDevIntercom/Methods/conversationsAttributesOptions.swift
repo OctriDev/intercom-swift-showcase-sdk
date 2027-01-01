@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsAttributesMethods {
+public extension ConversationsAttributesMethods {
     /// Adds an option to a list-type conversation attribute and returns the attribute with its updated options. Supply
     /// `label` for the new option.
     ///
@@ -17,7 +17,7 @@ extension ConversationsAttributesMethods {
     /// - Parameters:
     ///   - id: The conversation attribute id
     ///   - label: The label for the new option.
-    public static func createConversationAttributeOption(
+    static func createConversationAttributeOption(
         config: ClientConfig,
         id: Int,
         label: String,
@@ -35,7 +35,8 @@ extension ConversationsAttributesMethods {
             operationId: "createConversationAttributeOption",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -51,7 +52,7 @@ extension ConversationsAttributesMethods {
     ///   - optionId: The UUID of the list option to update (from the `id` field in
     ///     the options array)
     ///   - label: The updated label for the option.
-    public static func updateConversationAttributeOption(
+    static func updateConversationAttributeOption(
         config: ClientConfig,
         id: Int,
         optionId: String,
@@ -67,7 +68,7 @@ extension ConversationsAttributesMethods {
                 "/conversations/attributes/",
                 sdkPathParameter("id", id),
                 "/options/",
-                sdkPathParameter("option_id", optionId)
+                sdkPathParameter("option_id", optionId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -75,7 +76,8 @@ extension ConversationsAttributesMethods {
             operationId: "updateConversationAttributeOption",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -85,7 +87,7 @@ struct CreateConversationAttributeOptionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encode(label, forKey: SdkCodingKey("label"))
     }
 }
 
@@ -94,6 +96,6 @@ struct UpdateConversationAttributeOptionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encode(label, forKey: SdkCodingKey("label"))
     }
 }

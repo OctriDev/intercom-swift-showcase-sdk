@@ -9,7 +9,7 @@ import Foundation
 
 public enum ConversationsMethods {}
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Lists conversations with cursor-based pagination. Use `per_page` to set the page size and `starting_after` to
     /// continue from a cursor; you can also request QA monitor evaluations or scorecards for each conversation.
     ///
@@ -26,7 +26,7 @@ extension ConversationsMethods {
     ///     that flagged it.
     ///   - includeScorecards: If set to true, the response will include a
     ///     `scorecards` array on each conversation with any QA scorecard results.
-    public static func listConversations(
+    static func listConversations(
         config: ClientConfig,
         perPage: Int? = nil,
         startingAfter: String? = nil,
@@ -35,7 +35,7 @@ extension ConversationsMethods {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), max: 150)
         }
 
@@ -50,7 +50,8 @@ extension ConversationsMethods {
                 SdkQueryParameter("include_scorecards", value: includeScorecards),
             ], decoder: .json, operationId: "listConversations", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

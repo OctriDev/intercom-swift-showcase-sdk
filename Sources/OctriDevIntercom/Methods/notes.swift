@@ -9,7 +9,7 @@ import Foundation
 
 public enum NotesMethods {}
 
-extension NotesMethods {
+public extension NotesMethods {
     /// Lists the notes associated with a specific company. Use the company identifier to retrieve its notes; the
     /// response includes cursor-based pagination metadata.
     ///
@@ -18,7 +18,7 @@ extension NotesMethods {
     /// - Parameters:
     ///   - companyId: The unique identifier for the company which is given by
     ///     Intercom
-    public static func listCompanyNotes(
+    static func listCompanyNotes(
         config: ClientConfig,
         companyId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -32,7 +32,8 @@ extension NotesMethods {
             operationId: "listCompanyNotes",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -48,7 +49,7 @@ extension NotesMethods {
     ///   - body: The text of the note.
     ///   - adminId: The unique identifier of the admin creating the note. If not
     ///     provided, defaults to the admin associated with the access token.
-    public static func createCompanyNote(
+    static func createCompanyNote(
         config: ClientConfig,
         companyId: String,
         body: String,
@@ -67,7 +68,8 @@ extension NotesMethods {
             operationId: "createCompanyNote",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -78,7 +80,7 @@ struct CreateCompanyNoteRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.adminId, forKey: SdkCodingKey("admin_id"))
+        try keyedContainer.encode(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(adminId, forKey: SdkCodingKey("admin_id"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Lists contacts in the workspace that are no longer active, with pagination. Use the `page` and `per_page`
     /// parameters to retrieve results in pages and locate contacts by their identifiers or contact details. Each result
     /// includes a status explaining why the contact is inactive, and merged contacts include `merged_into_id`.
@@ -17,13 +17,13 @@ extension ContactsNamespace {
     /// `status` describing why the contact is inactive: `archived`, `blocked`, `merged`, `pending_deletion`, or
     /// `permanently_deleted`. `merged_into_id` is present only when `status` is `merged`, and `external_id` and `email`
     /// are `null` for `permanently_deleted` contacts.
-    public func listDeleted(
+    func listDeleted(
         perPage: Int? = nil,
         page: Int? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedContactList {
-        return try await ContactsMethods.listDeletedContacts(
+        try await ContactsMethods.listDeletedContacts(
             config: config,
             perPage: perPage,
             page: page,

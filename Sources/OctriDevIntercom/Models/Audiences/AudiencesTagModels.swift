@@ -57,16 +57,16 @@ public struct Audience: Codable, Sendable, SdkResource {
     }
 }
 
-extension Audience {
-    public init(from decoder: Decoder) throws {
+public extension Audience {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.predicates = try container.sdkDecodeIfPresent(.predicates)
-        self.rolePredicates = try container.sdkDecodeIfPresent(.rolePredicates)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        predicates = try container.sdkDecodeIfPresent(.predicates)
+        rolePredicates = try container.sdkDecodeIfPresent(.rolePredicates)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 

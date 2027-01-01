@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Blocks a single contact. Supply the `contact_id` of the contact to block. Blocking the contact also archives the
     /// contact's conversations.
     ///
     /// Block a single contact. **Note:** conversations of the contact will also be archived during the process. More
     /// details in [FAQ How do I block Inbox spam?](https://www.intercom.com/help/en/articles/8838656-inbox-faqs)
-    public func block(
+    func block(
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactBlocked {
-        return try await ContactsMethods.blockContact(
+        try await ContactsMethods.blockContact(
             config: config,
             contactId: contactId,
             intercomVersion: intercomVersion,

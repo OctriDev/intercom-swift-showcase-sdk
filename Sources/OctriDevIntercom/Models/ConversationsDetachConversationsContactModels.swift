@@ -17,9 +17,9 @@ public struct DetachContactFromConversationRequest: Codable, Sendable {
     }
 }
 
-extension DetachContactFromConversationRequest {
-    public init(from decoder: Decoder) throws {
+public extension DetachContactFromConversationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.adminId = try container.sdkDecodeRequired(.adminId)
+        adminId = try container.sdkDecodeRequired(.adminId)
     }
 }

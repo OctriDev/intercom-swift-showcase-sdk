@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OfficeHoursMethods {
-    public struct UpdateOfficeHoursExceptionOptions: Codable, Sendable {
+public extension OfficeHoursMethods {
+    struct UpdateOfficeHoursExceptionOptions: Codable, Sendable {
         public var officeHoursScheduleId: String
         public var id: String
         public var intercomVersion: IntercomVersion?
@@ -56,7 +56,7 @@ extension OfficeHoursMethods {
     ///     `custom_hours`; omit for `closed`.
     ///   - recurringAnnually: Whether the exception repeats every year on the same
     ///     date.
-    public static func updateOfficeHoursException(
+    static func updateOfficeHoursException(
         config: ClientConfig,
         options: UpdateOfficeHoursExceptionOptions,
         requestOptions: RequestOptions? = nil
@@ -73,7 +73,7 @@ extension OfficeHoursMethods {
                 "/office_hours_schedules/",
                 sdkPathParameter("office_hours_schedule_id", options.officeHoursScheduleId),
                 "/office_hours_exceptions/",
-                sdkPathParameter("id", options.id)
+                sdkPathParameter("id", options.id),
             ].joined(),
             config: config,
             body: requestBody,
@@ -81,7 +81,8 @@ extension OfficeHoursMethods {
             operationId: "updateOfficeHoursException",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -98,19 +99,19 @@ extension OfficeHoursMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.exceptionDate, forKey: SdkCodingKey("exception_date"))
-            try keyedContainer.encodeIfPresent(self.exceptionType, forKey: SdkCodingKey("exception_type"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.timeIntervals, forKey: SdkCodingKey("time_intervals"))
-            try keyedContainer.encodeIfPresent(self.recurringAnnually, forKey: SdkCodingKey("recurring_annually"))
+            try keyedContainer.encodeIfPresent(exceptionDate, forKey: SdkCodingKey("exception_date"))
+            try keyedContainer.encodeIfPresent(exceptionType, forKey: SdkCodingKey("exception_type"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(timeIntervals, forKey: SdkCodingKey("time_intervals"))
+            try keyedContainer.encodeIfPresent(recurringAnnually, forKey: SdkCodingKey("recurring_annually"))
         }
 
         init(options: UpdateOfficeHoursExceptionOptions) {
-            self.exceptionDate = options.exceptionDate
-            self.exceptionType = options.exceptionType
-            self.name = options.name
-            self.timeIntervals = options.timeIntervals
-            self.recurringAnnually = options.recurringAnnually
+            exceptionDate = options.exceptionDate
+            exceptionType = options.exceptionType
+            name = options.name
+            timeIntervals = options.timeIntervals
+            recurringAnnually = options.recurringAnnually
         }
     }
 }

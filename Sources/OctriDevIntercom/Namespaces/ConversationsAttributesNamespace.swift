@@ -22,7 +22,7 @@ public final class ConversationsAttributesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttributeList {
-        return try await ConversationsAttributesMethods.listConversationAttributes(
+        try await ConversationsAttributesMethods.listConversationAttributes(
             config: config,
             includeArchived: includeArchived,
             intercomVersion: intercomVersion,
@@ -39,7 +39,7 @@ public final class ConversationsAttributesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.createConversationAttribute(
+        try await ConversationsAttributesMethods.createConversationAttribute(
             config: config,
             body: body,
             intercomVersion: intercomVersion,
@@ -55,7 +55,7 @@ public final class ConversationsAttributesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.getConversationAttribute(
+        try await ConversationsAttributesMethods.getConversationAttribute(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -71,7 +71,7 @@ public final class ConversationsAttributesNamespace: Sendable {
         options: ConversationsAttributesMethods.UpdateConversationAttributeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.updateConversationAttribute(
+        try await ConversationsAttributesMethods.updateConversationAttribute(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -87,7 +87,7 @@ public final class ConversationsAttributesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.deleteConversationAttribute(
+        try await ConversationsAttributesMethods.deleteConversationAttribute(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -106,7 +106,7 @@ public final class ConversationsAttributesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.createConversationAttributeOption(
+        try await ConversationsAttributesMethods.createConversationAttributeOption(
             config: config,
             id: id,
             label: label,
@@ -128,7 +128,7 @@ public final class ConversationsAttributesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.updateConversationAttributeOption(
+        try await ConversationsAttributesMethods.updateConversationAttributeOption(
             config: config,
             id: id,
             optionId: optionId,
@@ -149,7 +149,7 @@ public final class ConversationsAttributesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConversationAttribute {
-        return try await ConversationsAttributesMethods.deleteConversationAttributeOption(
+        try await ConversationsAttributesMethods.deleteConversationAttributeOption(
             config: config,
             id: id,
             optionId: optionId,

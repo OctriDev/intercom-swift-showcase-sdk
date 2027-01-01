@@ -40,13 +40,13 @@ public struct ExternalPagesList: Codable, Sendable, SdkResource {
     }
 }
 
-extension ExternalPagesList {
-    public init(from decoder: Decoder) throws {
+public extension ExternalPagesList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -162,25 +162,25 @@ public struct ExternalPage: Codable, Sendable, SdkResource {
     }
 }
 
-extension ExternalPage {
-    public init(from decoder: Decoder) throws {
+public extension ExternalPage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.html = try container.sdkDecodeRequired(.html)
-        self.aiAgentAvailability = try container.sdkDecodeRequired(.aiAgentAvailability)
-        self.aiCopilotAvailability = try container.sdkDecodeRequired(.aiCopilotAvailability)
-        self.locale = try container.sdkDecodeRequired(.locale)
-        self.sourceId = try container.sdkDecodeRequired(.sourceId)
-        self.externalId = try container.sdkDecodeRequired(.externalId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.lastIngestedAt = try container.sdkDecodeRequired(.lastIngestedAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
-        self.finAvailability = try container.sdkDecodeIfPresent(.finAvailability)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        title = try container.sdkDecodeRequired(.title)
+        html = try container.sdkDecodeRequired(.html)
+        aiAgentAvailability = try container.sdkDecodeRequired(.aiAgentAvailability)
+        aiCopilotAvailability = try container.sdkDecodeRequired(.aiCopilotAvailability)
+        locale = try container.sdkDecodeRequired(.locale)
+        sourceId = try container.sdkDecodeRequired(.sourceId)
+        externalId = try container.sdkDecodeRequired(.externalId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        lastIngestedAt = try container.sdkDecodeRequired(.lastIngestedAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
+        finAvailability = try container.sdkDecodeIfPresent(.finAvailability)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
     }
 }
 
@@ -221,13 +221,13 @@ public struct ContentImportSourcesList: Codable, Sendable, SdkResource {
     }
 }
 
-extension ContentImportSourcesList {
-    public init(from decoder: Decoder) throws {
+public extension ContentImportSourcesList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -297,18 +297,18 @@ public struct ContentImportSource: Codable, Sendable, SdkResource {
     }
 }
 
-extension ContentImportSource {
-    public init(from decoder: Decoder) throws {
+public extension ContentImportSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.lastSyncedAt = try container.sdkDecodeRequired(.lastSyncedAt)
-        self.syncBehavior = try container.sdkDecodeRequired(.syncBehavior)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        lastSyncedAt = try container.sdkDecodeRequired(.lastSyncedAt)
+        syncBehavior = try container.sdkDecodeRequired(.syncBehavior)
+        status = try container.sdkDecodeRequired(.status)
+        url = try container.sdkDecodeRequired(.url)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
     }
 }
 

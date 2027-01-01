@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Updates an existing conversation, including its title, read state, company association, and writable custom
     /// attributes. Supply only the fields you want to change; set `company_id` to null to remove the company
     /// association. Use the reply or manage conversation endpoints to send messages or change assignment and
@@ -39,7 +39,7 @@ extension ConversationsMethods {
     ///   - companyId: The ID of the company that the conversation is associated with.
     ///     The unique identifier for the company which is given by Intercom. Set to nil
     ///     to remove company.
-    public static func updateConversation(
+    static func updateConversation(
         config: ClientConfig,
         conversationId: Int,
         displayAs: String? = nil,
@@ -65,7 +65,8 @@ extension ConversationsMethods {
                 SdkQueryParameter("display_as", value: displayAs),
             ], body: requestBody, decoder: .json, operationId: "updateConversation", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -78,9 +79,9 @@ struct UpdateConversationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.read, forKey: SdkCodingKey("read"))
-        try keyedContainer.encodeIfPresent(self.title, forKey: SdkCodingKey("title"))
-        try keyedContainer.encodeIfPresent(self.customAttributes, forKey: SdkCodingKey("custom_attributes"))
-        try keyedContainer.encodeIfPresent(self.companyId, forKey: SdkCodingKey("company_id"))
+        try keyedContainer.encodeIfPresent(read, forKey: SdkCodingKey("read"))
+        try keyedContainer.encodeIfPresent(title, forKey: SdkCodingKey("title"))
+        try keyedContainer.encodeIfPresent(customAttributes, forKey: SdkCodingKey("custom_attributes"))
+        try keyedContainer.encodeIfPresent(companyId, forKey: SdkCodingKey("company_id"))
     }
 }

@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Unarchives a single contact. Supply the `contact_id` of the contact to restore from the archived state. The
     /// response includes the contact reference and an `archived` flag.
     ///
     /// You can unarchive a single contact.
-    public func unarchive(
+    func unarchive(
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactUnarchived {
-        return try await ContactsMethods.unarchiveContact(
+        try await ContactsMethods.unarchiveContact(
             config: config,
             contactId: contactId,
             intercomVersion: intercomVersion,

@@ -65,17 +65,17 @@ public struct DataEvent: Codable, Sendable {
     }
 }
 
-extension DataEvent {
-    public init(from decoder: Decoder) throws {
+public extension DataEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventName = try container.sdkDecodeRequired(.eventName)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.intercomUserId = try container.sdkDecodeIfPresent(.intercomUserId)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        eventName = try container.sdkDecodeRequired(.eventName)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        id = try container.sdkDecodeIfPresent(.id)
+        intercomUserId = try container.sdkDecodeIfPresent(.intercomUserId)
+        email = try container.sdkDecodeIfPresent(.email)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 

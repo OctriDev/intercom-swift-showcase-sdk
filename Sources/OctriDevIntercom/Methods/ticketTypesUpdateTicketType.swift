@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TicketTypesMethods {
-    public struct UpdateTicketTypeOptions: Codable, Sendable {
+public extension TicketTypesMethods {
+    struct UpdateTicketTypeOptions: Codable, Sendable {
         public var ticketTypeId: String
         public var intercomVersion: IntercomVersion?
         public var name: String?
@@ -57,7 +57,7 @@ extension TicketTypesMethods {
     ///   - isInternal: Whether the tickets associated with this ticket type are
     ///     intended for internal use only or will be shared with customers. This is
     ///     currently a limited attribute.
-    public static func updateTicketType(
+    static func updateTicketType(
         config: ClientConfig,
         options: UpdateTicketTypeOptions,
         requestOptions: RequestOptions? = nil
@@ -73,7 +73,8 @@ extension TicketTypesMethods {
             operationId: "updateTicketType",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -88,20 +89,20 @@ struct UpdateTicketTypeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.category, forKey: SdkCodingKey("category"))
-        try keyedContainer.encodeIfPresent(self.icon, forKey: SdkCodingKey("icon"))
-        try keyedContainer.encodeIfPresent(self.archived, forKey: SdkCodingKey("archived"))
-        try keyedContainer.encodeIfPresent(self.isInternal, forKey: SdkCodingKey("is_internal"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(category, forKey: SdkCodingKey("category"))
+        try keyedContainer.encodeIfPresent(icon, forKey: SdkCodingKey("icon"))
+        try keyedContainer.encodeIfPresent(archived, forKey: SdkCodingKey("archived"))
+        try keyedContainer.encodeIfPresent(isInternal, forKey: SdkCodingKey("is_internal"))
     }
 
     init(options: TicketTypesMethods.UpdateTicketTypeOptions) {
-        self.name = options.name
-        self.description = options.description
-        self.category = options.category
-        self.icon = options.icon
-        self.archived = options.archived
-        self.isInternal = options.isInternal
+        name = options.name
+        description = options.description
+        category = options.category
+        icon = options.icon
+        archived = options.archived
+        isInternal = options.isInternal
     }
 }

@@ -52,16 +52,16 @@ public struct CreateConversationRequest: Codable, Sendable {
     }
 }
 
-extension CreateConversationRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.brandId = try container.sdkDecodeIfPresent(.brandId)
-        if let value = self.attachmentUrls {
+        from = try container.sdkDecodeRequired(.from)
+        body = try container.sdkDecodeRequired(.body)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        attachmentUrls = try container.sdkDecodeIfPresent(.attachmentUrls)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        brandId = try container.sdkDecodeIfPresent(.brandId)
+        if let value = attachmentUrls {
             try validateItems("attachment_urls", value, min: nil, max: 10)
         }
     }
@@ -83,16 +83,16 @@ public struct CreateConversationRequestFrom: Codable, Sendable {
     public init(type: CreateConversationRequestFromType, id: String) throws {
         self.type = type
         self.id = id
-            try validateLength("id", self.id, min: 24, max: 24)
+        try validateLength("id", self.id, min: 24, max: 24)
     }
 }
 
-extension CreateConversationRequestFrom {
-    public init(from decoder: Decoder) throws {
+public extension CreateConversationRequestFrom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-            try validateLength("id", self.id, min: 24, max: 24)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        try validateLength("id", id, min: 24, max: 24)
     }
 }
 

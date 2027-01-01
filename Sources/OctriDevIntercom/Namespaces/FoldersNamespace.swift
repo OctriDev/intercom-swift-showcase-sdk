@@ -25,7 +25,7 @@ public final class FoldersNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFoldersResponse {
-        return try await FoldersMethods.listFolders(
+        try await FoldersMethods.listFolders(
             config: config,
             page: page,
             perPage: perPage,
@@ -45,7 +45,7 @@ public final class FoldersNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Folder {
-        return try await FoldersMethods.createFolder(
+        try await FoldersMethods.createFolder(
             config: config,
             folder: folder,
             intercomVersion: intercomVersion,
@@ -62,7 +62,7 @@ public final class FoldersNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Folder {
-        return try await FoldersMethods.retrieveFolder(
+        try await FoldersMethods.retrieveFolder(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -80,7 +80,7 @@ public final class FoldersNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Folder {
-        return try await FoldersMethods.updateFolder(
+        try await FoldersMethods.updateFolder(
             config: config,
             id: id,
             folder: folder,
@@ -99,7 +99,7 @@ public final class FoldersNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedFolderObject {
-        return try await FoldersMethods.deleteFolder(
+        try await FoldersMethods.deleteFolder(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

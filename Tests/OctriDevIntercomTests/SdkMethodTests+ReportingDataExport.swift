@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createEnqueue")
         let actual = try await client.reportingDataExport.createEnqueue(
-                    datasetId: "conversation",
-                    attributeIds: ["conversation_id", "conversation_started_at"],
-                    startTime: 1717490000,
-                    endTime: 1717510000,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            datasetId: "conversation",
+            attributeIds: ["conversation_id", "conversation_started_at"],
+            startTime: 1_717_490_000,
+            endTime: 1_717_510_000,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createEnqueue", "400")
         await example.expectError(400) {
-        try await client.reportingDataExport.createEnqueue(
-                    datasetId: "conversation",
-                    attributeIds: ["conversation_id", "conversation_started_at"],
-                    startTime: 1717490000,
-                    endTime: 1717510000,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.reportingDataExport.createEnqueue(
+                datasetId: "conversation",
+                attributeIds: ["conversation_id", "conversation_started_at"],
+                startTime: 1_717_490_000,
+                endTime: 1_717_510_000,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -37,23 +37,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDownloadReportingData")
         _ = try await client.reportingDataExport.getDownloadReportingData(
-                    jobIdentifier: "job_identifier",
-                    appId: "app-1",
-                    accept: example.argument("accept"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            jobIdentifier: "job_identifier",
+            appId: "app-1",
+            accept: example.argument("accept"),
+            intercomVersion: example.argument("intercomVersion")
+        )
     }
 
     func testGetDownloadReportingData404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getDownloadReportingData", "404")
         await example.expectError(404) {
-        try await client.reportingDataExport.getDownloadReportingData(
-                    jobIdentifier: "job_identifier",
-                    appId: "app-1",
-                    accept: example.argument("accept"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.reportingDataExport.getDownloadReportingData(
+                jobIdentifier: "job_identifier",
+                appId: "app-1",
+                accept: example.argument("accept"),
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -61,11 +61,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getReportingData")
         let actual = try await client.reportingDataExport.getReportingData(
-                    jobIdentifier: "job_identifier",
-                    appId: "app-1",
-                    clientId: "client-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            jobIdentifier: "job_identifier",
+            appId: "app-1",
+            clientId: "client-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -73,12 +73,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getReportingData", "404")
         await example.expectError(404) {
-        try await client.reportingDataExport.getReportingData(
-                    jobIdentifier: "job_identifier",
-                    appId: "app-1",
-                    clientId: "client-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.reportingDataExport.getReportingData(
+                jobIdentifier: "job_identifier",
+                appId: "app-1",
+                clientId: "client-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -86,8 +86,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listGetDatasets")
         let actual = try await client.reportingDataExport.listGetDatasets(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 }

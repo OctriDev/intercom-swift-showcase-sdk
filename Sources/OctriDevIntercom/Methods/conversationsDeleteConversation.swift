@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Deletes a conversation permanently, with reporting-data retention controlled by `retain_metrics`. When
     /// `retain_metrics` is `false`, the authenticated user must have the `delete_conversations_and_metrics` OAuth
     /// scope; this also deletes the conversation's associated reporting data.
@@ -27,7 +27,7 @@ extension ConversationsMethods {
     ///     reporting data. If false, deletes the conversation and all associated
     ///     reporting data. Setting to false requires the
     ///     `delete_conversations_and_metrics` OAuth scope.
-    public static func deleteConversation(
+    static func deleteConversation(
         config: ClientConfig,
         conversationId: Int,
         retainMetrics: Bool? = nil,
@@ -42,7 +42,8 @@ extension ConversationsMethods {
                 SdkQueryParameter("retain_metrics", value: retainMetrics),
             ], decoder: .json, operationId: "deleteConversation", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

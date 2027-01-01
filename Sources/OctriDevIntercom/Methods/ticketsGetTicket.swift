@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TicketsMethods {
+public extension TicketsMethods {
     /// Retrieves the details of a single ticket. Use `ticket_id` to look up a ticket by its internal API ID, rather
     /// than the ticket number displayed in the Inbox. The response includes ticket status, assignments, attributes, and
     /// ticket parts.
@@ -20,7 +20,7 @@ extension TicketsMethods {
     ///     internal `id` field from the API response, not the `ticket_id` displayed in
     ///     the Intercom Inbox (e.g., #12345). Use the `id` value from the ticket object
     ///     returned by the API. {% /admonition %}
-    public static func getTicket(
+    static func getTicket(
         config: ClientConfig,
         ticketId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -34,7 +34,8 @@ extension TicketsMethods {
             operationId: "getTicket",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

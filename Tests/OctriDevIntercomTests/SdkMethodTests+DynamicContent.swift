@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createDynamicContent")
         let actual = try await client.dynamicContent.create(
-                    name: "Support phone number",
-                    contentType: example.argument("contentType"),
-                    defaultLocale: "en",
-                    variations: example.argument("variations"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            name: "Support phone number",
+            contentType: example.argument("contentType"),
+            defaultLocale: "en",
+            variations: example.argument("variations"),
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createDynamicContent", "401")
         await example.expectError(401) {
-        try await client.dynamicContent.create(
-                    name: "Support phone number",
-                    contentType: example.argument("contentType"),
-                    defaultLocale: "en",
-                    variations: example.argument("variations"),
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.dynamicContent.create(
+                name: "Support phone number",
+                contentType: example.argument("contentType"),
+                defaultLocale: "en",
+                variations: example.argument("variations"),
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -37,19 +37,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteDynamicContent")
         _ = try await client.dynamicContent.delete(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
     }
 
     func testDeleteDynamicContent401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteDynamicContent", "401")
         await example.expectError(401) {
-        try await client.dynamicContent.delete(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.dynamicContent.delete(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -57,9 +57,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDynamicContent")
         let actual = try await client.dynamicContent.get(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -67,10 +67,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getDynamicContent", "401")
         await example.expectError(401) {
-        try await client.dynamicContent.get(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.dynamicContent.get(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -78,10 +78,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listDynamicContents")
         let actual = try await client.dynamicContent.list(
-                    page: 1,
-                    perPage: 20,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            page: 1,
+            perPage: 20,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -89,11 +89,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listDynamicContents", "401")
         await example.expectError(401) {
-        try await client.dynamicContent.list(
-                    page: 1,
-                    perPage: 20,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.dynamicContent.list(
+                page: 1,
+                perPage: 20,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -101,12 +101,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateDynamicContent")
         let actual = try await client.dynamicContent.update(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion"),
-                    name: example.argument("name"),
-                    defaultLocale: example.argument("name"),
-                    variations: example.argument("variations")
-                )
+            id: "123",
+            intercomVersion: example.argument("intercomVersion"),
+            name: example.argument("name"),
+            defaultLocale: example.argument("name"),
+            variations: example.argument("variations")
+        )
         try example.expect(actual)
     }
 
@@ -114,13 +114,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateDynamicContent", "401")
         await example.expectError(401) {
-        try await client.dynamicContent.update(
-                    id: "123",
-                    intercomVersion: example.argument("intercomVersion"),
-                    name: example.argument("name"),
-                    defaultLocale: example.argument("name"),
-                    variations: example.argument("variations")
-                )
+            try await client.dynamicContent.update(
+                id: "123",
+                intercomVersion: example.argument("intercomVersion"),
+                name: example.argument("name"),
+                defaultLocale: example.argument("name"),
+                variations: example.argument("variations")
+            )
         }
     }
 }

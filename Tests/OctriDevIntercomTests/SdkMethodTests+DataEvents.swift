@@ -10,29 +10,29 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createDataEvent")
         _ = try await client.dataEvents.create(
-                    intercomVersion: example.argument("intercomVersion"),
-                    eventName: "invited-friend",
-                    createdAt: 1671028894,
-                    userId: "314159",
-                    id: "8a88a590-e1c3-41e2-a502-e0649dbf721c",
-                    email: "frodo.baggins@example.com",
-                    metadata: example.argument("metadata")
-                )
+            intercomVersion: example.argument("intercomVersion"),
+            eventName: "invited-friend",
+            createdAt: 1_671_028_894,
+            userId: "314159",
+            id: "8a88a590-e1c3-41e2-a502-e0649dbf721c",
+            email: "frodo.baggins@example.com",
+            metadata: example.argument("metadata")
+        )
     }
 
     func testCreateDataEvent401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createDataEvent", "401")
         await example.expectError(401) {
-        try await client.dataEvents.create(
-                    intercomVersion: example.argument("intercomVersion"),
-                    eventName: "invited-friend",
-                    createdAt: 1671028894,
-                    userId: "314159",
-                    id: "8a88a590-e1c3-41e2-a502-e0649dbf721c",
-                    email: "frodo.baggins@example.com",
-                    metadata: example.argument("metadata")
-                )
+            try await client.dataEvents.create(
+                intercomVersion: example.argument("intercomVersion"),
+                eventName: "invited-friend",
+                createdAt: 1_671_028_894,
+                userId: "314159",
+                id: "8a88a590-e1c3-41e2-a502-e0649dbf721c",
+                email: "frodo.baggins@example.com",
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -40,21 +40,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dataEventSummaries")
         _ = try await client.dataEvents.summaries(
-                    intercomVersion: example.argument("intercomVersion"),
-                    userId: "314159",
-                    eventSummaries: example.argument("eventSummaries")
-                )
+            intercomVersion: example.argument("intercomVersion"),
+            userId: "314159",
+            eventSummaries: example.argument("eventSummaries")
+        )
     }
 
     func testDataEventSummaries401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dataEventSummaries", "401")
         await example.expectError(401) {
-        try await client.dataEvents.summaries(
-                    intercomVersion: example.argument("intercomVersion"),
-                    userId: "314159",
-                    eventSummaries: example.argument("eventSummaries")
-                )
+            try await client.dataEvents.summaries(
+                intercomVersion: example.argument("intercomVersion"),
+                userId: "314159",
+                eventSummaries: example.argument("eventSummaries")
+            )
         }
     }
 
@@ -62,11 +62,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listDataEvents")
         let actual = try await client.dataEvents.list(
-                    filter: example.argument("filter"),
-                    type: "type",
-                    summary: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            filter: example.argument("filter"),
+            type: "type",
+            summary: false,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -74,12 +74,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listDataEvents", "401")
         await example.expectError(401) {
-        try await client.dataEvents.list(
-                    filter: example.argument("filter"),
-                    type: "type",
-                    summary: false,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.dataEvents.list(
+                filter: example.argument("filter"),
+                type: "type",
+                summary: false,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

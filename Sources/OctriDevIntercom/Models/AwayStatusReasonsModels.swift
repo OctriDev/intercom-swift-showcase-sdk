@@ -23,11 +23,11 @@ public struct AwayStatusReasonList: Codable, Sendable, SdkResource {
     }
 }
 
-extension AwayStatusReasonList {
-    public init(from decoder: Decoder) throws {
+public extension AwayStatusReasonList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -86,17 +86,17 @@ public struct AwayStatusReason: Codable, Sendable {
     }
 }
 
-extension AwayStatusReason {
-    public init(from decoder: Decoder) throws {
+public extension AwayStatusReason {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.emoji = try container.sdkDecodeIfPresent(.emoji)
-        self.order = try container.sdkDecodeIfPresent(.order)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        label = try container.sdkDecodeIfPresent(.label)
+        emoji = try container.sdkDecodeIfPresent(.emoji)
+        order = try container.sdkDecodeIfPresent(.order)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 

@@ -9,7 +9,7 @@ import Foundation
 
 public enum ArticlesMethods {}
 
-extension ArticlesMethods {
+public extension ArticlesMethods {
     /// Lists articles, ordered by `updated_at` with the most recently updated articles first. Use cursor-based
     /// pagination to retrieve additional pages of results.
     ///
@@ -17,7 +17,7 @@ extension ArticlesMethods {
     /// the articles sorted and ordered? > > Articles will be returned in descending order on the `updated_at`
     /// attribute. This means if you need to iterate through results then we'll show the most recently updated articles
     /// first.
-    public static func listArticles(
+    static func listArticles(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,8 @@ extension ArticlesMethods {
             operationId: "listArticles",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

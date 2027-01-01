@@ -28,12 +28,12 @@ public struct ConvertVisitorRequestUser: Codable, Sendable {
     }
 }
 
-extension ConvertVisitorRequestUser {
-    public init(from decoder: Decoder) throws {
+public extension ConvertVisitorRequestUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.email = try container.sdkDecodeIfPresent(.email)
+        id = try container.sdkDecodeIfPresent(.id)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        email = try container.sdkDecodeIfPresent(.email)
     }
 }
 
@@ -60,12 +60,12 @@ public struct ConvertVisitorRequest: Codable, Sendable {
     }
 }
 
-extension ConvertVisitorRequest {
-    public init(from decoder: Decoder) throws {
+public extension ConvertVisitorRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.user = try container.sdkDecodeRequired(.user)
-        self.visitor = try container.sdkDecodeRequired(.visitor)
+        type = try container.sdkDecodeRequired(.type)
+        user = try container.sdkDecodeRequired(.user)
+        visitor = try container.sdkDecodeRequired(.visitor)
     }
 }
 
@@ -94,11 +94,11 @@ public struct ConvertVisitorRequestVisitor: Codable, Sendable {
     }
 }
 
-extension ConvertVisitorRequestVisitor {
-    public init(from decoder: Decoder) throws {
+public extension ConvertVisitorRequestVisitor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.email = try container.sdkDecodeIfPresent(.email)
+        id = try container.sdkDecodeIfPresent(.id)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        email = try container.sdkDecodeIfPresent(.email)
     }
 }

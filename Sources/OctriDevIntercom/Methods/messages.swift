@@ -9,8 +9,8 @@ import Foundation
 
 public enum MessagesMethods {}
 
-extension MessagesMethods {
-    public struct CreateMessageOptions: Codable, Sendable {
+public extension MessagesMethods {
+    struct CreateMessageOptions: Codable, Sendable {
         public var intercomVersion: IntercomVersion?
         public var messageType: CreateMessageRequestMessageType?
         public var subject: String?
@@ -79,7 +79,7 @@ extension MessagesMethods {
     ///   - createConversationWithoutContactReply: Whether a conversation should be
     ///     opened in the inbox for the message without the contact replying. Defaults
     ///     to false if not provided.
-    public static func createMessage(
+    static func createMessage(
         config: ClientConfig,
         options: CreateMessageOptions,
         requestOptions: RequestOptions? = nil
@@ -97,7 +97,8 @@ extension MessagesMethods {
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["400": ApiError.self, "401": ApiError.self, "403": ApiError.self, "422": ApiError.self])
+            errors: ["400": ApiError.self, "401": ApiError.self, "403": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -116,31 +117,31 @@ struct CreateMessageRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.messageType, forKey: SdkCodingKey("message_type"))
-        try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.template, forKey: SdkCodingKey("template"))
-        try keyedContainer.encodeIfPresent(self.from, forKey: SdkCodingKey("from"))
-        try keyedContainer.encodeIfPresent(self.to, forKey: SdkCodingKey("to"))
-        try keyedContainer.encodeIfPresent(self.cc, forKey: SdkCodingKey("cc"))
-        try keyedContainer.encodeIfPresent(self.bcc, forKey: SdkCodingKey("bcc"))
-        try keyedContainer.encodeIfPresent(self.createdAt, forKey: SdkCodingKey("created_at"))
+        try keyedContainer.encodeIfPresent(messageType, forKey: SdkCodingKey("message_type"))
+        try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(template, forKey: SdkCodingKey("template"))
+        try keyedContainer.encodeIfPresent(from, forKey: SdkCodingKey("from"))
+        try keyedContainer.encodeIfPresent(to, forKey: SdkCodingKey("to"))
+        try keyedContainer.encodeIfPresent(cc, forKey: SdkCodingKey("cc"))
+        try keyedContainer.encodeIfPresent(bcc, forKey: SdkCodingKey("bcc"))
+        try keyedContainer.encodeIfPresent(createdAt, forKey: SdkCodingKey("created_at"))
         try keyedContainer.encodeIfPresent(
-            self.createConversationWithoutContactReply,
+            createConversationWithoutContactReply,
             forKey: SdkCodingKey("create_conversation_without_contact_reply")
         )
     }
 
     init(options: MessagesMethods.CreateMessageOptions) {
-        self.messageType = options.messageType
-        self.subject = options.subject
-        self.body = options.body
-        self.template = options.template
-        self.from = options.from
-        self.to = options.to
-        self.cc = options.cc
-        self.bcc = options.bcc
-        self.createdAt = options.createdAt
-        self.createConversationWithoutContactReply = options.createConversationWithoutContactReply
+        messageType = options.messageType
+        subject = options.subject
+        body = options.body
+        template = options.template
+        from = options.from
+        to = options.to
+        cc = options.cc
+        bcc = options.bcc
+        createdAt = options.createdAt
+        createConversationWithoutContactReply = options.createConversationWithoutContactReply
     }
 }

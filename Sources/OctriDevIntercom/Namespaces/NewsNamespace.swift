@@ -21,7 +21,7 @@ public final class NewsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedResponse {
-        return try await NewsMethods.listNewsItems(
+        try await NewsMethods.listNewsItems(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -37,7 +37,7 @@ public final class NewsNamespace: Sendable {
         options: NewsMethods.CreateNewsItemOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> NewsItem {
-        return try await NewsMethods.createNewsItem(config: config, options: options, requestOptions: requestOptions)
+        try await NewsMethods.createNewsItem(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves the details of a single news item by its unique identifier. Use this operation to fetch the item's
@@ -49,7 +49,7 @@ public final class NewsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NewsItem {
-        return try await NewsMethods.retrieveNewsItem(
+        try await NewsMethods.retrieveNewsItem(
             config: config,
             newsItemId: newsItemId,
             intercomVersion: intercomVersion,
@@ -64,7 +64,7 @@ public final class NewsNamespace: Sendable {
         options: NewsMethods.UpdateNewsItemOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> NewsItem {
-        return try await NewsMethods.updateNewsItem(config: config, options: options, requestOptions: requestOptions)
+        try await NewsMethods.updateNewsItem(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Deletes a single news item by its unique identifier. Use this operation when you want to remove a news item from
@@ -77,7 +77,7 @@ public final class NewsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await NewsMethods.deleteNewsItem(
+        try await NewsMethods.deleteNewsItem(
             config: config,
             newsItemId: newsItemId,
             intercomVersion: intercomVersion,
@@ -94,7 +94,7 @@ public final class NewsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedResponse {
-        return try await NewsMethods.listLiveNewsfeedItems(
+        try await NewsMethods.listLiveNewsfeedItems(
             config: config,
             newsfeedId: newsfeedId,
             intercomVersion: intercomVersion,
@@ -110,7 +110,7 @@ public final class NewsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedResponse {
-        return try await NewsMethods.listNewsfeeds(
+        try await NewsMethods.listNewsfeeds(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -126,7 +126,7 @@ public final class NewsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Newsfeed {
-        return try await NewsMethods.retrieveNewsfeed(
+        try await NewsMethods.retrieveNewsfeed(
             config: config,
             newsfeedId: newsfeedId,
             intercomVersion: intercomVersion,

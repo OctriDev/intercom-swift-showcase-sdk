@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InternalArticlesMethods {
+public extension InternalArticlesMethods {
     /// Deletes a specific internal article. Use `internal_article_id` to identify the article to remove. The response
     /// confirms whether the article was deleted.
     ///
@@ -17,7 +17,7 @@ extension InternalArticlesMethods {
     /// - Parameters:
     ///   - internalArticleId: The unique identifier for the internal article which is
     ///     given by Intercom.
-    public static func deleteInternalArticle(
+    static func deleteInternalArticle(
         config: ClientConfig,
         internalArticleId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension InternalArticlesMethods {
             operationId: "deleteInternalArticle",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

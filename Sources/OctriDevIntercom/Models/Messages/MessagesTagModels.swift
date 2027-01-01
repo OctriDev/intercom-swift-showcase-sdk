@@ -58,16 +58,16 @@ public struct Message: Codable, Sendable, SdkResource {
     }
 }
 
-extension Message {
-    public init(from decoder: Decoder) throws {
+public extension Message {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.body = try container.sdkDecodeRequired(.body)
-        self.messageType = try container.sdkDecodeRequired(.messageType)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        body = try container.sdkDecodeRequired(.body)
+        messageType = try container.sdkDecodeRequired(.messageType)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
     }
 }
 

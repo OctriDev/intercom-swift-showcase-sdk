@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Creates multiple contacts without updating contacts that already exist. Submit up to 100 contact objects in
     /// `contacts`; duplicate `email` or `external_id` values cause those items to be rejected while other contacts in
     /// the batch can still be created. Poll `GET /contacts/bulk/{id}` with the returned job ID to check asynchronous
@@ -25,13 +25,13 @@ extension ContactsNamespace {
     /// name="Limits" %} - Maximum of 100 contacts per request. - You can append tasks to an existing job by including
     /// `job.id` in the request body. - Tag application is best-effort and processed asynchronously: unknown tag IDs are
     /// skipped, and per-tag results are not returned in the job status. {% /admonition %}
-    public func bulkCreate(
+    func bulkCreate(
         contacts: [BulkCreateContactsRequestContactsItem],
         intercomVersion: IntercomVersion? = nil,
         job: BulkCreateContactsRequestJob? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactsBulkJob {
-        return try await ContactsMethods.bulkCreateContacts(
+        try await ContactsMethods.bulkCreateContacts(
             config: config,
             contacts: contacts,
             intercomVersion: intercomVersion,
@@ -52,13 +52,13 @@ extension ContactsNamespace {
     /// name="Limits" %} - Maximum of 100 contacts per request. - You can append tasks to an existing job by including
     /// `job.id` in the request body. - Tag application is best-effort and processed asynchronously: unknown tag IDs are
     /// skipped, and per-tag results are not returned in the job status. {% /admonition %}
-    public func bulkUpdate(
+    func bulkUpdate(
         contacts: [BulkUpdateContactsRequestContactsItem],
         intercomVersion: IntercomVersion? = nil,
         job: BulkUpdateContactsRequestJob? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactsBulkJob {
-        return try await ContactsMethods.bulkUpdateContacts(
+        try await ContactsMethods.bulkUpdateContacts(
             config: config,
             contacts: contacts,
             intercomVersion: intercomVersion,
@@ -79,13 +79,13 @@ extension ContactsNamespace {
     /// /contacts/bulk/{id}`) without failing the rest of the batch. {% /admonition %} {% admonition type="info"
     /// name="Limits" %} - Maximum of 100 contacts per request. - You can append tasks to an existing job by including
     /// `job.id` in the request body. {% /admonition %}
-    public func bulkDelete(
+    func bulkDelete(
         contacts: [BulkDeleteContactsRequestContactsItem],
         intercomVersion: IntercomVersion? = nil,
         job: BulkDeleteContactsRequestJob? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactsBulkJob {
-        return try await ContactsMethods.bulkDeleteContacts(
+        try await ContactsMethods.bulkDeleteContacts(
             config: config,
             contacts: contacts,
             intercomVersion: intercomVersion,
@@ -100,12 +100,12 @@ extension ContactsNamespace {
     ///
     /// You can check the status of a bulk contact update job. The `state` field indicates the overall job progress:
     /// `pending`, `running`, `completed`, or `completed_with_errors`.
-    public func showBulkUpdateJob(
+    func showBulkUpdateJob(
         id: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactsBulkJob {
-        return try await ContactsMethods.showBulkUpdateContactsJob(
+        try await ContactsMethods.showBulkUpdateContactsJob(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

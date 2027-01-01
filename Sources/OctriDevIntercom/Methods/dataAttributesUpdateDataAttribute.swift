@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataAttributesMethods {
+public extension DataAttributesMethods {
     /// Updates a data attribute's description, archive state, Messenger write access, or list options. Supply only the
     /// properties you want to change; list attributes require at least two options when options are provided. Changing
     /// an attribute's data type through this API is not supported; change it in the UI.
@@ -21,7 +21,7 @@ extension DataAttributesMethods {
     ///   - archived: Whether the attribute is to be archived or not.
     ///   - description: The readable description you see in the UI for the attribute.
     ///   - messengerWritable: Can this attribute be updated by the Messenger
-    public static func updateDataAttribute(
+    static func updateDataAttribute(
         config: ClientConfig,
         dataAttributeId: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -47,7 +47,8 @@ extension DataAttributesMethods {
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -59,8 +60,8 @@ struct UpdateDataAttributeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.archived, forKey: SdkCodingKey("archived"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.messengerWritable, forKey: SdkCodingKey("messenger_writable"))
+        try keyedContainer.encodeIfPresent(archived, forKey: SdkCodingKey("archived"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(messengerWritable, forKey: SdkCodingKey("messenger_writable"))
     }
 }

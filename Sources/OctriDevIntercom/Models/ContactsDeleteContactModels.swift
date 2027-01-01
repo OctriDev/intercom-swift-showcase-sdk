@@ -34,13 +34,13 @@ public struct ContactDeleted: Codable, Sendable, SdkResource {
     }
 }
 
-extension ContactDeleted {
-    public init(from decoder: Decoder) throws {
+public extension ContactDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FinAgentMethods {
+public extension FinAgentMethods {
     /// Triggers a specified Fin procedure on a new conversation, guaranteeing that Fin runs the named procedure rather
     /// than routing the request among procedures. Provide `procedure_id`, `conversation_id`, and `user`; the message is
     /// optional. Fin reports progress asynchronously through events or Server-Sent Events, and you can send a user's
@@ -35,7 +35,7 @@ extension FinAgentMethods {
     ///     as `messenger_environment` in your Messenger installation. Defaults to the
     ///     workspace's default environment; an identifier that matches no environment
     ///     is rejected.
-    public static func runFinProcedure(
+    static func runFinProcedure(
         config: ClientConfig,
         procedureId: String,
         conversationId: String,
@@ -63,7 +63,8 @@ extension FinAgentMethods {
             operationId: "runFinProcedure",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -77,10 +78,10 @@ struct RunFinProcedureRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.conversationId, forKey: SdkCodingKey("conversation_id"))
-        try keyedContainer.encode(self.user, forKey: SdkCodingKey("user"))
-        try keyedContainer.encodeIfPresent(self.message, forKey: SdkCodingKey("message"))
-        try keyedContainer.encodeIfPresent(self.conversationMetadata, forKey: SdkCodingKey("conversation_metadata"))
-        try keyedContainer.encodeIfPresent(self.environment, forKey: SdkCodingKey("environment"))
+        try keyedContainer.encode(conversationId, forKey: SdkCodingKey("conversation_id"))
+        try keyedContainer.encode(user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encodeIfPresent(message, forKey: SdkCodingKey("message"))
+        try keyedContainer.encodeIfPresent(conversationMetadata, forKey: SdkCodingKey("conversation_metadata"))
+        try keyedContainer.encodeIfPresent(environment, forKey: SdkCodingKey("environment"))
     }
 }

@@ -21,7 +21,7 @@ public final class EmailsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmailList {
-        return try await EmailsMethods.listEmails(
+        try await EmailsMethods.listEmails(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -37,7 +37,7 @@ public final class EmailsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmailSetting {
-        return try await EmailsMethods.retrieveEmail(
+        try await EmailsMethods.retrieveEmail(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("jobsStatus")
         let actual = try await client.jobs.status(
-                    jobId: "job-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            jobId: "job-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("jobsStatus", "401")
         await example.expectError(401) {
-        try await client.jobs.status(
-                    jobId: "job-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.jobs.status(
+                jobId: "job-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

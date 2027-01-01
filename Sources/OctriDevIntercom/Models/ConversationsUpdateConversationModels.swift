@@ -42,12 +42,12 @@ public struct UpdateConversationRequest: Codable, Sendable {
     }
 }
 
-extension UpdateConversationRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateConversationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.read = try container.sdkDecodeIfPresent(.read)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
-        self.companyId = try container.sdkDecodeIfPresent(.companyId)
+        read = try container.sdkDecodeIfPresent(.read)
+        title = try container.sdkDecodeIfPresent(.title)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        companyId = try container.sdkDecodeIfPresent(.companyId)
     }
 }

@@ -28,12 +28,12 @@ public struct EmailAddressHeader: Codable, Sendable {
     }
 }
 
-extension EmailAddressHeader {
-    public init(from decoder: Decoder) throws {
+public extension EmailAddressHeader {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -61,11 +61,11 @@ public struct EmailMessageMetadata: Codable, Sendable {
     }
 }
 
-extension EmailMessageMetadata {
-    public init(from decoder: Decoder) throws {
+public extension EmailMessageMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subject = try container.sdkDecodeIfPresent(.subject)
-        self.emailAddressHeaders = try container.sdkDecodeIfPresent(.emailAddressHeaders)
-        self.messageId = try container.sdkDecodeIfPresent(.messageId)
+        subject = try container.sdkDecodeIfPresent(.subject)
+        emailAddressHeaders = try container.sdkDecodeIfPresent(.emailAddressHeaders)
+        messageId = try container.sdkDecodeIfPresent(.messageId)
     }
 }

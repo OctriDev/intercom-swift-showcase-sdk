@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Submits a reply to a conversation as an admin or on behalf of a contact, or adds an admin note. Choose a contact
     /// identifier or provide the admin reply fields, including `message_type` and `admin_id` for an admin reply. Bot
     /// replies to inbound email conversations are not sent to customers by default; contact your accounts team to
@@ -24,7 +24,7 @@ extension ConversationsMethods {
     /// - Parameters:
     ///   - conversationId: The Intercom provisioned identifier for the conversation
     ///     or the string "last" to reply to the last part of the conversation
-    public static func replyConversation(
+    static func replyConversation(
         config: ClientConfig,
         conversationId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -35,12 +35,13 @@ extension ConversationsMethods {
             "POST",
             ["/conversations/", sdkPathParameter("conversation_id", conversationId), "/reply"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "replyConversation",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

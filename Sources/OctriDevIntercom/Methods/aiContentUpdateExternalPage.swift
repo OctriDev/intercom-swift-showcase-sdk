@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AiContentMethods {
-    public struct UpdateExternalPageOptions: Codable, Sendable {
+public extension AiContentMethods {
+    struct UpdateExternalPageOptions: Codable, Sendable {
         public var pageId: String
         public var title: String
         public var html: String
@@ -73,7 +73,7 @@ extension AiContentMethods {
     ///     Fin AI Agent. Replaces all existing audience memberships. Omitting the field
     ///     leaves existing audience memberships unchanged. Pass `[]` to clear all
     ///     audience memberships. Unknown audience IDs return a `404` error.
-    public static func updateExternalPage(
+    static func updateExternalPage(
         config: ClientConfig,
         options: UpdateExternalPageOptions,
         requestOptions: RequestOptions? = nil
@@ -89,7 +89,8 @@ extension AiContentMethods {
             operationId: "updateExternalPage",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -109,25 +110,25 @@ extension AiContentMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.title, forKey: SdkCodingKey("title"))
-            try keyedContainer.encode(self.html, forKey: SdkCodingKey("html"))
-            try keyedContainer.encode(self.url, forKey: SdkCodingKey("url"))
-            try keyedContainer.encode(self.locale, forKey: SdkCodingKey("locale"))
-            try keyedContainer.encode(self.sourceId, forKey: SdkCodingKey("source_id"))
-            try keyedContainer.encodeIfPresent(self.finAvailability, forKey: SdkCodingKey("fin_availability"))
-            try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("external_id"))
-            try keyedContainer.encodeIfPresent(self.audienceIds, forKey: SdkCodingKey("audience_ids"))
+            try keyedContainer.encode(title, forKey: SdkCodingKey("title"))
+            try keyedContainer.encode(html, forKey: SdkCodingKey("html"))
+            try keyedContainer.encode(url, forKey: SdkCodingKey("url"))
+            try keyedContainer.encode(locale, forKey: SdkCodingKey("locale"))
+            try keyedContainer.encode(sourceId, forKey: SdkCodingKey("source_id"))
+            try keyedContainer.encodeIfPresent(finAvailability, forKey: SdkCodingKey("fin_availability"))
+            try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("external_id"))
+            try keyedContainer.encodeIfPresent(audienceIds, forKey: SdkCodingKey("audience_ids"))
         }
 
         init(options: UpdateExternalPageOptions) {
-            self.title = options.title
-            self.html = options.html
-            self.url = options.url
-            self.locale = options.locale
-            self.sourceId = options.sourceId
-            self.finAvailability = options.finAvailability
-            self.externalId = options.externalId
-            self.audienceIds = options.audienceIds
+            title = options.title
+            html = options.html
+            url = options.url
+            locale = options.locale
+            sourceId = options.sourceId
+            finAvailability = options.finAvailability
+            externalId = options.externalId
+            audienceIds = options.audienceIds
         }
     }
 }

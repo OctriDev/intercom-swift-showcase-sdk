@@ -21,11 +21,11 @@ public struct UpdateConversationAttributeRequestReference: Codable, Sendable {
     }
 }
 
-extension UpdateConversationAttributeRequestReference {
-    public init(from decoder: Decoder) throws {
+public extension UpdateConversationAttributeRequestReference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.objectTypeId = try container.sdkDecodeIfPresent(.objectTypeId)
+        type = try container.sdkDecodeRequired(.type)
+        objectTypeId = try container.sdkDecodeIfPresent(.objectTypeId)
     }
 }
 
@@ -73,15 +73,15 @@ public struct UpdateConversationAttributeRequest: Codable, Sendable {
     }
 }
 
-extension UpdateConversationAttributeRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateConversationAttributeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.multiline = try container.sdkDecodeIfPresent(.multiline)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
-        self.reference = try container.sdkDecodeIfPresent(.reference)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        multiline = try container.sdkDecodeIfPresent(.multiline)
+        required = try container.sdkDecodeIfPresent(.required)
+        visibleToTeamIds = try container.sdkDecodeIfPresent(.visibleToTeamIds)
+        reference = try container.sdkDecodeIfPresent(.reference)
     }
 }
 

@@ -42,13 +42,13 @@ public struct DataExport: Codable, Sendable, SdkResource {
     }
 }
 
-extension DataExport {
-    public init(from decoder: Decoder) throws {
+public extension DataExport {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jobIdentifier = try container.sdkDecodeIfPresent(.jobIdentifier)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.downloadExpiresAt = try container.sdkDecodeIfPresent(.downloadExpiresAt)
-        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        jobIdentifier = try container.sdkDecodeIfPresent(.jobIdentifier)
+        status = try container.sdkDecodeIfPresent(.status)
+        downloadExpiresAt = try container.sdkDecodeIfPresent(.downloadExpiresAt)
+        downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
     }
 }
 

@@ -42,14 +42,14 @@ public struct UpdateDataConnectorRequestDataInputsItem: Codable, Sendable {
     }
 }
 
-extension UpdateDataConnectorRequestDataInputsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDataConnectorRequestDataInputsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        description = try container.sdkDecodeIfPresent(.description)
+        required = try container.sdkDecodeIfPresent(.required)
+        defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
     }
 }
 
@@ -72,11 +72,11 @@ public struct UpdateDataConnectorRequestHeadersItem: Codable, Sendable {
     }
 }
 
-extension UpdateDataConnectorRequestHeadersItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDataConnectorRequestHeadersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        name = try container.sdkDecodeIfPresent(.name)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -176,24 +176,24 @@ public struct UpdateDataConnectorRequest: Codable, Sendable {
     }
 }
 
-extension UpdateDataConnectorRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateDataConnectorRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.directFinUsage = try container.sdkDecodeIfPresent(.directFinUsage)
-        self.audiences = try container.sdkDecodeIfPresent(.audiences)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.dataInputs = try container.sdkDecodeIfPresent(.dataInputs)
-        self.customerAuthentication = try container.sdkDecodeIfPresent(.customerAuthentication)
-        self.bypassAuthentication = try container.sdkDecodeIfPresent(.bypassAuthentication)
-        self.validateMissingAttributes = try container.sdkDecodeIfPresent(.validateMissingAttributes)
-        self.mockResponse = try container.sdkDecodeIfPresent(.mockResponse)
-        self.tokenIds = try container.sdkDecodeIfPresent(.tokenIds)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        state = try container.sdkDecodeIfPresent(.state)
+        httpMethod = try container.sdkDecodeIfPresent(.httpMethod)
+        url = try container.sdkDecodeIfPresent(.url)
+        body = try container.sdkDecodeIfPresent(.body)
+        directFinUsage = try container.sdkDecodeIfPresent(.directFinUsage)
+        audiences = try container.sdkDecodeIfPresent(.audiences)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        dataInputs = try container.sdkDecodeIfPresent(.dataInputs)
+        customerAuthentication = try container.sdkDecodeIfPresent(.customerAuthentication)
+        bypassAuthentication = try container.sdkDecodeIfPresent(.bypassAuthentication)
+        validateMissingAttributes = try container.sdkDecodeIfPresent(.validateMissingAttributes)
+        mockResponse = try container.sdkDecodeIfPresent(.mockResponse)
+        tokenIds = try container.sdkDecodeIfPresent(.tokenIds)
     }
 }
 

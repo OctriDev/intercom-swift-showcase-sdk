@@ -22,7 +22,7 @@ public final class TicketTypeAttributesNamespace: Sendable {
         options: TicketTypeAttributesMethods.CreateTicketTypeAttributeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketTypeAttribute {
-        return try await TicketTypeAttributesMethods.createTicketTypeAttribute(
+        try await TicketTypeAttributesMethods.createTicketTypeAttribute(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -37,7 +37,7 @@ public final class TicketTypeAttributesNamespace: Sendable {
         options: TicketTypeAttributesMethods.UpdateTicketTypeAttributeOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketTypeAttribute {
-        return try await TicketTypeAttributesMethods.updateTicketTypeAttribute(
+        try await TicketTypeAttributesMethods.updateTicketTypeAttribute(
             config: config,
             options: options,
             requestOptions: requestOptions

@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("identifyAdmin")
         let actual = try await client.admins.identify(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -19,8 +19,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listActivityLogEventTypes")
         let actual = try await client.admins.listActivityLogEventTypes(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -28,9 +28,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listActivityLogEventTypes", "401")
         await example.expectError(401) {
-        try await client.admins.listActivityLogEventTypes(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.admins.listActivityLogEventTypes(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -38,10 +38,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listActivityLogs")
         let actual = try await client.admins.listActivityLogs(
-                    createdAtAfter: "1677253093",
-                    createdAtBefore: "1677861493",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            createdAtAfter: "1677253093",
+            createdAtBefore: "1677861493",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -49,11 +49,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listActivityLogs", "401")
         await example.expectError(401) {
-        try await client.admins.listActivityLogs(
-                    createdAtAfter: "1677253093",
-                    createdAtBefore: "1677861493",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.admins.listActivityLogs(
+                createdAtAfter: "1677253093",
+                createdAtBefore: "1677861493",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -61,9 +61,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAdmins")
         let actual = try await client.admins.list(
-                    displayAvatar: true,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            displayAvatar: true,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -71,10 +71,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listAdmins", "401")
         await example.expectError(401) {
-        try await client.admins.list(
-                    displayAvatar: true,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.admins.list(
+                displayAvatar: true,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -82,9 +82,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveAdmin")
         let actual = try await client.admins.retrieve(
-                    adminId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            adminId: 123,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -92,10 +92,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveAdmin", "401")
         await example.expectError(401) {
-        try await client.admins.retrieve(
-                    adminId: 123,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.admins.retrieve(
+                adminId: 123,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -103,13 +103,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchActivityLogs")
         let actual = try await client.admins.searchActivityLogs(
-                    createdAtAfter: 1677253093,
-                    intercomVersion: example.argument("intercomVersion"),
-                    createdAtBefore: 1677861493,
-                    eventTypes: ["app_name_change", "message_state_change"],
-                    page: example.argument("page"),
-                    perPage: example.argument("page")
-                )
+            createdAtAfter: 1_677_253_093,
+            intercomVersion: example.argument("intercomVersion"),
+            createdAtBefore: 1_677_861_493,
+            eventTypes: ["app_name_change", "message_state_change"],
+            page: example.argument("page"),
+            perPage: example.argument("page")
+        )
         try example.expect(actual)
     }
 
@@ -117,14 +117,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("searchActivityLogs", "401")
         await example.expectError(401) {
-        try await client.admins.searchActivityLogs(
-                    createdAtAfter: 1677253093,
-                    intercomVersion: example.argument("intercomVersion"),
-                    createdAtBefore: 1677861493,
-                    eventTypes: ["app_name_change", "message_state_change"],
-                    page: example.argument("page"),
-                    perPage: example.argument("page")
-                )
+            try await client.admins.searchActivityLogs(
+                createdAtAfter: 1_677_253_093,
+                intercomVersion: example.argument("intercomVersion"),
+                createdAtBefore: 1_677_861_493,
+                eventTypes: ["app_name_change", "message_state_change"],
+                page: example.argument("page"),
+                perPage: example.argument("page")
+            )
         }
     }
 
@@ -132,12 +132,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("setAwayAdmin")
         let actual = try await client.admins.setAway(
-                    adminId: 1,
-                    awayModeEnabled: true,
-                    awayModeReassign: true,
-                    intercomVersion: example.argument("intercomVersion"),
-                    awayStatusReasonId: 12345
-                )
+            adminId: 1,
+            awayModeEnabled: true,
+            awayModeReassign: true,
+            intercomVersion: example.argument("intercomVersion"),
+            awayStatusReasonId: 12345
+        )
         try example.expect(actual)
     }
 
@@ -145,13 +145,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("setAwayAdmin", "401")
         await example.expectError(401) {
-        try await client.admins.setAway(
-                    adminId: 1,
-                    awayModeEnabled: true,
-                    awayModeReassign: true,
-                    intercomVersion: example.argument("intercomVersion"),
-                    awayStatusReasonId: 12345
-                )
+            try await client.admins.setAway(
+                adminId: 1,
+                awayModeEnabled: true,
+                awayModeReassign: true,
+                intercomVersion: example.argument("intercomVersion"),
+                awayStatusReasonId: 12345
+            )
         }
     }
 }

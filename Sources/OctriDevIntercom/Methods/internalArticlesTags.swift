@@ -42,7 +42,8 @@ extension InternalArticlesMethods {
             operationId: "attachInternalArticlesTag",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -56,8 +57,8 @@ extension InternalArticlesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
-            try keyedContainer.encodeIfPresent(self.adminId, forKey: SdkCodingKey("admin_id"))
+            try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
+            try keyedContainer.encodeIfPresent(adminId, forKey: SdkCodingKey("admin_id"))
         }
     }
 }

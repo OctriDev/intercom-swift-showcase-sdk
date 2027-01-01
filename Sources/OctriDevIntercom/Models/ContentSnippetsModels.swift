@@ -78,25 +78,25 @@ public struct ContentSnippetUpdateRequest: Codable, Sendable {
     }
 }
 
-extension ContentSnippetUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContentSnippetUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.jsonBlocks = try container.sdkDecodeIfPresent(.jsonBlocks)
-        self.bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
-        self.aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
-        self.aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
-        self.aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
-        if let value = self.title {
+        title = try container.sdkDecodeIfPresent(.title)
+        jsonBlocks = try container.sdkDecodeIfPresent(.jsonBlocks)
+        bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
+        locale = try container.sdkDecodeIfPresent(.locale)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
+        aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
+        aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
+        if let value = title {
             try validateLength("title", value, min: nil, max: 255)
         }
     }
 }
 
-extension ContentSnippetUpdateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ContentSnippetUpdateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(jsonBlocks, forKey: .jsonBlocks)
@@ -178,27 +178,27 @@ public struct ContentSnippetCreateRequest: Codable, Sendable {
         self.aiCopilotAvailability = aiCopilotAvailability
         self.aiSalesAgentAvailability = aiSalesAgentAvailability
         self.clear = clear
-            try validateLength("title", self.title, min: nil, max: 255)
+        try validateLength("title", self.title, min: nil, max: 255)
     }
 }
 
-extension ContentSnippetCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContentSnippetCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.jsonBlocks = try container.sdkDecodeIfPresent(.jsonBlocks)
-        self.bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
-        self.audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
-        self.aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
-        self.aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
-        self.aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
-            try validateLength("title", self.title, min: nil, max: 255)
+        title = try container.sdkDecodeRequired(.title)
+        jsonBlocks = try container.sdkDecodeIfPresent(.jsonBlocks)
+        bodyMarkdown = try container.sdkDecodeIfPresent(.bodyMarkdown)
+        locale = try container.sdkDecodeIfPresent(.locale)
+        audienceIds = try container.sdkDecodeIfPresent(.audienceIds)
+        aiChatbotAvailability = try container.sdkDecodeIfPresent(.aiChatbotAvailability)
+        aiCopilotAvailability = try container.sdkDecodeIfPresent(.aiCopilotAvailability)
+        aiSalesAgentAvailability = try container.sdkDecodeIfPresent(.aiSalesAgentAvailability)
+        try validateLength("title", title, min: nil, max: 255)
     }
 }
 
-extension ContentSnippetCreateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ContentSnippetCreateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(title, forKey: .title)
         try container.encodeIfPresent(jsonBlocks, forKey: .jsonBlocks)
@@ -258,15 +258,15 @@ public struct ContentSnippetList: Codable, Sendable, SdkResource {
     }
 }
 
-extension ContentSnippetList {
-    public init(from decoder: Decoder) throws {
+public extension ContentSnippetList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.totalPages = try container.sdkDecodeIfPresent(.totalPages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        page = try container.sdkDecodeIfPresent(.page)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        totalPages = try container.sdkDecodeIfPresent(.totalPages)
     }
 }
 

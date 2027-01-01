@@ -34,13 +34,13 @@ public struct NoteList: Codable, Sendable, SdkResource {
     }
 }
 
-extension NoteList {
-    public init(from decoder: Decoder) throws {
+public extension NoteList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -70,12 +70,12 @@ public struct DeletedNoteObject: Codable, Sendable, SdkResource {
     }
 }
 
-extension DeletedNoteObject {
-    public init(from decoder: Decoder) throws {
+public extension DeletedNoteObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 

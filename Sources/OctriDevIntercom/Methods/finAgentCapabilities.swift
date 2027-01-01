@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FinAgentMethods {
+public extension FinAgentMethods {
     /// Lists the Fin capabilities available to a specific user so an orchestrating agent can choose which Fin action to
     /// call. Supply the user object with its required `id`; Fin matches available procedures to that user and creates
     /// or updates the user record using the supplied details. Use the returned capabilities to select an appropriate
@@ -24,7 +24,7 @@ extension FinAgentMethods {
     ///   - user: The user to list capabilities for. If no user exists for the id, one
     ///     is created from the supplied details; if the user already exists, the
     ///     supplied email and attributes update it.
-    public static func listFinCapabilities(
+    static func listFinCapabilities(
         config: ClientConfig,
         user: FinAgentUser,
         intercomVersion: IntercomVersion? = nil,
@@ -41,7 +41,8 @@ extension FinAgentMethods {
             operationId: "listFinCapabilities",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -51,6 +52,6 @@ struct ListFinCapabilitiesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encode(user, forKey: SdkCodingKey("user"))
     }
 }

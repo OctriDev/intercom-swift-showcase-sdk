@@ -24,11 +24,11 @@ public struct CreateOrUpdateTagRequest: Codable, Sendable {
     }
 }
 
-extension CreateOrUpdateTagRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateOrUpdateTagRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeRequired(.name)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -50,11 +50,11 @@ public struct TagMultipleUsersRequest: Codable, Sendable {
     }
 }
 
-extension TagMultipleUsersRequest {
-    public init(from decoder: Decoder) throws {
+public extension TagMultipleUsersRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.users = try container.sdkDecodeRequired(.users)
+        name = try container.sdkDecodeRequired(.name)
+        users = try container.sdkDecodeRequired(.users)
     }
 }
 
@@ -77,11 +77,11 @@ public struct TagCompanyRequestCompaniesItem: Codable, Sendable {
     }
 }
 
-extension TagCompanyRequestCompaniesItem {
-    public init(from decoder: Decoder) throws {
+public extension TagCompanyRequestCompaniesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.companyId = try container.sdkDecodeIfPresent(.companyId)
+        id = try container.sdkDecodeIfPresent(.id)
+        companyId = try container.sdkDecodeIfPresent(.companyId)
     }
 }
 
@@ -104,11 +104,11 @@ public struct TagCompanyRequest: Codable, Sendable {
     }
 }
 
-extension TagCompanyRequest {
-    public init(from decoder: Decoder) throws {
+public extension TagCompanyRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.companies = try container.sdkDecodeRequired(.companies)
+        name = try container.sdkDecodeRequired(.name)
+        companies = try container.sdkDecodeRequired(.companies)
     }
 }
 
@@ -136,12 +136,12 @@ public struct UntagCompanyRequestCompaniesItem: Codable, Sendable {
     }
 }
 
-extension UntagCompanyRequestCompaniesItem {
-    public init(from decoder: Decoder) throws {
+public extension UntagCompanyRequestCompaniesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.companyId = try container.sdkDecodeIfPresent(.companyId)
-        self.untag = try container.sdkDecodeIfPresent(.untag)
+        id = try container.sdkDecodeIfPresent(.id)
+        companyId = try container.sdkDecodeIfPresent(.companyId)
+        untag = try container.sdkDecodeIfPresent(.untag)
     }
 }
 
@@ -164,11 +164,11 @@ public struct TagCreateResponseCompaniesItem: Codable, Sendable {
     }
 }
 
-extension TagCreateResponseCompaniesItem {
-    public init(from decoder: Decoder) throws {
+public extension TagCreateResponseCompaniesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.tagged = try container.sdkDecodeIfPresent(.tagged)
+        id = try container.sdkDecodeIfPresent(.id)
+        tagged = try container.sdkDecodeIfPresent(.tagged)
     }
 }
 
@@ -214,14 +214,14 @@ public struct TagCreateResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension TagCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension TagCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.users = try container.sdkDecodeIfPresent(.users)
-        self.companies = try container.sdkDecodeIfPresent(.companies)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        users = try container.sdkDecodeIfPresent(.users)
+        companies = try container.sdkDecodeIfPresent(.companies)
     }
 }
 
@@ -239,10 +239,10 @@ public struct TagMultipleUsersRequestUsersItem: Codable, Sendable {
     }
 }
 
-extension TagMultipleUsersRequestUsersItem {
-    public init(from decoder: Decoder) throws {
+public extension TagMultipleUsersRequestUsersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -265,11 +265,11 @@ public struct UntagCompanyRequest: Codable, Sendable {
     }
 }
 
-extension UntagCompanyRequest {
-    public init(from decoder: Decoder) throws {
+public extension UntagCompanyRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.companies = try container.sdkDecodeRequired(.companies)
+        name = try container.sdkDecodeRequired(.name)
+        companies = try container.sdkDecodeRequired(.companies)
     }
 }
 
@@ -292,10 +292,10 @@ public struct TagCreateResponseUsersItem: Codable, Sendable {
     }
 }
 
-extension TagCreateResponseUsersItem {
-    public init(from decoder: Decoder) throws {
+public extension TagCreateResponseUsersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.tagged = try container.sdkDecodeIfPresent(.tagged)
+        id = try container.sdkDecodeIfPresent(.id)
+        tagged = try container.sdkDecodeIfPresent(.tagged)
     }
 }

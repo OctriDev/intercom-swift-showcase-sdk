@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CustomObjectInstancesMethods {
+public extension CustomObjectInstancesMethods {
     /// Deletes a custom object instance by its Intercom-defined ID. Supply the custom object type identifier and
     /// instance ID to identify the record to remove. The response confirms whether the instance was deleted.
     ///
@@ -18,7 +18,7 @@ extension CustomObjectInstancesMethods {
     ///     type that defines the structure of the custom object instance.
     ///   - customObjectInstanceId: The Intercom defined id of the custom object
     ///     instance
-    public static func deleteCustomObjectInstancesByExternalId(
+    static func deleteCustomObjectInstancesByExternalId(
         config: ClientConfig,
         customObjectTypeIdentifier: String,
         customObjectInstanceId: String,
@@ -31,14 +31,15 @@ extension CustomObjectInstancesMethods {
                 "/custom_object_instances/",
                 sdkPathParameter("custom_object_type_identifier", customObjectTypeIdentifier),
                 "/",
-                sdkPathParameter("custom_object_instance_id", customObjectInstanceId)
+                sdkPathParameter("custom_object_instance_id", customObjectInstanceId),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "deleteCustomObjectInstancesByExternalId",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

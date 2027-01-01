@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AdminsMethods {
+public extension AdminsMethods {
     /// Searches admin activity logs by time range and optional event type filters. Supply `created_at_after` and use
     /// `event_types` to restrict results to selected event types; retrieve valid event types from the activity log
     /// event types endpoint. Use `page` and `per_page` to paginate the results.
@@ -25,7 +25,7 @@ extension AdminsMethods {
     ///     values.
     ///   - page: The page number of results to return.
     ///   - perPage: The number of results per page. Must be between 1 and 250.
-    public static func searchActivityLogs(
+    static func searchActivityLogs(
         config: ClientConfig,
         createdAtAfter: Int,
         intercomVersion: IntercomVersion? = nil,
@@ -35,7 +35,7 @@ extension AdminsMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActivityLogList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 250)
         }
 
@@ -56,7 +56,8 @@ extension AdminsMethods {
             operationId: "searchActivityLogs",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -70,10 +71,10 @@ struct SearchActivityLogsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.createdAtAfter, forKey: SdkCodingKey("created_at_after"))
-        try keyedContainer.encodeIfPresent(self.createdAtBefore, forKey: SdkCodingKey("created_at_before"))
-        try keyedContainer.encodeIfPresent(self.eventTypes, forKey: SdkCodingKey("event_types"))
-        try keyedContainer.encodeIfPresent(self.page, forKey: SdkCodingKey("page"))
-        try keyedContainer.encodeIfPresent(self.perPage, forKey: SdkCodingKey("per_page"))
+        try keyedContainer.encode(createdAtAfter, forKey: SdkCodingKey("created_at_after"))
+        try keyedContainer.encodeIfPresent(createdAtBefore, forKey: SdkCodingKey("created_at_before"))
+        try keyedContainer.encodeIfPresent(eventTypes, forKey: SdkCodingKey("event_types"))
+        try keyedContainer.encodeIfPresent(page, forKey: SdkCodingKey("page"))
+        try keyedContainer.encodeIfPresent(perPage, forKey: SdkCodingKey("per_page"))
     }
 }

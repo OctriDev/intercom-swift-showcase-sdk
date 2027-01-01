@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContentSnippetsMethods {
+public extension ContentSnippetsMethods {
     /// Retrieves a content snippet by its unique identifier. Use this operation when you need the snippet's content,
     /// locale, availability settings, or audience targeting.
     ///
@@ -15,7 +15,7 @@ extension ContentSnippetsMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the content snippet.
-    public static func getContentSnippet(
+    static func getContentSnippet(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension ContentSnippetsMethods {
             operationId: "getContentSnippet",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

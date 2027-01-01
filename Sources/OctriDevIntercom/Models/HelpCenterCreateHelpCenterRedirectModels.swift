@@ -39,13 +39,13 @@ public struct CreateHelpCenterRedirectRequest: Codable, Sendable {
     }
 }
 
-extension CreateHelpCenterRedirectRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateHelpCenterRedirectRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fromUrl = try container.sdkDecodeRequired(.fromUrl)
-        self.locale = try container.sdkDecodeRequired(.locale)
-        self.targetType = try container.sdkDecodeRequired(.targetType)
-        self.targetId = try container.sdkDecodeRequired(.targetId)
+        fromUrl = try container.sdkDecodeRequired(.fromUrl)
+        locale = try container.sdkDecodeRequired(.locale)
+        targetType = try container.sdkDecodeRequired(.targetType)
+        targetId = try container.sdkDecodeRequired(.targetId)
     }
 }
 

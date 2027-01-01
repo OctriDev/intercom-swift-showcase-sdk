@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Lists the segments associated with a specific contact. Use the `contact_id` path parameter to identify the
     /// contact whose segments you want to retrieve.
     ///
@@ -16,7 +16,7 @@ extension ContactsMethods {
     /// - Parameters:
     ///   - contactId: The unique identifier for the contact which is given by
     ///     Intercom
-    public static func listContactsSegments(
+    static func listContactsSegments(
         config: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension ContactsMethods {
             operationId: "listContactsSegments",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

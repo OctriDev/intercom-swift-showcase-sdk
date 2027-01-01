@@ -36,7 +36,7 @@ public final class FinAgentNamespace: Sendable {
         environment: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> StartFinConversationResponse {
-        return try await FinAgentMethods.startFinConversation(
+        try await FinAgentMethods.startFinConversation(
             config: config,
             conversationId: conversationId,
             message: message,
@@ -66,7 +66,7 @@ public final class FinAgentNamespace: Sendable {
         attachments: [FinAgentAttachment]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReplyToFinResponse {
-        return try await FinAgentMethods.replyToFin(
+        try await FinAgentMethods.replyToFin(
             config: config,
             conversationId: conversationId,
             message: message,
@@ -97,7 +97,7 @@ public final class FinAgentNamespace: Sendable {
         remark: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubmitFinCsatResponse {
-        return try await FinAgentMethods.submitFinCsat(
+        try await FinAgentMethods.submitFinCsat(
             config: config,
             conversationId: conversationId,
             rating: rating,
@@ -123,7 +123,7 @@ public final class FinAgentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFinCapabilitiesResponse {
-        return try await FinAgentMethods.listFinCapabilities(
+        try await FinAgentMethods.listFinCapabilities(
             config: config,
             user: user,
             intercomVersion: intercomVersion,
@@ -155,7 +155,7 @@ public final class FinAgentNamespace: Sendable {
         environment: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AskFinResponse {
-        return try await FinAgentMethods.askFin(
+        try await FinAgentMethods.askFin(
             config: config,
             conversationId: conversationId,
             message: message,
@@ -190,7 +190,7 @@ public final class FinAgentNamespace: Sendable {
         environment: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RunFinProcedureResponse {
-        return try await FinAgentMethods.runFinProcedure(
+        try await FinAgentMethods.runFinProcedure(
             config: config,
             procedureId: procedureId,
             conversationId: conversationId,
@@ -234,7 +234,7 @@ public final class FinAgentNamespace: Sendable {
         context: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EscalateFinConversationResponse {
-        return try await FinAgentMethods.escalateFinConversation(
+        try await FinAgentMethods.escalateFinConversation(
             config: config,
             intercomVersion: intercomVersion,
             conversationId: conversationId,

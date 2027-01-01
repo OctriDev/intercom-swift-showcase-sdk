@@ -22,11 +22,11 @@ public struct BrandList: Codable, Sendable, SdkResource {
     }
 }
 
-extension BrandList {
-    public init(from decoder: Decoder) throws {
+public extension BrandList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -90,16 +90,16 @@ public struct Brand: Codable, Sendable, SdkResource {
     }
 }
 
-extension Brand {
-    public init(from decoder: Decoder) throws {
+public extension Brand {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.isDefault = try container.sdkDecodeIfPresent(.isDefault)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.helpCenterId = try container.sdkDecodeIfPresent(.helpCenterId)
-        self.defaultAddressSettingsId = try container.sdkDecodeIfPresent(.defaultAddressSettingsId)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        isDefault = try container.sdkDecodeIfPresent(.isDefault)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        helpCenterId = try container.sdkDecodeIfPresent(.helpCenterId)
+        defaultAddressSettingsId = try container.sdkDecodeIfPresent(.defaultAddressSettingsId)
     }
 }

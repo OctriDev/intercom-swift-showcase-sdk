@@ -51,7 +51,7 @@ extension OfficeHoursMethods {
             [
                 "/office_hours_schedules/",
                 sdkPathParameter("office_hours_schedule_id", officeHoursScheduleId),
-                "/office_hours_exceptions"
+                "/office_hours_exceptions",
             ].joined(),
             config: config,
             body: requestBody,
@@ -59,7 +59,8 @@ extension OfficeHoursMethods {
             operationId: "createOfficeHoursException",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -76,11 +77,11 @@ extension OfficeHoursMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.exceptionDate, forKey: SdkCodingKey("exception_date"))
-            try keyedContainer.encode(self.exceptionType, forKey: SdkCodingKey("exception_type"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.timeIntervals, forKey: SdkCodingKey("time_intervals"))
-            try keyedContainer.encodeIfPresent(self.recurringAnnually, forKey: SdkCodingKey("recurring_annually"))
+            try keyedContainer.encode(exceptionDate, forKey: SdkCodingKey("exception_date"))
+            try keyedContainer.encode(exceptionType, forKey: SdkCodingKey("exception_type"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(timeIntervals, forKey: SdkCodingKey("time_intervals"))
+            try keyedContainer.encodeIfPresent(recurringAnnually, forKey: SdkCodingKey("recurring_annually"))
         }
     }
 }

@@ -21,7 +21,7 @@ public final class AiContentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentImportSourcesList {
-        return try await AiContentMethods.listContentImportSources(
+        try await AiContentMethods.listContentImportSources(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -40,7 +40,7 @@ public final class AiContentNamespace: Sendable {
         audienceIds: CreateContentImportSourceRequestAudienceIds? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentImportSource {
-        return try await AiContentMethods.createContentImportSource(
+        try await AiContentMethods.createContentImportSource(
             config: config,
             syncBehavior: syncBehavior,
             url: url,
@@ -62,7 +62,7 @@ public final class AiContentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AiContentMethods.deleteContentImportSource(
+        try await AiContentMethods.deleteContentImportSource(
             config: config,
             sourceId: sourceId,
             intercomVersion: intercomVersion,
@@ -77,7 +77,7 @@ public final class AiContentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentImportSource {
-        return try await AiContentMethods.getContentImportSource(
+        try await AiContentMethods.getContentImportSource(
             config: config,
             sourceId: sourceId,
             intercomVersion: intercomVersion,
@@ -99,7 +99,7 @@ public final class AiContentNamespace: Sendable {
         applyAudienceToExistingContent: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentImportSource {
-        return try await AiContentMethods.updateContentImportSource(
+        try await AiContentMethods.updateContentImportSource(
             config: config,
             sourceId: sourceId,
             syncBehavior: syncBehavior,
@@ -120,7 +120,7 @@ public final class AiContentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalPagesList {
-        return try await AiContentMethods.listExternalPages(
+        try await AiContentMethods.listExternalPages(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -136,7 +136,7 @@ public final class AiContentNamespace: Sendable {
         options: AiContentMethods.CreateExternalPageOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalPage {
-        return try await AiContentMethods.createExternalPage(
+        try await AiContentMethods.createExternalPage(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -153,7 +153,7 @@ public final class AiContentNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalPage {
-        return try await AiContentMethods.deleteExternalPage(
+        try await AiContentMethods.deleteExternalPage(
             config: config,
             pageId: pageId,
             intercomVersion: intercomVersion,
@@ -162,17 +162,17 @@ public final class AiContentNamespace: Sendable {
     }
 }
 
-extension AiContentNamespace {
+public extension AiContentNamespace {
     /// Retrieves an external page from your Fin Content Library by its page identifier. Use this operation to inspect
     /// the page content, source association, availability settings, and audience targeting.
     ///
     /// You can retrieve an external page.
-    public func getExternalPage(
+    func getExternalPage(
         pageId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalPage {
-        return try await AiContentMethods.getExternalPage(
+        try await AiContentMethods.getExternalPage(
             config: config,
             pageId: pageId,
             intercomVersion: intercomVersion,
@@ -185,11 +185,11 @@ extension AiContentNamespace {
     /// to replace the existing audience memberships.
     ///
     /// You can update an existing external page (if it was created via the API).
-    public func updateExternalPage(
+    func updateExternalPage(
         options: AiContentMethods.UpdateExternalPageOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExternalPage {
-        return try await AiContentMethods.updateExternalPage(
+        try await AiContentMethods.updateExternalPage(
             config: config,
             options: options,
             requestOptions: requestOptions

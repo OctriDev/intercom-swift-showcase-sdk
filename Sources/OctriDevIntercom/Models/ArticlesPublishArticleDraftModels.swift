@@ -20,9 +20,9 @@ public struct PublishArticleDraftRequest: Codable, Sendable {
     }
 }
 
-extension PublishArticleDraftRequest {
-    public init(from decoder: Decoder) throws {
+public extension PublishArticleDraftRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.locales = try container.sdkDecodeIfPresent(.locales)
+        locales = try container.sdkDecodeIfPresent(.locales)
     }
 }

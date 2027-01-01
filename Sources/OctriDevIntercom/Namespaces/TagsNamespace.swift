@@ -23,7 +23,7 @@ public final class TagsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.attachTagToContact(
+        try await TagsMethods.attachTagToContact(
             config: config,
             contactId: contactId,
             id: id,
@@ -43,7 +43,7 @@ public final class TagsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.detachTagFromContact(
+        try await TagsMethods.detachTagFromContact(
             config: config,
             contactId: contactId,
             tagId: tagId,
@@ -64,7 +64,7 @@ public final class TagsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.attachTagToConversation(
+        try await TagsMethods.attachTagToConversation(
             config: config,
             conversationId: conversationId,
             id: id,
@@ -86,7 +86,7 @@ public final class TagsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.detachTagFromConversation(
+        try await TagsMethods.detachTagFromConversation(
             config: config,
             conversationId: conversationId,
             tagId: tagId,
@@ -104,7 +104,7 @@ public final class TagsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TagList {
-        return try await TagsMethods.listTags(
+        try await TagsMethods.listTags(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -130,7 +130,7 @@ public final class TagsNamespace: Sendable {
         body: CreateTagRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TagCreateResponse {
-        return try await TagsMethods.createTag(
+        try await TagsMethods.createTag(
             config: config,
             intercomVersion: intercomVersion,
             body: body,
@@ -147,7 +147,7 @@ public final class TagsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TagBasic {
-        return try await TagsMethods.findTag(
+        try await TagsMethods.findTag(
             config: config,
             tagId: tagId,
             intercomVersion: intercomVersion,
@@ -165,7 +165,7 @@ public final class TagsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TagsMethods.deleteTag(
+        try await TagsMethods.deleteTag(
             config: config,
             tagId: tagId,
             intercomVersion: intercomVersion,
@@ -174,19 +174,19 @@ public final class TagsNamespace: Sendable {
     }
 }
 
-extension TagsNamespace {
+public extension TagsNamespace {
     /// Adds a tag to a specific ticket and returns the tag that was applied. Supply the tag and admin identifiers in
     /// the body, and use the ticket's internal API identifier in the path.
     ///
     /// You can tag a specific ticket. This will return a tag object for the tag that was added to the ticket.
-    public func attachToTicket(
+    func attachToTicket(
         ticketId: String,
         id: String,
         adminId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.attachTagToTicket(
+        try await TagsMethods.attachTagToTicket(
             config: config,
             ticketId: ticketId,
             id: id,
@@ -201,14 +201,14 @@ extension TagsNamespace {
     ///
     /// You can remove tag from a specific ticket. This will return a tag object for the tag that was removed from the
     /// ticket.
-    public func detachFromTicket(
+    func detachFromTicket(
         ticketId: String,
         tagId: String,
         adminId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await TagsMethods.detachTagFromTicket(
+        try await TagsMethods.detachTagFromTicket(
             config: config,
             ticketId: ticketId,
             tagId: tagId,

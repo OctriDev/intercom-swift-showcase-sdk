@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Merges a secondary conversation into a primary conversation, closing and linking the secondary while the primary
     /// remains the surviving thread. Supply `merge_into_conversation_id` to identify the primary conversation; the
     /// authenticated user needs the `write_conversations` OAuth scope, and also needs `write_tickets` when the
@@ -22,7 +22,7 @@ extension ConversationsMethods {
     ///   - id: The identifier for the secondary (source) conversation to merge away.
     ///   - mergeIntoConversationId: The ID of the primary (target) conversation to
     ///     merge into.
-    public static func mergeConversation(
+    static func mergeConversation(
         config: ClientConfig,
         id: String,
         mergeIntoConversationId: Int,
@@ -42,7 +42,8 @@ extension ConversationsMethods {
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["400": ApiError.self, "401": ApiError.self, "403": ApiError.self, "422": ApiError.self])
+            errors: ["400": ApiError.self, "401": ApiError.self, "403": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -52,6 +53,6 @@ struct MergeConversationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.mergeIntoConversationId, forKey: SdkCodingKey("merge_into_conversation_id"))
+        try keyedContainer.encode(mergeIntoConversationId, forKey: SdkCodingKey("merge_into_conversation_id"))
     }
 }

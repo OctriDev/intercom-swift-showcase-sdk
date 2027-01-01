@@ -30,12 +30,12 @@ public struct VisitorDeletedObject: Codable, Sendable {
     }
 }
 
-extension VisitorDeletedObject {
-    public init(from decoder: Decoder) throws {
+public extension VisitorDeletedObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 

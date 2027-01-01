@@ -29,7 +29,7 @@ public final class MacrosNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Macro {
-        return try await MacrosMethods.getMacro(
+        try await MacrosMethods.getMacro(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -54,7 +54,7 @@ public final class MacrosNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MacroList {
-        return try await MacrosMethods.listMacros(
+        try await MacrosMethods.listMacros(
             config: config,
             perPage: perPage,
             startingAfter: startingAfter,

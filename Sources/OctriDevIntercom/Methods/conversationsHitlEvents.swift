@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConversationsMethods {
+public extension ConversationsMethods {
     /// Lists human-in-the-loop events from Fin consultations on a conversation, ordered from oldest to newest. Use the
     /// event type to interpret the fields in each event's `data`; consultations appear only after they have ended, and
     /// redacting a conversation removes or nulls this event data. Your access token must include the
@@ -18,7 +18,8 @@ extension ConversationsMethods {
     /// over. Each consultation is returned as a series of events, oldest first, across every consultation on the
     /// conversation. Requires the `read_conversations` OAuth scope, and the caller must be able to access the
     /// conversation. Events are only recorded once a consultation has ended, so a consultation still awaiting a
-    /// teammate does not appear. Which fields appear in `data` depends on `event_type`: | `event_type` | `data` fields | |---|---| |
+    /// teammate does not appear. Which fields appear in `data` depends on `event_type`: | `event_type` | `data` fields
+    /// | |---|---| |
     /// `fin_consultation_started` | `channel`, `rule_threshold_percent`, `confidence_percent`, `sharp_ask`,
     /// `ask_rationale`, `issue_summary`, `customer_question` | | `fin_draft_proposed` | `draft` | |
     /// `fin_teammate_input_received` | `round_index`, `teammate_input`, `reviewer_admin_id`, `regeneration_outcome` | |
@@ -35,7 +36,7 @@ extension ConversationsMethods {
     ///
     /// - Parameters:
     ///   - id: The identifier for the conversation as given by Intercom.
-    public static func listHitlEvents(
+    static func listHitlEvents(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -49,7 +50,8 @@ extension ConversationsMethods {
             operationId: "listHitlEvents",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

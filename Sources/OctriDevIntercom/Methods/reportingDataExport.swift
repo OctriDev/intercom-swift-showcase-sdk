@@ -9,7 +9,7 @@ import Foundation
 
 public enum ReportingDataExportMethods {}
 
-extension ReportingDataExportMethods {
+public extension ReportingDataExportMethods {
     /// Retrieves the status and download details for a reporting data export job. Supply `app_id` and `client_id` to
     /// identify the workspace context, and `job_identifier` to select the job.
     ///
@@ -17,7 +17,7 @@ extension ReportingDataExportMethods {
     ///   - jobIdentifier: Unique identifier of the job.
     ///   - appId: The Intercom defined code of the workspace the company is
     ///     associated to.
-    public static func getReportingData(
+    static func getReportingData(
         config: ClientConfig,
         jobIdentifier: String,
         appId: String,
@@ -34,7 +34,8 @@ extension ReportingDataExportMethods {
                 SdkQueryParameter("client_id", value: clientId),
             ], decoder: .json, operationId: "getReportingData", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -47,7 +48,7 @@ extension ReportingDataExportMethods {
     ///
     /// - Parameters:
     ///   - accept: Required header for downloading the export file
-    public static func getDownloadReportingData(
+    static func getDownloadReportingData(
         config: ClientConfig,
         jobIdentifier: String,
         appId: String,
@@ -64,7 +65,8 @@ extension ReportingDataExportMethods {
             ], decoder: .empty, operationId: "getDownloadReportingData", extraHeaders: sdkHeaders([
                 ("Accept", sdkHeaderValue(accept)),
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["404": ApiError.self])
+            ]), options: requestOptions, errors: ["404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

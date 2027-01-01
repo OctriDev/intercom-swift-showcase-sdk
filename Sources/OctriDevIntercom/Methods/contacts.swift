@@ -9,7 +9,7 @@ import Foundation
 
 public enum ContactsMethods {}
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Updates an existing contact, including its attributes and associations with custom object instances. Supply only
     /// the contact properties or associations you want to change; if you set `email_verified`, include `email` in the
     /// same request. Use `include_merge_history` to request merge history for contacts with a `user` role.
@@ -23,7 +23,7 @@ extension ContactsMethods {
     ///   - contactId: id
     ///   - includeMergeHistory: Pass `true` to include the contact's merge history in
     ///     the response. Only returned for contacts with a `user` role.
-    public static func updateContact(
+    static func updateContact(
         config: ClientConfig,
         contactId: String,
         includeMergeHistory: Bool? = nil,
@@ -38,12 +38,13 @@ extension ContactsMethods {
             query: [
                 SdkQueryParameter("include_merge_history", value: includeMergeHistory),
             ],
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "UpdateContact",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 
@@ -63,7 +64,7 @@ extension ContactsMethods {
     ///   - contactId: contact_id
     ///   - includeMergeHistory: Pass `true` to include the contact's merge history in
     ///     the response. Only returned for contacts with a `user` role.
-    public static func showContact(
+    static func showContact(
         config: ClientConfig,
         contactId: String,
         includeMergeHistory: Bool? = nil,
@@ -78,7 +79,8 @@ extension ContactsMethods {
                 SdkQueryParameter("include_merge_history", value: includeMergeHistory),
             ], decoder: .json, operationId: "ShowContact", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "410": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "410": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

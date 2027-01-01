@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AdminsMethods {
+public extension AdminsMethods {
     /// Sets an admin's away status for the Inbox. Provide `away_mode_enabled` and `away_mode_reassign` to control the
     /// admin's status and how new conversation replies are handled; `away_status_reason_id` can identify an away status
     /// reason.
@@ -20,7 +20,7 @@ extension AdminsMethods {
     ///   - awayModeReassign: Set to "true" to assign any new conversation replies to
     ///     your default inbox.
     ///   - awayStatusReasonId: The unique identifier of the away status reason
-    public static func setAwayAdmin(
+    static func setAwayAdmin(
         config: ClientConfig,
         adminId: Int,
         awayModeEnabled: Bool,
@@ -44,7 +44,8 @@ extension AdminsMethods {
             operationId: "setAwayAdmin",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }
@@ -56,8 +57,8 @@ struct SetAwayAdminRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.awayModeEnabled, forKey: SdkCodingKey("away_mode_enabled"))
-        try keyedContainer.encode(self.awayModeReassign, forKey: SdkCodingKey("away_mode_reassign"))
-        try keyedContainer.encodeIfPresent(self.awayStatusReasonId, forKey: SdkCodingKey("away_status_reason_id"))
+        try keyedContainer.encode(awayModeEnabled, forKey: SdkCodingKey("away_mode_enabled"))
+        try keyedContainer.encode(awayModeReassign, forKey: SdkCodingKey("away_mode_reassign"))
+        try keyedContainer.encodeIfPresent(awayStatusReasonId, forKey: SdkCodingKey("away_status_reason_id"))
     }
 }

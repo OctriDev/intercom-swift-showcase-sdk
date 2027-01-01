@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataConnectorsMethods {
-    public struct UpdateDataConnectorOptions: Codable, Sendable {
+public extension DataConnectorsMethods {
+    struct UpdateDataConnectorOptions: Codable, Sendable {
         public var id: String
         public var intercomVersion: IntercomVersion?
         public var name: String?
@@ -98,7 +98,7 @@ extension DataConnectorsMethods {
     ///     `mock_response_type`.
     ///   - tokenIds: IDs of authentication tokens to attach to this data connector.
     ///     An empty array removes all tokens.
-    public static func updateDataConnector(
+    static func updateDataConnector(
         config: ClientConfig,
         options: UpdateDataConnectorOptions,
         requestOptions: RequestOptions? = nil
@@ -116,7 +116,8 @@ extension DataConnectorsMethods {
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["401": ApiError.self, "404": ApiError.self, "409": ApiError.self, "422": ApiError.self])
+            errors: ["401": ApiError.self, "404": ApiError.self, "409": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -140,41 +141,41 @@ struct UpdateDataConnectorRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encodeIfPresent(self.httpMethod, forKey: SdkCodingKey("http_method"))
-        try keyedContainer.encodeIfPresent(self.url, forKey: SdkCodingKey("url"))
-        try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-        try keyedContainer.encodeIfPresent(self.directFinUsage, forKey: SdkCodingKey("direct_fin_usage"))
-        try keyedContainer.encodeIfPresent(self.audiences, forKey: SdkCodingKey("audiences"))
-        try keyedContainer.encodeIfPresent(self.headers, forKey: SdkCodingKey("headers"))
-        try keyedContainer.encodeIfPresent(self.dataInputs, forKey: SdkCodingKey("data_inputs"))
-        try keyedContainer.encodeIfPresent(self.customerAuthentication, forKey: SdkCodingKey("customer_authentication"))
-        try keyedContainer.encodeIfPresent(self.bypassAuthentication, forKey: SdkCodingKey("bypass_authentication"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encodeIfPresent(httpMethod, forKey: SdkCodingKey("http_method"))
+        try keyedContainer.encodeIfPresent(url, forKey: SdkCodingKey("url"))
+        try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+        try keyedContainer.encodeIfPresent(directFinUsage, forKey: SdkCodingKey("direct_fin_usage"))
+        try keyedContainer.encodeIfPresent(audiences, forKey: SdkCodingKey("audiences"))
+        try keyedContainer.encodeIfPresent(headers, forKey: SdkCodingKey("headers"))
+        try keyedContainer.encodeIfPresent(dataInputs, forKey: SdkCodingKey("data_inputs"))
+        try keyedContainer.encodeIfPresent(customerAuthentication, forKey: SdkCodingKey("customer_authentication"))
+        try keyedContainer.encodeIfPresent(bypassAuthentication, forKey: SdkCodingKey("bypass_authentication"))
         try keyedContainer.encodeIfPresent(
-            self.validateMissingAttributes,
+            validateMissingAttributes,
             forKey: SdkCodingKey("validate_missing_attributes")
         )
-        try keyedContainer.encodeIfPresent(self.mockResponse, forKey: SdkCodingKey("mock_response"))
-        try keyedContainer.encodeIfPresent(self.tokenIds, forKey: SdkCodingKey("token_ids"))
+        try keyedContainer.encodeIfPresent(mockResponse, forKey: SdkCodingKey("mock_response"))
+        try keyedContainer.encodeIfPresent(tokenIds, forKey: SdkCodingKey("token_ids"))
     }
 
     init(options: DataConnectorsMethods.UpdateDataConnectorOptions) {
-        self.name = options.name
-        self.description = options.description
-        self.state = options.state
-        self.httpMethod = options.httpMethod
-        self.url = options.url
-        self.body = options.body
-        self.directFinUsage = options.directFinUsage
-        self.audiences = options.audiences
-        self.headers = options.headers
-        self.dataInputs = options.dataInputs
-        self.customerAuthentication = options.customerAuthentication
-        self.bypassAuthentication = options.bypassAuthentication
-        self.validateMissingAttributes = options.validateMissingAttributes
-        self.mockResponse = options.mockResponse
-        self.tokenIds = options.tokenIds
+        name = options.name
+        description = options.description
+        state = options.state
+        httpMethod = options.httpMethod
+        url = options.url
+        body = options.body
+        directFinUsage = options.directFinUsage
+        audiences = options.audiences
+        headers = options.headers
+        dataInputs = options.dataInputs
+        customerAuthentication = options.customerAuthentication
+        bypassAuthentication = options.bypassAuthentication
+        validateMissingAttributes = options.validateMissingAttributes
+        mockResponse = options.mockResponse
+        tokenIds = options.tokenIds
     }
 }

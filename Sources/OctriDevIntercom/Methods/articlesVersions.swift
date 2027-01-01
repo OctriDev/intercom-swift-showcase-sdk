@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArticlesMethods {
+public extension ArticlesMethods {
     /// Lists version history for an article as paginated metadata, with the newest versions first. Use `locale` to
     /// filter the history to a workspace locale, and `page` and `per_page` to navigate the results. Retrieve an
     /// individual version to access its full content.
@@ -25,7 +25,7 @@ extension ArticlesMethods {
     ///   - locale: Filter versions to a specific locale. Use the locale identifier
     ///     (for example `en`, `fr`). If the locale is not configured for the workspace,
     ///     a `400` is returned.
-    public static func listArticleVersions(
+    static func listArticleVersions(
         config: ClientConfig,
         articleId: Int,
         page: Int? = nil,
@@ -44,7 +44,8 @@ extension ArticlesMethods {
                 SdkQueryParameter("locale", value: locale),
             ], decoder: .json, operationId: "listArticleVersions", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

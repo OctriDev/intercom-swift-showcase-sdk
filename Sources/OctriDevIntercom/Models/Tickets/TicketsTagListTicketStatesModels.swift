@@ -55,16 +55,16 @@ public struct TicketStateDetailed: Codable, Sendable {
     }
 }
 
-extension TicketStateDetailed {
-    public init(from decoder: Decoder) throws {
+public extension TicketStateDetailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.internalLabel = try container.sdkDecodeIfPresent(.internalLabel)
-        self.externalLabel = try container.sdkDecodeIfPresent(.externalLabel)
-        self.archived = try container.sdkDecodeIfPresent(.archived)
-        self.ticketTypes = try container.sdkDecodeIfPresent(.ticketTypes)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        category = try container.sdkDecodeIfPresent(.category)
+        internalLabel = try container.sdkDecodeIfPresent(.internalLabel)
+        externalLabel = try container.sdkDecodeIfPresent(.externalLabel)
+        archived = try container.sdkDecodeIfPresent(.archived)
+        ticketTypes = try container.sdkDecodeIfPresent(.ticketTypes)
     }
 }
 
@@ -87,11 +87,11 @@ public struct TicketStateDetailedTicketTypes: Codable, Sendable {
     }
 }
 
-extension TicketStateDetailedTicketTypes {
-    public init(from decoder: Decoder) throws {
+public extension TicketStateDetailedTicketTypes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 

@@ -9,12 +9,12 @@ import Foundation
 
 public enum NewsMethods {}
 
-extension NewsMethods {
+public extension NewsMethods {
     /// Lists news items across the workspace in a paginated response. Use the cursor-based page metadata to navigate
     /// through the results. Each response includes a total count and an array of news item objects.
     ///
     /// You can fetch a list of all news items
-    public static func listNewsItems(
+    static func listNewsItems(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -27,7 +27,8 @@ extension NewsMethods {
             operationId: "listNewsItems",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -22,7 +22,8 @@ public final class DataExportNamespace: Sendable {
     /// for outbound content (Emails, Posts, Custom Bots, Surveys, Tours, Series, and more). The exported data includes
     /// who received each message, when they received it, and how they engaged with it (opens, clicks, replies,
     /// completions, dismissals, unsubscribes, and bounces). It does not export raw message or conversation content. The
-    /// only parameters you need to provide are the range of dates that you want exported. >🚧 Limit of one active job > >
+    /// only parameters you need to provide are the range of dates that you want exported. >🚧 Limit of one active job >
+    /// >
     /// You can only have one active job per workspace. You will receive a HTTP status code of 429 with the message
     /// Exceeded rate limit of 1 pending message data export jobs if you attempt to create a second concurrent job. >❗️
     /// Updated_at not included > > It should be noted that the timeframe only includes messages sent during the time
@@ -37,7 +38,7 @@ public final class DataExportNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataExport {
-        return try await DataExportMethods.createDataExport(
+        try await DataExportMethods.createDataExport(
             config: config,
             createdAtAfter: createdAtAfter,
             createdAtBefore: createdAtBefore,
@@ -61,7 +62,7 @@ public final class DataExportNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataExport {
-        return try await DataExportMethods.getDataExport(
+        try await DataExportMethods.getDataExport(
             config: config,
             jobIdentifier: jobIdentifier,
             intercomVersion: intercomVersion,
@@ -78,7 +79,7 @@ public final class DataExportNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataExport {
-        return try await DataExportMethods.cancelDataExport(
+        try await DataExportMethods.cancelDataExport(
             config: config,
             jobIdentifier: jobIdentifier,
             intercomVersion: intercomVersion,
@@ -100,7 +101,7 @@ public final class DataExportNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DataExportMethods.downloadDataExport(
+        try await DataExportMethods.downloadDataExport(
             config: config,
             jobIdentifier: jobIdentifier,
             intercomVersion: intercomVersion,

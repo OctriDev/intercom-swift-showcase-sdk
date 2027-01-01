@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createMessage")
         let actual = try await client.messages.create(
-                    options: MessagesMethods.CreateMessageOptions(
-                        intercomVersion: example.argument("intercomVersion"),
-                        messageType: example.argument("messageType"),
-                        subject: example.argument("messageType"),
-                        body: "heyy",
-                        template: example.argument("messageType"),
-                        from: example.argument("from"),
-                        to: example.argument("messageType"),
-                        cc: example.argument("messageType"),
-                        bcc: example.argument("messageType"),
-                        createdAt: example.argument("messageType"),
-                        createConversationWithoutContactReply: example.argument("messageType")
-                    )
-                )
+            options: MessagesMethods.CreateMessageOptions(
+                intercomVersion: example.argument("intercomVersion"),
+                messageType: example.argument("messageType"),
+                subject: example.argument("messageType"),
+                body: "heyy",
+                template: example.argument("messageType"),
+                from: example.argument("from"),
+                to: example.argument("messageType"),
+                cc: example.argument("messageType"),
+                bcc: example.argument("messageType"),
+                createdAt: example.argument("messageType"),
+                createConversationWithoutContactReply: example.argument("messageType")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createMessage", "400")
         await example.expectError(400) {
-        try await client.messages.create(
-                    options: MessagesMethods.CreateMessageOptions(
-                        intercomVersion: example.argument("intercomVersion"),
-                        messageType: example.argument("messageType"),
-                        subject: example.argument("messageType"),
-                        body: "heyy",
-                        template: example.argument("messageType"),
-                        from: example.argument("from"),
-                        to: example.argument("messageType"),
-                        cc: example.argument("messageType"),
-                        bcc: example.argument("messageType"),
-                        createdAt: example.argument("messageType"),
-                        createConversationWithoutContactReply: example.argument("messageType")
-                    )
+            try await client.messages.create(
+                options: MessagesMethods.CreateMessageOptions(
+                    intercomVersion: example.argument("intercomVersion"),
+                    messageType: example.argument("messageType"),
+                    subject: example.argument("messageType"),
+                    body: "heyy",
+                    template: example.argument("messageType"),
+                    from: example.argument("from"),
+                    to: example.argument("messageType"),
+                    cc: example.argument("messageType"),
+                    bcc: example.argument("messageType"),
+                    createdAt: example.argument("messageType"),
+                    createConversationWithoutContactReply: example.argument("messageType")
                 )
+            )
         }
     }
 
@@ -53,11 +53,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getWhatsAppMessageStatus")
         let actual = try await client.messages.getWhatsAppStatus(
-                    rulesetId: "ruleset-1",
-                    perPage: 50,
-                    startingAfter: "starting_after",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            rulesetId: "ruleset-1",
+            perPage: 50,
+            startingAfter: "starting_after",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -65,12 +65,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getWhatsAppMessageStatus", "401")
         await example.expectError(401) {
-        try await client.messages.getWhatsAppStatus(
-                    rulesetId: "ruleset-1",
-                    perPage: 50,
-                    startingAfter: "starting_after",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.messages.getWhatsAppStatus(
+                rulesetId: "ruleset-1",
+                perPage: 50,
+                startingAfter: "starting_after",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -78,9 +78,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RetrieveWhatsAppMessageStatus")
         let actual = try await client.messages.retrieveWhatsAppStatus(
-                    messageId: "message-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            messageId: "message-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -88,10 +88,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("RetrieveWhatsAppMessageStatus", "401")
         await example.expectError(401) {
-        try await client.messages.retrieveWhatsAppStatus(
-                    messageId: "message-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.messages.retrieveWhatsAppStatus(
+                messageId: "message-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 }

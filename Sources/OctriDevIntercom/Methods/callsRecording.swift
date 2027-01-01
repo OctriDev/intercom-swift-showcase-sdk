@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsMethods {
+public extension CallsMethods {
     /// Retrieves a call recording when one is available. Use the `call_id` path parameter to identify the call; the
     /// response redirects to a signed recording URL.
     ///
@@ -15,7 +15,7 @@ extension CallsMethods {
     ///
     /// - Parameters:
     ///   - callId: The id of the call
-    public static func showCallRecording(
+    static func showCallRecording(
         config: ClientConfig,
         callId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension CallsMethods {
             operationId: "showCallRecording",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

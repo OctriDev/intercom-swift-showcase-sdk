@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Lists the subscription types whose preferences a contact has explicitly set. Use the `contact_id` path parameter
     /// to retrieve the contact's opt-in and opt-out subscriptions; subscriptions left in their default state are not
     /// included.
@@ -19,12 +19,12 @@ extension ContactsNamespace {
     /// opted-in to receiving. **Note:** This endpoint only returns subscriptions where the contact has explicitly
     /// configured their preference. Subscriptions that are in the default state — where the contact has not made an
     /// explicit opt-in or opt-out choice — are not included in the response.
-    public func listSubscriptions(
+    func listSubscriptions(
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionTypeList {
-        return try await ContactsMethods.listContactsSubscriptions(
+        try await ContactsMethods.listContactsSubscriptions(
             config: config,
             contactId: contactId,
             intercomVersion: intercomVersion,

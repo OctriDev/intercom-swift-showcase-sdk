@@ -30,9 +30,11 @@ public enum SegmentsMethods {
                 SdkQueryParameter("include_count", value: includeCount),
             ], decoder: .json, operationId: "listSegments", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
+
     /// Retrieves the details of a single contact segment. Use the `segment_id` path parameter to identify the segment
     /// you want to inspect.
     ///
@@ -54,7 +56,8 @@ public enum SegmentsMethods {
             operationId: "retrieveSegment",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

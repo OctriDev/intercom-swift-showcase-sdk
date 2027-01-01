@@ -27,7 +27,8 @@ public final class DataEventsNamespace: Sendable {
     /// pass a hash describing the event to `Intercom::Event.create`, or call the `track_user` method directly on the
     /// current user object (e.g. `user.track_event`). **NB: For the JSON object types, please note that we do not
     /// currently support nested JSON structure.** | Type | Description | Example | | :-------------- |
-    /// :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+    /// :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    /// |
     /// :-------------------------------------------------------------------------------- | | String | The value is a
     /// JSON String | `"source":"desktop"` | | Number | The value is a JSON Number | `"load": 3.67` | | Date | The key
     /// ends with the String `_date` and the value is a [Unix timestamp](http://en.wikipedia.org/wiki/Unix_time),
@@ -45,7 +46,7 @@ public final class DataEventsNamespace: Sendable {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DataEventsMethods.createDataEvent(
+        try await DataEventsMethods.createDataEvent(
             config: config,
             intercomVersion: intercomVersion,
             eventName: eventName,
@@ -79,7 +80,7 @@ public final class DataEventsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataEventSummary {
-        return try await DataEventsMethods.listDataEvents(
+        try await DataEventsMethods.listDataEvents(
             config: config,
             filter: filter,
             type: type,
@@ -102,7 +103,7 @@ public final class DataEventsNamespace: Sendable {
         eventSummaries: CreateDataEventSummariesRequestEventSummaries? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DataEventsMethods.dataEventSummaries(
+        try await DataEventsMethods.dataEventSummaries(
             config: config,
             intercomVersion: intercomVersion,
             userId: userId,

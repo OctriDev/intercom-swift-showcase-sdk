@@ -129,38 +129,38 @@ public struct Call: Codable, Sendable, SdkResource {
     }
 }
 
-extension Call {
-    public init(from decoder: Decoder) throws {
+public extension Call {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.conversationId = try container.sdkDecodeIfPresent(.conversationId)
-        self.adminId = try container.sdkDecodeIfPresent(.adminId)
-        self.contactId = try container.sdkDecodeIfPresent(.contactId)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.initiatedAt = try container.sdkDecodeIfPresent(.initiatedAt)
-        self.answeredAt = try container.sdkDecodeIfPresent(.answeredAt)
-        self.endedAt = try container.sdkDecodeIfPresent(.endedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.recordingUrl = try container.sdkDecodeIfPresent(.recordingUrl)
-        self.transcriptionUrl = try container.sdkDecodeIfPresent(.transcriptionUrl)
-        self.callType = try container.sdkDecodeIfPresent(.callType)
-        self.direction = try container.sdkDecodeIfPresent(.direction)
-        self.endedReason = try container.sdkDecodeIfPresent(.endedReason)
-        self.phone = try container.sdkDecodeIfPresent(.phone)
-        self.finRecordingUrl = try container.sdkDecodeIfPresent(.finRecordingUrl)
-        self.finTranscriptionUrl = try container.sdkDecodeIfPresent(.finTranscriptionUrl)
-        if let value = self.recordingUrl {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        conversationId = try container.sdkDecodeIfPresent(.conversationId)
+        adminId = try container.sdkDecodeIfPresent(.adminId)
+        contactId = try container.sdkDecodeIfPresent(.contactId)
+        state = try container.sdkDecodeIfPresent(.state)
+        initiatedAt = try container.sdkDecodeIfPresent(.initiatedAt)
+        answeredAt = try container.sdkDecodeIfPresent(.answeredAt)
+        endedAt = try container.sdkDecodeIfPresent(.endedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        recordingUrl = try container.sdkDecodeIfPresent(.recordingUrl)
+        transcriptionUrl = try container.sdkDecodeIfPresent(.transcriptionUrl)
+        callType = try container.sdkDecodeIfPresent(.callType)
+        direction = try container.sdkDecodeIfPresent(.direction)
+        endedReason = try container.sdkDecodeIfPresent(.endedReason)
+        phone = try container.sdkDecodeIfPresent(.phone)
+        finRecordingUrl = try container.sdkDecodeIfPresent(.finRecordingUrl)
+        finTranscriptionUrl = try container.sdkDecodeIfPresent(.finTranscriptionUrl)
+        if let value = recordingUrl {
             try sdkValidateUri("recording_url", value)
         }
-        if let value = self.transcriptionUrl {
+        if let value = transcriptionUrl {
             try sdkValidateUri("transcription_url", value)
         }
-        if let value = self.finRecordingUrl {
+        if let value = finRecordingUrl {
             try sdkValidateUri("fin_recording_url", value)
         }
-        if let value = self.finTranscriptionUrl {
+        if let value = finTranscriptionUrl {
             try sdkValidateUri("fin_transcription_url", value)
         }
     }

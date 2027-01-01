@@ -26,9 +26,11 @@ public enum BrandsMethods {
             operationId: "listBrands",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
+
     /// Retrieves a brand by its unique identifier. Use `id` to select the brand; the response includes its display
     /// name, default status, and associated help center and email settings identifiers.
     ///
@@ -50,7 +52,8 @@ public enum BrandsMethods {
             operationId: "retrieveBrand",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -56,16 +56,16 @@ public struct PartAttachment: Codable, Sendable {
     }
 }
 
-extension PartAttachment {
-    public init(from decoder: Decoder) throws {
+public extension PartAttachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.filesize = try container.sdkDecodeIfPresent(.filesize)
-        self.width = try container.sdkDecodeIfPresent(.width)
-        self.height = try container.sdkDecodeIfPresent(.height)
+        type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        url = try container.sdkDecodeIfPresent(.url)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        filesize = try container.sdkDecodeIfPresent(.filesize)
+        width = try container.sdkDecodeIfPresent(.width)
+        height = try container.sdkDecodeIfPresent(.height)
     }
 }
 
@@ -75,7 +75,6 @@ public indirect enum MultipleFilterSearchRequestValue: Sendable {
 }
 
 extension MultipleFilterSearchRequestValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([MultipleFilterSearchRequest].self) {
@@ -140,14 +139,14 @@ public struct CursorPages: Codable, Sendable {
     }
 }
 
-extension CursorPages {
-    public init(from decoder: Decoder) throws {
+public extension CursorPages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.totalPages = try container.sdkDecodeIfPresent(.totalPages)
+        type = try container.sdkDecodeIfPresent(.type)
+        page = try container.sdkDecodeIfPresent(.page)
+        next = try container.sdkDecodeIfPresent(.next)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        totalPages = try container.sdkDecodeIfPresent(.totalPages)
     }
 }
 
@@ -173,12 +172,12 @@ public struct ContentSourcesList: Codable, Sendable {
     }
 }
 
-extension ContentSourcesList {
-    public init(from decoder: Decoder) throws {
+public extension ContentSourcesList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.contentSources = try container.sdkDecodeIfPresent(.contentSources)
+        type = try container.sdkDecodeIfPresent(.type)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        contentSources = try container.sdkDecodeIfPresent(.contentSources)
     }
 }
 
@@ -201,11 +200,11 @@ public struct Tags: Codable, Sendable {
     }
 }
 
-extension Tags {
-    public init(from decoder: Decoder) throws {
+public extension Tags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        type = try container.sdkDecodeIfPresent(.type)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
@@ -215,7 +214,6 @@ public indirect enum SingleFilterSearchRequestValueItem: Sendable {
 }
 
 extension SingleFilterSearchRequestValueItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -273,10 +271,10 @@ public struct CallSummary: Codable, Sendable {
     }
 }
 
-extension CallSummary {
-    public init(from decoder: Decoder) throws {
+public extension CallSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
+        callId = try container.sdkDecodeIfPresent(.callId)
     }
 }
 
@@ -306,13 +304,13 @@ public struct ApiError: Codable, Sendable {
     }
 }
 
-extension ApiError {
-    public init(from decoder: Decoder) throws {
+public extension ApiError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.errors = try container.sdkDecodeRequired(.errors)
-        self.requestId = try container.sdkDecodeIfPresent(.requestId)
-        if let value = self.requestId {
+        type = try container.sdkDecodeRequired(.type)
+        errors = try container.sdkDecodeRequired(.errors)
+        requestId = try container.sdkDecodeIfPresent(.requestId)
+        if let value = requestId {
             try sdkValidateUuid("request_id", value)
         }
     }
@@ -336,11 +334,11 @@ public struct Reference: Codable, Sendable {
     }
 }
 
-extension Reference {
-    public init(from decoder: Decoder) throws {
+public extension Reference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -363,11 +361,11 @@ public struct CxScoreReasonListItem: Codable, Sendable {
     }
 }
 
-extension CxScoreReasonListItem {
-    public init(from decoder: Decoder) throws {
+public extension CxScoreReasonListItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        name = try container.sdkDecodeIfPresent(.name)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -384,19 +382,19 @@ public struct MultipleFilterSearchRequest: Codable, Sendable {
     }
 
     public init(
-        `operator`: MultipleFilterSearchRequestOperator? = nil,
+        operator: MultipleFilterSearchRequestOperator? = nil,
         value: MultipleFilterSearchRequestValue? = nil
     ) {
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.value = value
     }
 }
 
-extension MultipleFilterSearchRequest {
-    public init(from decoder: Decoder) throws {
+public extension MultipleFilterSearchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`operator` = try container.sdkDecodeIfPresent(.`operator`)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        self.operator = try container.sdkDecodeIfPresent(.operator)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -416,11 +414,11 @@ public struct OperatorWorkflowEvent: Codable, Sendable {
     }
 }
 
-extension OperatorWorkflowEvent {
-    public init(from decoder: Decoder) throws {
+public extension OperatorWorkflowEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workflow = try container.sdkDecodeIfPresent(.workflow)
-        self.event = try container.sdkDecodeIfPresent(.event)
+        workflow = try container.sdkDecodeIfPresent(.workflow)
+        event = try container.sdkDecodeIfPresent(.event)
     }
 }
 
@@ -453,13 +451,13 @@ public struct SocialProfile: Codable, Sendable {
     }
 }
 
-extension SocialProfile {
-    public init(from decoder: Decoder) throws {
+public extension SocialProfile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -485,11 +483,11 @@ public struct TagList: Codable, Sendable, SdkResource {
     }
 }
 
-extension TagList {
-    public init(from decoder: Decoder) throws {
+public extension TagList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -513,11 +511,11 @@ public struct TeamPriorityLevel: Codable, Sendable {
     }
 }
 
-extension TeamPriorityLevel {
-    public init(from decoder: Decoder) throws {
+public extension TeamPriorityLevel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.primaryTeamIds = try container.sdkDecodeIfPresent(.primaryTeamIds)
-        self.secondaryTeamIds = try container.sdkDecodeIfPresent(.secondaryTeamIds)
+        primaryTeamIds = try container.sdkDecodeIfPresent(.primaryTeamIds)
+        secondaryTeamIds = try container.sdkDecodeIfPresent(.secondaryTeamIds)
     }
 }
 
@@ -552,16 +550,16 @@ public struct AddressableList: Codable, Sendable {
     }
 }
 
-extension AddressableList {
-    public init(from decoder: Decoder) throws {
+public extension AddressableList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.type {
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = type {
             try sdkValidateUri("type", value)
         }
-        if let value = self.url {
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }

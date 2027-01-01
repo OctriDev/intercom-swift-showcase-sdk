@@ -27,7 +27,7 @@ public final class VisitorsNamespace: Sendable {
         customAttributes: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Visitor {
-        return try await VisitorsMethods.updateVisitor(
+        try await VisitorsMethods.updateVisitor(
             config: config,
             intercomVersion: intercomVersion,
             id: id,
@@ -47,7 +47,7 @@ public final class VisitorsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Visitor {
-        return try await VisitorsMethods.retrieveVisitorWithUserId(
+        try await VisitorsMethods.retrieveVisitorWithUserId(
             config: config,
             userId: userId,
             intercomVersion: intercomVersion,
@@ -70,7 +70,7 @@ public final class VisitorsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Contact {
-        return try await VisitorsMethods.convertVisitor(
+        try await VisitorsMethods.convertVisitor(
             config: config,
             type: type,
             user: user,

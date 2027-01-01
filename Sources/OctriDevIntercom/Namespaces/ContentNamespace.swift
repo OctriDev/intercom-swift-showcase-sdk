@@ -38,7 +38,7 @@ public final class ContentNamespace: Sendable {
         tags: ContentBulkActionRequestTags? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentBulkActionResponse {
-        return try await ContentMethods.bulkContentActions(
+        try await ContentMethods.bulkContentActions(
             config: config,
             action: action,
             contentIds: contentIds,
@@ -63,6 +63,6 @@ public final class ContentNamespace: Sendable {
         options: ContentMethods.SearchContentOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContentSearchResponse {
-        return try await ContentMethods.searchContent(config: config, options: options, requestOptions: requestOptions)
+        try await ContentMethods.searchContent(config: config, options: options, requestOptions: requestOptions)
     }
 }

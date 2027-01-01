@@ -21,7 +21,7 @@ public final class TicketStatesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TicketStateList {
-        return try await TicketStatesMethods.listTicketStates(
+        try await TicketStatesMethods.listTicketStates(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions

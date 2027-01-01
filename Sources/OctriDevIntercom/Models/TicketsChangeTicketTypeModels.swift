@@ -29,11 +29,11 @@ public struct ChangeTicketTypeRequest: Codable, Sendable {
     }
 }
 
-extension ChangeTicketTypeRequest {
-    public init(from decoder: Decoder) throws {
+public extension ChangeTicketTypeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ticketTypeId = try container.sdkDecodeRequired(.ticketTypeId)
-        self.ticketStateId = try container.sdkDecodeRequired(.ticketStateId)
-        self.ticketAttributes = try container.sdkDecodeIfPresent(.ticketAttributes)
+        ticketTypeId = try container.sdkDecodeRequired(.ticketTypeId)
+        ticketStateId = try container.sdkDecodeRequired(.ticketStateId)
+        ticketAttributes = try container.sdkDecodeIfPresent(.ticketAttributes)
     }
 }

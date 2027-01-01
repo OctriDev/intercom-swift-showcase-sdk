@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CallsMethods {
+public extension CallsMethods {
     /// Retrieve information about a Fin Voice call using the external call identifier.
     ///
     /// - Parameters:
     ///   - externalId: The external call identifier from the call provider
-    public static func collectFinVoiceCallByExternalId(
+    static func collectFinVoiceCallByExternalId(
         config: ClientConfig,
         externalId: String,
         requestOptions: RequestOptions? = nil
@@ -34,7 +34,7 @@ extension CallsMethods {
     ///
     /// - Parameters:
     ///   - phoneNumber: Phone number in E.164 format
-    public static func collectFinVoiceCallByPhoneNumber(
+    static func collectFinVoiceCallByPhoneNumber(
         config: ClientConfig,
         phoneNumber: String,
         requestOptions: RequestOptions? = nil
@@ -56,7 +56,7 @@ extension CallsMethods {
     ///
     /// - Parameters:
     ///   - conversationId: The Intercom conversation identifier
-    public static func collectFinVoiceCallsByConversationId(
+    static func collectFinVoiceCallsByConversationId(
         config: ClientConfig,
         conversationId: String,
         requestOptions: RequestOptions? = nil

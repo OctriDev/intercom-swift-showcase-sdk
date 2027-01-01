@@ -9,7 +9,6 @@ public indirect enum CreateTicketReplyWithCommentRequest: Sendable {
 }
 
 extension CreateTicketReplyWithCommentRequest: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension CreateTicketReplyWithCommentRequest: Codable {
 
 extension CreateTicketReplyWithCommentRequest {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(ContactReplyTicketRequest.self, as: Self.contactReplyTicketRequest)
-        closest.offer(AdminReplyTicketRequest.self, as: Self.adminReplyTicketRequest)
+        closest.offer(ContactReplyTicketRequest.self, as: contactReplyTicketRequest)
+        closest.offer(AdminReplyTicketRequest.self, as: adminReplyTicketRequest)
     }
 }
 
@@ -47,7 +46,9 @@ extension CreateTicketReplyWithCommentRequest {
         if let value = try? container.decode(ContactReplyTicketRequest.self) {
             return .contactReplyTicketRequest(value)
         }
-        if let value = try? container.decode(AdminReplyTicketRequest.self) { return .adminReplyTicketRequest(value) }
+        if let value = try? container.decode(AdminReplyTicketRequest.self) {
+            return .adminReplyTicketRequest(value)
+        }
         return nil
     }
 }
@@ -116,17 +117,17 @@ public struct CreateTicketRequest: Codable, Sendable {
     }
 }
 
-extension CreateTicketRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateTicketRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ticketTypeId = try container.sdkDecodeRequired(.ticketTypeId)
-        self.contacts = try container.sdkDecodeRequired(.contacts)
-        self.conversationToLinkId = try container.sdkDecodeIfPresent(.conversationToLinkId)
-        self.companyId = try container.sdkDecodeIfPresent(.companyId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.ticketAttributes = try container.sdkDecodeIfPresent(.ticketAttributes)
-        self.assignment = try container.sdkDecodeIfPresent(.assignment)
-        self.channel = try container.sdkDecodeIfPresent(.channel)
+        ticketTypeId = try container.sdkDecodeRequired(.ticketTypeId)
+        contacts = try container.sdkDecodeRequired(.contacts)
+        conversationToLinkId = try container.sdkDecodeIfPresent(.conversationToLinkId)
+        companyId = try container.sdkDecodeIfPresent(.companyId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        ticketAttributes = try container.sdkDecodeIfPresent(.ticketAttributes)
+        assignment = try container.sdkDecodeIfPresent(.assignment)
+        channel = try container.sdkDecodeIfPresent(.channel)
     }
 }
 
@@ -149,11 +150,11 @@ public struct CreateTicketRequestAssignment: Codable, Sendable {
     }
 }
 
-extension CreateTicketRequestAssignment {
-    public init(from decoder: Decoder) throws {
+public extension CreateTicketRequestAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.adminAssigneeId = try container.sdkDecodeIfPresent(.adminAssigneeId)
-        self.teamAssigneeId = try container.sdkDecodeIfPresent(.teamAssigneeId)
+        adminAssigneeId = try container.sdkDecodeIfPresent(.adminAssigneeId)
+        teamAssigneeId = try container.sdkDecodeIfPresent(.teamAssigneeId)
     }
 }
 

@@ -29,12 +29,12 @@ public struct BannerDismiss: Codable, Sendable, SdkResource {
     }
 }
 
-extension BannerDismiss {
-    public init(from decoder: Decoder) throws {
+public extension BannerDismiss {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.viewId = try container.sdkDecodeIfPresent(.viewId)
-        self.dismissed = try container.sdkDecodeIfPresent(.dismissed)
+        type = try container.sdkDecodeIfPresent(.type)
+        viewId = try container.sdkDecodeIfPresent(.viewId)
+        dismissed = try container.sdkDecodeIfPresent(.dismissed)
     }
 }
 
@@ -86,15 +86,15 @@ public struct BannerAction: Codable, Sendable {
     }
 }
 
-extension BannerAction {
-    public init(from decoder: Decoder) throws {
+public extension BannerAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.reactionSet = try container.sdkDecodeIfPresent(.reactionSet)
-        self.tourId = try container.sdkDecodeIfPresent(.tourId)
-        self.tourUrl = try container.sdkDecodeIfPresent(.tourUrl)
+        type = try container.sdkDecodeIfPresent(.type)
+        label = try container.sdkDecodeIfPresent(.label)
+        target = try container.sdkDecodeIfPresent(.target)
+        reactionSet = try container.sdkDecodeIfPresent(.reactionSet)
+        tourId = try container.sdkDecodeIfPresent(.tourId)
+        tourUrl = try container.sdkDecodeIfPresent(.tourUrl)
     }
 }
 
@@ -116,11 +116,11 @@ public struct BannerActionReactionSetItem: Codable, Sendable {
     }
 }
 
-extension BannerActionReactionSetItem {
-    public init(from decoder: Decoder) throws {
+public extension BannerActionReactionSetItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeIfPresent(.index)
-        self.unicodeEmoticon = try container.sdkDecodeIfPresent(.unicodeEmoticon)
+        index = try container.sdkDecodeIfPresent(.index)
+        unicodeEmoticon = try container.sdkDecodeIfPresent(.unicodeEmoticon)
     }
 }
 
@@ -202,19 +202,19 @@ public struct Banner: Codable, Sendable {
     }
 }
 
-extension Banner {
-    public init(from decoder: Decoder) throws {
+public extension Banner {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.viewId = try container.sdkDecodeIfPresent(.viewId)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.style = try container.sdkDecodeIfPresent(.style)
-        self.position = try container.sdkDecodeIfPresent(.position)
-        self.showDismissButton = try container.sdkDecodeIfPresent(.showDismissButton)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.clientTargeting = try container.sdkDecodeIfPresent(.clientTargeting)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        viewId = try container.sdkDecodeIfPresent(.viewId)
+        title = try container.sdkDecodeIfPresent(.title)
+        body = try container.sdkDecodeIfPresent(.body)
+        style = try container.sdkDecodeIfPresent(.style)
+        position = try container.sdkDecodeIfPresent(.position)
+        showDismissButton = try container.sdkDecodeIfPresent(.showDismissButton)
+        action = try container.sdkDecodeIfPresent(.action)
+        clientTargeting = try container.sdkDecodeIfPresent(.clientTargeting)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }

@@ -17,9 +17,9 @@ public struct SubmitFinCsatUnprocessableEntityError: Codable, Sendable {
     }
 }
 
-extension SubmitFinCsatUnprocessableEntityError {
-    public init(from decoder: Decoder) throws {
+public extension SubmitFinCsatUnprocessableEntityError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
+        errors = try container.sdkDecodeIfPresent(.errors)
     }
 }

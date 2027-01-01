@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CompaniesMethods {
+public extension CompaniesMethods {
     /// Lists companies or retrieves a company matching the supplied filters. Use `company_id` or `name` to look up a
     /// single company, or use `tag_id` or `segment_id` to filter the company list. Use `page` and `per_page` to
     /// paginate the results.
@@ -24,7 +24,7 @@ extension CompaniesMethods {
     ///   - segmentId: The `segment_id` of the company to filter by.
     ///   - page: The page of results to fetch. Defaults to first page
     ///   - perPage: How many results to display per page. Defaults to 15
-    public static func retrieveCompany(
+    static func retrieveCompany(
         config: ClientConfig,
         name: String? = nil,
         companyId: String? = nil,
@@ -48,7 +48,8 @@ extension CompaniesMethods {
                 SdkQueryParameter("per_page", value: perPage),
             ], decoder: .json, operationId: "retrieveCompany", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension CompaniesMethods {
     /// - Parameters:
     ///   - companyId: The unique identifier for the company which is given by
     ///     Intercom
-    public static func retrieveCompaniesById(
+    static func retrieveCompaniesById(
         config: ClientConfig,
         companyId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -75,7 +76,8 @@ extension CompaniesMethods {
             operationId: "retrieveCompaniesById",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

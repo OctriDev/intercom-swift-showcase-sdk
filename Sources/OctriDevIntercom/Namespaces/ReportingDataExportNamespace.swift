@@ -28,7 +28,7 @@ public final class ReportingDataExportNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateEnqueueResponse {
-        return try await ReportingDataExportMethods.createEnqueue(
+        try await ReportingDataExportMethods.createEnqueue(
             config: config,
             datasetId: datasetId,
             attributeIds: attributeIds,
@@ -48,7 +48,7 @@ public final class ReportingDataExportNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetReportingDataResponse {
-        return try await ReportingDataExportMethods.getReportingData(
+        try await ReportingDataExportMethods.getReportingData(
             config: config,
             jobIdentifier: jobIdentifier,
             appId: appId,
@@ -64,7 +64,7 @@ public final class ReportingDataExportNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListGetDatasetsResponse {
-        return try await ReportingDataExportMethods.listGetDatasets(
+        try await ReportingDataExportMethods.listGetDatasets(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -85,7 +85,7 @@ public final class ReportingDataExportNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ReportingDataExportMethods.getDownloadReportingData(
+        try await ReportingDataExportMethods.getDownloadReportingData(
             config: config,
             jobIdentifier: jobIdentifier,
             appId: appId,

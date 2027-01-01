@@ -23,10 +23,10 @@ public struct BannerList: Codable, Sendable, SdkResource {
     }
 }
 
-extension BannerList {
-    public init(from decoder: Decoder) throws {
+public extension BannerList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }

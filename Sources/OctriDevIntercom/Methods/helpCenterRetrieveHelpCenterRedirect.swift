@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HelpCenterMethods {
+public extension HelpCenterMethods {
     /// Retrieves a single redirect from a help center. Use `help_center_id` and `id` to identify the help center and
     /// redirect whose details you need. The operation requires the `read_help_center_redirects_scope` OAuth scope.
     ///
@@ -17,7 +17,7 @@ extension HelpCenterMethods {
     /// - Parameters:
     ///   - helpCenterId: The unique identifier for the help center.
     ///   - id: The unique identifier for the redirect.
-    public static func retrieveHelpCenterRedirect(
+    static func retrieveHelpCenterRedirect(
         config: ClientConfig,
         helpCenterId: String,
         id: String,
@@ -30,14 +30,15 @@ extension HelpCenterMethods {
                 "/help_center/help_centers/",
                 sdkPathParameter("help_center_id", helpCenterId),
                 "/redirects/",
-                sdkPathParameter("id", id)
+                sdkPathParameter("id", id),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "retrieveHelpCenterRedirect",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -50,7 +51,7 @@ extension HelpCenterMethods {
     /// - Parameters:
     ///   - helpCenterId: The unique identifier for the help center.
     ///   - id: The unique identifier for the redirect.
-    public static func deleteHelpCenterRedirect(
+    static func deleteHelpCenterRedirect(
         config: ClientConfig,
         helpCenterId: String,
         id: String,
@@ -63,14 +64,15 @@ extension HelpCenterMethods {
                 "/help_center/help_centers/",
                 sdkPathParameter("help_center_id", helpCenterId),
                 "/redirects/",
-                sdkPathParameter("id", id)
+                sdkPathParameter("id", id),
             ].joined(),
             config: config,
             decoder: .json,
             operationId: "deleteHelpCenterRedirect",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

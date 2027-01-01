@@ -9,11 +9,11 @@ import Foundation
 
 public enum TeamsMethods {}
 
-extension TeamsMethods {
+public extension TeamsMethods {
     /// Lists the teams in the workspace. Use this endpoint to retrieve team objects and their available team details.
     ///
     /// This will return a list of team objects for the App.
-    public static func listTeams(
+    static func listTeams(
         config: ClientConfig,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -26,7 +26,8 @@ extension TeamsMethods {
             operationId: "listTeams",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -36,7 +37,7 @@ extension TeamsMethods {
     ///
     /// - Parameters:
     ///   - teamId: The unique identifier of a given team.
-    public static func retrieveTeam(
+    static func retrieveTeam(
         config: ClientConfig,
         teamId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -50,7 +51,8 @@ extension TeamsMethods {
             operationId: "retrieveTeam",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

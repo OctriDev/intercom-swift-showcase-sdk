@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Searches contacts by applying filters to contact attributes. Provide a `query` with one or more filters, and use
     /// `pagination` to retrieve subsequent result pages or `sort` to order the matches. Search results exclude merged
     /// contacts, and recently created contacts may take a few minutes to become searchable.
@@ -18,7 +18,8 @@ extension ContactsNamespace {
     /// type="warning" name="Optimizing search queries" %} Search queries can be complex, so optimizing them can help
     /// the performance of your search. Use the `AND` and `OR` operators to combine multiple filters to get the exact
     /// results you need and utilize pagination to limit the number of results returned. The default is `50` results per
-    /// page. See the pagination section for more details on how to use the `starting_after` param. {% /admonition %} ###
+    /// page. See the pagination section for more details on how to use the `starting_after` param. {% /admonition %}
+    /// ###
     /// Merged Contacts Contacts that have been merged (via POST /contacts/merge) are excluded from search results. If a
     /// contact was recently merged into another, it will no longer appear in queries filtered by `updated_at` or any
     /// other field. Only the target contact from the merge remains searchable. ### Contact Creation Delay If a contact
@@ -29,7 +30,7 @@ extension ContactsNamespace {
     /// you need. Example: (1 OR 2) AND (3 OR 4). There are some limitations to the amount of multiple's there can be: *
     /// There's a limit of max 2 nested filters * There's a limit of max 15 filters for each AND or OR group ###
     /// Searching for Timestamp Fields Timestamp fields (`created_at`, `updated_at` etc.) and Date custom…
-    public func search(
+    func search(
         query: ContactSearchRequestQuery,
         includeMergeHistory: Bool? = nil,
         intercomVersion: IntercomVersion? = nil,
@@ -37,7 +38,7 @@ extension ContactsNamespace {
         sort: ContactSearchRequestSort? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactList {
-        return try await ContactsMethods.searchContacts(
+        try await ContactsMethods.searchContacts(
             config: config,
             query: query,
             includeMergeHistory: includeMergeHistory,

@@ -34,13 +34,13 @@ public struct ContactArchived: Codable, Sendable, SdkResource {
     }
 }
 
-extension ContactArchived {
-    public init(from decoder: Decoder) throws {
+public extension ContactArchived {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.archived = try container.sdkDecodeIfPresent(.archived)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        archived = try container.sdkDecodeIfPresent(.archived)
     }
 }
 

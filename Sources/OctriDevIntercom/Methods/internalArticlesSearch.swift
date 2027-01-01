@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InternalArticlesMethods {
+public extension InternalArticlesMethods {
     /// Searches internal articles and returns matching results. Use `folder_id` to limit results to a folder and its
     /// descendant folders; the response includes the matching article count and pagination metadata.
     ///
@@ -17,7 +17,7 @@ extension InternalArticlesMethods {
     /// - Parameters:
     ///   - folderId: The ID of the folder to search in. Results will include articles
     ///     from this folder and all its descendant folders.
-    public static func searchInternalArticles(
+    static func searchInternalArticles(
         config: ClientConfig,
         folderId: Int? = nil,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension InternalArticlesMethods {
                 SdkQueryParameter("folder_id", value: folderId),
             ], decoder: .json, operationId: "searchInternalArticles", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

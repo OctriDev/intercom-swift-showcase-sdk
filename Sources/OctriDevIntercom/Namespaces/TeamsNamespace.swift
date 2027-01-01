@@ -20,7 +20,7 @@ public final class TeamsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamList {
-        return try await TeamsMethods.listTeams(
+        try await TeamsMethods.listTeams(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -35,7 +35,7 @@ public final class TeamsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Team {
-        return try await TeamsMethods.retrieveTeam(
+        try await TeamsMethods.retrieveTeam(
             config: config,
             teamId: teamId,
             intercomVersion: intercomVersion,
@@ -56,7 +56,7 @@ public final class TeamsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TeamMetricList {
-        return try await TeamsMethods.getTeamMetrics(
+        try await TeamsMethods.getTeamMetrics(
             config: config,
             teamId: teamId,
             idleThreshold: idleThreshold,

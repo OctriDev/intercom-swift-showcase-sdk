@@ -24,11 +24,11 @@ public struct ContentBulkActionResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ContentBulkActionResponse {
-    public init(from decoder: Decoder) throws {
+public extension ContentBulkActionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        type = try container.sdkDecodeIfPresent(.type)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -49,11 +49,11 @@ public struct ContentBulkActionRequestContentIdsItem: Codable, Sendable {
     }
 }
 
-extension ContentBulkActionRequestContentIdsItem {
-    public init(from decoder: Decoder) throws {
+public extension ContentBulkActionRequestContentIdsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -80,11 +80,11 @@ public struct ContentBulkActionRequestTags: Codable, Sendable {
     }
 }
 
-extension ContentBulkActionRequestTags {
-    public init(from decoder: Decoder) throws {
+public extension ContentBulkActionRequestTags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.addTagIds = try container.sdkDecodeIfPresent(.addTagIds)
-        self.removeTagIds = try container.sdkDecodeIfPresent(.removeTagIds)
+        addTagIds = try container.sdkDecodeIfPresent(.addTagIds)
+        removeTagIds = try container.sdkDecodeIfPresent(.removeTagIds)
     }
 }
 
@@ -129,19 +129,19 @@ public struct ContentBulkActionRequest: Codable, Sendable {
         self.availability = availability
         self.audience = audience
         self.tags = tags
-            try validateItems("content_ids", self.contentIds, min: nil, max: 1000)
+        try validateItems("content_ids", self.contentIds, min: nil, max: 1000)
     }
 }
 
-extension ContentBulkActionRequest {
-    public init(from decoder: Decoder) throws {
+public extension ContentBulkActionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.contentIds = try container.sdkDecodeRequired(.contentIds)
-        self.availability = try container.sdkDecodeIfPresent(.availability)
-        self.audience = try container.sdkDecodeIfPresent(.audience)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-            try validateItems("content_ids", self.contentIds, min: nil, max: 1000)
+        action = try container.sdkDecodeRequired(.action)
+        contentIds = try container.sdkDecodeRequired(.contentIds)
+        availability = try container.sdkDecodeIfPresent(.availability)
+        audience = try container.sdkDecodeIfPresent(.audience)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        try validateItems("content_ids", contentIds, min: nil, max: 1000)
     }
 }
 
@@ -168,12 +168,12 @@ public struct ContentBulkActionRequestAvailability: Codable, Sendable {
     }
 }
 
-extension ContentBulkActionRequestAvailability {
-    public init(from decoder: Decoder) throws {
+public extension ContentBulkActionRequestAvailability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.aiAgent = try container.sdkDecodeIfPresent(.aiAgent)
-        self.copilot = try container.sdkDecodeIfPresent(.copilot)
-        self.salesAgent = try container.sdkDecodeIfPresent(.salesAgent)
+        aiAgent = try container.sdkDecodeIfPresent(.aiAgent)
+        copilot = try container.sdkDecodeIfPresent(.copilot)
+        salesAgent = try container.sdkDecodeIfPresent(.salesAgent)
     }
 }
 
@@ -201,12 +201,12 @@ public struct ContentBulkActionRequestAudience: Codable, Sendable {
     }
 }
 
-extension ContentBulkActionRequestAudience {
-    public init(from decoder: Decoder) throws {
+public extension ContentBulkActionRequestAudience {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.addSegmentIds = try container.sdkDecodeIfPresent(.addSegmentIds)
-        self.removeSegmentIds = try container.sdkDecodeIfPresent(.removeSegmentIds)
-        self.removeAll = try container.sdkDecodeIfPresent(.removeAll)
+        addSegmentIds = try container.sdkDecodeIfPresent(.addSegmentIds)
+        removeSegmentIds = try container.sdkDecodeIfPresent(.removeSegmentIds)
+        removeAll = try container.sdkDecodeIfPresent(.removeAll)
     }
 }
 

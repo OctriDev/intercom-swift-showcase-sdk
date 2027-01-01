@@ -31,11 +31,11 @@ public struct ConvertConversationToTicketRequest: Codable, Sendable {
     }
 }
 
-extension ConvertConversationToTicketRequest {
-    public init(from decoder: Decoder) throws {
+public extension ConvertConversationToTicketRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ticketTypeId = try container.sdkDecodeRequired(.ticketTypeId)
-        self.ticketStateId = try container.sdkDecodeIfPresent(.ticketStateId)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
+        ticketTypeId = try container.sdkDecodeRequired(.ticketTypeId)
+        ticketStateId = try container.sdkDecodeIfPresent(.ticketStateId)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
     }
 }

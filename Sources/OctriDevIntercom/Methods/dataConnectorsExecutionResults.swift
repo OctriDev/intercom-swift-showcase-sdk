@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataConnectorsMethods {
-    public struct ListDataConnectorExecutionResultsOptions: Codable, Sendable {
+public extension DataConnectorsMethods {
+    struct ListDataConnectorExecutionResultsOptions: Codable, Sendable {
         public var dataConnectorId: String
         public var perPage: Int?
         public var startingAfter: String?
@@ -61,7 +61,7 @@ extension DataConnectorsMethods {
     ///   - endTs: Unix timestamp for end of time range (default now).
     ///   - includeBodies: Include request/response bodies in the response (default
     ///     false).
-    public static func listDataConnectorExecutionResults(
+    static func listDataConnectorExecutionResults(
         config: ClientConfig,
         options: ListDataConnectorExecutionResultsOptions,
         requestOptions: RequestOptions? = nil
@@ -75,7 +75,7 @@ extension DataConnectorsMethods {
             [
                 "/data_connectors/",
                 sdkPathParameter("data_connector_id", options.dataConnectorId),
-                "/execution_results"
+                "/execution_results",
             ].joined(),
             config: config,
             query: [
@@ -88,7 +88,8 @@ extension DataConnectorsMethods {
                 SdkQueryParameter("include_bodies", value: options.includeBodies),
             ], decoder: .json, operationId: "listDataConnectorExecutionResults", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(options.intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

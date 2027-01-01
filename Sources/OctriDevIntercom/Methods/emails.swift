@@ -25,9 +25,11 @@ public enum EmailsMethods {
             operationId: "listEmails",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
+
     /// Retrieves a sender email setting by its unique identifier. Use the `id` path parameter to inspect its configured
     /// sender address, domain, verification state, forwarding settings, and associated brand.
     ///
@@ -49,7 +51,8 @@ public enum EmailsMethods {
             operationId: "retrieveEmail",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

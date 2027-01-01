@@ -21,10 +21,10 @@ public struct AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificatio
     }
 }
 
-extension AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed {
-    public init(from decoder: Decoder) throws {
+public extension AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
+        reason = try container.sdkDecodeIfPresent(.reason)
     }
 }
 
@@ -57,12 +57,12 @@ public struct AiAgentEventOtpEmailVerificationFailedEvent: Codable, Sendable {
     }
 }
 
-extension AiAgentEventOtpEmailVerificationFailedEvent {
-    public init(from decoder: Decoder) throws {
+public extension AiAgentEventOtpEmailVerificationFailedEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        value = try container.sdkDecodeIfPresent(.value)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -90,12 +90,12 @@ public struct AiTopicSubtopicListItem: Codable, Sendable {
     }
 }
 
-extension AiTopicSubtopicListItem {
-    public init(from decoder: Decoder) throws {
+public extension AiTopicSubtopicListItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topicName = try container.sdkDecodeIfPresent(.topicName)
-        self.subtopicName = try container.sdkDecodeIfPresent(.subtopicName)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        topicName = try container.sdkDecodeIfPresent(.topicName)
+        subtopicName = try container.sdkDecodeIfPresent(.subtopicName)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -117,10 +117,10 @@ public struct AiAgentEventOtpEmailVerificationFailed: Codable, Sendable {
     }
 }
 
-extension AiAgentEventOtpEmailVerificationFailed {
-    public init(from decoder: Decoder) throws {
+public extension AiAgentEventOtpEmailVerificationFailed {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeIfPresent(.event)
+        event = try container.sdkDecodeIfPresent(.event)
     }
 }
 
@@ -141,9 +141,9 @@ public struct AiAgentEventOtpEmailVerificationFailedEventData: Codable, Sendable
     }
 }
 
-extension AiAgentEventOtpEmailVerificationFailedEventData {
-    public init(from decoder: Decoder) throws {
+public extension AiAgentEventOtpEmailVerificationFailedEventData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.otpEmailVerificationFailed = try container.sdkDecodeIfPresent(.otpEmailVerificationFailed)
+        otpEmailVerificationFailed = try container.sdkDecodeIfPresent(.otpEmailVerificationFailed)
     }
 }

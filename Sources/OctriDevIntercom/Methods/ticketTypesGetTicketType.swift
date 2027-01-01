@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TicketTypesMethods {
+public extension TicketTypesMethods {
     /// Retrieves a ticket type by its unique identifier. Supply `ticket_type_id` to identify the ticket type and an API
     /// version if you need to override the default version.
     ///
@@ -16,7 +16,7 @@ extension TicketTypesMethods {
     /// - Parameters:
     ///   - ticketTypeId: The unique identifier for the ticket type which is given by
     ///     Intercom.
-    public static func getTicketType(
+    static func getTicketType(
         config: ClientConfig,
         ticketTypeId: String,
         intercomVersion: IntercomVersion? = nil,
@@ -30,7 +30,8 @@ extension TicketTypesMethods {
             operationId: "getTicketType",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.data
     }
 }

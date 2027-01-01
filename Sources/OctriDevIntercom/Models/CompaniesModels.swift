@@ -9,7 +9,6 @@ public indirect enum CompanySearchRequestQuery: Sendable {
 }
 
 extension CompanySearchRequestQuery: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension CompanySearchRequestQuery: Codable {
 
 extension CompanySearchRequestQuery {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(SingleFilterSearchRequest.self, as: Self.singleFilterSearchRequest)
-        closest.offer(MultipleFilterSearchRequest.self, as: Self.multipleFilterSearchRequest)
+        closest.offer(SingleFilterSearchRequest.self, as: singleFilterSearchRequest)
+        closest.offer(MultipleFilterSearchRequest.self, as: multipleFilterSearchRequest)
     }
 }
 
@@ -74,11 +73,11 @@ public struct CompanyAttachedSegments: Codable, Sendable, SdkResource {
     }
 }
 
-extension CompanyAttachedSegments {
-    public init(from decoder: Decoder) throws {
+public extension CompanyAttachedSegments {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -118,13 +117,13 @@ public struct CompanyAttachedContacts: Codable, Sendable, SdkResource {
     }
 }
 
-extension CompanyAttachedContacts {
-    public init(from decoder: Decoder) throws {
+public extension CompanyAttachedContacts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -162,17 +161,17 @@ public struct CompanySearchRequest: Codable, Sendable {
     }
 }
 
-extension CompanySearchRequest {
-    public init(from decoder: Decoder) throws {
+public extension CompanySearchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
-        self.sort = try container.sdkDecodeIfPresent(.sort)
+        query = try container.sdkDecodeRequired(.query)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
+        sort = try container.sdkDecodeIfPresent(.sort)
     }
 }
 
-extension CompanySearchRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CompanySearchRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(query, forKey: .query)
         try container.encodeIfPresent(pagination, forKey: .pagination)
@@ -222,14 +221,14 @@ public struct CompanyScroll: Codable, Sendable {
     }
 }
 
-extension CompanyScroll {
-    public init(from decoder: Decoder) throws {
+public extension CompanyScroll {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.scrollParam = try container.sdkDecodeIfPresent(.scrollParam)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        scrollParam = try container.sdkDecodeIfPresent(.scrollParam)
     }
 }
 
@@ -259,12 +258,12 @@ public struct DeletedCompanyObject: Codable, Sendable, SdkResource {
     }
 }
 
-extension DeletedCompanyObject {
-    public init(from decoder: Decoder) throws {
+public extension DeletedCompanyObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeIfPresent(.object)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }
 
@@ -324,16 +323,16 @@ public struct UpdateCompanyRequest: Codable, Sendable {
     }
 }
 
-extension UpdateCompanyRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateCompanyRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.website = try container.sdkDecodeIfPresent(.website)
-        self.industry = try container.sdkDecodeIfPresent(.industry)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
-        self.monthlySpend = try container.sdkDecodeIfPresent(.monthlySpend)
+        name = try container.sdkDecodeIfPresent(.name)
+        plan = try container.sdkDecodeIfPresent(.plan)
+        size = try container.sdkDecodeIfPresent(.size)
+        website = try container.sdkDecodeIfPresent(.website)
+        industry = try container.sdkDecodeIfPresent(.industry)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        monthlySpend = try container.sdkDecodeIfPresent(.monthlySpend)
     }
 }
 
@@ -373,13 +372,13 @@ public struct CompanyList: Codable, Sendable, SdkResource {
     }
 }
 
-extension CompanyList {
-    public init(from decoder: Decoder) throws {
+public extension CompanyList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        type = try container.sdkDecodeIfPresent(.type)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }
 
@@ -457,19 +456,19 @@ public struct CreateOrUpdateCompanyRequest: Codable, Sendable {
     }
 }
 
-extension CreateOrUpdateCompanyRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateOrUpdateCompanyRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.companyId = try container.sdkDecodeIfPresent(.companyId)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.website = try container.sdkDecodeIfPresent(.website)
-        self.industry = try container.sdkDecodeIfPresent(.industry)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
-        self.remoteCreatedAt = try container.sdkDecodeIfPresent(.remoteCreatedAt)
-        self.updateLastRequestAt = try container.sdkDecodeIfPresent(.updateLastRequestAt)
-        self.monthlySpend = try container.sdkDecodeIfPresent(.monthlySpend)
+        name = try container.sdkDecodeIfPresent(.name)
+        companyId = try container.sdkDecodeIfPresent(.companyId)
+        plan = try container.sdkDecodeIfPresent(.plan)
+        size = try container.sdkDecodeIfPresent(.size)
+        website = try container.sdkDecodeIfPresent(.website)
+        industry = try container.sdkDecodeIfPresent(.industry)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        remoteCreatedAt = try container.sdkDecodeIfPresent(.remoteCreatedAt)
+        updateLastRequestAt = try container.sdkDecodeIfPresent(.updateLastRequestAt)
+        monthlySpend = try container.sdkDecodeIfPresent(.monthlySpend)
     }
 }
 
@@ -494,11 +493,11 @@ public struct CompanySearchRequestSort: Codable, Sendable {
     }
 }
 
-extension CompanySearchRequestSort {
-    public init(from decoder: Decoder) throws {
+public extension CompanySearchRequestSort {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.field = try container.sdkDecodeIfPresent(.field)
-        self.order = try container.sdkDecodeIfPresent(.order)
+        field = try container.sdkDecodeIfPresent(.field)
+        order = try container.sdkDecodeIfPresent(.order)
     }
 }
 

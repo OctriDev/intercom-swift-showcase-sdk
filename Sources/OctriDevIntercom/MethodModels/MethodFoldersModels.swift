@@ -40,13 +40,13 @@ public struct ListFoldersResponse: Codable, Sendable {
     }
 }
 
-extension ListFoldersResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListFoldersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -100,18 +100,18 @@ public struct UpdateFolderRequestBodyFolder: Codable, Sendable {
     }
 }
 
-extension UpdateFolderRequestBodyFolder {
-    public init(from decoder: Decoder) throws {
+public extension UpdateFolderRequestBodyFolder {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.emoji = try container.sdkDecodeIfPresent(.emoji)
-        self.parentFolderId = try container.sdkDecodeIfPresent(.parentFolderId)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        emoji = try container.sdkDecodeIfPresent(.emoji)
+        parentFolderId = try container.sdkDecodeIfPresent(.parentFolderId)
     }
 }
 
-extension UpdateFolderRequestBodyFolder {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateFolderRequestBodyFolder {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)
@@ -163,18 +163,18 @@ public struct CreateFolderRequestBodyFolder: Codable, Sendable {
     }
 }
 
-extension CreateFolderRequestBodyFolder {
-    public init(from decoder: Decoder) throws {
+public extension CreateFolderRequestBodyFolder {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.emoji = try container.sdkDecodeIfPresent(.emoji)
-        self.parentFolderId = try container.sdkDecodeIfPresent(.parentFolderId)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        emoji = try container.sdkDecodeIfPresent(.emoji)
+        parentFolderId = try container.sdkDecodeIfPresent(.parentFolderId)
     }
 }
 
-extension CreateFolderRequestBodyFolder {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateFolderRequestBodyFolder {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)

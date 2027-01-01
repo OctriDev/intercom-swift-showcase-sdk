@@ -24,7 +24,7 @@ public final class ArticlesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ArticleList {
-        return try await ArticlesMethods.listArticles(
+        try await ArticlesMethods.listArticles(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -42,7 +42,7 @@ public final class ArticlesNamespace: Sendable {
         options: ArticlesMethods.CreateArticleOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Article {
-        return try await ArticlesMethods.createArticle(config: config, options: options, requestOptions: requestOptions)
+        try await ArticlesMethods.createArticle(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves a single article from the help center. Use `article_id` to identify the article whose details you
@@ -55,7 +55,7 @@ public final class ArticlesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Article {
-        return try await ArticlesMethods.retrieveArticle(
+        try await ArticlesMethods.retrieveArticle(
             config: config,
             articleId: articleId,
             intercomVersion: intercomVersion,
@@ -74,7 +74,7 @@ public final class ArticlesNamespace: Sendable {
         options: ArticlesMethods.UpdateArticleOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Article {
-        return try await ArticlesMethods.updateArticle(config: config, options: options, requestOptions: requestOptions)
+        try await ArticlesMethods.updateArticle(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Deletes a specific article from the help center. Use the article's unique `article_id` to identify the article
@@ -86,7 +86,7 @@ public final class ArticlesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedArticleObject {
-        return try await ArticlesMethods.deleteArticle(
+        try await ArticlesMethods.deleteArticle(
             config: config,
             articleId: articleId,
             intercomVersion: intercomVersion,
@@ -108,7 +108,7 @@ public final class ArticlesNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Article {
-        return try await ArticlesMethods.retrieveArticleDraft(
+        try await ArticlesMethods.retrieveArticleDraft(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -130,7 +130,7 @@ public final class ArticlesNamespace: Sendable {
         options: ArticlesMethods.StageArticleDraftOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Article {
-        return try await ArticlesMethods.stageArticleDraft(
+        try await ArticlesMethods.stageArticleDraft(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -152,7 +152,7 @@ public final class ArticlesNamespace: Sendable {
         locales: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Article {
-        return try await ArticlesMethods.publishArticleDraft(
+        try await ArticlesMethods.publishArticleDraft(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -162,7 +162,7 @@ public final class ArticlesNamespace: Sendable {
     }
 }
 
-extension ArticlesNamespace {
+public extension ArticlesNamespace {
     /// Applies an existing tag to an article. Supply the tag ID in the request body, and the authenticating teammate
     /// must have the `manage_knowledge_base_content` permission. The operation requires the `read_write_articles_scope`
     /// OAuth scope.
@@ -170,14 +170,14 @@ extension ArticlesNamespace {
     /// Apply an existing tag to an article. Returns the tag that was applied. The tag must already exist in the
     /// workspace (create tags with the Tags API), and the authenticating teammate must have the
     /// `manage_knowledge_base_content` permission. Requires the `read_write_articles_scope` OAuth scope.
-    public func attachTag(
+    func attachTag(
         articleId: Int,
         id: String,
         intercomVersion: IntercomVersion? = nil,
         adminId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await ArticlesMethods.attachArticlesTag(
+        try await ArticlesMethods.attachArticlesTag(
             config: config,
             articleId: articleId,
             id: id,
@@ -194,13 +194,13 @@ extension ArticlesNamespace {
     /// Remove a tag from an article. Returns the tag that was removed, with null `applied_at` and `applied_by`. The
     /// authenticating teammate must have the `manage_knowledge_base_content` permission. Requires the
     /// `read_write_articles_scope` OAuth scope.
-    public func detachTag(
+    func detachTag(
         articleId: Int,
         id: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Tag {
-        return try await ArticlesMethods.detachArticlesTag(
+        try await ArticlesMethods.detachArticlesTag(
             config: config,
             articleId: articleId,
             id: id,
@@ -217,7 +217,7 @@ extension ArticlesNamespace {
     /// `https://api.intercom.io/articles/<article_id>/versions`. Versions are returned newest-first as a paginated list
     /// of metadata. Use `GET /articles/{article_id}/versions/{id}` to retrieve a single version with its full content.
     /// Requires the `read_articles_scope` OAuth scope.
-    public func listVersions(
+    func listVersions(
         articleId: Int,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -225,7 +225,7 @@ extension ArticlesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ArticleVersionList {
-        return try await ArticlesMethods.listArticleVersions(
+        try await ArticlesMethods.listArticleVersions(
             config: config,
             articleId: articleId,
             page: page,
@@ -243,14 +243,14 @@ extension ArticlesNamespace {
     /// Fetch a single prior version of an article, including its body content, by making a GET request to
     /// `https://api.intercom.io/articles/<article_id>/versions/<id>`. Returns the version's full content; the live
     /// article remains untouched. Requires the `read_articles_scope` OAuth scope.
-    public func retrieveVersion(
+    func retrieveVersion(
         articleId: Int,
         id: String,
         locale: String? = nil,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ArticleVersion {
-        return try await ArticlesMethods.retrieveArticleVersion(
+        try await ArticlesMethods.retrieveArticleVersion(
             config: config,
             articleId: articleId,
             id: id,
@@ -264,7 +264,7 @@ extension ArticlesNamespace {
     /// highlighted matching content; results include pagination details and the total number of matching articles.
     ///
     /// You can search for articles by making a GET request to `https://api.intercom.io/articles/search`.
-    public func search(
+    func search(
         phrase: String? = nil,
         state: String? = nil,
         helpCenterId: Int? = nil,
@@ -272,7 +272,7 @@ extension ArticlesNamespace {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ArticleSearchResponse {
-        return try await ArticlesMethods.searchArticles(
+        try await ArticlesMethods.searchArticles(
             config: config,
             phrase: phrase,
             state: state,

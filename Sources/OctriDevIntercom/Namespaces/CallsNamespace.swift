@@ -23,7 +23,7 @@ public final class CallsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CallList {
-        return try await CallsMethods.listCalls(
+        try await CallsMethods.listCalls(
             config: config,
             page: page,
             perPage: perPage,
@@ -41,7 +41,7 @@ public final class CallsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Call {
-        return try await CallsMethods.showCall(
+        try await CallsMethods.showCall(
             config: config,
             callId: callId,
             intercomVersion: intercomVersion,
@@ -59,7 +59,7 @@ public final class CallsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CallsMethods.showCallRecording(
+        try await CallsMethods.showCallRecording(
             config: config,
             callId: callId,
             intercomVersion: intercomVersion,
@@ -76,7 +76,7 @@ public final class CallsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> String {
-        return try await CallsMethods.showCallTranscript(
+        try await CallsMethods.showCallTranscript(
             config: config,
             callId: callId,
             intercomVersion: intercomVersion,
@@ -95,7 +95,7 @@ public final class CallsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListCallsWithTranscriptsResponse {
-        return try await CallsMethods.listCallsWithTranscripts(
+        try await CallsMethods.listCallsWithTranscripts(
             config: config,
             conversationIds: conversationIds,
             intercomVersion: intercomVersion,
@@ -104,7 +104,8 @@ public final class CallsNamespace: Sendable {
     }
 
     /// Register a Fin Voice call with Intercom. This endpoint creates an external reference that links an external call
-    /// identifier to an Intercom call and conversation. The call can be from different sources: - AWS Connect (default) -
+    /// identifier to an Intercom call and conversation. The call can be from different sources: - AWS Connect (default)
+    /// -
     /// Five9 - Zoom Phone
     public func registerFinVoice(
         phoneNumber: String,
@@ -113,7 +114,7 @@ public final class CallsNamespace: Sendable {
         data: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiCallResponse {
-        return try await CallsMethods.registerFinVoiceCall(
+        try await CallsMethods.registerFinVoiceCall(
             config: config,
             phoneNumber: phoneNumber,
             callId: callId,
@@ -125,7 +126,7 @@ public final class CallsNamespace: Sendable {
 
     /// Retrieve information about a Fin Voice call using the external reference ID.
     public func collectFinVoiceById(id: Int, requestOptions: RequestOptions? = nil) async throws -> AiCallResponse {
-        return try await CallsMethods.collectFinVoiceCallById(config: config, id: id, requestOptions: requestOptions)
+        try await CallsMethods.collectFinVoiceCallById(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Retrieve information about a Fin Voice call using the external call identifier.
@@ -133,7 +134,7 @@ public final class CallsNamespace: Sendable {
         externalId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiCallResponse {
-        return try await CallsMethods.collectFinVoiceCallByExternalId(
+        try await CallsMethods.collectFinVoiceCallByExternalId(
             config: config,
             externalId: externalId,
             requestOptions: requestOptions
@@ -141,14 +142,14 @@ public final class CallsNamespace: Sendable {
     }
 }
 
-extension CallsNamespace {
+public extension CallsNamespace {
     /// Retrieve information about a Fin Voice call using the phone number. Returns the most recent matched call for the
     /// given phone number, ordered by creation date.
-    public func collectFinVoiceByPhoneNumber(
+    func collectFinVoiceByPhoneNumber(
         phoneNumber: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AiCallResponse {
-        return try await CallsMethods.collectFinVoiceCallByPhoneNumber(
+        try await CallsMethods.collectFinVoiceCallByPhoneNumber(
             config: config,
             phoneNumber: phoneNumber,
             requestOptions: requestOptions
@@ -157,11 +158,11 @@ extension CallsNamespace {
 
     /// Retrieve information about Fin Voice calls associated with a conversation. Returns all matched calls for the
     /// given conversation ID. A conversation may have multiple associated calls.
-    public func collectFinVoiceByConversationId(
+    func collectFinVoiceByConversationId(
         conversationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [AiCallResponse] {
-        return try await CallsMethods.collectFinVoiceCallsByConversationId(
+        try await CallsMethods.collectFinVoiceCallsByConversationId(
             config: config,
             conversationId: conversationId,
             requestOptions: requestOptions

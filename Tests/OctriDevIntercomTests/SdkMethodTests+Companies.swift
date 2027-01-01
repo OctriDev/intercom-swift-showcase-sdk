@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("attachCompaniesContact")
         let actual = try await client.companies.attachContact(
-                    contactId: "contact-1",
-                    id: "6762f09a1bb69f9f2193bb34",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "contact-1",
+            id: "6762f09a1bb69f9f2193bb34",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("attachCompaniesContact", "400")
         await example.expectError(400) {
-        try await client.companies.attachContact(
-                    contactId: "contact-1",
-                    id: "6762f09a1bb69f9f2193bb34",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.companies.attachContact(
+                contactId: "contact-1",
+                id: "6762f09a1bb69f9f2193bb34",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -33,20 +33,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createOrUpdateCompany")
         let actual = try await client.companies.createOrUpdate(
-                    options: CompaniesMethods.CreateOrUpdateCompanyOptions(
-                        intercomVersion: example.argument("intercomVersion"),
-                        name: "my company",
-                        companyId: "company_remote_id",
-                        plan: example.argument("plan"),
-                        size: example.argument("plan"),
-                        website: example.argument("plan"),
-                        industry: example.argument("plan"),
-                        customAttributes: example.argument("plan"),
-                        remoteCreatedAt: 1374138000,
-                        updateLastRequestAt: example.argument("plan"),
-                        monthlySpend: example.argument("plan")
-                    )
-                )
+            options: CompaniesMethods.CreateOrUpdateCompanyOptions(
+                intercomVersion: example.argument("intercomVersion"),
+                name: "my company",
+                companyId: "company_remote_id",
+                plan: example.argument("plan"),
+                size: example.argument("plan"),
+                website: example.argument("plan"),
+                industry: example.argument("plan"),
+                customAttributes: example.argument("plan"),
+                remoteCreatedAt: 1_374_138_000,
+                updateLastRequestAt: example.argument("plan"),
+                monthlySpend: example.argument("plan")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -54,21 +54,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createOrUpdateCompany", "400")
         await example.expectError(400) {
-        try await client.companies.createOrUpdate(
-                    options: CompaniesMethods.CreateOrUpdateCompanyOptions(
-                        intercomVersion: example.argument("intercomVersion"),
-                        name: "my company",
-                        companyId: "company_remote_id",
-                        plan: example.argument("plan"),
-                        size: example.argument("plan"),
-                        website: example.argument("plan"),
-                        industry: example.argument("plan"),
-                        customAttributes: example.argument("plan"),
-                        remoteCreatedAt: 1374138000,
-                        updateLastRequestAt: example.argument("plan"),
-                        monthlySpend: example.argument("plan")
-                    )
+            try await client.companies.createOrUpdate(
+                options: CompaniesMethods.CreateOrUpdateCompanyOptions(
+                    intercomVersion: example.argument("intercomVersion"),
+                    name: "my company",
+                    companyId: "company_remote_id",
+                    plan: example.argument("plan"),
+                    size: example.argument("plan"),
+                    website: example.argument("plan"),
+                    industry: example.argument("plan"),
+                    customAttributes: example.argument("plan"),
+                    remoteCreatedAt: 1_374_138_000,
+                    updateLastRequestAt: example.argument("plan"),
+                    monthlySpend: example.argument("plan")
                 )
+            )
         }
     }
 
@@ -76,9 +76,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteCompany")
         let actual = try await client.companies.delete(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -86,10 +86,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteCompany", "401")
         await example.expectError(401) {
-        try await client.companies.delete(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.companies.delete(
+                companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -97,10 +97,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("detachCompaniesContact")
         let actual = try await client.companies.detachContact(
-                    contactId: "58a430d35458202d41b1e65b",
-                    companyId: "58a430d35458202d41b1e65b",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            contactId: "58a430d35458202d41b1e65b",
+            companyId: "58a430d35458202d41b1e65b",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -108,11 +108,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("detachCompaniesContact", "401")
         await example.expectError(401) {
-        try await client.companies.detachContact(
-                    contactId: "58a430d35458202d41b1e65b",
-                    companyId: "58a430d35458202d41b1e65b",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.companies.detachContact(
+                contactId: "58a430d35458202d41b1e65b",
+                companyId: "58a430d35458202d41b1e65b",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -120,11 +120,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAllCompanies")
         let actual = try await client.companies.listAll(
-                    page: 1,
-                    perPage: 15,
-                    order: "desc",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            page: 1,
+            perPage: 15,
+            order: "desc",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -132,12 +132,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listAllCompanies", "401")
         await example.expectError(401) {
-        try await client.companies.listAll(
-                    page: 1,
-                    perPage: 15,
-                    order: "desc",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.companies.listAll(
+                page: 1,
+                perPage: 15,
+                order: "desc",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -145,9 +145,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListAttachedContacts")
         let actual = try await client.companies.listAttachedContacts(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -155,10 +155,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListAttachedContacts", "401")
         await example.expectError(401) {
-        try await client.companies.listAttachedContacts(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.companies.listAttachedContacts(
+                companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -166,9 +166,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listCompaniesAttachedSegments")
         let actual = try await client.companies.listAttachedSegments(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -176,10 +176,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listCompaniesAttachedSegments", "401")
         await example.expectError(401) {
-        try await client.companies.listAttachedSegments(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.companies.listAttachedSegments(
+                companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -187,9 +187,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveCompaniesById")
         let actual = try await client.companies.retrieveById(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -197,10 +197,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveCompaniesById", "401")
         await example.expectError(401) {
-        try await client.companies.retrieveById(
-                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.companies.retrieveById(
+                companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -208,14 +208,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("retrieveCompany")
         let actual = try await client.companies.retrieve(
-                    name: "my company",
-                    companyId: "12345",
-                    tagId: "678910",
-                    segmentId: "98765",
-                    page: 1,
-                    perPage: 15,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            name: "my company",
+            companyId: "12345",
+            tagId: "678910",
+            segmentId: "98765",
+            page: 1,
+            perPage: 15,
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -223,15 +223,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("retrieveCompany", "401")
         await example.expectError(401) {
-        try await client.companies.retrieve(
-                    name: "my company",
-                    companyId: "12345",
-                    tagId: "678910",
-                    segmentId: "98765",
-                    page: 1,
-                    perPage: 15,
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.companies.retrieve(
+                name: "my company",
+                companyId: "12345",
+                tagId: "678910",
+                segmentId: "98765",
+                page: 1,
+                perPage: 15,
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -239,9 +239,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("scrollOverAllCompanies")
         let actual = try await client.companies.scrollOverAll(
-                    scrollParam: "scroll_param",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            scrollParam: "scroll_param",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -249,10 +249,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("scrollOverAllCompanies", "401")
         await example.expectError(401) {
-        try await client.companies.scrollOverAll(
-                    scrollParam: "scroll_param",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.companies.scrollOverAll(
+                scrollParam: "scroll_param",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -260,11 +260,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("searchCompanies")
         let actual = try await client.companies.search(
-                    query: example.argument("query"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    pagination: example.argument("pagination"),
-                    sort: example.argument("sort")
-                )
+            query: example.argument("query"),
+            intercomVersion: example.argument("intercomVersion"),
+            pagination: example.argument("pagination"),
+            sort: example.argument("sort")
+        )
         try example.expect(actual)
     }
 
@@ -272,12 +272,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("searchCompanies", "400")
         await example.expectError(400) {
-        try await client.companies.search(
-                    query: example.argument("query"),
-                    intercomVersion: example.argument("intercomVersion"),
-                    pagination: example.argument("pagination"),
-                    sort: example.argument("sort")
-                )
+            try await client.companies.search(
+                query: example.argument("query"),
+                intercomVersion: example.argument("intercomVersion"),
+                pagination: example.argument("pagination"),
+                sort: example.argument("sort")
+            )
         }
     }
 
@@ -285,18 +285,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateCompany")
         let actual = try await client.companies.update(
-                    options: CompaniesMethods.UpdateCompanyOptions(
-                        companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                        intercomVersion: example.argument("intercomVersion"),
-                        name: "my company",
-                        plan: example.argument("plan"),
-                        size: example.argument("plan"),
-                        website: "http://www.mycompany.com/",
-                        industry: example.argument("plan"),
-                        customAttributes: example.argument("plan"),
-                        monthlySpend: example.argument("plan")
-                    )
-                )
+            options: CompaniesMethods.UpdateCompanyOptions(
+                companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+                intercomVersion: example.argument("intercomVersion"),
+                name: "my company",
+                plan: example.argument("plan"),
+                size: example.argument("plan"),
+                website: "http://www.mycompany.com/",
+                industry: example.argument("plan"),
+                customAttributes: example.argument("plan"),
+                monthlySpend: example.argument("plan")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -304,19 +304,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("UpdateCompany", "401")
         await example.expectError(401) {
-        try await client.companies.update(
-                    options: CompaniesMethods.UpdateCompanyOptions(
-                        companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
-                        intercomVersion: example.argument("intercomVersion"),
-                        name: "my company",
-                        plan: example.argument("plan"),
-                        size: example.argument("plan"),
-                        website: "http://www.mycompany.com/",
-                        industry: example.argument("plan"),
-                        customAttributes: example.argument("plan"),
-                        monthlySpend: example.argument("plan")
-                    )
+            try await client.companies.update(
+                options: CompaniesMethods.UpdateCompanyOptions(
+                    companyId: "5f4d3c1c-7b1b-4d7d-a97e-6095715c6632",
+                    intercomVersion: example.argument("intercomVersion"),
+                    name: "my company",
+                    plan: example.argument("plan"),
+                    size: example.argument("plan"),
+                    website: "http://www.mycompany.com/",
+                    industry: example.argument("plan"),
+                    customAttributes: example.argument("plan"),
+                    monthlySpend: example.argument("plan")
                 )
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ArticlesMethods {
+public extension ArticlesMethods {
     /// Retrieves a prior version of an article, including the content saved in that version. Use `article_id` and `id`
     /// to select the article and version, and `locale` to request content for a specific locale. The live article
     /// remains unchanged, and access requires the `read_articles_scope` OAuth scope.
@@ -21,7 +21,7 @@ extension ArticlesMethods {
     ///   - id: The unique identifier for the version.
     ///   - locale: Return the version's content for a specific locale. If the locale
     ///     is not configured for the workspace, a `400` is returned.
-    public static func retrieveArticleVersion(
+    static func retrieveArticleVersion(
         config: ClientConfig,
         articleId: Int,
         id: String,
@@ -35,14 +35,15 @@ extension ArticlesMethods {
                 "/articles/",
                 sdkPathParameter("article_id", articleId),
                 "/versions/",
-                sdkPathParameter("id", id)
+                sdkPathParameter("id", id),
             ].joined(),
             config: config,
             query: [
                 SdkQueryParameter("locale", value: locale),
             ], decoder: .json, operationId: "retrieveArticleVersion", extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["400": ApiError.self, "401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

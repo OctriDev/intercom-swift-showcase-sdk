@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DynamicContentMethods {
+public extension DynamicContentMethods {
     /// Retrieves one dynamic content item by its identifier. Use this operation to inspect its name, content type,
     /// default locale, and locale- and brand-specific variations.
     ///
@@ -15,7 +15,7 @@ extension DynamicContentMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the dynamic content.
-    public static func getDynamicContent(
+    static func getDynamicContent(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -29,7 +29,8 @@ extension DynamicContentMethods {
             operationId: "getDynamicContent",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Creates multiple contacts without updating contacts that already exist. Submit up to 100 contact objects in
     /// `contacts`; duplicate `email` or `external_id` values cause those items to be rejected while other contacts in
     /// the batch can still be created. Poll `GET /contacts/bulk/{id}` with the returned job ID to check asynchronous
@@ -30,7 +30,7 @@ extension ContactsMethods {
     ///   - contacts: An array of contact objects to create. Maximum 100 contacts per
     ///     request.
     ///   - job: Optional. Include to append tasks to an existing job.
-    public static func bulkCreateContacts(
+    static func bulkCreateContacts(
         config: ClientConfig,
         contacts: [BulkCreateContactsRequestContactsItem],
         intercomVersion: IntercomVersion? = nil,
@@ -52,7 +52,8 @@ extension ContactsMethods {
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -63,7 +64,7 @@ struct BulkCreateContactsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.contacts, forKey: SdkCodingKey("contacts"))
-        try keyedContainer.encodeIfPresent(self.job, forKey: SdkCodingKey("job"))
+        try keyedContainer.encode(contacts, forKey: SdkCodingKey("contacts"))
+        try keyedContainer.encodeIfPresent(job, forKey: SdkCodingKey("job"))
     }
 }

@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsNamespace {
+public extension ContactsNamespace {
     /// Lists the companies associated with a contact identified by `contact_id`. Use this endpoint to inspect the
     /// contact's company associations; the response includes company records and pagination metadata.
     ///
     /// You can fetch a list of companies that are associated to a contact.
-    public func listCompanies(
+    func listCompanies(
         contactId: String,
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ContactAttachedCompanies {
-        return try await ContactsMethods.listContactsCompanies(
+        try await ContactsMethods.listContactsCompanies(
             config: config,
             contactId: contactId,
             intercomVersion: intercomVersion,

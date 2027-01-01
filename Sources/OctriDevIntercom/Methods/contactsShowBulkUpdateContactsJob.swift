@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Retrieves the status of an asynchronous bulk contact job. Supply the job's `id` to view its overall state, task
     /// details, and timestamps. Use the state to determine whether processing is pending, running, completed, or
     /// completed with errors.
@@ -17,7 +17,7 @@ extension ContactsMethods {
     ///
     /// - Parameters:
     ///   - id: The unique identifier for the bulk job.
-    public static func showBulkUpdateContactsJob(
+    static func showBulkUpdateContactsJob(
         config: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = nil,
@@ -31,7 +31,8 @@ extension ContactsMethods {
             operationId: "ShowBulkUpdateContactsJob",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

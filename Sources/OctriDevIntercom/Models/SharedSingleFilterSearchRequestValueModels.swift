@@ -11,7 +11,6 @@ public indirect enum SingleFilterSearchRequestValue: Sendable {
 }
 
 extension SingleFilterSearchRequestValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -86,12 +85,12 @@ public struct Translation: Codable, Sendable {
     }
 }
 
-extension Translation {
-    public init(from decoder: Decoder) throws {
+public extension Translation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        locale = try container.sdkDecodeIfPresent(.locale)
     }
 }
 
@@ -125,12 +124,12 @@ public struct SlaApplied: Codable, Sendable {
     }
 }
 
-extension SlaApplied {
-    public init(from decoder: Decoder) throws {
+public extension SlaApplied {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.slaName = try container.sdkDecodeIfPresent(.slaName)
-        self.slaStatus = try container.sdkDecodeIfPresent(.slaStatus)
+        type = try container.sdkDecodeIfPresent(.type)
+        slaName = try container.sdkDecodeIfPresent(.slaName)
+        slaStatus = try container.sdkDecodeIfPresent(.slaStatus)
     }
 }
 

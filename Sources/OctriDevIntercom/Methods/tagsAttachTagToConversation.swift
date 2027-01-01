@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TagsMethods {
+public extension TagsMethods {
     /// Attaches a tag to a conversation and returns the tag that was added. Provide the tag identifier and the
     /// identifier of the admin performing the operation in the request body.
     ///
@@ -18,7 +18,7 @@ extension TagsMethods {
     ///   - conversationId: conversation_id
     ///   - id: The unique identifier for the tag which is given by Intercom
     ///   - adminId: The unique identifier for the admin which is given by Intercom.
-    public static func attachTagToConversation(
+    static func attachTagToConversation(
         config: ClientConfig,
         conversationId: String,
         id: String,
@@ -37,7 +37,8 @@ extension TagsMethods {
             operationId: "attachTagToConversation",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -51,7 +52,7 @@ extension TagsMethods {
     ///   - conversationId: conversation_id
     ///   - tagId: tag_id
     ///   - adminId: The unique identifier for the admin which is given by Intercom.
-    public static func detachTagFromConversation(
+    static func detachTagFromConversation(
         config: ClientConfig,
         conversationId: String,
         tagId: String,
@@ -67,7 +68,7 @@ extension TagsMethods {
                 "/conversations/",
                 sdkPathParameter("conversation_id", conversationId),
                 "/tags/",
-                sdkPathParameter("tag_id", tagId)
+                sdkPathParameter("tag_id", tagId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -75,7 +76,8 @@ extension TagsMethods {
             operationId: "detachTagFromConversation",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self])
+            ]), options: requestOptions, errors: ["401": ApiError.self, "404": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -86,8 +88,8 @@ struct AttachTagToConversationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
-        try keyedContainer.encode(self.adminId, forKey: SdkCodingKey("admin_id"))
+        try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encode(adminId, forKey: SdkCodingKey("admin_id"))
     }
 }
 
@@ -96,6 +98,6 @@ struct DetachTagFromConversationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.adminId, forKey: SdkCodingKey("admin_id"))
+        try keyedContainer.encode(adminId, forKey: SdkCodingKey("admin_id"))
     }
 }

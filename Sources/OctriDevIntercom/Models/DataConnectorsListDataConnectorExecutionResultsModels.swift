@@ -18,10 +18,10 @@ public struct DataConnectorExecutionResultListPagesNext: Codable, Sendable {
     }
 }
 
-extension DataConnectorExecutionResultListPagesNext {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorExecutionResultListPagesNext {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startingAfter = try container.sdkDecodeIfPresent(.startingAfter)
+        startingAfter = try container.sdkDecodeIfPresent(.startingAfter)
     }
 }
 
@@ -53,12 +53,12 @@ public struct DataConnectorExecutionResultList: Codable, Sendable, SdkResource {
     }
 }
 
-extension DataConnectorExecutionResultList {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorExecutionResultList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -89,12 +89,12 @@ public struct DataConnectorExecutionResultListPages: Codable, Sendable {
     }
 }
 
-extension DataConnectorExecutionResultListPages {
-    public init(from decoder: Decoder) throws {
+public extension DataConnectorExecutionResultListPages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        type = try container.sdkDecodeIfPresent(.type)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 

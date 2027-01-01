@@ -9,7 +9,7 @@ import Foundation
 
 public enum DataExportMethods {}
 
-extension DataExportMethods {
+public extension DataExportMethods {
     /// Creates an asynchronous export job for message delivery and engagement data about outbound content. Provide
     /// `created_at_after` and `created_at_before` as Unix timestamps; the inclusive date range selects messages by when
     /// they were sent, not when they were updated. Only one export job can be active per workspace.
@@ -19,7 +19,8 @@ extension DataExportMethods {
     /// for outbound content (Emails, Posts, Custom Bots, Surveys, Tours, Series, and more). The exported data includes
     /// who received each message, when they received it, and how they engaged with it (opens, clicks, replies,
     /// completions, dismissals, unsubscribes, and bounces). It does not export raw message or conversation content. The
-    /// only parameters you need to provide are the range of dates that you want exported. >🚧 Limit of one active job > >
+    /// only parameters you need to provide are the range of dates that you want exported. >🚧 Limit of one active job >
+    /// >
     /// You can only have one active job per workspace. You will receive a HTTP status code of 429 with the message
     /// Exceeded rate limit of 1 pending message data export jobs if you attempt to create a second concurrent job. >❗️
     /// Updated_at not included > > It should be noted that the timeframe only includes messages sent during the time
@@ -34,7 +35,7 @@ extension DataExportMethods {
     ///     formatted as a unix timestamp.
     ///   - createdAtBefore: The end date that you request data for. It must be
     ///     formatted as a unix timestamp.
-    public static func createDataExport(
+    static func createDataExport(
         config: ClientConfig,
         createdAtAfter: Int,
         createdAtBefore: Int,
@@ -52,7 +53,8 @@ extension DataExportMethods {
             operationId: "createDataExport",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -69,7 +71,7 @@ extension DataExportMethods {
     ///
     /// - Parameters:
     ///   - jobIdentifier: job_identifier
-    public static func getDataExport(
+    static func getDataExport(
         config: ClientConfig,
         jobIdentifier: String,
         intercomVersion: IntercomVersion? = nil,
@@ -83,7 +85,8 @@ extension DataExportMethods {
             operationId: "getDataExport",
             extraHeaders: sdkHeaders([
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
-            ]), options: requestOptions)
+            ]), options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -94,7 +97,7 @@ struct CreateDataExportRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.createdAtAfter, forKey: SdkCodingKey("created_at_after"))
-        try keyedContainer.encode(self.createdAtBefore, forKey: SdkCodingKey("created_at_before"))
+        try keyedContainer.encode(createdAtAfter, forKey: SdkCodingKey("created_at_after"))
+        try keyedContainer.encode(createdAtBefore, forKey: SdkCodingKey("created_at_before"))
     }
 }

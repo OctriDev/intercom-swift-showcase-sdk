@@ -22,7 +22,7 @@ public final class BrandsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BrandList {
-        return try await BrandsMethods.listBrands(
+        try await BrandsMethods.listBrands(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -38,7 +38,7 @@ public final class BrandsNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Brand {
-        return try await BrandsMethods.retrieveBrand(
+        try await BrandsMethods.retrieveBrand(
             config: config,
             id: id,
             intercomVersion: intercomVersion,

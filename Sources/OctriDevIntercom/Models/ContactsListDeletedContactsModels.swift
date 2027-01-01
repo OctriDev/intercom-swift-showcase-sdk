@@ -40,13 +40,13 @@ public struct DeletedContactList: Codable, Sendable, SdkResource {
     }
 }
 
-extension DeletedContactList {
-    public init(from decoder: Decoder) throws {
+public extension DeletedContactList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -111,17 +111,17 @@ public struct DeletedContact: Codable, Sendable {
     }
 }
 
-extension DeletedContact {
-    public init(from decoder: Decoder) throws {
+public extension DeletedContact {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.mergedIntoId = try container.sdkDecodeIfPresent(.mergedIntoId)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        email = try container.sdkDecodeIfPresent(.email)
+        role = try container.sdkDecodeIfPresent(.role)
+        status = try container.sdkDecodeIfPresent(.status)
+        mergedIntoId = try container.sdkDecodeIfPresent(.mergedIntoId)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -156,13 +156,13 @@ public struct DeletedContactListPages: Codable, Sendable {
     }
 }
 
-extension DeletedContactListPages {
-    public init(from decoder: Decoder) throws {
+public extension DeletedContactListPages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.totalPages = try container.sdkDecodeIfPresent(.totalPages)
+        type = try container.sdkDecodeIfPresent(.type)
+        page = try container.sdkDecodeIfPresent(.page)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        totalPages = try container.sdkDecodeIfPresent(.totalPages)
     }
 }
 

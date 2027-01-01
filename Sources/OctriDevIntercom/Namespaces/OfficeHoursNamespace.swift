@@ -24,7 +24,7 @@ public final class OfficeHoursNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OfficeHoursException {
-        return try await OfficeHoursMethods.getOfficeHoursException(
+        try await OfficeHoursMethods.getOfficeHoursException(
             config: config,
             officeHoursScheduleId: officeHoursScheduleId,
             id: id,
@@ -42,7 +42,7 @@ public final class OfficeHoursNamespace: Sendable {
         options: OfficeHoursMethods.UpdateOfficeHoursExceptionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OfficeHoursException {
-        return try await OfficeHoursMethods.updateOfficeHoursException(
+        try await OfficeHoursMethods.updateOfficeHoursException(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -59,7 +59,7 @@ public final class OfficeHoursNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteOfficeHoursExceptionResponse {
-        return try await OfficeHoursMethods.deleteOfficeHoursException(
+        try await OfficeHoursMethods.deleteOfficeHoursException(
             config: config,
             officeHoursScheduleId: officeHoursScheduleId,
             id: id,
@@ -78,7 +78,7 @@ public final class OfficeHoursNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OfficeHoursExceptionList {
-        return try await OfficeHoursMethods.listOfficeHoursExceptions(
+        try await OfficeHoursMethods.listOfficeHoursExceptions(
             config: config,
             officeHoursScheduleId: officeHoursScheduleId,
             intercomVersion: intercomVersion,
@@ -102,7 +102,7 @@ public final class OfficeHoursNamespace: Sendable {
         recurringAnnually: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OfficeHoursException {
-        return try await OfficeHoursMethods.createOfficeHoursException(
+        try await OfficeHoursMethods.createOfficeHoursException(
             config: config,
             officeHoursScheduleId: officeHoursScheduleId,
             exceptionDate: exceptionDate,
@@ -124,7 +124,7 @@ public final class OfficeHoursNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OfficeHoursSchedule {
-        return try await OfficeHoursMethods.getOfficeHoursSchedule(
+        try await OfficeHoursMethods.getOfficeHoursSchedule(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -145,7 +145,7 @@ public final class OfficeHoursNamespace: Sendable {
         timeIntervals: [OfficeHoursTimeIntervalRequest]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OfficeHoursSchedule {
-        return try await OfficeHoursMethods.updateOfficeHoursSchedule(
+        try await OfficeHoursMethods.updateOfficeHoursSchedule(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -165,7 +165,7 @@ public final class OfficeHoursNamespace: Sendable {
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteOfficeHoursScheduleResponse {
-        return try await OfficeHoursMethods.deleteOfficeHoursSchedule(
+        try await OfficeHoursMethods.deleteOfficeHoursSchedule(
             config: config,
             id: id,
             intercomVersion: intercomVersion,
@@ -174,16 +174,16 @@ public final class OfficeHoursNamespace: Sendable {
     }
 }
 
-extension OfficeHoursNamespace {
+public extension OfficeHoursNamespace {
     /// Lists the office hours schedules configured for the workspace. Use this endpoint to view the recurring schedules
     /// and their weekly hours.
     ///
     /// You can fetch a list of all office hours schedules for the workspace.
-    public func listSchedules(
+    func listSchedules(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OfficeHoursScheduleList {
-        return try await OfficeHoursMethods.listOfficeHoursSchedules(
+        try await OfficeHoursMethods.listOfficeHoursSchedules(
             config: config,
             intercomVersion: intercomVersion,
             requestOptions: requestOptions
@@ -195,14 +195,14 @@ extension OfficeHoursNamespace {
     /// created schedule and its generated identifier.
     ///
     /// You can create a new office hours schedule for the workspace.
-    public func createSchedule(
+    func createSchedule(
         name: String,
         timeZoneName: String,
         timeIntervals: [OfficeHoursTimeIntervalRequest],
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OfficeHoursSchedule {
-        return try await OfficeHoursMethods.createOfficeHoursSchedule(
+        try await OfficeHoursMethods.createOfficeHoursSchedule(
             config: config,
             name: name,
             timeZoneName: timeZoneName,

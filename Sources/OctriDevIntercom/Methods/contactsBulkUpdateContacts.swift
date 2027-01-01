@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContactsMethods {
+public extension ContactsMethods {
     /// Updates multiple contacts in one asynchronous bulk job. Include each contact's `id` and the fields to change in
     /// `contacts`, with no more than 100 contacts per request; tag changes are best-effort, and unknown tag IDs are
     /// skipped. Poll `GET /contacts/bulk/{id}` with the returned job ID to check the job status.
@@ -25,7 +25,7 @@ extension ContactsMethods {
     ///   - contacts: An array of contact objects to update. Each must include an `id`
     ///     and the fields to update. Maximum 100 contacts per request.
     ///   - job: Optional. Include to append tasks to an existing job.
-    public static func bulkUpdateContacts(
+    static func bulkUpdateContacts(
         config: ClientConfig,
         contacts: [BulkUpdateContactsRequestContactsItem],
         intercomVersion: IntercomVersion? = nil,
@@ -47,7 +47,8 @@ extension ContactsMethods {
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -68,7 +69,7 @@ extension ContactsMethods {
     ///   - contacts: An array of contacts to delete, each identified by `id`. Maximum
     ///     100 contacts per request.
     ///   - job: Optional. Include to append tasks to an existing job.
-    public static func bulkDeleteContacts(
+    static func bulkDeleteContacts(
         config: ClientConfig,
         contacts: [BulkDeleteContactsRequestContactsItem],
         intercomVersion: IntercomVersion? = nil,
@@ -90,7 +91,8 @@ extension ContactsMethods {
                 ("Intercom-Version", sdkHeaderValue(intercomVersion)),
             ]),
             options: requestOptions,
-            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self])
+            errors: ["401": ApiError.self, "403": ApiError.self, "404": ApiError.self, "422": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -101,8 +103,8 @@ struct BulkUpdateContactsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.contacts, forKey: SdkCodingKey("contacts"))
-        try keyedContainer.encodeIfPresent(self.job, forKey: SdkCodingKey("job"))
+        try keyedContainer.encode(contacts, forKey: SdkCodingKey("contacts"))
+        try keyedContainer.encodeIfPresent(job, forKey: SdkCodingKey("job"))
     }
 }
 
@@ -112,7 +114,7 @@ struct BulkDeleteContactsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.contacts, forKey: SdkCodingKey("contacts"))
-        try keyedContainer.encodeIfPresent(self.job, forKey: SdkCodingKey("job"))
+        try keyedContainer.encode(contacts, forKey: SdkCodingKey("contacts"))
+        try keyedContainer.encodeIfPresent(job, forKey: SdkCodingKey("job"))
     }
 }

@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createContentImportSource")
         let actual = try await client.aiContent.createContentImportSource(
-                    syncBehavior: example.argument("syncBehavior"),
-                    url: "https://www.example.com",
-                    intercomVersion: example.argument("intercomVersion"),
-                    status: example.argument("status"),
-                    audienceIds: example.argument("status")
-                )
+            syncBehavior: example.argument("syncBehavior"),
+            url: "https://www.example.com",
+            intercomVersion: example.argument("intercomVersion"),
+            status: example.argument("status"),
+            audienceIds: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createContentImportSource", "401")
         await example.expectError(401) {
-        try await client.aiContent.createContentImportSource(
-                    syncBehavior: example.argument("syncBehavior"),
-                    url: "https://www.example.com",
-                    intercomVersion: example.argument("intercomVersion"),
-                    status: example.argument("status"),
-                    audienceIds: example.argument("status")
-                )
+            try await client.aiContent.createContentImportSource(
+                syncBehavior: example.argument("syncBehavior"),
+                url: "https://www.example.com",
+                intercomVersion: example.argument("intercomVersion"),
+                status: example.argument("status"),
+                audienceIds: example.argument("status")
+            )
         }
     }
 
@@ -37,19 +37,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createExternalPage")
         let actual = try await client.aiContent.createExternalPage(
-                    options: AiContentMethods.CreateExternalPageOptions(
-                        title: "Test",
-                        html: "<html><body><h1>Test</h1></body></html>",
-                        locale: example.argument("locale"),
-                        sourceId: 44,
-                        externalId: "abc1234",
-                        intercomVersion: example.argument("intercomVersion"),
-                        url: "https://www.example.com",
-                        aiAgentAvailability: example.argument("aiAgentAvailability"),
-                        aiCopilotAvailability: example.argument("aiAgentAvailability"),
-                        audienceIds: [1, 2]
-                    )
-                )
+            options: AiContentMethods.CreateExternalPageOptions(
+                title: "Test",
+                html: "<html><body><h1>Test</h1></body></html>",
+                locale: example.argument("locale"),
+                sourceId: 44,
+                externalId: "abc1234",
+                intercomVersion: example.argument("intercomVersion"),
+                url: "https://www.example.com",
+                aiAgentAvailability: example.argument("aiAgentAvailability"),
+                aiCopilotAvailability: example.argument("aiAgentAvailability"),
+                audienceIds: [1, 2]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -57,20 +57,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createExternalPage", "401")
         await example.expectError(401) {
-        try await client.aiContent.createExternalPage(
-                    options: AiContentMethods.CreateExternalPageOptions(
-                        title: "Test",
-                        html: "<html><body><h1>Test</h1></body></html>",
-                        locale: example.argument("locale"),
-                        sourceId: 44,
-                        externalId: "abc1234",
-                        intercomVersion: example.argument("intercomVersion"),
-                        url: "https://www.example.com",
-                        aiAgentAvailability: example.argument("aiAgentAvailability"),
-                        aiCopilotAvailability: example.argument("aiAgentAvailability"),
-                        audienceIds: [1, 2]
-                    )
+            try await client.aiContent.createExternalPage(
+                options: AiContentMethods.CreateExternalPageOptions(
+                    title: "Test",
+                    html: "<html><body><h1>Test</h1></body></html>",
+                    locale: example.argument("locale"),
+                    sourceId: 44,
+                    externalId: "abc1234",
+                    intercomVersion: example.argument("intercomVersion"),
+                    url: "https://www.example.com",
+                    aiAgentAvailability: example.argument("aiAgentAvailability"),
+                    aiCopilotAvailability: example.argument("aiAgentAvailability"),
+                    audienceIds: [1, 2]
                 )
+            )
         }
     }
 
@@ -78,19 +78,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteContentImportSource")
         _ = try await client.aiContent.deleteContentImportSource(
-                    sourceId: "source-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            sourceId: "source-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
     }
 
     func testDeleteContentImportSource401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteContentImportSource", "401")
         await example.expectError(401) {
-        try await client.aiContent.deleteContentImportSource(
-                    sourceId: "source-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.aiContent.deleteContentImportSource(
+                sourceId: "source-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -98,9 +98,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteExternalPage")
         let actual = try await client.aiContent.deleteExternalPage(
-                    pageId: "page-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            pageId: "page-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -108,10 +108,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("deleteExternalPage", "401")
         await example.expectError(401) {
-        try await client.aiContent.deleteExternalPage(
-                    pageId: "page-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.aiContent.deleteExternalPage(
+                pageId: "page-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -119,9 +119,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getContentImportSource")
         let actual = try await client.aiContent.getContentImportSource(
-                    sourceId: "source-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            sourceId: "source-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -129,10 +129,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getContentImportSource", "401")
         await example.expectError(401) {
-        try await client.aiContent.getContentImportSource(
-                    sourceId: "source-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.aiContent.getContentImportSource(
+                sourceId: "source-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -140,9 +140,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getExternalPage")
         let actual = try await client.aiContent.getExternalPage(
-                    pageId: "page-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            pageId: "page-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -150,10 +150,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getExternalPage", "401")
         await example.expectError(401) {
-        try await client.aiContent.getExternalPage(
-                    pageId: "page-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.aiContent.getExternalPage(
+                pageId: "page-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -161,8 +161,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listContentImportSources")
         let actual = try await client.aiContent.listContentImportSources(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -170,9 +170,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listContentImportSources", "401")
         await example.expectError(401) {
-        try await client.aiContent.listContentImportSources(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.aiContent.listContentImportSources(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -180,8 +180,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listExternalPages")
         let actual = try await client.aiContent.listExternalPages(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -189,9 +189,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listExternalPages", "401")
         await example.expectError(401) {
-        try await client.aiContent.listExternalPages(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.aiContent.listExternalPages(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -199,14 +199,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateContentImportSource")
         let actual = try await client.aiContent.updateContentImportSource(
-                    sourceId: "source-1",
-                    syncBehavior: example.argument("syncBehavior"),
-                    url: "https://www.example.com",
-                    intercomVersion: example.argument("intercomVersion"),
-                    status: example.argument("status"),
-                    audienceIds: example.argument("status"),
-                    applyAudienceToExistingContent: example.argument("status")
-                )
+            sourceId: "source-1",
+            syncBehavior: example.argument("syncBehavior"),
+            url: "https://www.example.com",
+            intercomVersion: example.argument("intercomVersion"),
+            status: example.argument("status"),
+            audienceIds: example.argument("status"),
+            applyAudienceToExistingContent: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -214,15 +214,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateContentImportSource", "401")
         await example.expectError(401) {
-        try await client.aiContent.updateContentImportSource(
-                    sourceId: "source-1",
-                    syncBehavior: example.argument("syncBehavior"),
-                    url: "https://www.example.com",
-                    intercomVersion: example.argument("intercomVersion"),
-                    status: example.argument("status"),
-                    audienceIds: example.argument("status"),
-                    applyAudienceToExistingContent: example.argument("status")
-                )
+            try await client.aiContent.updateContentImportSource(
+                sourceId: "source-1",
+                syncBehavior: example.argument("syncBehavior"),
+                url: "https://www.example.com",
+                intercomVersion: example.argument("intercomVersion"),
+                status: example.argument("status"),
+                audienceIds: example.argument("status"),
+                applyAudienceToExistingContent: example.argument("status")
+            )
         }
     }
 
@@ -230,19 +230,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateExternalPage")
         let actual = try await client.aiContent.updateExternalPage(
-                    options: AiContentMethods.UpdateExternalPageOptions(
-                        pageId: "page-1",
-                        title: "Test",
-                        html: "<html><body><h1>Test</h1></body></html>",
-                        url: "https://www.example.com",
-                        locale: example.argument("locale"),
-                        sourceId: 47,
-                        intercomVersion: example.argument("intercomVersion"),
-                        finAvailability: example.argument("finAvailability"),
-                        externalId: "5678",
-                        audienceIds: [1, 2]
-                    )
-                )
+            options: AiContentMethods.UpdateExternalPageOptions(
+                pageId: "page-1",
+                title: "Test",
+                html: "<html><body><h1>Test</h1></body></html>",
+                url: "https://www.example.com",
+                locale: example.argument("locale"),
+                sourceId: 47,
+                intercomVersion: example.argument("intercomVersion"),
+                finAvailability: example.argument("finAvailability"),
+                externalId: "5678",
+                audienceIds: [1, 2]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -250,20 +250,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateExternalPage", "401")
         await example.expectError(401) {
-        try await client.aiContent.updateExternalPage(
-                    options: AiContentMethods.UpdateExternalPageOptions(
-                        pageId: "page-1",
-                        title: "Test",
-                        html: "<html><body><h1>Test</h1></body></html>",
-                        url: "https://www.example.com",
-                        locale: example.argument("locale"),
-                        sourceId: 47,
-                        intercomVersion: example.argument("intercomVersion"),
-                        finAvailability: example.argument("finAvailability"),
-                        externalId: "5678",
-                        audienceIds: [1, 2]
-                    )
+            try await client.aiContent.updateExternalPage(
+                options: AiContentMethods.UpdateExternalPageOptions(
+                    pageId: "page-1",
+                    title: "Test",
+                    html: "<html><body><h1>Test</h1></body></html>",
+                    url: "https://www.example.com",
+                    locale: example.argument("locale"),
+                    sourceId: 47,
+                    intercomVersion: example.argument("intercomVersion"),
+                    finAvailability: example.argument("finAvailability"),
+                    externalId: "5678",
+                    audienceIds: [1, 2]
                 )
+            )
         }
     }
 }

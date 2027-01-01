@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createTicketType")
         let actual = try await client.ticketTypes.create(
-                    name: "Customer Issue",
-                    intercomVersion: example.argument("intercomVersion"),
-                    description: "Customer Report Template",
-                    category: example.argument("category"),
-                    icon: "🎟️",
-                    isInternal: example.argument("isInternal")
-                )
+            name: "Customer Issue",
+            intercomVersion: example.argument("intercomVersion"),
+            description: "Customer Report Template",
+            category: example.argument("category"),
+            icon: "🎟️",
+            isInternal: example.argument("isInternal")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("createTicketType", "401")
         await example.expectError(401) {
-        try await client.ticketTypes.create(
-                    name: "Customer Issue",
-                    intercomVersion: example.argument("intercomVersion"),
-                    description: "Customer Report Template",
-                    category: example.argument("category"),
-                    icon: "🎟️",
-                    isInternal: example.argument("isInternal")
-                )
+            try await client.ticketTypes.create(
+                name: "Customer Issue",
+                intercomVersion: example.argument("intercomVersion"),
+                description: "Customer Report Template",
+                category: example.argument("category"),
+                icon: "🎟️",
+                isInternal: example.argument("isInternal")
+            )
         }
     }
 
@@ -39,9 +39,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getTicketType")
         let actual = try await client.ticketTypes.get(
-                    ticketTypeId: "ticket_type-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            ticketTypeId: "ticket_type-1",
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -49,10 +49,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("getTicketType", "401")
         await example.expectError(401) {
-        try await client.ticketTypes.get(
-                    ticketTypeId: "ticket_type-1",
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.ticketTypes.get(
+                ticketTypeId: "ticket_type-1",
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -60,8 +60,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listTicketTypes")
         let actual = try await client.ticketTypes.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            intercomVersion: example.argument("intercomVersion")
+        )
         try example.expect(actual)
     }
 
@@ -69,9 +69,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listTicketTypes", "401")
         await example.expectError(401) {
-        try await client.ticketTypes.list(
-                    intercomVersion: example.argument("intercomVersion")
-                )
+            try await client.ticketTypes.list(
+                intercomVersion: example.argument("intercomVersion")
+            )
         }
     }
 
@@ -79,17 +79,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateTicketType")
         let actual = try await client.ticketTypes.update(
-                    options: TicketTypesMethods.UpdateTicketTypeOptions(
-                        ticketTypeId: "ticket_type-1",
-                        intercomVersion: example.argument("intercomVersion"),
-                        name: "Bug Report 2",
-                        description: example.argument("description"),
-                        category: example.argument("description"),
-                        icon: example.argument("description"),
-                        archived: example.argument("description"),
-                        isInternal: example.argument("description")
-                    )
-                )
+            options: TicketTypesMethods.UpdateTicketTypeOptions(
+                ticketTypeId: "ticket_type-1",
+                intercomVersion: example.argument("intercomVersion"),
+                name: "Bug Report 2",
+                description: example.argument("description"),
+                category: example.argument("description"),
+                icon: example.argument("description"),
+                archived: example.argument("description"),
+                isInternal: example.argument("description")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -97,18 +97,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("updateTicketType", "401")
         await example.expectError(401) {
-        try await client.ticketTypes.update(
-                    options: TicketTypesMethods.UpdateTicketTypeOptions(
-                        ticketTypeId: "ticket_type-1",
-                        intercomVersion: example.argument("intercomVersion"),
-                        name: "Bug Report 2",
-                        description: example.argument("description"),
-                        category: example.argument("description"),
-                        icon: example.argument("description"),
-                        archived: example.argument("description"),
-                        isInternal: example.argument("description")
-                    )
+            try await client.ticketTypes.update(
+                options: TicketTypesMethods.UpdateTicketTypeOptions(
+                    ticketTypeId: "ticket_type-1",
+                    intercomVersion: example.argument("intercomVersion"),
+                    name: "Bug Report 2",
+                    description: example.argument("description"),
+                    category: example.argument("description"),
+                    icon: example.argument("description"),
+                    archived: example.argument("description"),
+                    isInternal: example.argument("description")
                 )
+            )
         }
     }
 }
