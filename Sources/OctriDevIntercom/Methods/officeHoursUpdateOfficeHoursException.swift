@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OfficeHoursMethods {
-    public struct UpdateOfficeHoursExceptionOptions: Codable {
+    public struct UpdateOfficeHoursExceptionOptions: Codable, Sendable {
         public var officeHoursScheduleId: String
         public var id: String
         public var intercomVersion: IntercomVersion?

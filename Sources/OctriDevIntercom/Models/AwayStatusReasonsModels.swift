@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AwayStatusReasons domain models
-
 /// A list of away status reasons.
-public struct AwayStatusReasonList: Codable, SdkResource {
+public struct AwayStatusReasonList: Codable, Sendable, SdkResource {
     /// The type of the object
     /// - Example: "list"
     public var type: AwayStatusReasonListType?
@@ -33,9 +31,7 @@ extension AwayStatusReasonList {
     }
 }
 
-/// Typed representation of the `AwayStatusReason` API schema.
-public struct AwayStatusReason: Codable {
-    /// Optional `string` value serialized in the `type` wire field.
+public struct AwayStatusReason: Codable, Sendable {
     /// - Example: "away_status_reason"
     public var type: String?
     /// The unique identifier for the away status reason

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// DataConnectors domain models
-
 public struct RetrieveDataConnectorStateVersion: SdkOpenEnum {
     public let rawValue: String
 

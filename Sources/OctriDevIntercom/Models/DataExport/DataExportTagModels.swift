@@ -3,13 +3,11 @@
 
 import Foundation
 
-// TaggedModelsDataExport domain models
-
 /// The data export API is used to export message delivery and engagement statistics for outbound content (Emails,
 /// Posts, Custom Bots, Surveys, Tours, Series, and more) sent in a given timeframe. The exported data includes who
 /// received each message, when they received it, and how they engaged with it (opens, clicks, replies, completions,
 /// dismissals, unsubscribes, and bounces).
-public struct DataExport: Codable, SdkResource {
+public struct DataExport: Codable, Sendable, SdkResource {
     /// The identifier for your job.
     /// - Example: "orzzsbd7hk67xyu"
     public var jobIdentifier: String?

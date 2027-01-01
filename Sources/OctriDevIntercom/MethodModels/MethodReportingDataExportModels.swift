@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct ListGetDatasetsResponseDataItemAttributesItem: Codable {
+public struct ListGetDatasetsResponseDataItemAttributesItem: Codable, Sendable {
     /// The simple attribute identifier. Note that this may be ambiguous if the same name exists across different
     /// attribute types. Use qualified_id when calling the enqueue endpoint.
     /// - Example: "conversation_id"
@@ -41,7 +41,7 @@ extension ListGetDatasetsResponseDataItemAttributesItem {
     }
 }
 
-public struct CreateEnqueueResponse: Codable {
+public struct CreateEnqueueResponse: Codable, Sendable {
     /// - Example: "job1"
     public var jobIdentifier: String?
     /// - Example: "pending"
@@ -79,7 +79,7 @@ extension CreateEnqueueResponse {
     }
 }
 
-public struct GetReportingDataResponse: Codable {
+public struct GetReportingDataResponse: Codable, Sendable {
     public var jobIdentifier: String?
     public var status: String?
     public var downloadUrl: String?
@@ -115,7 +115,7 @@ extension GetReportingDataResponse {
     }
 }
 
-public struct ListGetDatasetsResponse: Codable {
+public struct ListGetDatasetsResponse: Codable, Sendable {
     /// - Example: "list"
     public var type: String?
     public var data: [ListGetDatasetsResponseDataItem]?
@@ -139,7 +139,7 @@ extension ListGetDatasetsResponse {
     }
 }
 
-public struct ListGetDatasetsResponseDataItem: Codable {
+public struct ListGetDatasetsResponseDataItem: Codable, Sendable {
     /// - Example: "conversation"
     public var id: String?
     /// - Example: "Conversation"

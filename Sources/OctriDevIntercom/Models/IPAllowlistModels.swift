@@ -3,10 +3,8 @@
 
 import Foundation
 
-// IPAllowlist domain models
-
 /// IP allowlist settings for the workspace.
-public struct IpAllowlist: Codable, SdkResource {
+public struct IpAllowlist: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `ip_allowlist`.
     /// - Example: "ip_allowlist"
     public var type: String?

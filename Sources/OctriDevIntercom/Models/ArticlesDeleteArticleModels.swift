@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Articles domain models
-
 /// Response returned when an object is deleted
-public struct DeletedArticleObject: Codable, SdkResource {
+public struct DeletedArticleObject: Codable, Sendable, SdkResource {
     /// The unique identifier for the article which you provided in the URL.
     /// - Example: "6890762"
     public var id: String?

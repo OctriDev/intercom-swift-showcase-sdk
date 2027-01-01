@@ -30,11 +30,6 @@ extension TicketsMethods {
     /// for a conversation with a `"I need support"` body - the query should contain a `=` operator with the value
     /// `"support"` for such conversation to be returned. A query with a `=` operator and a `"need support"` value will
     /// not yield a result. | Field | Type | | :---------------------------------------- |…
-    ///
-    /// - Parameters:
-    ///   - query: Required API value serialized in the `query` wire field.
-    ///   - pagination: Optional object value serialized in the `pagination` wire
-    ///     field.
     public static func searchTickets(
         config: ClientConfig,
         query: SearchRequestQuery,

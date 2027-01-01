@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ConversationsAttributes domain models
-
 /// (Relationship data type only) Reference configuration for related objects.
-public struct UpdateConversationAttributeRequestReference: Codable {
+public struct UpdateConversationAttributeRequestReference: Codable, Sendable {
     /// The cardinality of the relationship: `one` or `many`.
     public var type: UpdateConversationAttributeRequestReferenceType
     /// The ID of the related custom object type.
@@ -32,7 +30,7 @@ extension UpdateConversationAttributeRequestReference {
 }
 
 /// Payload for updating a conversation attribute.
-public struct UpdateConversationAttributeRequest: Codable {
+public struct UpdateConversationAttributeRequest: Codable, Sendable {
     /// Name of the attribute.
     /// - Example: "api_test_renamed"
     public var name: String?

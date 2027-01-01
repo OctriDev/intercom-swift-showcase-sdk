@@ -3,14 +3,11 @@
 
 import Foundation
 
-// TaggedModelsBrands domain models
-
 /// A list of brands
-public struct BrandList: Codable, SdkResource {
+public struct BrandList: Codable, Sendable, SdkResource {
     /// The type of object
     /// - Example: "list"
     public var type: String?
-    /// Optional array value serialized in the `data` wire field.
     public var data: [Brand]?
     public var sdkResource = SdkResourceContext()
 
@@ -34,7 +31,7 @@ extension BrandList {
 }
 
 /// Represents a branding configuration for the workspace
-public struct Brand: Codable, SdkResource {
+public struct Brand: Codable, Sendable, SdkResource {
     /// The type of object
     /// - Example: "brand"
     public var type: String?

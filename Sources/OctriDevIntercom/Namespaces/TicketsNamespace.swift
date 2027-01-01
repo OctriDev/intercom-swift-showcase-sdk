@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class TicketsNamespace {
+public final class TicketsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Submits a reply to a ticket as an admin or on behalf of a contact, or adds an admin note. Choose a supported
-/// `message_type` and provide the author details for the corresponding reply type. Include `body` for comments and
-/// notes, or `reply_options` for quick replies.
+    /// Submits a reply to a ticket as an admin or on behalf of a contact, or adds an admin note. Choose a supported
+    /// `message_type` and provide the author details for the corresponding reply type. Include `body` for comments and
+    /// notes, or `reply_options` for quick replies.
     ///
     /// You can reply to a ticket with a message from an admin or on behalf of a contact, or with a note for admins.
     public func reply(
@@ -33,9 +33,9 @@ public class TicketsNamespace {
         )
     }
 
-/// Links a conversation or customer ticket to an existing tracker ticket. Use this when a related conversation surfaces
-/// after the tracker ticket has been created, and provide its identifier in `conversation_id`. A tracker ticket can
-/// have up to 2,500 linked conversations, and the request requires the `write_tickets` OAuth scope.
+    /// Links a conversation or customer ticket to an existing tracker ticket. Use this when a related conversation
+    /// surfaces after the tracker ticket has been created, and provide its identifier in `conversation_id`. A tracker
+    /// ticket can have up to 2,500 linked conversations, and the request requires the `write_tickets` OAuth scope.
     ///
     /// Link a conversation to an existing tracker ticket. The conversation can be a regular conversation or one that
     /// has been converted into a customer ticket. Use this when related conversations surface after a tracker ticket
@@ -58,9 +58,9 @@ public class TicketsNamespace {
         )
     }
 
-/// Unlinks a conversation or converted customer ticket from the tracker ticket it is currently linked to. Use the
-/// identifiers in the path to select the tracker ticket and linked item. The request requires the `write_tickets` OAuth
-/// scope.
+    /// Unlinks a conversation or converted customer ticket from the tracker ticket it is currently linked to. Use the
+    /// identifiers in the path to select the tracker ticket and linked item. The request requires the `write_tickets`
+    /// OAuth scope.
     ///
     /// Unlink a conversation (or converted customer ticket) from a tracker ticket it is currently linked to. The ticket
     /// in the path must be a tracker ticket. This returns the conversation that was unlinked. Requires the
@@ -80,9 +80,9 @@ public class TicketsNamespace {
         )
     }
 
-/// Creates a ticket using a ticket type and one or more affected contacts. Provide `ticket_type_id` and `contacts`, and
-/// optionally set assignment, ticket attributes, or a conversation to link. The channel is available only for customer
-/// ticket types and defaults to messenger when omitted.
+    /// Creates a ticket using a ticket type and one or more affected contacts. Provide `ticket_type_id` and `contacts`,
+    /// and optionally set assignment, ticket attributes, or a conversation to link. The channel is available only for
+    /// customer ticket types and defaults to messenger when omitted.
     ///
     /// You can create a new ticket.
     public func create(
@@ -92,9 +92,9 @@ public class TicketsNamespace {
         return try await TicketsMethods.createTicket(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Submits a ticket creation job for asynchronous processing. Provide `ticket_type_id` and `contacts`; the API
-/// validates inputs on a best-effort basis and does not enqueue the job when they are incorrect. Use the returned job
-/// details to check processing status and retrieve the created ticket.
+    /// Submits a ticket creation job for asynchronous processing. Provide `ticket_type_id` and `contacts`; the API
+    /// validates inputs on a best-effort basis and does not enqueue the job when they are incorrect. Use the returned
+    /// job details to check processing status and retrieve the created ticket.
     ///
     /// Enqueues ticket creation for asynchronous processing, returning if the job was enqueued successfully to be
     /// processed. We attempt to perform a best-effort validation on inputs before tasks are enqueued. If the given
@@ -110,9 +110,9 @@ public class TicketsNamespace {
         )
     }
 
-/// Replaces the supplied fields on an existing ticket. Send the fields you want to change, such as `open`,
-/// `assignee_id`, or `ticket_attributes`; setting `open` to false also unsnoozes the ticket. Use `skip_notifications`
-/// to disable notifications for the update.
+    /// Replaces the supplied fields on an existing ticket. Send the fields you want to change, such as `open`,
+    /// `assignee_id`, or `ticket_attributes`; setting `open` to false also unsnoozes the ticket. Use
+    /// `skip_notifications` to disable notifications for the update.
     ///
     /// You can update a ticket.
     public func update(
@@ -122,9 +122,9 @@ public class TicketsNamespace {
         return try await TicketsMethods.updateTicket(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Retrieves the details of a single ticket. Use `ticket_id` to look up a ticket by its internal API ID, rather than
-/// the ticket number displayed in the Inbox. The response includes ticket status, assignments, attributes, and ticket
-/// parts.
+    /// Retrieves the details of a single ticket. Use `ticket_id` to look up a ticket by its internal API ID, rather
+    /// than the ticket number displayed in the Inbox. The response includes ticket status, assignments, attributes, and
+    /// ticket parts.
     ///
     /// You can fetch the details of a single ticket.
     public func get(
@@ -140,9 +140,9 @@ public class TicketsNamespace {
         )
     }
 
-/// Deletes a ticket permanently from the inbox, including its replies, attributes, uploads, and related content. Use
-/// `ticket_id` to identify the ticket by its internal API ID, not the number displayed in the Inbox. Deletion cannot be
-/// reversed, and the ticket may still appear in reporting with incomplete data.
+    /// Deletes a ticket permanently from the inbox, including its replies, attributes, uploads, and related content.
+    /// Use `ticket_id` to identify the ticket by its internal API ID, not the number displayed in the Inbox. Deletion
+    /// cannot be reversed, and the ticket may still appear in reporting with incomplete data.
     ///
     /// {% admonition type="warning" name="Irreversible operation" %} Deleting a ticket is permanent and cannot be
     /// reversed. {% /admonition %} Deleting a ticket permanently removes it from the inbox. All sensitive data is
@@ -163,9 +163,9 @@ public class TicketsNamespace {
 }
 
 extension TicketsNamespace {
-/// Changes the type of a ticket and sets its state for the new type. Supply `ticket_type_id` and `ticket_state_id`; the
-/// new type must be in the same category as the current type. Attributes with matching names and types transfer
-/// automatically, and supplied `ticket_attributes` override transferred values.
+    /// Changes the type of a ticket and sets its state for the new type. Supply `ticket_type_id` and `ticket_state_id`;
+    /// the new type must be in the same category as the current type. Attributes with matching names and types transfer
+    /// automatically, and supplied `ticket_attributes` override transferred values.
     ///
     /// You can change the type of a ticket. The new ticket type must be in the same category as the current type.
     /// Attributes matching by name and type are automatically transferred from the old type; values provided in
@@ -189,9 +189,10 @@ extension TicketsNamespace {
         )
     }
 
-/// Searches tickets by their attributes and other searchable fields. Supply a `query` filter using values and operators
-/// compatible with the selected field, and combine filters with `AND` or `OR` within the documented nesting and group
-/// limits. Use `pagination.starting_after` to retrieve subsequent result pages; the default page size is 20.
+    /// Searches tickets by their attributes and other searchable fields. Supply a `query` filter using values and
+    /// operators compatible with the selected field, and combine filters with `AND` or `OR` within the documented
+    /// nesting and group limits. Use `pagination.starting_after` to retrieve subsequent result pages; the default page
+    /// size is 20.
     ///
     /// You can search for multiple tickets by the value of their attributes in order to fetch exactly which ones you
     /// want. To search for tickets, you send a `POST` request to `https://api.intercom.io/tickets/search`. This will

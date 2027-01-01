@@ -70,7 +70,7 @@ extension AudiencesMethods {
         ) { $0.items }
     }
 
-    public struct ListAudiencesPage {
+    public struct ListAudiencesPage: Sendable {
         public let data: AudienceList
         public let items: [Audience]
         public let hasMore: Bool

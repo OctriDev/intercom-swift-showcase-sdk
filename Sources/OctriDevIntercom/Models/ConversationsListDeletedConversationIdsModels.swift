@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Conversations domain models
-
 /// A paginated list of deleted conversation IDs.
-public struct DeletedConversationList: Codable, SdkResource {
+public struct DeletedConversationList: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `conversations.list`.
     /// - Example: "conversations.list"
     public var type: String?

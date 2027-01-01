@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension DataConnectorsMethods {
-    public struct ListDataConnectorExecutionResultsOptions: Codable {
+    public struct ListDataConnectorExecutionResultsOptions: Codable, Sendable {
         public var dataConnectorId: String
         public var perPage: Int?
         public var startingAfter: String?

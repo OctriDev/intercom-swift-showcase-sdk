@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HelpCenter domain models
-
 /// You can create a help center redirect.
-public struct CreateHelpCenterRedirectRequest: Codable {
+public struct CreateHelpCenterRedirectRequest: Codable, Sendable {
     /// The source URL to redirect. Must be an absolute URL within the help center's URL space.
     /// - Example: "http://help-center.test/lovelyhelpcenter/old-page"
     public var fromUrl: String

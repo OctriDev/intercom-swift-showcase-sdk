@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension CompaniesMethods {
-    public struct UpdateCompanyOptions: Codable {
+    public struct UpdateCompanyOptions: Codable, Sendable {
         public var companyId: String
         public var intercomVersion: IntercomVersion?
         public var name: String?

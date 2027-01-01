@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class JobsNamespace {
+public final class JobsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves the execution status of a specific job. Use `job_id` to identify the job and check whether it is pending,
-/// successful, or failed.
+    /// Retrieves the execution status of a specific job. Use `job_id` to identify the job and check whether it is
+    /// pending, successful, or failed.
     ///
     /// Retrieve the status of job execution.
     public func status(

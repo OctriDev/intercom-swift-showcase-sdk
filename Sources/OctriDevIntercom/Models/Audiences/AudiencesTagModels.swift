@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsAudiences domain models
-
 /// An audience represents a group of contacts that can be targeted by Fin.
-public struct Audience: Codable, SdkResource {
+public struct Audience: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "audience"
     public var type: AudienceType?

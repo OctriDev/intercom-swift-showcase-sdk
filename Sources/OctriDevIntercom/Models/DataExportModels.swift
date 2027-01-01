@@ -3,10 +3,8 @@
 
 import Foundation
 
-// DataExport domain models
-
 /// A CSV output file
-public struct DataExportCsv: Codable {
+public struct DataExportCsv: Codable, Sendable {
     /// The user_id of the user who was sent the message.
     public var userId: String?
     /// The external_user_id of the user who was sent the message
@@ -194,7 +192,7 @@ extension DataExportCsv {
 }
 
 /// Request for creating a data export
-public struct CreateDataExportsRequest: Codable {
+public struct CreateDataExportsRequest: Codable, Sendable {
     /// The start date that you request data for. It must be formatted as a unix timestamp.
     /// - Example: 1527811200
     public var createdAtAfter: Int

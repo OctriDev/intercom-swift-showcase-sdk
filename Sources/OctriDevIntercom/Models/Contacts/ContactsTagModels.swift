@@ -3,10 +3,7 @@
 
 import Foundation
 
-// TaggedModelsContacts domain models
-
-/// Required object value serialized in the `tasks[]` wire field.
-public struct ContactsBulkJobTasksItem: Codable {
+public struct ContactsBulkJobTasksItem: Codable, Sendable {
     /// The unique identifier for the task.
     /// - Example: "task_v2_1"
     public var id: String?
@@ -64,8 +61,7 @@ extension ContactsBulkJobTasksItem {
     }
 }
 
-/// Optional object value serialized in the `avatar` wire field.
-public struct ContactAvatar: Codable {
+public struct ContactAvatar: Codable, Sendable {
     /// The type of object
     /// - Example: "avatar"
     public var type: String?
@@ -99,7 +95,7 @@ extension ContactAvatar {
 }
 
 /// Contacts represent your leads and users in Intercom.
-public struct Contact: Codable, SdkResource {
+public struct Contact: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "contact"
     public var type: String? = .none
@@ -225,7 +221,6 @@ public struct Contact: Codable, SdkResource {
     public var iosLastSeenAt: Int? = .none
     /// The custom attributes which are set for the contact.
     public var customAttributes: [String: JSONValue]? = .none
-    /// Optional object value serialized in the `avatar` wire field.
     public var avatar: ContactAvatar? = .none
     /// An object containing tags meta data about the tags that a contact has. Up to 10 will be displayed here. Use
     /// the url to get more.
@@ -458,7 +453,7 @@ extension Contact {
 }
 
 /// A bulk job for updating contacts asynchronously. Track the job status using the `state` field.
-public struct ContactsBulkJob: Codable, SdkResource {
+public struct ContactsBulkJob: Codable, Sendable, SdkResource {
     /// The unique identifier for the bulk job.
     /// - Example: "job_v2_1"
     public var id: String?

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Companies domain models
-
-public indirect enum CompanySearchRequestQuery {
+public indirect enum CompanySearchRequestQuery: Sendable {
     case singleFilterSearchRequest(SingleFilterSearchRequest)
     case multipleFilterSearchRequest(MultipleFilterSearchRequest)
 }
@@ -14,9 +12,10 @@ extension CompanySearchRequestQuery: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension CompanySearchRequestQuery: Codable {
 }
 
 extension CompanySearchRequestQuery {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SingleFilterSearchRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .singleFilterSearchRequest(value)
-        }
-        if let value = try? container.decode(MultipleFilterSearchRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .multipleFilterSearchRequest(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SingleFilterSearchRequest.self, as: Self.singleFilterSearchRequest)
+        closest.offer(MultipleFilterSearchRequest.self, as: Self.multipleFilterSearchRequest)
     }
 }
 
@@ -61,7 +55,7 @@ extension CompanySearchRequestQuery {
 }
 
 /// A list of Segment Objects
-public struct CompanyAttachedSegments: Codable, SdkResource {
+public struct CompanyAttachedSegments: Codable, Sendable, SdkResource {
     /// The type of object - `list`
     /// - Example: "list"
     public var type: CompanyAttachedSegmentsType?
@@ -89,7 +83,7 @@ extension CompanyAttachedSegments {
 }
 
 /// A list of Contact Objects
-public struct CompanyAttachedContacts: Codable, SdkResource {
+public struct CompanyAttachedContacts: Codable, Sendable, SdkResource {
     /// The type of object - `list`
     /// - Example: "list"
     public var type: CompanyAttachedContactsType?
@@ -135,10 +129,9 @@ extension CompanyAttachedContacts {
 }
 
 /// Search for companies using Intercom's Search API.
-public struct CompanySearchRequest: Codable {
-    /// Required API value serialized in the `query` wire field.
+public struct CompanySearchRequest: Codable, Sendable {
     public var query: CompanySearchRequestQuery
-    /// Optional object value serialized in the `pagination` wire field.
+    /// Pagination: Starting After
     public var pagination: StartingAfterPaging?
     /// An optional object to sort the results by.
     public var sort: CompanySearchRequestSort?
@@ -152,7 +145,7 @@ public struct CompanySearchRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case pagination
     }
 
@@ -190,11 +183,10 @@ extension CompanySearchRequest {
 
 /// Companies allow you to represent organizations using your product. Each company will have its own description
 /// and be associated with contacts. You can fetch, create, update and list companies.
-public struct CompanyScroll: Codable {
+public struct CompanyScroll: Codable, Sendable {
     /// The type of object - `list`
     /// - Example: "list"
     public var type: CompanyScrollType?
-    /// Optional array value serialized in the `data` wire field.
     public var data: [Company]?
     /// Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data. A
     /// "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to
@@ -242,7 +234,7 @@ extension CompanyScroll {
 }
 
 /// Response returned when an object is deleted
-public struct DeletedCompanyObject: Codable, SdkResource {
+public struct DeletedCompanyObject: Codable, Sendable, SdkResource {
     /// The unique identifier for the company which is given by Intercom.
     /// - Example: "5b7e8b2f-7a1a-4e6c-8e1b-4f9d4f4c4d4f"
     public var id: String?
@@ -277,7 +269,7 @@ extension DeletedCompanyObject {
 }
 
 /// You can update a Company
-public struct UpdateCompanyRequest: Codable {
+public struct UpdateCompanyRequest: Codable, Sendable {
     /// The name of the Company
     /// - Example: "Intercom"
     public var name: String?
@@ -346,7 +338,7 @@ extension UpdateCompanyRequest {
 }
 
 /// This will return a list of companies for the App.
-public struct CompanyList: Codable, SdkResource {
+public struct CompanyList: Codable, Sendable, SdkResource {
     /// The type of object - `list`.
     /// - Example: "list"
     public var type: CompanyListType?
@@ -392,7 +384,7 @@ extension CompanyList {
 }
 
 /// You can create or update a Company
-public struct CreateOrUpdateCompanyRequest: Codable {
+public struct CreateOrUpdateCompanyRequest: Codable, Sendable {
     /// The name of the Company
     /// - Example: "Intercom"
     public var name: String?
@@ -482,7 +474,7 @@ extension CreateOrUpdateCompanyRequest {
 }
 
 /// An optional object to sort the results by.
-public struct CompanySearchRequestSort: Codable {
+public struct CompanySearchRequestSort: Codable, Sendable {
     /// The field to sort the results on.
     /// - Example: "created_at"
     public var field: String?

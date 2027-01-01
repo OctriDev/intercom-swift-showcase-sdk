@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HelpCenter domain models
-
 /// This will return a list of Collections for the App.
-public struct CollectionList: Codable, SdkResource {
+public struct CollectionList: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: CollectionListType?

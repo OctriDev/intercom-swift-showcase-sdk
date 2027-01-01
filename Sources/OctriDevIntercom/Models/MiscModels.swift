@@ -3,12 +3,10 @@
 
 import Foundation
 
-// Misc domain models
-
 public typealias Metadata = ConversationPartMetadata
 
 /// Response returned when an object is deleted
-public struct VisitorDeletedObject: Codable {
+public struct VisitorDeletedObject: Codable, Sendable {
     /// The unique identifier for the visitor which is given by Intercom.
     /// - Example: "530370b477ad7120001d"
     public var id: String?

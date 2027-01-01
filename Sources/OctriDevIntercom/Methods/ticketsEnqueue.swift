@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension TicketsMethods {
-    public struct EnqueueCreateTicketOptions: Codable {
+    public struct EnqueueCreateTicketOptions: Codable, Sendable {
         public var ticketTypeId: String
         public var contacts: [CreateTicketRequestContactsItem]
         public var intercomVersion: IntercomVersion?
@@ -74,8 +74,6 @@ extension TicketsMethods {
     ///     ticket type has an attribute called `priority` of type `list`, the key
     ///     should be `priority` and the value of the attribute should be the guid of
     ///     the list item (e.g. `de1825a0-0164-4070-8ca6-13e22462fa7e`).
-    ///   - assignment: Optional object value serialized in the `assignment` wire
-    ///     field.
     ///   - channel: The channel for the ticket. Only supported for customer ticket
     ///     types. Defaults to messenger if not provided.
     ///   - skipNotifications: Option to disable notifications when a Ticket is

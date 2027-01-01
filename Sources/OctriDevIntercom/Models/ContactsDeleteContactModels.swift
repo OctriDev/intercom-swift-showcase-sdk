@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// deleted contact object
-public struct ContactDeleted: Codable, SdkResource {
+public struct ContactDeleted: Codable, Sendable, SdkResource {
     /// always contact
     /// - Example: "contact"
     public var type: ContactDeletedType?

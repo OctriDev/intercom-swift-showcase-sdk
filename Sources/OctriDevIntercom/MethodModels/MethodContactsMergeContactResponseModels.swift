@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct MergeContactResponse: Codable {
+public struct MergeContactResponse: Codable, Sendable {
     /// The type of object.
     /// - Example: "contact"
     public var type: String? = .none
@@ -133,7 +133,6 @@ public struct MergeContactResponse: Codable {
     public var iosLastSeenAt: Int? = .none
     /// The custom attributes which are set for the contact.
     public var customAttributes: [String: JSONValue]? = .none
-    /// Optional object value serialized in the `avatar` wire field.
     public var avatar: MergeContactResponseAvatar? = .none
     /// An object containing tags meta data about the tags that a contact has. Up to 10 will be displayed here. Use
     /// the url to get more.
@@ -371,8 +370,7 @@ extension MergeContactResponse {
     }
 }
 
-/// Optional object value serialized in the `avatar` wire field.
-public struct CreateContactResponseAvatar: Codable {
+public struct CreateContactResponseAvatar: Codable, Sendable {
     /// The type of object
     /// - Example: "avatar"
     public var type: String?
@@ -405,8 +403,7 @@ extension CreateContactResponseAvatar {
     }
 }
 
-/// Optional object value serialized in the `avatar` wire field.
-public struct ShowContactByExternalIdResponseAvatar: Codable {
+public struct ShowContactByExternalIdResponseAvatar: Codable, Sendable {
     /// The type of object
     /// - Example: "avatar"
     public var type: String?
@@ -439,8 +436,7 @@ extension ShowContactByExternalIdResponseAvatar {
     }
 }
 
-/// Optional object value serialized in the `avatar` wire field.
-public struct UpdateContactResponseAvatar: Codable {
+public struct UpdateContactResponseAvatar: Codable, Sendable {
     /// The type of object
     /// - Example: "avatar"
     public var type: String?

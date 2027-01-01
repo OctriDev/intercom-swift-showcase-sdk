@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsMacros domain models
-
 /// A paginated list of macros (saved replies) in the workspace.
-public struct MacroList: Codable, SdkResource {
+public struct MacroList: Codable, Sendable, SdkResource {
     /// Always list
     /// - Example: "list"
     public var type: MacroListType?
@@ -39,7 +37,7 @@ extension MacroList {
 }
 
 /// A macro is a pre-defined response template (saved reply) that can be used to quickly reply to conversations.
-public struct Macro: Codable {
+public struct Macro: Codable, Sendable {
     /// String representing the object's type. Always has the value `macro`.
     /// - Example: "macro"
     public var type: MacroType?
@@ -138,7 +136,7 @@ extension Macro {
 }
 
 /// Cursor for the next page
-public struct MacroListPagesNext: Codable {
+public struct MacroListPagesNext: Codable, Sendable {
     /// Base64-encoded cursor containing [updated_at, id] for pagination
     /// - Example: "WzE3MTk0OTM3NTcuMCwgIjEyMyJd"
     public var startingAfter: String?
@@ -160,7 +158,7 @@ extension MacroListPagesNext {
 }
 
 /// Pagination information
-public struct MacroListPages: Codable {
+public struct MacroListPages: Codable, Sendable {
     /// The type of pagination
     /// - Example: "pages"
     public var type: MacroListPagesType?
@@ -229,7 +227,6 @@ public struct MacroListType: SdkOpenEnum {
     public static let list: Self = "list"
 }
 
-/// Required enumerated value serialized in the `available_on[]` wire field.
 public struct MacroAvailableOnItem: SdkOpenEnum {
     public let rawValue: String
 

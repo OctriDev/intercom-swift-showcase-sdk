@@ -3,11 +3,9 @@
 
 import Foundation
 
-// TaggedModelsArticles domain models
-
 /// The Articles API is a central place to gather all information and take actions on your articles. Articles can
 /// live within collections and sections, or alternatively they can stand alone.
-public struct Article: Codable, SdkResource {
+public struct Article: Codable, Sendable, SdkResource {
     /// The type of object - `article`.
     /// - Example: "article"
     public var type: ArticleType?
@@ -246,7 +244,7 @@ extension Article {
 
 /// The Internal Articles API is a central place to gather all information and take actions on your internal
 /// articles.
-public struct InternalArticle: Codable, SdkResource {
+public struct InternalArticle: Codable, Sendable, SdkResource {
     /// The type of object - `internal_article`.
     /// - Example: "internal_article"
     public var type: InternalArticleListItemType?

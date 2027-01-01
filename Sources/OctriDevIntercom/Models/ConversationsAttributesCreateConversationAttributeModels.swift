@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ConversationsAttributes domain models
-
-public indirect enum CreateConversationAttributeRequest {
+public indirect enum CreateConversationAttributeRequest: Sendable {
     case createConversationAttributeStringRequest(CreateConversationAttributeStringRequest)
     case createConversationAttributeIntegerRequest(CreateConversationAttributeIntegerRequest)
     case createConversationAttributeListRequest(CreateConversationAttributeListRequest)
@@ -83,8 +81,7 @@ extension CreateConversationAttributeRequest {
     }
 }
 
-/// Typed representation of the `CreateConversationAttributeRequestBase` API schema.
-public struct CreateConversationAttributeRequestBase: Codable {
+public struct CreateConversationAttributeRequestBase: Codable, Sendable {
     /// Name of the attribute.
     /// - Example: "api_test_attr"
     public var name: String
@@ -145,8 +142,7 @@ extension CreateConversationAttributeRequestBase {
     }
 }
 
-/// Typed representation of the `CreateConversationAttributeBooleanRequest` API schema.
-public struct CreateConversationAttributeBooleanRequest: Codable {
+public struct CreateConversationAttributeBooleanRequest: Codable, Sendable {
     /// Name of the attribute.
     /// - Example: "api_test_attr"
     public var name: String
@@ -204,8 +200,7 @@ extension CreateConversationAttributeBooleanRequest {
     }
 }
 
-/// Typed representation of the `CreateConversationAttributeIntegerRequest` API schema.
-public struct CreateConversationAttributeIntegerRequest: Codable {
+public struct CreateConversationAttributeIntegerRequest: Codable, Sendable {
     /// Name of the attribute.
     /// - Example: "api_test_attr"
     public var name: String
@@ -263,8 +258,7 @@ extension CreateConversationAttributeIntegerRequest {
     }
 }
 
-/// Typed representation of the `CreateConversationAttributeDatetimeRequest` API schema.
-public struct CreateConversationAttributeDatetimeRequest: Codable {
+public struct CreateConversationAttributeDatetimeRequest: Codable, Sendable {
     /// Name of the attribute.
     /// - Example: "api_test_attr"
     public var name: String
@@ -322,8 +316,7 @@ extension CreateConversationAttributeDatetimeRequest {
     }
 }
 
-/// Typed representation of the `CreateConversationAttributeDecimalRequest` API schema.
-public struct CreateConversationAttributeDecimalRequest: Codable {
+public struct CreateConversationAttributeDecimalRequest: Codable, Sendable {
     /// Name of the attribute.
     /// - Example: "api_test_attr"
     public var name: String
@@ -381,8 +374,7 @@ extension CreateConversationAttributeDecimalRequest {
     }
 }
 
-/// Typed representation of the `CreateConversationAttributeStringRequest` API schema.
-public struct CreateConversationAttributeStringRequest: Codable {
+public struct CreateConversationAttributeStringRequest: Codable, Sendable {
     /// Name of the attribute.
     /// - Example: "api_test_attr"
     public var name: String
@@ -446,8 +438,7 @@ extension CreateConversationAttributeStringRequest {
     }
 }
 
-/// Typed representation of the `CreateConversationAttributeRelationshipRequest` API schema.
-public struct CreateConversationAttributeRelationshipRequest: Codable {
+public struct CreateConversationAttributeRelationshipRequest: Codable, Sendable {
     /// Name of the attribute.
     /// - Example: "api_test_attr"
     public var name: String
@@ -511,8 +502,7 @@ extension CreateConversationAttributeRelationshipRequest {
     }
 }
 
-/// Typed representation of the `CreateConversationAttributeListRequest` API schema.
-public struct CreateConversationAttributeListRequest: Codable {
+public struct CreateConversationAttributeListRequest: Codable, Sendable {
     /// Name of the attribute.
     /// - Example: "api_test_attr"
     public var name: String

@@ -3,13 +3,11 @@
 
 import Foundation
 
-// SharedTicket domain models
-
 public typealias TicketCustomAttributes = [String: TicketCustomAttributesValue?]
 
 public typealias TicketRequestCustomAttributes = [String: TicketRequestCustomAttributesValue?]
 
-public indirect enum TicketCustomAttributesValue {
+public indirect enum TicketCustomAttributesValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)
@@ -70,7 +68,7 @@ extension TicketCustomAttributesValue: ExpressibleByStringLiteral {
 }
 
 /// Ticket type attribute, used to define each data field to be captured in a ticket.
-public struct TicketTypeAttribute: Codable {
+public struct TicketTypeAttribute: Codable, Sendable {
     /// String representing the object's type. Always has the value `ticket_type_attribute`.
     /// - Example: "ticket_type_attribute"
     public var type: String?
@@ -199,7 +197,7 @@ extension TicketTypeAttribute {
 }
 
 /// A list of attributes associated with a given ticket type.
-public struct TicketTypeAttributeList: Codable {
+public struct TicketTypeAttributeList: Codable, Sendable {
     /// String representing the object's type. Always has the value `ticket_type_attributes.list`.
     public var type: String?
     /// A list of ticket type attributes associated with a given ticket type.
@@ -225,13 +223,11 @@ extension TicketTypeAttributeList {
 }
 
 /// A list of Ticket Part objects for each note and event in the ticket. There is a limit of 500 parts.
-public struct TicketParts: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct TicketParts: Codable, Sendable {
     /// - Example: "ticket_part.list"
     public var type: TicketPartsType?
     /// A list of Ticket Part objects for each ticket. There is a limit of 500 parts.
     public var ticketParts: [TicketPart]?
-    /// Optional `integer` value serialized in the `total_count` wire field.
     /// - Example: 2
     public var totalCount: Int?
 
@@ -257,7 +253,7 @@ extension TicketParts {
     }
 }
 
-public indirect enum TicketRequestCustomAttributesValue {
+public indirect enum TicketRequestCustomAttributesValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)
@@ -312,7 +308,7 @@ extension TicketRequestCustomAttributesValue: ExpressibleByStringLiteral {
 }
 
 /// The author that wrote or triggered the part. Can be a bot, admin, team or user.
-public struct TicketPartAuthor: Codable {
+public struct TicketPartAuthor: Codable, Sendable {
     /// The type of the author
     /// - Example: "admin"
     public var type: TicketPartAuthorType?
@@ -362,7 +358,6 @@ extension TicketPartAuthor {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct TicketPartsType: SdkOpenEnum {
     public let rawValue: String
 

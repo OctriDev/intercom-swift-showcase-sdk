@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ArticlesNamespace {
+public final class ArticlesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists articles, ordered by `updated_at` with the most recently updated articles first. Use cursor-based pagination
-/// to retrieve additional pages of results.
+    /// Lists articles, ordered by `updated_at` with the most recently updated articles first. Use cursor-based
+    /// pagination to retrieve additional pages of results.
     ///
     /// You can fetch a list of all articles by making a GET request to `https://api.intercom.io/articles`. > 📘 How are
     /// the articles sorted and ordered? > > Articles will be returned in descending order on the `updated_at`
@@ -31,8 +31,9 @@ public class ArticlesNamespace {
         )
     }
 
-/// Creates a new article in the help center. Supply `title` and `author_id`; choose either `body` or `body_markdown`
-/// for the article content, and set `state` to control whether the article is published or saved as a draft.
+    /// Creates a new article in the help center. Supply `title` and `author_id`; choose either `body` or
+    /// `body_markdown` for the article content, and set `state` to control whether the article is published or saved as
+    /// a draft.
     ///
     /// You can create a new article by making a POST request to `https://api.intercom.io/articles`. > 📘 Tags cannot be
     /// managed via the Articles API > > Article tags are read-only in responses. To create, update, or delete tags, use
@@ -44,8 +45,8 @@ public class ArticlesNamespace {
         return try await ArticlesMethods.createArticle(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Retrieves a single article from the help center. Use `article_id` to identify the article whose details you need.
-/// The response includes article data and its statistics.
+    /// Retrieves a single article from the help center. Use `article_id` to identify the article whose details you
+    /// need. The response includes article data and its statistics.
     ///
     /// You can fetch the details of a single article by making a GET request to
     /// `https://api.intercom.io/articles/<id>`.
@@ -62,9 +63,9 @@ public class ArticlesNamespace {
         )
     }
 
-/// Updates the details of a specific article in the help center. Identify the article with `article_id` and provide the
-/// fields to change; `state` can be used to set the article to `published` or `draft`. Article tags are read-only
-/// through this operation.
+    /// Updates the details of a specific article in the help center. Identify the article with `article_id` and provide
+    /// the fields to change; `state` can be used to set the article to `published` or `draft`. Article tags are
+    /// read-only through this operation.
     ///
     /// You can update the details of a single article by making a PUT request to
     /// `https://api.intercom.io/articles/<id>`. > 📘 Tags cannot be managed via the Articles API > > Article tags are
@@ -76,8 +77,8 @@ public class ArticlesNamespace {
         return try await ArticlesMethods.updateArticle(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Deletes a specific article from the help center. Use the article's unique `article_id` to identify the article to
-/// remove. A successful response confirms whether the article was deleted.
+    /// Deletes a specific article from the help center. Use the article's unique `article_id` to identify the article
+    /// to remove. A successful response confirms whether the article was deleted.
     ///
     /// You can delete a single article by making a DELETE request to `https://api.intercom.io/articles/<id>`.
     public func delete(
@@ -93,9 +94,9 @@ public class ArticlesNamespace {
         )
     }
 
-/// Retrieves the staged draft content for a published article without changing the live article. Use this operation to
-/// inspect unpublished changes before publishing them. A staged draft exists only when unpublished changes have been
-/// saved for a published article.
+    /// Retrieves the staged draft content for a published article without changing the live article. Use this operation
+    /// to inspect unpublished changes before publishing them. A staged draft exists only when unpublished changes have
+    /// been saved for a published article.
     ///
     /// Fetch the staged draft of a published article by making a GET request to
     /// `https://api.intercom.io/articles/<id>/draft`. The response is the article rendered with its draft content,
@@ -115,9 +116,9 @@ public class ArticlesNamespace {
         )
     }
 
-/// Stages changes to a published article as a draft, leaving the live article unchanged until publication. Supply
-/// versioned content such as `title` or `body`; non-versioned fields, including AI availability settings, are ignored.
-/// The article must already be published.
+    /// Stages changes to a published article as a draft, leaving the live article unchanged until publication. Supply
+    /// versioned content such as `title` or `body`; non-versioned fields, including AI availability settings, are
+    /// ignored. The article must already be published.
     ///
     /// Stage changes to a published article as a draft by making a PUT request to
     /// `https://api.intercom.io/articles/<id>/draft`. The live article remains unchanged until the draft is published.
@@ -136,9 +137,9 @@ public class ArticlesNamespace {
         )
     }
 
-/// Publishes the staged draft for an article, promoting its draft content to live. On a single-language workspace, you
-/// can omit the request body; on a multilingual workspace, specify the locales to publish in `locales`. Each requested
-/// locale must have pending changes.
+    /// Publishes the staged draft for an article, promoting its draft content to live. On a single-language workspace,
+    /// you can omit the request body; on a multilingual workspace, specify the locales to publish in `locales`. Each
+    /// requested locale must have pending changes.
     ///
     /// Publish a staged draft by making a POST request to `https://api.intercom.io/articles/<id>/draft/publish`,
     /// promoting the draft content to live. On a single-language workspace no body is required. On a multilingual
@@ -162,9 +163,9 @@ public class ArticlesNamespace {
 }
 
 extension ArticlesNamespace {
-/// Applies an existing tag to an article. Supply the tag ID in the request body, and the authenticating teammate must
-/// have the `manage_knowledge_base_content` permission. The operation requires the `read_write_articles_scope` OAuth
-/// scope.
+    /// Applies an existing tag to an article. Supply the tag ID in the request body, and the authenticating teammate
+    /// must have the `manage_knowledge_base_content` permission. The operation requires the `read_write_articles_scope`
+    /// OAuth scope.
     ///
     /// Apply an existing tag to an article. Returns the tag that was applied. The tag must already exist in the
     /// workspace (create tags with the Tags API), and the authenticating teammate must have the
@@ -186,9 +187,9 @@ extension ArticlesNamespace {
         )
     }
 
-/// Removes a tag from an article. Use `article_id` and `id` to identify the article and tag to detach. The
-/// authenticating teammate must have the `manage_knowledge_base_content` permission, and the operation requires the
-/// `read_write_articles_scope` OAuth scope.
+    /// Removes a tag from an article. Use `article_id` and `id` to identify the article and tag to detach. The
+    /// authenticating teammate must have the `manage_knowledge_base_content` permission, and the operation requires the
+    /// `read_write_articles_scope` OAuth scope.
     ///
     /// Remove a tag from an article. Returns the tag that was removed, with null `applied_at` and `applied_by`. The
     /// authenticating teammate must have the `manage_knowledge_base_content` permission. Requires the
@@ -208,9 +209,9 @@ extension ArticlesNamespace {
         )
     }
 
-/// Lists version history for an article as paginated metadata, with the newest versions first. Use `locale` to filter
-/// the history to a workspace locale, and `page` and `per_page` to navigate the results. Retrieve an individual version
-/// to access its full content.
+    /// Lists version history for an article as paginated metadata, with the newest versions first. Use `locale` to
+    /// filter the history to a workspace locale, and `page` and `per_page` to navigate the results. Retrieve an
+    /// individual version to access its full content.
     ///
     /// Fetch the version history of an article by making a GET request to
     /// `https://api.intercom.io/articles/<article_id>/versions`. Versions are returned newest-first as a paginated list
@@ -235,9 +236,9 @@ extension ArticlesNamespace {
         )
     }
 
-/// Retrieves a prior version of an article, including the content saved in that version. Use `article_id` and `id` to
-/// select the article and version, and `locale` to request content for a specific locale. The live article remains
-/// unchanged, and access requires the `read_articles_scope` OAuth scope.
+    /// Retrieves a prior version of an article, including the content saved in that version. Use `article_id` and `id`
+    /// to select the article and version, and `locale` to request content for a specific locale. The live article
+    /// remains unchanged, and access requires the `read_articles_scope` OAuth scope.
     ///
     /// Fetch a single prior version of an article, including its body content, by making a GET request to
     /// `https://api.intercom.io/articles/<article_id>/versions/<id>`. Returns the version's full content; the live
@@ -259,8 +260,8 @@ extension ArticlesNamespace {
         )
     }
 
-/// Searches articles by phrase, with optional filters for article state and Help Center. Use `highlight` to request
-/// highlighted matching content; results include pagination details and the total number of matching articles.
+    /// Searches articles by phrase, with optional filters for article state and Help Center. Use `highlight` to request
+    /// highlighted matching content; results include pagination details and the total number of matching articles.
     ///
     /// You can search for articles by making a GET request to `https://api.intercom.io/articles/search`.
     public func search(

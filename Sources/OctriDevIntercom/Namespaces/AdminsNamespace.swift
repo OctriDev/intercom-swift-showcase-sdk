@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AdminsNamespace {
+public final class AdminsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves details for the authenticated user and the embedded app workspace. Use this endpoint to identify the admin
-/// associated with the active API authorization; the response includes `email_verified` for custom sign-in flows.
-/// <Callout type="warning">Do not accept sign-ins from admins whose email address is unverified, because this can
-/// create an impersonation risk.</Callout>
+    /// Retrieves details for the authenticated user and the embedded app workspace. Use this endpoint to identify the
+    /// admin associated with the active API authorization; the response includes `email_verified` for custom sign-in
+    /// flows. <Callout type="warning">Do not accept sign-ins from admins whose email address is unverified, because
+    /// this can create an impersonation risk.</Callout>
     ///
     /// You can view the currently authorised admin along with the embedded app object (a "workspace" in legacy
     /// terminology). > 🚧 Single Sign On > > If you are building a custom "Log in with Intercom" flow for your site,
@@ -33,9 +33,9 @@ public class AdminsNamespace {
         )
     }
 
-/// Sets an admin's away status for the Inbox. Provide `away_mode_enabled` and `away_mode_reassign` to control the
-/// admin's status and how new conversation replies are handled; `away_status_reason_id` can identify an away status
-/// reason.
+    /// Sets an admin's away status for the Inbox. Provide `away_mode_enabled` and `away_mode_reassign` to control the
+    /// admin's status and how new conversation replies are handled; `away_status_reason_id` can identify an away status
+    /// reason.
     ///
     /// You can set an Admin as away for the Inbox.
     public func setAway(
@@ -57,8 +57,8 @@ public class AdminsNamespace {
         )
     }
 
-/// Lists activity logs for admins in the app within a requested time range. Provide `created_at_after` as the start of
-/// the range and optionally use `created_at_before` to set its end. Results are paginated.
+    /// Lists activity logs for admins in the app within a requested time range. Provide `created_at_after` as the start
+    /// of the range and optionally use `created_at_before` to set its end. Results are paginated.
     ///
     /// You can get a log of activities by all admins in an app.
     public func listActivityLogs(
@@ -76,9 +76,9 @@ public class AdminsNamespace {
         )
     }
 
-/// Searches admin activity logs by time range and optional event type filters. Supply `created_at_after` and use
-/// `event_types` to restrict results to selected event types; retrieve valid event types from the activity log event
-/// types endpoint. Use `page` and `per_page` to paginate the results.
+    /// Searches admin activity logs by time range and optional event type filters. Supply `created_at_after` and use
+    /// `event_types` to restrict results to selected event types; retrieve valid event types from the activity log
+    /// event types endpoint. Use `page` and `per_page` to paginate the results.
     ///
     /// Search and filter admin activity logs using a POST request with event type filter in the request body. You can
     /// find more details about the available event types in the List all activity log event types endpoint.
@@ -103,8 +103,8 @@ public class AdminsNamespace {
         )
     }
 
-/// Lists the event type values available for filtering admin activity logs. Use the returned values with the
-/// `event_types` filter when searching activity logs.
+    /// Lists the event type values available for filtering admin activity logs. Use the returned values with the
+    /// `event_types` filter when searching activity logs.
     ///
     /// You can get a list of all activity log event types. This is useful for discovering valid values to use with the
     /// `event_types` filter on the List all activity logs endpoint.
@@ -119,8 +119,8 @@ public class AdminsNamespace {
         )
     }
 
-/// Lists the admins associated with the workspace. Set `display_avatar` to `true` to include each admin's avatar object
-/// and image URL; it defaults to `false` when omitted.
+    /// Lists the admins associated with the workspace. Set `display_avatar` to `true` to include each admin's avatar
+    /// object and image URL; it defaults to `false` when omitted.
     ///
     /// You can fetch a list of admins for a given workspace.
     public func list(
@@ -136,8 +136,8 @@ public class AdminsNamespace {
         )
     }
 
-/// Retrieves the details of a single admin account. Use this endpoint to inspect the admin's contact details, role,
-/// team assignments, and away-mode settings. The response may include role details only when a role is assigned.
+    /// Retrieves the details of a single admin account. Use this endpoint to inspect the admin's contact details, role,
+    /// team assignments, and away-mode settings. The response may include role details only when a role is assigned.
     ///
     /// You can retrieve the details of a single admin.
     public func retrieve(

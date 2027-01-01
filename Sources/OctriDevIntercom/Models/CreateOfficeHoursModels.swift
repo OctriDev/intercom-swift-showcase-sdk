@@ -3,10 +3,8 @@
 
 import Foundation
 
-// CreateOfficeHours domain models
-
 /// The request payload for creating an office hours schedule.
-public struct CreateOfficeHoursScheduleRequest: Codable {
+public struct CreateOfficeHoursScheduleRequest: Codable, Sendable {
     /// The name of the office hours schedule.
     /// - Example: "Standard Support Hours"
     public var name: String
@@ -40,7 +38,7 @@ extension CreateOfficeHoursScheduleRequest {
 
 /// The request payload for creating an office hours exception. Omit `time_intervals` when `exception_type` is
 /// `closed`.
-public struct CreateOfficeHoursExceptionRequest: Codable {
+public struct CreateOfficeHoursExceptionRequest: Codable, Sendable {
     /// The date the exception applies to, in `YYYY-MM-DD` format.
     /// - Example: "2026-12-25"
     public var exceptionDate: String

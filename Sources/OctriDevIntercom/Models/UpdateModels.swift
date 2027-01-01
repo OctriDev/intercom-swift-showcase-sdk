@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Update domain models
-
 /// You can update a Ticket
-public struct UpdateTicketRequest: Codable {
+public struct UpdateTicketRequest: Codable, Sendable {
     /// The attributes set on the ticket.
     /// - Example: {"_default_title_":"example","_default_description_":"having a problem"}
     public var ticketAttributes: [String: JSONValue]?
@@ -81,7 +79,7 @@ extension UpdateTicketRequest {
 }
 
 /// You can Update an Article
-public struct UpdateArticleRequest: Codable {
+public struct UpdateArticleRequest: Codable, Sendable {
     /// The title of the article.For multilingual articles, this will be the title of the default language's
     /// content.
     /// - Example: "Thanks for everything"

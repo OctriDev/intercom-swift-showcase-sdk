@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsDynamicContent domain models
-
 /// The value of a dynamic content for one locale, and optionally one brand.
-public struct DynamicContentVariation: Codable {
+public struct DynamicContentVariation: Codable, Sendable {
     /// String representing the object's type. Always has the value `dynamic_content_variation`.
     /// - Example: "dynamic_content_variation"
     public var type: String?
@@ -88,7 +86,7 @@ extension DynamicContentVariation {
 
 /// Dynamic content is a reusable piece of content that you can insert into Help Center articles. It holds one
 /// variation per locale, and optionally per brand.
-public struct DynamicContent: Codable, SdkResource {
+public struct DynamicContent: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `dynamic_content`.
     /// - Example: "dynamic_content"
     public var type: String?

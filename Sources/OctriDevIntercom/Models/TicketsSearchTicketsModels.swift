@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Tickets domain models
-
 /// Tickets are how you track requests from your users.
-public struct TicketList: Codable, SdkResource {
+public struct TicketList: Codable, Sendable, SdkResource {
     /// Always ticket.list
     /// - Example: "ticket.list"
     public var type: TicketListType?

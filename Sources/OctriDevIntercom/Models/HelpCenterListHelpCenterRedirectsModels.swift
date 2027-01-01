@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HelpCenter domain models
-
 /// This will return a list of redirects for the help center.
-public struct HelpCenterRedirectList: Codable, SdkResource {
+public struct HelpCenterRedirectList: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: HelpCenterRedirectListType?

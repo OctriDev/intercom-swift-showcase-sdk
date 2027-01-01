@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Create domain models
-
 /// You can create an Article
-public struct CreateArticleRequest: Codable {
+public struct CreateArticleRequest: Codable, Sendable {
     /// The title of the article.For multilingual articles, this will be the title of the default language's
     /// content.
     /// - Example: "Thanks for everything"

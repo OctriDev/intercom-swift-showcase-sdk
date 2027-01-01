@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Segments domain models
-
 /// This will return a list of Segment Objects. The result may also have a pages object if the response is
 /// paginated.
-public struct SegmentList: Codable, SdkResource {
+public struct SegmentList: Codable, Sendable, SdkResource {
     /// The type of the object
     /// - Example: "segment.list"
     public var type: SegmentListType?

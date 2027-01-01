@@ -3,16 +3,11 @@
 
 import Foundation
 
-// DataEvent domain models
-
 /// Pagination
-public struct DataEventListPages: Codable {
-    /// Optional `string` value serialized in the `next` wire field.
+public struct DataEventListPages: Codable, Sendable {
     /// - Example:
-    /// "https://api.intercom.io/events?per_page=2&before=1389913941064&intercom_user_id=63a0979a5eeebeaf28dd56ba&ty
-    /// pe=user\""
+    /// "https://api.intercom.io/events?per_page=2&before=1389913941064&intercom_user_id=63a0979a5eeebeaf28dd56ba&type=user\""
     public var next: String?
-    /// Optional `string` value serialized in the `since` wire field.
     /// - Example:
     /// "https://api.intercom.io/events?intercom_user_id=63a0979a5eeebeaf28dd56ba&type=user&since=1389913941065"
     public var since: String?
@@ -37,7 +32,7 @@ extension DataEventListPages {
 }
 
 /// This will return a list of data events for the App.
-public struct DataEventList: Codable {
+public struct DataEventList: Codable, Sendable {
     /// The type of the object
     /// - Example: "event.list"
     public var type: DataEventListType?

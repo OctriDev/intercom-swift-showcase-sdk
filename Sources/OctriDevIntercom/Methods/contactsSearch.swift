@@ -31,11 +31,8 @@ extension ContactsMethods {
     /// Searching for Timestamp Fields Timestamp fields (`created_at`, `updated_at` etc.) and Date custom…
     ///
     /// - Parameters:
-    ///   - query: Required API value serialized in the `query` wire field.
     ///   - includeMergeHistory: Pass `true` to include a `merge_history` array on
     ///     each contact in the response. Only returned for contacts with a `user` role.
-    ///   - pagination: Optional object value serialized in the `pagination` wire
-    ///     field.
     ///   - sort: An optional object to sort the results by.
     public static func searchContacts(
         config: ClientConfig,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct ListCallsWithTranscriptsResponse: Codable {
+public struct ListCallsWithTranscriptsResponse: Codable, Sendable {
     /// - Example: "list"
     public var type: String?
     public var data: [ListCallsWithTranscriptsResponseDataItem]?
@@ -31,7 +31,7 @@ extension ListCallsWithTranscriptsResponse {
     }
 }
 
-public struct ListCallsWithTranscriptsResponseDataItem: Codable {
+public struct ListCallsWithTranscriptsResponseDataItem: Codable, Sendable {
     /// String representing the object's type. Always has the value `call`.
     /// - Example: "call"
     public var type: String?
@@ -50,15 +50,10 @@ public struct ListCallsWithTranscriptsResponseDataItem: Codable {
     /// The current state of the call.
     /// - Example: "completed"
     public var state: String?
-    /// Optional API value serialized in the `initiated_at` wire field.
     public var initiatedAt: Datetime?
-    /// Optional API value serialized in the `answered_at` wire field.
     public var answeredAt: Datetime?
-    /// Optional API value serialized in the `ended_at` wire field.
     public var endedAt: Datetime?
-    /// Optional API value serialized in the `created_at` wire field.
     public var createdAt: Datetime?
-    /// Optional API value serialized in the `updated_at` wire field.
     public var updatedAt: Datetime?
     /// API URL to download or redirect to the call recording if available.
     /// - Example: "https://api.intercom.io/calls/123/recording"

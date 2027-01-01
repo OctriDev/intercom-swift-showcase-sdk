@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsAiContentSource domain models
-
 /// The content source used by AI Agent in the conversation.
-public struct ContentSource: Codable {
+public struct ContentSource: Codable, Sendable {
     /// The type of the content source.
     /// - Example: "content_snippet"
     public var contentType: ContentSourceContentType?

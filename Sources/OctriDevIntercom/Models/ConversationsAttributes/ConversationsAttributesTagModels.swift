@@ -3,9 +3,7 @@
 
 import Foundation
 
-// TaggedModelsConversationsAttributes domain models
-
-public indirect enum ConversationAttribute {
+public indirect enum ConversationAttribute: Sendable {
     case conversationAttributeStringType(ConversationAttributeStringType)
     case conversationAttributeIntegerType(ConversationAttributeIntegerType)
     case conversationAttributeListType(ConversationAttributeListType)

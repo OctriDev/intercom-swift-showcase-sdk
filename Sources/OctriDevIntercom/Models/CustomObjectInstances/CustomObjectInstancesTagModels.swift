@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsCustomObjectInstances domain models
-
 /// A paginated list of custom object instances.
-public struct CustomObjectInstancesPaginatedList: Codable, SdkResource {
+public struct CustomObjectInstancesPaginatedList: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: CustomObjectInstancesPaginatedListType?
@@ -55,7 +53,7 @@ extension CustomObjectInstancesPaginatedList {
 /// A Custom Object Instance represents an instance of a custom object type. This allows you to create and set
 /// custom attributes to store data about your customers that is not already captured by Intercom. The parent object
 /// includes recommended default attributes and you can add your own custom attributes.
-public struct CustomObjectInstance: Codable {
+public struct CustomObjectInstance: Codable, Sendable {
     /// The Intercom defined id representing the custom object instance.
     /// - Example: 16032025
     public var id: String?
@@ -94,7 +92,7 @@ public struct CustomObjectInstance: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case externalCreatedAt = "external_created_at"
         case externalUpdatedAt = "external_updated_at"
     }

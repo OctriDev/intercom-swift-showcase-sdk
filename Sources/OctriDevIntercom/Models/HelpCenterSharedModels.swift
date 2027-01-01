@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HelpCenter domain models
-
 /// The Content of a Group.
-public struct GroupContent: Codable {
+public struct GroupContent: Codable, Sendable {
     /// The type of object - `group_content` .
     /// - Example: "group_content"
     public var type: GroupContentType?
@@ -26,7 +24,7 @@ public struct GroupContent: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case type
     }
 
@@ -64,7 +62,7 @@ extension GroupContent {
 
 /// The Translated Content of an Group. The keys are the locale codes and the values are the translated content of
 /// the Group.
-public struct GroupTranslatedContent: Codable {
+public struct GroupTranslatedContent: Codable, Sendable {
     /// The type of object - group_translated_content.
     /// - Example: "group_translated_content"
     public var type: GroupTranslatedContentType?
@@ -187,7 +185,7 @@ public struct GroupTranslatedContent: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case type
         case ar
         case bg

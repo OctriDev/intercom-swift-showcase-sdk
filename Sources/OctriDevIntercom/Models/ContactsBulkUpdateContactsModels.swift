@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// Request body for bulk updating contacts.
-public struct BulkUpdateContactsRequest: Codable {
+public struct BulkUpdateContactsRequest: Codable, Sendable {
     /// An array of contact objects to update. Each must include an `id` and the fields to update. Maximum 100
     /// contacts per request.
     public var contacts: [BulkUpdateContactsRequestContactsItem]
@@ -34,8 +32,7 @@ extension BulkUpdateContactsRequest {
     }
 }
 
-/// Required object value serialized in the `companies[]` wire field.
-public struct BulkUpdateContactsRequestContactsItemCompaniesItem: Codable {
+public struct BulkUpdateContactsRequestContactsItemCompaniesItem: Codable, Sendable {
     /// The company ID you have defined for the company.
     /// - Example: "6"
     public var companyId: String
@@ -68,8 +65,7 @@ extension BulkUpdateContactsRequestContactsItemCompaniesItem {
     }
 }
 
-/// Required object value serialized in the `contacts[]` wire field.
-public struct BulkUpdateContactsRequestContactsItem: Codable {
+public struct BulkUpdateContactsRequestContactsItem: Codable, Sendable {
     /// The unique identifier for the contact.
     /// - Example: "abc123"
     public var id: String
@@ -133,7 +129,7 @@ public struct BulkUpdateContactsRequestContactsItem: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case emailVerified = "email_verified"
     }
 
@@ -209,8 +205,7 @@ extension BulkUpdateContactsRequestContactsItem {
     }
 }
 
-/// Required object value serialized in the `add[]` wire field.
-public struct BulkUpdateContactsRequestContactsItemTagsAddItem: Codable {
+public struct BulkUpdateContactsRequestContactsItemTagsAddItem: Codable, Sendable {
     /// The ID of an existing tag to add to the contact.
     /// - Example: "123"
     public var id: String
@@ -231,8 +226,7 @@ extension BulkUpdateContactsRequestContactsItemTagsAddItem {
     }
 }
 
-/// Required object value serialized in the `remove[]` wire field.
-public struct BulkUpdateContactsRequestContactsItemTagsRemoveItem: Codable {
+public struct BulkUpdateContactsRequestContactsItemTagsRemoveItem: Codable, Sendable {
     /// The ID of an existing tag to remove from the contact.
     /// - Example: "789"
     public var id: String
@@ -254,7 +248,7 @@ extension BulkUpdateContactsRequestContactsItemTagsRemoveItem {
 }
 
 /// Optional. Include to append tasks to an existing job.
-public struct BulkUpdateContactsRequestJob: Codable {
+public struct BulkUpdateContactsRequestJob: Codable, Sendable {
     /// The ID of an existing bulk job to append to.
     /// - Example: "job_v2_1"
     public var id: String?
@@ -278,7 +272,7 @@ extension BulkUpdateContactsRequestJob {
 /// Tags to add to or remove from the contact. Each tag is identified by its `id`, which must be a positive integer
 /// for a tag that already exists in your workspace. Tag application is best-effort: unknown tag IDs are skipped
 /// while the rest of the contact update still applies. Per-tag results are not yet returned in the job status.
-public struct BulkUpdateContactsRequestContactsItemTags: Codable {
+public struct BulkUpdateContactsRequestContactsItemTags: Codable, Sendable {
     /// Tags to add to the contact.
     public var add: [BulkUpdateContactsRequestContactsItemTagsAddItem]?
     /// Tags to remove from the contact.

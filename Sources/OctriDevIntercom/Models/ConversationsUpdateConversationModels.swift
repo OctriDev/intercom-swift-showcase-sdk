@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Conversations domain models
-
 /// Payload of the request to update a conversation
-public struct UpdateConversationRequest: Codable {
+public struct UpdateConversationRequest: Codable, Sendable {
     /// Mark a conversation as read within Intercom.
     /// - Example: true
     public var read: Bool?
@@ -17,8 +15,7 @@ public struct UpdateConversationRequest: Codable {
     /// value should be a list of custom object instance models. Only attributes a caller may set are accepted here
     /// — attributes Intercom generates are returned in responses only.
     /// - Example:
-    /// {"paid_subscriber":true,"monthly_spend":155.5,"team_mates":9,"start_date_iso8601":"2023-03-04T09:46:14Z","en
-    /// d_date_timestamp":1677923174}
+    /// {"paid_subscriber":true,"monthly_spend":155.5,"team_mates":9,"start_date_iso8601":"2023-03-04T09:46:14Z","end_date_timestamp":1677923174}
     public var customAttributes: CustomAttributesRequest?
     /// The ID of the company that the conversation is associated with. The unique identifier for the company which
     /// is given by Intercom. Set to nil to remove company.

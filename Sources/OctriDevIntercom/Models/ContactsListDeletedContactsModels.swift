@@ -3,17 +3,14 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// A paginated list of deleted contacts.
-public struct DeletedContactList: Codable, SdkResource {
+public struct DeletedContactList: Codable, Sendable, SdkResource {
     /// Always list
     /// - Example: "list"
     public var type: DeletedContactListType?
     /// The list of deleted contact objects.
     /// - Example:
-    /// [{"type":"contact","id":"5ba682d23d7cf92bef87bfd4","external_id":"70","email":"joe@example.com","role":"user
-    /// ","status":"archived","updated_at":1756636800}]
+    /// [{"type":"contact","id":"5ba682d23d7cf92bef87bfd4","external_id":"70","email":"joe@example.com","role":"user","status":"archived","updated_at":1756636800}]
     public var data: [DeletedContact]?
     /// A count of the total number of deleted contacts.
     /// - Example: 100
@@ -54,7 +51,7 @@ extension DeletedContactList {
 }
 
 /// A contact that is no longer active, returned by the list deleted contacts endpoint.
-public struct DeletedContact: Codable {
+public struct DeletedContact: Codable, Sendable {
     /// always contact
     /// - Example: "contact"
     public var type: DeletedContactType?
@@ -129,17 +126,13 @@ extension DeletedContact {
 }
 
 /// Offset-based pagination metadata.
-public struct DeletedContactListPages: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct DeletedContactListPages: Codable, Sendable {
     /// - Example: "pages"
     public var type: DeletedContactListPagesType?
-    /// Optional `integer` value serialized in the `page` wire field.
     /// - Example: 1
     public var page: Int?
-    /// Optional `integer` value serialized in the `per_page` wire field.
     /// - Example: 10
     public var perPage: Int?
-    /// Optional `integer` value serialized in the `total_pages` wire field.
     /// - Example: 1
     public var totalPages: Int?
 
@@ -214,7 +207,6 @@ public struct DeletedContactType: SdkOpenEnum {
     public static let contact: Self = "contact"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct DeletedContactListPagesType: SdkOpenEnum {
     public let rawValue: String
 

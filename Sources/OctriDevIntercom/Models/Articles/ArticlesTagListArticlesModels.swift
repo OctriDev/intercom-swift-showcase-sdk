@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsArticles domain models
-
 /// The data returned about your articles when you list them.
-public struct ArticleListItem: Codable {
+public struct ArticleListItem: Codable, Sendable {
     /// The type of object - `article`.
     /// - Example: "article"
     public var type: ArticleListItemType?

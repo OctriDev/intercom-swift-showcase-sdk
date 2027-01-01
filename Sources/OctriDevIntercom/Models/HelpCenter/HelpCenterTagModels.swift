@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsHelpCenter domain models
-
 /// Collections are top level containers for Articles within the Help Center.
-public struct Collection: Codable, SdkResource {
+public struct Collection: Codable, Sendable, SdkResource {
     /// The unique identifier for the collection which is given by Intercom.
     /// - Example: "6871119"
     public var id: String?
@@ -121,7 +119,7 @@ extension Collection {
 }
 
 /// Help Centers contain collections
-public struct HelpCenter: Codable, SdkResource {
+public struct HelpCenter: Codable, Sendable, SdkResource {
     /// The unique identifier for the Help Center which is given by Intercom.
     /// - Example: "123"
     public var id: String?
@@ -216,7 +214,7 @@ extension HelpCenter {
 }
 
 /// A list of Help Centers belonging to the App
-public struct HelpCenterList: Codable, SdkResource {
+public struct HelpCenterList: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: HelpCenterListType?
@@ -245,7 +243,7 @@ extension HelpCenterList {
 
 /// A redirect maps a source URL (`from_url`) to an article or collection within a help center, so that links to old
 /// or external URLs resolve to live content.
-public struct HelpCenterRedirect: Codable, SdkResource {
+public struct HelpCenterRedirect: Codable, Sendable, SdkResource {
     /// The unique identifier for the redirect.
     /// - Example: "26"
     public var id: String?

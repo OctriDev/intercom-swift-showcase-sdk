@@ -3,9 +3,7 @@
 
 import Foundation
 
-// DataEvents domain models
-
-public indirect enum ListDataEventsFilter {
+public indirect enum ListDataEventsFilter: Sendable {
     case listDataEventsFilterUserIdQueryParameter(ListDataEventsFilterUserIdQueryParameter)
     case listDataEventsFilterIntercomUserIdQueryParameter(ListDataEventsFilterIntercomUserIdQueryParameter)
     case listDataEventsFilterEmailQueryParameter(ListDataEventsFilterEmailQueryParameter)
@@ -15,9 +13,10 @@ extension ListDataEventsFilter: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,20 +38,13 @@ extension ListDataEventsFilter: Codable {
 }
 
 extension ListDataEventsFilter {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ListDataEventsFilterUserIdQueryParameter.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .listDataEventsFilterUserIdQueryParameter(value)
-        }
-        if let value = try? container.decode(ListDataEventsFilterIntercomUserIdQueryParameter.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .listDataEventsFilterIntercomUserIdQueryParameter(value)
-        }
-        if let value = try? container.decode(ListDataEventsFilterEmailQueryParameter.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .listDataEventsFilterEmailQueryParameter(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ListDataEventsFilterUserIdQueryParameter.self, as: Self.listDataEventsFilterUserIdQueryParameter)
+        closest.offer(
+            ListDataEventsFilterIntercomUserIdQueryParameter.self,
+            as: Self.listDataEventsFilterIntercomUserIdQueryParameter
+        )
+        closest.offer(ListDataEventsFilterEmailQueryParameter.self, as: Self.listDataEventsFilterEmailQueryParameter)
     }
 }
 
@@ -80,7 +72,7 @@ extension ListDataEventsFilter {
 /// A list of event summaries for the user. Each event summary should contain the event name, the time the event
 /// occurred, and the number of times the event occurred. The event name should be a past tense 'verb-noun'
 /// combination, to improve readability, for example `updated-plan`.
-public struct CreateDataEventSummariesRequestEventSummaries: Codable {
+public struct CreateDataEventSummariesRequestEventSummaries: Codable, Sendable {
     /// The name of the event that occurred. A good event name is typically a past tense 'verb-noun' combination, to
     /// improve readability, for example `updated-plan`.
     /// - Example: "invited-friend"
@@ -120,7 +112,7 @@ extension CreateDataEventSummariesRequestEventSummaries {
     }
 }
 
-public struct ListDataEventsFilterIntercomUserIdQueryParameter: Codable {
+public struct ListDataEventsFilterIntercomUserIdQueryParameter: Codable, Sendable {
     public var intercomUserId: String
 
     enum CodingKeys: String, CodingKey {
@@ -139,7 +131,7 @@ extension ListDataEventsFilterIntercomUserIdQueryParameter {
     }
 }
 
-public struct ListDataEventsFilterEmailQueryParameter: Codable {
+public struct ListDataEventsFilterEmailQueryParameter: Codable, Sendable {
     public var email: String
 
     enum CodingKeys: String, CodingKey {
@@ -161,7 +153,7 @@ extension ListDataEventsFilterEmailQueryParameter {
 /// You can send a list of event summaries for a user. Each event summary should contain the event name, the time
 /// the event occurred, and the number of times the event occurred. The event name should be a past tense
 /// "verb-noun" combination, to improve readability, for example `updated-plan`.
-public struct CreateDataEventSummariesRequest: Codable {
+public struct CreateDataEventSummariesRequest: Codable, Sendable {
     /// Your identifier for the user.
     /// - Example: "314159"
     public var userId: String?
@@ -190,7 +182,7 @@ extension CreateDataEventSummariesRequest {
 }
 
 /// This will return a summary of a data event for the App.
-public struct DataEventSummaryItem: Codable {
+public struct DataEventSummaryItem: Codable, Sendable {
     /// The name of the event
     /// - Example: "placed-order"
     public var name: String?
@@ -241,7 +233,7 @@ extension DataEventSummaryItem {
     }
 }
 
-public struct ListDataEventsFilterUserIdQueryParameter: Codable {
+public struct ListDataEventsFilterUserIdQueryParameter: Codable, Sendable {
     public var userId: String
 
     enum CodingKeys: String, CodingKey {
@@ -261,7 +253,7 @@ extension ListDataEventsFilterUserIdQueryParameter {
 }
 
 /// This will return a summary of data events for the App.
-public struct DataEventSummary: Codable, SdkResource {
+public struct DataEventSummary: Codable, Sendable, SdkResource {
     /// The type of the object
     /// - Example: "event.summary"
     public var type: DataEventSummaryType?
@@ -312,8 +304,7 @@ extension DataEventSummary {
     }
 }
 
-/// Typed representation of the `CreateDataEventRequest` API schema.
-public struct CreateDataEventRequest: Codable {
+public struct CreateDataEventRequest: Codable, Sendable {
     /// The name of the event that occurred. This is presented to your App's admins when filtering and creating
     /// segments - a good event name is typically a past tense 'verb-noun' combination, to improve readability, for
     /// example `updated-plan`.

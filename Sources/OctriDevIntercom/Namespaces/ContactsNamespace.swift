@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ContactsNamespace {
+public final class ContactsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Updates an existing contact, including its attributes and associations with custom object instances. Supply only the
-/// contact properties or associations you want to change; if you set `email_verified`, include `email` in the same
-/// request. Use `include_merge_history` to request merge history for contacts with a `user` role.
+    /// Updates an existing contact, including its attributes and associations with custom object instances. Supply only
+    /// the contact properties or associations you want to change; if you set `email_verified`, include `email` in the
+    /// same request. Use `include_merge_history` to request merge history for contacts with a `user` role.
     ///
     /// You can update an existing contact (ie. user or lead). {% admonition type="info" %} This endpoint handles both
     /// **contact updates** and **custom object associations**. See _`update a contact with an association to a custom
@@ -38,8 +38,9 @@ public class ContactsNamespace {
         )
     }
 
-/// Retrieves a contact by its unique identifier. Use `include_merge_history` to request merge history for contacts with
-/// a `user` role. If the contact was merged, the response includes a `Link` header pointing to the canonical contact.
+    /// Retrieves a contact by its unique identifier. Use `include_merge_history` to request merge history for contacts
+    /// with a `user` role. If the contact was merged, the response includes a `Link` header pointing to the canonical
+    /// contact.
     ///
     /// You can fetch the details of a single contact. {% admonition type="info" name="Merged contacts return 410 Gone"
     /// %} If a contact has been merged into another contact via the Merge endpoint (`POST /contacts/merge`), requesting
@@ -63,8 +64,8 @@ public class ContactsNamespace {
         )
     }
 
-/// Deletes a single contact from the workspace. Use the contact's ID to identify the record to remove. The response
-/// includes a contact reference and indicates whether the contact was deleted.
+    /// Deletes a single contact from the workspace. Use the contact's ID to identify the record to remove. The response
+    /// includes a contact reference and indicates whether the contact was deleted.
     ///
     /// You can delete a single contact.
     public func delete(
@@ -80,9 +81,9 @@ public class ContactsNamespace {
         )
     }
 
-/// Lists contacts in your workspace, including users and leads. Use `include_merge_history` to request merge history
-/// for contacts with a `user` role. Results exclude contacts that have been merged, and you can paginate through the
-/// list with the `starting_after` cursor.
+    /// Lists contacts in your workspace, including users and leads. Use `include_merge_history` to request merge
+    /// history for contacts with a `user` role. Results exclude contacts that have been merged, and you can paginate
+    /// through the list with the `starting_after` cursor.
     ///
     /// You can fetch a list of all contacts (ie. users or leads) in your workspace. {% admonition type="info"
     /// name="Merged contacts" %} Contacts that have been merged (via POST /contacts/merge) will not appear in list
@@ -103,9 +104,9 @@ public class ContactsNamespace {
         )
     }
 
-/// Creates a contact in your workspace as a user or lead. Provide at least one of `email`, `external_id`, or `role` to
-/// identify the type of contact to create; include `email` when setting `email_verified`. The response contains the
-/// created contact and its available details.
+    /// Creates a contact in your workspace as a user or lead. Provide at least one of `email`, `external_id`, or `role`
+    /// to identify the type of contact to create; include `email` when setting `email_verified`. The response contains
+    /// the created contact and its available details.
     ///
     /// You can create a new contact (ie. user or lead).
     public func create(

@@ -10,7 +10,7 @@ import Foundation
 public enum TicketTypeAttributesMethods {}
 
 extension TicketTypeAttributesMethods {
-    public struct CreateTicketTypeAttributeOptions: Codable {
+    public struct CreateTicketTypeAttributeOptions: Codable, Sendable {
         public var ticketTypeId: String
         public var name: String
         public var description: String

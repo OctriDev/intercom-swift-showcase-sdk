@@ -7,8 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-/// Optional object value serialized in the `assignment` wire field.
-public struct EnqueueCreateTicketRequestBodyAssignment: Codable {
+public struct EnqueueCreateTicketRequestBodyAssignment: Codable, Sendable {
     /// The ID of the admin to which the ticket is assigned. If not provided, the ticket will be unassigned.
     /// - Example: "123"
     public var adminAssigneeId: String?
@@ -35,8 +34,7 @@ extension EnqueueCreateTicketRequestBodyAssignment {
     }
 }
 
-/// Optional object value serialized in the `assignment` wire field.
-public struct CreateTicketRequestBodyAssignment: Codable {
+public struct CreateTicketRequestBodyAssignment: Codable, Sendable {
     /// The ID of the admin to which the ticket is assigned. If not provided, the ticket will be unassigned.
     /// - Example: "123"
     public var adminAssigneeId: String?

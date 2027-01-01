@@ -3,26 +3,6 @@
 
 import Foundation
 
-// Tickets domain models
-
-/// Required enumerated value serialized in the `type` wire field.
-public struct ContactReplyTicketUserIdRequestType: SdkOpenEnum {
-    public let rawValue: String
-
-    public init(rawValue: String) { self.rawValue = rawValue }
-
-    public static let user: Self = "user"
-}
-
-/// Required enumerated value serialized in the `message_type` wire field.
-public struct ContactReplyTicketIntercomUserIdRequestMessageType: SdkOpenEnum {
-    public let rawValue: String
-
-    public init(rawValue: String) { self.rawValue = rawValue }
-
-    public static let comment: Self = "comment"
-}
-
 /// The type of reply. Tracker tickets and back-office tickets that are not shared with the customer do not
 /// support `comment`; use `note` instead.
 public struct AdminReplyTicketRequestMessageType: SdkOpenEnum {
@@ -35,7 +15,6 @@ public struct AdminReplyTicketRequestMessageType: SdkOpenEnum {
     public static let quickReply: Self = "quick_reply"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct ContactReplyTicketIntercomUserIdRequestType: SdkOpenEnum {
     public let rawValue: String
 
@@ -44,7 +23,6 @@ public struct ContactReplyTicketIntercomUserIdRequestType: SdkOpenEnum {
     public static let user: Self = "user"
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
 public struct ContactReplyTicketUserIdRequestMessageType: SdkOpenEnum {
     public let rawValue: String
 
@@ -62,7 +40,6 @@ public struct TicketReplyType: SdkOpenEnum {
     public static let ticketPart: Self = "ticket_part"
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
 public struct ContactReplyTicketEmailRequestMessageType: SdkOpenEnum {
     public let rawValue: String
 
@@ -71,7 +48,6 @@ public struct ContactReplyTicketEmailRequestMessageType: SdkOpenEnum {
     public static let comment: Self = "comment"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct AdminReplyTicketRequestType: SdkOpenEnum {
     public let rawValue: String
 
@@ -80,7 +56,6 @@ public struct AdminReplyTicketRequestType: SdkOpenEnum {
     public static let admin: Self = "admin"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct ContactReplyTicketEmailRequestType: SdkOpenEnum {
     public let rawValue: String
 

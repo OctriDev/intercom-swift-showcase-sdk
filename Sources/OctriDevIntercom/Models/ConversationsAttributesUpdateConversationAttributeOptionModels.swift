@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ConversationsAttributes domain models
-
 /// Payload for renaming a list option on a conversation attribute.
-public struct UpdateConversationAttributeOptionRequest: Codable {
+public struct UpdateConversationAttributeOptionRequest: Codable, Sendable {
     /// The updated label for the option.
     /// - Example: "Renamed"
     public var label: String

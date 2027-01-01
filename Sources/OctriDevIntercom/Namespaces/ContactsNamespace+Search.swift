@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Searches contacts by applying filters to contact attributes. Provide a `query` with one or more filters, and use
-/// `pagination` to retrieve subsequent result pages or `sort` to order the matches. Search results exclude merged
-/// contacts, and recently created contacts may take a few minutes to become searchable.
+    /// Searches contacts by applying filters to contact attributes. Provide a `query` with one or more filters, and use
+    /// `pagination` to retrieve subsequent result pages or `sort` to order the matches. Search results exclude merged
+    /// contacts, and recently created contacts may take a few minutes to become searchable.
     ///
     /// You can search for multiple contacts by the value of their attributes in order to fetch exactly who you want. To
     /// search for contacts, you need to send a `POST` request to `https://api.intercom.io/contacts/search`. This will

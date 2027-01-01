@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HelpCenter domain models
-
 /// Response returned when a redirect is deleted.
-public struct DeletedHelpCenterRedirectObject: Codable, SdkResource {
+public struct DeletedHelpCenterRedirectObject: Codable, Sendable, SdkResource {
     /// The unique identifier for the redirect which you provided in the URL.
     /// - Example: "26"
     public var id: String?

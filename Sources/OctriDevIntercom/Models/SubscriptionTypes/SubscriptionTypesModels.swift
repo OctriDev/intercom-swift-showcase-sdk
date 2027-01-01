@@ -3,11 +3,9 @@
 
 import Foundation
 
-// TaggedModelsSubscriptionTypes domain models
-
 /// A subscription type lets customers easily opt out of non-essential communications without missing what's
 /// important to them.
-public struct SubscriptionType: Codable, SdkResource {
+public struct SubscriptionType: Codable, Sendable, SdkResource {
     /// The type of the object - subscription
     /// - Example: "subscription"
     public var type: String?
@@ -82,7 +80,6 @@ public struct SubscriptionTypeState: SdkOpenEnum {
     public static let archived: Self = "archived"
 }
 
-/// Required enumerated value serialized in the `content_types[]` wire field.
 public struct SubscriptionTypeContentTypesItem: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HelpCenter domain models
-
 /// You can create a collection
-public struct CreateCollectionRequest: Codable {
+public struct CreateCollectionRequest: Codable, Sendable {
     /// The name of the collection. For multilingual collections, this will be the name of the default language's
     /// content.
     /// - Example: "collection 51"
@@ -37,7 +35,7 @@ public struct CreateCollectionRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case translatedContent = "translated_content"
         case parentId = "parent_id"
         case helpCenterId = "help_center_id"

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsConversations domain models
-
 /// Payload to merge a secondary conversation into a primary conversation.
-public struct MergeConversationsRequest: Codable {
+public struct MergeConversationsRequest: Codable, Sendable {
     /// The ID of the primary (target) conversation to merge into.
     /// - Example: 456
     public var mergeIntoConversationId: Int

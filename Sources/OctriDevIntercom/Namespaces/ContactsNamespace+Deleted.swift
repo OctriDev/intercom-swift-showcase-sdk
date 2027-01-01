@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Lists contacts in the workspace that are no longer active, with pagination. Use the `page` and `per_page` parameters
-/// to retrieve results in pages and locate contacts by their identifiers or contact details. Each result includes a
-/// status explaining why the contact is inactive, and merged contacts include `merged_into_id`.
+    /// Lists contacts in the workspace that are no longer active, with pagination. Use the `page` and `per_page`
+    /// parameters to retrieve results in pages and locate contacts by their identifiers or contact details. Each result
+    /// includes a status explaining why the contact is inactive, and merged contacts include `merged_into_id`.
     ///
     /// Fetch a paginated list of the contacts in your workspace that are no longer active, so you can recover ones
     /// whose `id`, `email`, or `external_id` you no longer have and then permanently delete them. Each entry carries a

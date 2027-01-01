@@ -3,10 +3,8 @@
 
 import Foundation
 
-// CustomObjectInstances domain models
-
 /// deleted custom object instance object
-public struct CustomObjectInstanceDeleted: Codable, SdkResource {
+public struct CustomObjectInstanceDeleted: Codable, Sendable, SdkResource {
     /// The unique identifier of the Custom Object type that defines the structure of the Custom Object instance.
     /// - Example: "Order"
     public var object: String?
@@ -41,7 +39,7 @@ extension CustomObjectInstanceDeleted {
 }
 
 /// Payload to create or update a Custom Object instance
-public struct CreateOrUpdateCustomObjectInstanceRequest: Codable {
+public struct CreateOrUpdateCustomObjectInstanceRequest: Codable, Sendable {
     /// A unique identifier for the Custom Object instance in the external system it originated from.
     public var externalId: String?
     /// The time when the Custom Object instance was created in the external system it originated from.
@@ -63,7 +61,7 @@ public struct CreateOrUpdateCustomObjectInstanceRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case externalCreatedAt = "external_created_at"
         case externalUpdatedAt = "external_updated_at"
         case customAttributes = "custom_attributes"

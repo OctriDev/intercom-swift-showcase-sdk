@@ -7,62 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class Intercom {
-    var config: ClientConfig
-    public internal(set) lazy var admins: AdminsNamespace = AdminsNamespace(config: config)
-    public internal(set) lazy var macros: MacrosNamespace = MacrosNamespace(config: config)
-    public internal(set) lazy var officeHours: OfficeHoursNamespace = OfficeHoursNamespace(config: config)
-    public internal(set) lazy var aiContent: AiContentNamespace = AiContentNamespace(config: config)
-    public internal(set) lazy var articles: ArticlesNamespace = ArticlesNamespace(config: config)
-    public internal(set) lazy var awayStatusReasons: AwayStatusReasonsNamespace =
-        AwayStatusReasonsNamespace(config: config)
-    public internal(set) lazy var audiences: AudiencesNamespace = AudiencesNamespace(config: config)
-    public internal(set) lazy var reportingDataExport: ReportingDataExportNamespace =
-        ReportingDataExportNamespace(config: config)
-    public internal(set) lazy var finAgent: FinAgentNamespace = FinAgentNamespace(config: config)
-    public internal(set) lazy var helpCenter: HelpCenterNamespace = HelpCenterNamespace(config: config)
-    public internal(set) lazy var internalArticles: InternalArticlesNamespace =
-        InternalArticlesNamespace(config: config)
-    public internal(set) lazy var folders: FoldersNamespace = FoldersNamespace(config: config)
-    public internal(set) lazy var ipAllowlist: IpAllowlistNamespace = IpAllowlistNamespace(config: config)
-    public internal(set) lazy var companies: CompaniesNamespace = CompaniesNamespace(config: config)
-    public internal(set) lazy var notes: NotesNamespace = NotesNamespace(config: config)
-    public internal(set) lazy var contacts: ContactsNamespace = ContactsNamespace(config: config)
-    public internal(set) lazy var subscriptionTypes: SubscriptionTypesNamespace =
-        SubscriptionTypesNamespace(config: config)
-    public internal(set) lazy var tags: TagsNamespace = TagsNamespace(config: config)
-    public internal(set) lazy var banners: BannersNamespace = BannersNamespace(config: config)
-    public internal(set) lazy var content: ContentNamespace = ContentNamespace(config: config)
-    public internal(set) lazy var contentSnippets: ContentSnippetsNamespace = ContentSnippetsNamespace(config: config)
-    public internal(set) lazy var dynamicContent: DynamicContentNamespace = DynamicContentNamespace(config: config)
-    public internal(set) lazy var conversations: ConversationsNamespace = ConversationsNamespace(config: config)
-    public internal(set) lazy var conversationsAttributes: ConversationsAttributesNamespace =
-        ConversationsAttributesNamespace(config: config)
-    public internal(set) lazy var customObjectInstances: CustomObjectInstancesNamespace =
-        CustomObjectInstancesNamespace(config: config)
-    public internal(set) lazy var dataAttributes: DataAttributesNamespace = DataAttributesNamespace(config: config)
-    public internal(set) lazy var dataConnectors: DataConnectorsNamespace = DataConnectorsNamespace(config: config)
-    public internal(set) lazy var dataEvents: DataEventsNamespace = DataEventsNamespace(config: config)
-    public internal(set) lazy var dataExport: DataExportNamespace = DataExportNamespace(config: config)
-    public internal(set) lazy var jobs: JobsNamespace = JobsNamespace(config: config)
-    public internal(set) lazy var messages: MessagesNamespace = MessagesNamespace(config: config)
-    public internal(set) lazy var news: NewsNamespace = NewsNamespace(config: config)
-    public internal(set) lazy var segments: SegmentsNamespace = SegmentsNamespace(config: config)
-    public internal(set) lazy var `switch`: SwitchNamespace = SwitchNamespace(config: config)
-    public internal(set) lazy var calls: CallsNamespace = CallsNamespace(config: config)
-    public internal(set) lazy var teams: TeamsNamespace = TeamsNamespace(config: config)
-    public internal(set) lazy var ticketStates: TicketStatesNamespace = TicketStatesNamespace(config: config)
-    public internal(set) lazy var ticketTypeAttributes: TicketTypeAttributesNamespace =
-        TicketTypeAttributesNamespace(config: config)
-    public internal(set) lazy var ticketTypes: TicketTypesNamespace = TicketTypesNamespace(config: config)
-    public internal(set) lazy var tickets: TicketsNamespace = TicketsNamespace(config: config)
-    public internal(set) lazy var visitors: VisitorsNamespace = VisitorsNamespace(config: config)
-    public internal(set) lazy var brands: BrandsNamespace = BrandsNamespace(config: config)
-    public internal(set) lazy var emails: EmailsNamespace = EmailsNamespace(config: config)
-    public internal(set) lazy var workflows: WorkflowsNamespace = WorkflowsNamespace(config: config)
+public final class Intercom: Sendable {
+    private let sdkSettings: SdkLocked<ClientConfig>
+    var config: ClientConfig { sdkSettings.value }
+
     public init(config: ClientConfig) {
-        self.config = config
-        sdkRebuildNamespaces()
+        sdkSettings = SdkLocked(config)
     }
 
     /// Turns SDK logging on and configures it. Logging is OFF by default — this
@@ -72,80 +22,53 @@ public class Intercom {
     /// sent. Pass `LoggingConfig(enabled: false)` to turn logging back off.
     @discardableResult
     public func setLoggingConfig(_ logging: LoggingConfig? = nil) -> LoggingConfig {
-        var current = config.logging ?? LoggingConfig()
-        if let overrides = logging {
-            if let endpoint = overrides.endpoint { current.endpoint = endpoint }
-            if let apiKey = overrides.apiKey { current.apiKey = apiKey }
-            if let environment = overrides.environment { current.environment = environment }
-            if let release = overrides.release { current.release = release }
-            if let user = overrides.user { current.user = user }
-            if let tags = overrides.tags { current.tags = tags }
-            current.filterPii = overrides.filterPii
-        }
-        // Opting in IS the point of this call, so enabled flips to true unless the
-        // caller explicitly said false — which makes this the off switch too.
-        current.enabled = logging?.enabled ?? true
-        config.logging = current
-        sdkRebuildNamespaces()
-        return current
+        sdkSettings.update { $0.changeLogging(logging) }
     }
 
-    private func sdkRebuildNamespaces() {
-        sdkRebuildAdminsToNews()
-        sdkRebuildSegmentsToWorkflows()
+    public var admins: AdminsNamespace { AdminsNamespace(config: config) }
+    public var macros: MacrosNamespace { MacrosNamespace(config: config) }
+    public var officeHours: OfficeHoursNamespace { OfficeHoursNamespace(config: config) }
+    public var aiContent: AiContentNamespace { AiContentNamespace(config: config) }
+    public var articles: ArticlesNamespace { ArticlesNamespace(config: config) }
+    public var awayStatusReasons: AwayStatusReasonsNamespace { AwayStatusReasonsNamespace(config: config) }
+    public var audiences: AudiencesNamespace { AudiencesNamespace(config: config) }
+    public var reportingDataExport: ReportingDataExportNamespace { ReportingDataExportNamespace(config: config) }
+    public var finAgent: FinAgentNamespace { FinAgentNamespace(config: config) }
+    public var helpCenter: HelpCenterNamespace { HelpCenterNamespace(config: config) }
+    public var internalArticles: InternalArticlesNamespace { InternalArticlesNamespace(config: config) }
+    public var folders: FoldersNamespace { FoldersNamespace(config: config) }
+    public var ipAllowlist: IpAllowlistNamespace { IpAllowlistNamespace(config: config) }
+    public var companies: CompaniesNamespace { CompaniesNamespace(config: config) }
+    public var notes: NotesNamespace { NotesNamespace(config: config) }
+    public var contacts: ContactsNamespace { ContactsNamespace(config: config) }
+    public var subscriptionTypes: SubscriptionTypesNamespace { SubscriptionTypesNamespace(config: config) }
+    public var tags: TagsNamespace { TagsNamespace(config: config) }
+    public var banners: BannersNamespace { BannersNamespace(config: config) }
+    public var content: ContentNamespace { ContentNamespace(config: config) }
+    public var contentSnippets: ContentSnippetsNamespace { ContentSnippetsNamespace(config: config) }
+    public var dynamicContent: DynamicContentNamespace { DynamicContentNamespace(config: config) }
+    public var conversations: ConversationsNamespace { ConversationsNamespace(config: config) }
+    public var conversationsAttributes: ConversationsAttributesNamespace {
+        ConversationsAttributesNamespace(config: config)
     }
-}
-
-extension Intercom {
-    func sdkRebuildAdminsToNews() {
-        self.admins = AdminsNamespace(config: self.config)
-        self.macros = MacrosNamespace(config: self.config)
-        self.officeHours = OfficeHoursNamespace(config: self.config)
-        self.aiContent = AiContentNamespace(config: self.config)
-        self.articles = ArticlesNamespace(config: self.config)
-        self.awayStatusReasons = AwayStatusReasonsNamespace(config: self.config)
-        self.audiences = AudiencesNamespace(config: self.config)
-        self.reportingDataExport = ReportingDataExportNamespace(config: self.config)
-        self.finAgent = FinAgentNamespace(config: self.config)
-        self.helpCenter = HelpCenterNamespace(config: self.config)
-        self.internalArticles = InternalArticlesNamespace(config: self.config)
-        self.folders = FoldersNamespace(config: self.config)
-        self.ipAllowlist = IpAllowlistNamespace(config: self.config)
-        self.companies = CompaniesNamespace(config: self.config)
-        self.notes = NotesNamespace(config: self.config)
-        self.contacts = ContactsNamespace(config: self.config)
-        self.subscriptionTypes = SubscriptionTypesNamespace(config: self.config)
-        self.tags = TagsNamespace(config: self.config)
-        self.banners = BannersNamespace(config: self.config)
-        self.content = ContentNamespace(config: self.config)
-        self.contentSnippets = ContentSnippetsNamespace(config: self.config)
-        self.dynamicContent = DynamicContentNamespace(config: self.config)
-        self.conversations = ConversationsNamespace(config: self.config)
-        self.conversationsAttributes = ConversationsAttributesNamespace(config: self.config)
-        self.customObjectInstances = CustomObjectInstancesNamespace(config: self.config)
-        self.dataAttributes = DataAttributesNamespace(config: self.config)
-        self.dataConnectors = DataConnectorsNamespace(config: self.config)
-        self.dataEvents = DataEventsNamespace(config: self.config)
-        self.dataExport = DataExportNamespace(config: self.config)
-        self.jobs = JobsNamespace(config: self.config)
-        self.messages = MessagesNamespace(config: self.config)
-        self.news = NewsNamespace(config: self.config)
-    }
-}
-
-extension Intercom {
-    func sdkRebuildSegmentsToWorkflows() {
-        self.segments = SegmentsNamespace(config: self.config)
-        self.`switch` = SwitchNamespace(config: self.config)
-        self.calls = CallsNamespace(config: self.config)
-        self.teams = TeamsNamespace(config: self.config)
-        self.ticketStates = TicketStatesNamespace(config: self.config)
-        self.ticketTypeAttributes = TicketTypeAttributesNamespace(config: self.config)
-        self.ticketTypes = TicketTypesNamespace(config: self.config)
-        self.tickets = TicketsNamespace(config: self.config)
-        self.visitors = VisitorsNamespace(config: self.config)
-        self.brands = BrandsNamespace(config: self.config)
-        self.emails = EmailsNamespace(config: self.config)
-        self.workflows = WorkflowsNamespace(config: self.config)
-    }
+    public var customObjectInstances: CustomObjectInstancesNamespace { CustomObjectInstancesNamespace(config: config) }
+    public var dataAttributes: DataAttributesNamespace { DataAttributesNamespace(config: config) }
+    public var dataConnectors: DataConnectorsNamespace { DataConnectorsNamespace(config: config) }
+    public var dataEvents: DataEventsNamespace { DataEventsNamespace(config: config) }
+    public var dataExport: DataExportNamespace { DataExportNamespace(config: config) }
+    public var jobs: JobsNamespace { JobsNamespace(config: config) }
+    public var messages: MessagesNamespace { MessagesNamespace(config: config) }
+    public var news: NewsNamespace { NewsNamespace(config: config) }
+    public var segments: SegmentsNamespace { SegmentsNamespace(config: config) }
+    public var `switch`: SwitchNamespace { SwitchNamespace(config: config) }
+    public var calls: CallsNamespace { CallsNamespace(config: config) }
+    public var teams: TeamsNamespace { TeamsNamespace(config: config) }
+    public var ticketStates: TicketStatesNamespace { TicketStatesNamespace(config: config) }
+    public var ticketTypeAttributes: TicketTypeAttributesNamespace { TicketTypeAttributesNamespace(config: config) }
+    public var ticketTypes: TicketTypesNamespace { TicketTypesNamespace(config: config) }
+    public var tickets: TicketsNamespace { TicketsNamespace(config: config) }
+    public var visitors: VisitorsNamespace { VisitorsNamespace(config: config) }
+    public var brands: BrandsNamespace { BrandsNamespace(config: config) }
+    public var emails: EmailsNamespace { EmailsNamespace(config: config) }
+    public var workflows: WorkflowsNamespace { WorkflowsNamespace(config: config) }
 }

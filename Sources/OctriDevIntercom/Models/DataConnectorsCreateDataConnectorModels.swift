@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DataConnectors domain models
-
-/// Required object value serialized in the `headers[]` wire field.
-public struct CreateDataConnectorRequestHeadersItem: Codable {
+public struct CreateDataConnectorRequestHeadersItem: Codable, Sendable {
     /// The header name.
     /// - Example: "Content-Type"
     public var name: String?
@@ -33,8 +30,7 @@ extension CreateDataConnectorRequestHeadersItem {
     }
 }
 
-/// Required object value serialized in the `data_inputs[]` wire field.
-public struct CreateDataConnectorRequestDataInputsItem: Codable {
+public struct CreateDataConnectorRequestDataInputsItem: Codable, Sendable {
     /// The parameter name.
     /// - Example: "order_id"
     public var name: String?
@@ -85,7 +81,7 @@ extension CreateDataConnectorRequestDataInputsItem {
 }
 
 /// You can create a data connector by providing the required parameters.
-public struct CreateDataConnectorRequest: Codable {
+public struct CreateDataConnectorRequest: Codable, Sendable {
     /// The name of the data connector.
     /// - Example: "Get Order Status"
     public var name: String
@@ -205,7 +201,6 @@ public struct CreateDataConnectorRequestDataInputsItemType: SdkOpenEnum {
     public static let boolean: Self = "boolean"
 }
 
-/// Required enumerated value serialized in the `audiences[]` wire field.
 public struct CreateDataConnectorRequestAudiencesItem: SdkOpenEnum {
     public let rawValue: String
 

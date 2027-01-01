@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class DataExportNamespace {
+public final class DataExportNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates an asynchronous export job for message delivery and engagement data about outbound content. Provide
-/// `created_at_after` and `created_at_before` as Unix timestamps; the inclusive date range selects messages by when
-/// they were sent, not when they were updated. Only one export job can be active per workspace.
+    /// Creates an asynchronous export job for message delivery and engagement data about outbound content. Provide
+    /// `created_at_after` and `created_at_before` as Unix timestamps; the inclusive date range selects messages by when
+    /// they were sent, not when they were updated. Only one export job can be active per workspace.
     ///
     /// To create your export job, you need to send a `POST` request to the export endpoint
     /// `https://api.intercom.io/export/content/data`. This endpoint exports **message delivery and engagement data**
@@ -46,8 +46,9 @@ public class DataExportNamespace {
         )
     }
 
-/// Retrieves the status and download details for a content data export job. Use the `job_identifier` returned when you
-/// created the job to check its progress. Completed export data is available for two days after processing finishes.
+    /// Retrieves the status and download details for a content data export job. Use the `job_identifier` returned when
+    /// you created the job to check its progress. Completed export data is available for two days after processing
+    /// finishes.
     ///
     /// You can view the status of your job by sending a `GET` request to the URL
     /// `https://api.intercom.io/export/content/data/{job_identifier}` - the `{job_identifier}` is the value returned in
@@ -68,8 +69,8 @@ public class DataExportNamespace {
         )
     }
 
-/// Cancels a content data export job. Use the `job_identifier` returned when you created the job to identify which
-/// export to cancel. You can check the job's status afterward to see its current state.
+    /// Cancels a content data export job. Use the `job_identifier` returned when you created the job to identify which
+    /// export to cancel. You can check the job's status afterward to see its current state.
     ///
     /// You can cancel your job
     public func cancel(
@@ -85,9 +86,9 @@ public class DataExportNamespace {
         )
     }
 
-/// Downloads the data for a completed content export job as a continuously streamed, gzipped CSV file. Use the
-/// `job_identifier` for a job with a completed status and send the `Accept: application/octet-stream` header. Download
-/// the file within two days of the job completing.
+    /// Downloads the data for a completed content export job as a continuously streamed, gzipped CSV file. Use the
+    /// `job_identifier` for a job with a completed status and send the `Accept: application/octet-stream` header.
+    /// Download the file within two days of the job completing.
     ///
     /// When a job has a status of complete, and thus a filled download_url, you can download your data by hitting that
     /// provided URL, formatted like so: https://api.intercom.io/download/content/data/xyz1234. Your exported message

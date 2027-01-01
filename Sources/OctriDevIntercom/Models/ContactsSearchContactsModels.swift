@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-public indirect enum ContactSearchRequestQuery {
+public indirect enum ContactSearchRequestQuery: Sendable {
     case singleFilterSearchRequest(SingleFilterSearchRequest)
     case multipleFilterSearchRequest(MultipleFilterSearchRequest)
 }
@@ -14,9 +12,10 @@ extension ContactSearchRequestQuery: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension ContactSearchRequestQuery: Codable {
 }
 
 extension ContactSearchRequestQuery {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SingleFilterSearchRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .singleFilterSearchRequest(value)
-        }
-        if let value = try? container.decode(MultipleFilterSearchRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .multipleFilterSearchRequest(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SingleFilterSearchRequest.self, as: Self.singleFilterSearchRequest)
+        closest.offer(MultipleFilterSearchRequest.self, as: Self.multipleFilterSearchRequest)
     }
 }
 
@@ -61,7 +55,7 @@ extension ContactSearchRequestQuery {
 }
 
 /// An optional object to sort the results by.
-public struct ContactSearchRequestSort: Codable {
+public struct ContactSearchRequestSort: Codable, Sendable {
     /// The field to sort the results on.
     /// - Example: "created_at"
     public var field: String?
@@ -90,10 +84,9 @@ extension ContactSearchRequestSort {
 }
 
 /// Search for contacts using Intercom's Search API.
-public struct ContactSearchRequest: Codable {
-    /// Required API value serialized in the `query` wire field.
+public struct ContactSearchRequest: Codable, Sendable {
     public var query: ContactSearchRequestQuery
-    /// Optional object value serialized in the `pagination` wire field.
+    /// Pagination: Starting After
     public var pagination: StartingAfterPaging?
     /// An optional object to sort the results by.
     public var sort: ContactSearchRequestSort?
@@ -107,7 +100,7 @@ public struct ContactSearchRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case pagination
     }
 

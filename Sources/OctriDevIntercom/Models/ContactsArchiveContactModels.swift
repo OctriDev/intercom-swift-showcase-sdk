@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// archived contact object
-public struct ContactArchived: Codable, SdkResource {
+public struct ContactArchived: Codable, Sendable, SdkResource {
     /// always contact
     /// - Example: "contact"
     public var type: ContactArchivedType?

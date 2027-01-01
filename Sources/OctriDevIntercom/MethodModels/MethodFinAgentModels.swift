@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 /// Metadata about the conversation. Only attributes are accepted (no history).
-public struct RunFinProcedureRequestBodyConversationMetadata: Codable {
+public struct RunFinProcedureRequestBodyConversationMetadata: Codable, Sendable {
     /// A hash of conversation attributes. Limit to 20 attributes.
     /// - Example: {"order_id":"98765"}
     public var attributes: [String: JSONValue]?
@@ -29,7 +29,7 @@ extension RunFinProcedureRequestBodyConversationMetadata {
     }
 }
 
-public struct RunFinProcedureResponse: Codable {
+public struct RunFinProcedureResponse: Codable, Sendable {
     /// The ID of the conversation.
     /// - Example: "ext-123"
     public var conversationId: String?
@@ -56,8 +56,7 @@ public struct RunFinProcedureResponse: Codable {
     /// awaiting_user_reply or complete status. When CSAT is enabled and a survey will follow the resolution,
     /// `complete` revocation is deferred until the `csat_requested` event is delivered or the token expires.
     /// - Example:
-    /// "https://primary-realtime.intercom-messenger.com/event-stream?channels=fin_agent_api:app123:ext-123&accessTo
-    /// ken=eyJhbG...&rewind=2m"
+    /// "https://primary-realtime.intercom-messenger.com/event-stream?channels=fin_agent_api:app123:ext-123&accessToken=eyJhbG...&rewind=2m"
     public var sseSubscriptionUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -126,7 +125,7 @@ public struct RunFinProcedureResponseStatus: SdkOpenEnum {
     public static let complete: Self = "complete"
 }
 
-public struct EscalateFinConversationResponse: Codable {
+public struct EscalateFinConversationResponse: Codable, Sendable {
     /// The external ID of the conversation. Returned when you escalate an existing conversation by
     /// `conversation_id` (echoed back). When you escalate a `user`, a new conversation is created and only
     /// `intercom_conversation_id` is returned.
@@ -141,8 +140,7 @@ public struct EscalateFinConversationResponse: Codable {
     /// until the `csat_requested` event is delivered or the token expires. Includes a `rewind` window so a
     /// subscriber that connects after the escalation is processed can…
     /// - Example:
-    /// "https://primary-realtime.intercom-messenger.com/event-stream?channels=fin_agent_api:app123:ext-123&accessTo
-    /// ken=eyJhbG...&rewind=2m"
+    /// "https://primary-realtime.intercom-messenger.com/event-stream?channels=fin_agent_api:app123:ext-123&accessToken=eyJhbG...&rewind=2m"
     public var sseSubscriptionUrl: String?
     /// The resulting status of the conversation.
     /// - Example: "escalated"
@@ -187,7 +185,7 @@ public struct EscalateFinConversationResponseStatus: SdkOpenEnum {
     public static let escalated: Self = "escalated"
 }
 
-public struct ReplyToFinResponse: Codable {
+public struct ReplyToFinResponse: Codable, Sendable {
     /// The ID of the conversation.
     /// - Example: "ext-123"
     public var conversationId: String?
@@ -211,8 +209,7 @@ public struct ReplyToFinResponse: Codable {
     /// awaiting_user_reply or complete status. When CSAT is enabled and a survey will follow the resolution,
     /// `complete` revocation is deferred until the `csat_requested` event is delivered or the token expires.
     /// - Example:
-    /// "https://primary-realtime.intercom-messenger.com/event-stream?channels=fin_agent_api:app123:ext-123&accessTo
-    /// ken=eyJhbG..."
+    /// "https://primary-realtime.intercom-messenger.com/event-stream?channels=fin_agent_api:app123:ext-123&accessToken=eyJhbG..."
     public var sseSubscriptionUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -277,7 +274,7 @@ public struct ReplyToFinResponseStatus: SdkOpenEnum {
     public static let complete: Self = "complete"
 }
 
-public struct AskFinResponse: Codable {
+public struct AskFinResponse: Codable, Sendable {
     /// The external ID of the conversation.
     /// - Example: "ext-123"
     public var conversationId: String?
@@ -301,8 +298,7 @@ public struct AskFinResponse: Codable {
     /// status. When CSAT is enabled and a survey will follow the resolution, `complete` revocation is deferred
     /// until the `csat_requested` event is delivered or the token expires.
     /// - Example:
-    /// "https://primary-realtime.intercom-messenger.com/event-stream?channels=fin_agent_api:app123:ext-123&accessTo
-    /// ken=eyJhbG...&rewind=2m"
+    /// "https://primary-realtime.intercom-messenger.com/event-stream?channels=fin_agent_api:app123:ext-123&accessToken=eyJhbG...&rewind=2m"
     public var sseSubscriptionUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -365,7 +361,7 @@ public struct AskFinResponseStatus: SdkOpenEnum {
     public static let complete: Self = "complete"
 }
 
-public struct ListFinCapabilitiesResponse: Codable {
+public struct ListFinCapabilitiesResponse: Codable, Sendable {
     /// The API version the capabilities document was generated for.
     /// - Example: "2.17"
     public var version: String?
@@ -391,7 +387,7 @@ extension ListFinCapabilitiesResponse {
     }
 }
 
-public struct ListFinCapabilitiesResponseCapabilitiesItem: Codable {
+public struct ListFinCapabilitiesResponseCapabilitiesItem: Codable, Sendable {
     /// The kind of capability — `procedure` for a runnable procedure, or a static action such as `reply`, `ask`, or
     /// `escalate`.
     /// - Example: "procedure"
@@ -450,7 +446,7 @@ extension ListFinCapabilitiesResponseCapabilitiesItem {
     }
 }
 
-public struct StartFinConversationResponse: Codable {
+public struct StartFinConversationResponse: Codable, Sendable {
     /// The ID of the conversation.
     /// - Example: "ext-123"
     public var conversationId: String?
@@ -474,8 +470,7 @@ public struct StartFinConversationResponse: Codable {
     /// awaiting_user_reply or complete status. When CSAT is enabled and a survey will follow the resolution,
     /// `complete` revocation is deferred until the `csat_requested` event is delivered or the token expires.
     /// - Example:
-    /// "https://primary-realtime.intercom-messenger.com/event-stream?channels=fin_agent_api:app123:ext-123&accessTo
-    /// ken=eyJhbG...&rewind=2m"
+    /// "https://primary-realtime.intercom-messenger.com/event-stream?channels=fin_agent_api:app123:ext-123&accessToken=eyJhbG...&rewind=2m"
     public var sseSubscriptionUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -540,7 +535,7 @@ public struct StartFinConversationResponseStatus: SdkOpenEnum {
     public static let complete: Self = "complete"
 }
 
-public struct SubmitFinCsatResponse: Codable {
+public struct SubmitFinCsatResponse: Codable, Sendable {
     /// The external ID of the rated conversation.
     /// - Example: "ext-123"
     public var conversationId: String?

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Messages domain models
-
 /// A recipient of a message
-public struct Recipient: Codable {
+public struct Recipient: Codable, Sendable {
     /// The role associated to the contact - `user` or `lead`.
     /// - Example: "user"
     public var type: RecipientType
@@ -34,7 +32,7 @@ extension Recipient {
 }
 
 /// Information for fetching next page (null if no more pages)
-public struct WhatsappMessageStatusListPagesNext: Codable {
+public struct WhatsappMessageStatusListPagesNext: Codable, Sendable {
     /// Cursor for the next page
     public var startingAfter: String?
 
@@ -55,7 +53,7 @@ extension WhatsappMessageStatusListPagesNext {
 }
 
 /// Error details, present only when status is "failed"
-public struct WhatsappMessageStatusError: Codable {
+public struct WhatsappMessageStatusError: Codable, Sendable {
     /// Error message
     public var message: String?
     /// Detailed error information
@@ -81,7 +79,7 @@ extension WhatsappMessageStatusError {
 }
 
 /// You can create a message
-public struct CreateMessageRequest: Codable {
+public struct CreateMessageRequest: Codable, Sendable {
     /// The kind of message being created. Values: `in_app`, `email` or `whatsapp`.
     /// - Example: "in_app"
     public var messageType: CreateMessageRequestMessageType?
@@ -96,11 +94,8 @@ public struct CreateMessageRequest: Codable {
     public var template: String?
     /// The sender of the message. If not provided, the default sender will be used.
     public var from: CreateMessageRequestFrom?
-    /// Optional API value serialized in the `to` wire field.
     public var to: CreateMessageRequestTo?
-    /// Optional API value serialized in the `cc` wire field.
     public var cc: CreateMessageRequestCc?
-    /// Optional API value serialized in the `bcc` wire field.
     public var bcc: CreateMessageRequestBcc?
     /// The time the message was created. If not provided, the current time will be used.
     /// - Example: 1590000000
@@ -165,7 +160,7 @@ extension CreateMessageRequest {
     }
 }
 
-public indirect enum CreateMessageRequestTo {
+public indirect enum CreateMessageRequestTo: Sendable {
     case recipient(Recipient)
     case recipientList([Recipient])
 }
@@ -195,7 +190,7 @@ extension CreateMessageRequestTo: Codable {
 }
 
 /// The delivery status of a specific WhatsApp message.
-public struct WhatsappMessageStatus: Codable, SdkResource {
+public struct WhatsappMessageStatus: Codable, Sendable, SdkResource {
     /// ID of the conversation
     /// - Example: "123456789"
     public var conversationId: String?
@@ -267,7 +262,7 @@ extension WhatsappMessageStatus {
     }
 }
 
-public indirect enum CreateMessageRequestBcc {
+public indirect enum CreateMessageRequestBcc: Sendable {
     case recipient(Recipient)
     case recipientList([Recipient])
 }
@@ -296,8 +291,7 @@ extension CreateMessageRequestBcc: Codable {
     }
 }
 
-/// Required object value serialized in the `events[]` wire field.
-public struct WhatsappMessageStatusListEventsItem: Codable {
+public struct WhatsappMessageStatusListEventsItem: Codable, Sendable {
     /// Event ID
     public var id: String
     /// ID of the conversation
@@ -361,7 +355,7 @@ extension WhatsappMessageStatusListEventsItem {
     }
 }
 
-public indirect enum CreateMessageRequestCc {
+public indirect enum CreateMessageRequestCc: Sendable {
     case recipient(Recipient)
     case recipientList([Recipient])
 }
@@ -390,17 +384,13 @@ extension CreateMessageRequestCc: Codable {
     }
 }
 
-/// Typed representation of the `WhatsappMessageStatusList` API schema.
-public struct WhatsappMessageStatusList: Codable, SdkResource {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct WhatsappMessageStatusList: Codable, Sendable, SdkResource {
     public var type: WhatsappMessageStatusListType
     /// The provided ruleset ID
     public var rulesetId: String
-    /// Required object value serialized in the `pages` wire field.
     public var pages: WhatsappMessageStatusListPages
     /// Total number of events
     public var totalCount: Int
-    /// Required array value serialized in the `events` wire field.
     public var events: [WhatsappMessageStatusListEventsItem]
     public var sdkResource = SdkResourceContext()
 
@@ -439,7 +429,7 @@ extension WhatsappMessageStatusList {
 }
 
 /// The sender of the message. If not provided, the default sender will be used.
-public struct CreateMessageRequestFrom: Codable {
+public struct CreateMessageRequestFrom: Codable, Sendable {
     /// Always `admin`.
     /// - Example: "admin"
     public var type: CreateMessageRequestFromType
@@ -466,9 +456,7 @@ extension CreateMessageRequestFrom {
     }
 }
 
-/// Required object value serialized in the `pages` wire field.
-public struct WhatsappMessageStatusListPages: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct WhatsappMessageStatusListPages: Codable, Sendable {
     public var type: WhatsappMessageStatusListPagesType
     /// Number of results per page
     public var perPage: Int
@@ -507,7 +495,6 @@ extension WhatsappMessageStatusListPages {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct WhatsappMessageStatusListPagesType: SdkOpenEnum {
     public let rawValue: String
 
@@ -567,7 +554,6 @@ public struct RecipientType: SdkOpenEnum {
     public static let lead: Self = "lead"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct WhatsappMessageStatusListType: SdkOpenEnum {
     public let rawValue: String
 

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ArticlesMethods {
-    public struct StageArticleDraftOptions: Codable {
+    public struct StageArticleDraftOptions: Codable, Sendable {
         public var id: Int
         public var intercomVersion: IntercomVersion?
         public var title: String?

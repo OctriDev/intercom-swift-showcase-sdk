@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class TicketStatesNamespace {
+public final class TicketStatesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists the ticket states associated with ticket types in the workspace. Use the returned state details to see their
-/// labels, categories, and ticket type associations.
+    /// Lists the ticket states associated with ticket types in the workspace. Use the returned state details to see
+    /// their labels, categories, and ticket type associations.
     ///
     /// You can get a list of all ticket states for a workspace.
     public func list(

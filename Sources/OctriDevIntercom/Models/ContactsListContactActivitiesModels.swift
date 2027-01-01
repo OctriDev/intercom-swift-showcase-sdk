@@ -3,11 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// Pagination information.
-public struct ContactActivityListPages: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct ContactActivityListPages: Codable, Sendable {
     /// - Example: "pages"
     public var type: ContactActivityListPagesType?
     /// The number of results per page.
@@ -43,7 +40,7 @@ extension ContactActivityListPages {
 }
 
 /// A paginated list of contact activity events.
-public struct ContactActivityList: Codable, SdkResource {
+public struct ContactActivityList: Codable, Sendable, SdkResource {
     /// Always list
     /// - Example: "list"
     public var type: ContactActivityListType?
@@ -80,7 +77,7 @@ extension ContactActivityList {
 }
 
 /// An activity event that occurred for a contact, such as creation, merge, or deletion.
-public struct ContactActivity: Codable {
+public struct ContactActivity: Codable, Sendable {
     /// Always contact_activity
     /// - Example: "contact_activity"
     public var type: ContactActivityType?
@@ -167,7 +164,7 @@ extension ContactActivity {
 }
 
 /// Cursor for the next page of results.
-public struct ContactActivityListPagesNext: Codable {
+public struct ContactActivityListPagesNext: Codable, Sendable {
     /// The cursor value to use for the next page.
     /// - Example: "1717000000000.0000a1"
     public var startingAfter: String?
@@ -197,7 +194,6 @@ public struct ContactActivityType: SdkOpenEnum {
     public static let contactActivity: Self = "contact_activity"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct ContactActivityListPagesType: SdkOpenEnum {
     public let rawValue: String
 

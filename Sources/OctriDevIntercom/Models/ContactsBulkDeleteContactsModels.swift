@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-/// Required object value serialized in the `contacts[]` wire field.
-public struct BulkDeleteContactsRequestContactsItem: Codable {
+public struct BulkDeleteContactsRequestContactsItem: Codable, Sendable {
     /// The unique identifier for the contact.
     /// - Example: "abc123"
     public var id: String
@@ -28,7 +25,7 @@ extension BulkDeleteContactsRequestContactsItem {
 }
 
 /// Request body for permanently bulk deleting contacts.
-public struct BulkDeleteContactsRequest: Codable {
+public struct BulkDeleteContactsRequest: Codable, Sendable {
     /// An array of contacts to delete, each identified by `id`. Maximum 100 contacts per request.
     public var contacts: [BulkDeleteContactsRequestContactsItem]
     /// Optional. Include to append tasks to an existing job.
@@ -56,7 +53,7 @@ extension BulkDeleteContactsRequest {
 }
 
 /// Optional. Include to append tasks to an existing job.
-public struct BulkDeleteContactsRequestJob: Codable {
+public struct BulkDeleteContactsRequestJob: Codable, Sendable {
     /// The ID of an existing bulk job to append to.
     /// - Example: "job_v2_1"
     public var id: String?

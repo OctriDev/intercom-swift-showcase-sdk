@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Tickets domain models
-
 /// You can change the type of a Ticket
-public struct ChangeTicketTypeRequest: Codable {
+public struct ChangeTicketTypeRequest: Codable, Sendable {
     /// The ID of the new ticket type. Must be in the same category as the current type.
     /// - Example: "1234"
     public var ticketTypeId: String

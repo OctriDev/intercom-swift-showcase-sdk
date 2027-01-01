@@ -3,16 +3,12 @@
 
 import Foundation
 
-// Content domain models
-
 /// Phase 1 envelope returned immediately after the request is enqueued. A future Preview release will replace this
 /// with a polling-friendly job resource that surfaces progress and per-item results (updated, unchanged, skipped,
 /// failed).
-public struct ContentBulkActionResponse: Codable, SdkResource {
-    /// Optional `string` value serialized in the `type` wire field.
+public struct ContentBulkActionResponse: Codable, Sendable, SdkResource {
     /// - Example: "content_bulk_action"
     public var type: String?
-    /// Optional `string` value serialized in the `status` wire field.
     /// - Example: "queued"
     public var status: String?
     public var sdkResource = SdkResourceContext()
@@ -36,12 +32,9 @@ extension ContentBulkActionResponse {
     }
 }
 
-/// Required object value serialized in the `content_ids[]` wire field.
-public struct ContentBulkActionRequestContentIdsItem: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct ContentBulkActionRequestContentIdsItem: Codable, Sendable {
     /// - Example: "article_content"
     public var type: ContentBulkActionRequestContentIdsItemType
-    /// Required `string` value serialized in the `id` wire field.
     /// - Example: "12345678"
     public var id: String
 
@@ -68,7 +61,7 @@ extension ContentBulkActionRequestContentIdsItem {
 /// `add_tag_ids` / `remove_tag_ids`. At most 100 distinct tag IDs may be supplied across `add_tag_ids` and
 /// `remove_tag_ids` combined. Tag IDs must reference existing, non-archived tags; exceeding the limit or
 /// referencing unknown or archived IDs is rejected with `parameter_invalid` (HTTP 422).
-public struct ContentBulkActionRequestTags: Codable {
+public struct ContentBulkActionRequestTags: Codable, Sendable {
     /// Tag IDs to apply to the selected content.
     /// - Example: [100]
     public var addTagIds: [Int]?
@@ -95,8 +88,7 @@ extension ContentBulkActionRequestTags {
     }
 }
 
-/// Typed representation of the `ContentBulkActionRequest` API schema.
-public struct ContentBulkActionRequest: Codable {
+public struct ContentBulkActionRequest: Codable, Sendable {
     /// The bulk action to perform. Allowed `content_ids[].type` values vary per action: * `publish`, `unpublish`:
     /// `article_content` * `delete`: `article_content`, `content_snippet`, `file_source_content`,
     /// `internal_article` * `set_availability`, `set_audience`: `article_content`, `content_snippet`,
@@ -155,7 +147,7 @@ extension ContentBulkActionRequest {
 
 /// Required when `action` is `set_availability`. Each field is optional — only the properties present in the
 /// request are toggled.
-public struct ContentBulkActionRequestAvailability: Codable {
+public struct ContentBulkActionRequestAvailability: Codable, Sendable {
     /// Toggle Fin AI Agent availability.
     public var aiAgent: Bool?
     /// Toggle Copilot availability.
@@ -186,7 +178,7 @@ extension ContentBulkActionRequestAvailability {
 }
 
 /// Required when `action` is `set_audience`. Manages segment membership.
-public struct ContentBulkActionRequestAudience: Codable {
+public struct ContentBulkActionRequestAudience: Codable, Sendable {
     /// Segment IDs to assign to the selected content.
     /// - Example: [100]
     public var addSegmentIds: [Int]?
@@ -236,7 +228,6 @@ public struct ContentBulkActionRequestAction: SdkOpenEnum {
     public static let updateTags: Self = "update_tags"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct ContentBulkActionRequestContentIdsItemType: SdkOpenEnum {
     public let rawValue: String
 

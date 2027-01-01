@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsEmails domain models
-
 /// Represents a sender email address configuration
-public struct EmailSetting: Codable, SdkResource {
+public struct EmailSetting: Codable, Sendable, SdkResource {
     /// The type of object
     /// - Example: "email_setting"
     public var type: String?
@@ -94,11 +92,10 @@ extension EmailSetting {
 }
 
 /// A list of email settings
-public struct EmailList: Codable, SdkResource {
+public struct EmailList: Codable, Sendable, SdkResource {
     /// The type of object
     /// - Example: "list"
     public var type: String?
-    /// Optional array value serialized in the `data` wire field.
     public var data: [EmailSetting]?
     public var sdkResource = SdkResourceContext()
 

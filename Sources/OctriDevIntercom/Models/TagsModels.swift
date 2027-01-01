@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Tags domain models
-
 /// You can create or update an existing tag.
-public struct CreateOrUpdateTagRequest: Codable {
+public struct CreateOrUpdateTagRequest: Codable, Sendable {
     /// The name of the tag, which will be created if not found, or the new name for the tag if this is an update
     /// request. Names are case insensitive.
     /// - Example: "Independent"
@@ -35,11 +33,10 @@ extension CreateOrUpdateTagRequest {
 }
 
 /// You can tag a list of users.
-public struct TagMultipleUsersRequest: Codable {
+public struct TagMultipleUsersRequest: Codable, Sendable {
     /// The name of the tag, which will be created if not found.
     /// - Example: "Independent"
     public var name: String
-    /// Required array value serialized in the `users` wire field.
     public var users: [TagMultipleUsersRequestUsersItem]
 
     enum CodingKeys: String, CodingKey {
@@ -61,8 +58,7 @@ extension TagMultipleUsersRequest {
     }
 }
 
-/// Required object value serialized in the `companies[]` wire field.
-public struct TagCompanyRequestCompaniesItem: Codable {
+public struct TagCompanyRequestCompaniesItem: Codable, Sendable {
     /// The Intercom defined id representing the company.
     /// - Example: "531ee472cce572a6ec000006"
     public var id: String?
@@ -90,7 +86,7 @@ extension TagCompanyRequestCompaniesItem {
 }
 
 /// You can tag a single company or a list of companies.
-public struct TagCompanyRequest: Codable {
+public struct TagCompanyRequest: Codable, Sendable {
     /// The name of the tag, which will be created if not found.
     /// - Example: "Independent"
     public var name: String
@@ -116,8 +112,7 @@ extension TagCompanyRequest {
     }
 }
 
-/// Required object value serialized in the `companies[]` wire field.
-public struct UntagCompanyRequestCompaniesItem: Codable {
+public struct UntagCompanyRequestCompaniesItem: Codable, Sendable {
     /// The Intercom defined id representing the company.
     /// - Example: "531ee472cce572a6ec000006"
     public var id: String?
@@ -150,7 +145,7 @@ extension UntagCompanyRequestCompaniesItem {
     }
 }
 
-public struct TagCreateResponseCompaniesItem: Codable {
+public struct TagCreateResponseCompaniesItem: Codable, Sendable {
     /// The Intercom ID of the company.
     /// - Example: "6329e838deab40166d1a5400"
     public var id: String?
@@ -178,7 +173,7 @@ extension TagCreateResponseCompaniesItem {
 }
 
 /// The response for creating or updating a tag, including the entities that were tagged or untagged.
-public struct TagCreateResponse: Codable, SdkResource {
+public struct TagCreateResponse: Codable, Sendable, SdkResource {
     /// value is "tag"
     /// - Example: "tag"
     public var type: String?
@@ -230,8 +225,7 @@ extension TagCreateResponse {
     }
 }
 
-/// Required object value serialized in the `users[]` wire field.
-public struct TagMultipleUsersRequestUsersItem: Codable {
+public struct TagMultipleUsersRequestUsersItem: Codable, Sendable {
     /// The Intercom defined id representing the user.
     /// - Example: "5f7f0d217289f8d2f4262080"
     public var id: String?
@@ -253,7 +247,7 @@ extension TagMultipleUsersRequestUsersItem {
 }
 
 /// You can tag a single company or a list of companies.
-public struct UntagCompanyRequest: Codable {
+public struct UntagCompanyRequest: Codable, Sendable {
     /// The name of the tag which will be untagged from the company
     /// - Example: "Independent"
     public var name: String
@@ -279,7 +273,7 @@ extension UntagCompanyRequest {
     }
 }
 
-public struct TagCreateResponseUsersItem: Codable {
+public struct TagCreateResponseUsersItem: Codable, Sendable {
     /// The Intercom ID of the user.
     /// - Example: "6329e838deab40166d1a53f7"
     public var id: String?

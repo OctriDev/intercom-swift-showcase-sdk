@@ -31,9 +31,6 @@ extension CompaniesMethods {
     /// user_count | Integer | | tag_id | String | | custom_attributes.{attribute_name} | String | The…
     ///
     /// - Parameters:
-    ///   - query: Required API value serialized in the `query` wire field.
-    ///   - pagination: Optional object value serialized in the `pagination` wire
-    ///     field.
     ///   - sort: An optional object to sort the results by.
     public static func searchCompanies(
         config: ClientConfig,

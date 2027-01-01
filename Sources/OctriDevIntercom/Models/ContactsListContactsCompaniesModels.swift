@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// A list of Company Objects
-public struct ContactAttachedCompanies: Codable, SdkResource {
+public struct ContactAttachedCompanies: Codable, Sendable, SdkResource {
     /// The type of object
     /// - Example: "list"
     public var type: ContactAttachedCompaniesType?

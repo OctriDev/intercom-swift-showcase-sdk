@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Contacts domain models
-
-public indirect enum MergePreviewResponse {
+public indirect enum MergePreviewResponse: Sendable {
     case mergePreviewAllowed(MergePreviewAllowed)
     case mergePreviewBlocked(MergePreviewBlocked)
 }
@@ -14,9 +12,10 @@ extension MergePreviewResponse: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension MergePreviewResponse: Codable {
 }
 
 extension MergePreviewResponse {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(MergePreviewAllowed.self), sdkKeepsEveryKey(value, of: raw) {
-            return .mergePreviewAllowed(value)
-        }
-        if let value = try? container.decode(MergePreviewBlocked.self), sdkKeepsEveryKey(value, of: raw) {
-            return .mergePreviewBlocked(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(MergePreviewAllowed.self, as: Self.mergePreviewAllowed)
+        closest.offer(MergePreviewBlocked.self, as: Self.mergePreviewBlocked)
     }
 }
 
@@ -57,7 +51,7 @@ extension MergePreviewResponse {
 }
 
 /// Returned when the merge is not allowed.
-public struct MergePreviewBlocked: Codable {
+public struct MergePreviewBlocked: Codable, Sendable {
     /// Always false. The merge is not allowed.
     public var allowed: Bool?
     /// One or more reasons the merge is not allowed.
@@ -85,7 +79,7 @@ extension MergePreviewBlocked {
 /// Two counts per object type — `from`, how many are on the lead and would move to the surviving contact, and
 /// `into`, how many the surviving contact already has. Only types with reassignments are included, and both counts
 /// are always present on a type that is included.
-public struct MergePreviewReassignments: Codable {
+public struct MergePreviewReassignments: Codable, Sendable {
     /// Distinct non-ticket conversations, counting both conversations the contact owns and conversations it
     /// participates in. Tickets are excluded here and reported separately under `tickets`.
     public var conversations: MergePreviewReassignmentsConversations?
@@ -134,7 +128,7 @@ extension MergePreviewReassignments {
 }
 
 /// A reason a merge is not allowed.
-public struct MergePreviewReason: Codable {
+public struct MergePreviewReason: Codable, Sendable {
     /// A stable code identifying the reason. Branch on this value.
     public var code: MergePreviewReasonCode?
     /// A human-readable explanation. Display this to people; do not match on it, as the wording may change.
@@ -160,7 +154,7 @@ extension MergePreviewReason {
 }
 
 /// Returned when the merge is allowed.
-public struct MergePreviewAllowed: Codable {
+public struct MergePreviewAllowed: Codable, Sendable {
     /// Always true. The merge is allowed.
     public var allowed: Bool?
     /// A summary of the changes the merge would make to the surviving contact.
@@ -186,7 +180,7 @@ extension MergePreviewAllowed {
 }
 
 /// A single attribute change on the surviving contact.
-public struct MergePreviewAttributeChange: Codable {
+public struct MergePreviewAttributeChange: Codable, Sendable {
     /// The contact field that would change.
     /// - Example: "name"
     public var field: String?
@@ -236,7 +230,7 @@ extension MergePreviewAttributeChange {
 }
 
 /// Phone calls. Present only for phone-lead merges.
-public struct MergePreviewReassignmentsPhoneCalls: Codable {
+public struct MergePreviewReassignmentsPhoneCalls: Codable, Sendable {
     /// The number of phone calls on the lead that would be reassigned to the surviving contact.
     /// - Example: 1
     public var from: Int
@@ -263,7 +257,7 @@ extension MergePreviewReassignmentsPhoneCalls {
 }
 
 /// Tags. `from` counts only tags the surviving contact does not already have.
-public struct MergePreviewReassignmentsTags: Codable {
+public struct MergePreviewReassignmentsTags: Codable, Sendable {
     /// The number of tags on the lead that would be added to the surviving contact.
     /// - Example: 3
     public var from: Int
@@ -291,7 +285,7 @@ extension MergePreviewReassignmentsTags {
 }
 
 /// Notes attached to the contact.
-public struct MergePreviewReassignmentsNotes: Codable {
+public struct MergePreviewReassignmentsNotes: Codable, Sendable {
     /// The number of notes on the lead that would be reassigned to the surviving contact.
     /// - Example: 2
     public var from: Int
@@ -319,7 +313,7 @@ extension MergePreviewReassignmentsNotes {
 }
 
 /// Preview a contact merge.
-public struct MergePreviewRequest: Codable {
+public struct MergePreviewRequest: Codable, Sendable {
     /// The unique identifier for the contact to merge away from (the source contact).
     /// - Example: "6762f0d51bb69f9f2193bb7f"
     public var from: String
@@ -364,7 +358,7 @@ extension MergePreviewRequest {
 
 /// Distinct non-ticket conversations, counting both conversations the contact owns and conversations it
 /// participates in. Tickets are excluded here and reported separately under `tickets`.
-public struct MergePreviewReassignmentsConversations: Codable {
+public struct MergePreviewReassignmentsConversations: Codable, Sendable {
     /// The number of non-ticket conversations on the lead that would be reassigned to the surviving contact.
     /// - Example: 12
     public var from: Int
@@ -392,7 +386,7 @@ extension MergePreviewReassignmentsConversations {
 }
 
 /// The attribute changes the merge would make to the surviving contact.
-public struct MergePreviewAttributeChanges: Codable {
+public struct MergePreviewAttributeChanges: Codable, Sendable {
     /// The individual attribute changes. Capped at 50 items; total_count reflects the full number of changes.
     public var attributes: [MergePreviewAttributeChange]?
     /// The total number of attribute changes detected, which may exceed the number of items in attributes.
@@ -420,7 +414,7 @@ extension MergePreviewAttributeChanges {
 
 /// Tickets, meaning conversations of any ticket type. Counted separately from `conversations` so a single
 /// conversation is never counted twice.
-public struct MergePreviewReassignmentsTickets: Codable {
+public struct MergePreviewReassignmentsTickets: Codable, Sendable {
     /// The number of tickets on the lead that would be reassigned to the surviving contact.
     /// - Example: 2
     public var from: Int
@@ -448,7 +442,7 @@ extension MergePreviewReassignmentsTickets {
 }
 
 /// A summary of the changes the merge would make to the surviving contact.
-public struct MergePreviewSummary: Codable {
+public struct MergePreviewSummary: Codable, Sendable {
     /// The attribute changes the merge would make to the surviving contact.
     public var attributeChanges: MergePreviewAttributeChanges?
     /// Two counts per object type — `from`, how many are on the lead and would move to the surviving contact, and

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Articles domain models
-
 /// A paginated list of versions of an article.
-public struct ArticleVersionList: Codable, SdkResource {
+public struct ArticleVersionList: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: ArticleVersionListType?

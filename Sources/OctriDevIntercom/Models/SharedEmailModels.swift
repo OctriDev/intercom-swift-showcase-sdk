@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedEmail domain models
-
 /// Contains data for an email address header for a conversation part that was sent as an email.
-public struct EmailAddressHeader: Codable {
+public struct EmailAddressHeader: Codable, Sendable {
     /// The type of email address header
     /// - Example: "from"
     public var type: String?
@@ -40,7 +38,7 @@ extension EmailAddressHeader {
 }
 
 /// Contains metadata if the message was sent as an email
-public struct EmailMessageMetadata: Codable {
+public struct EmailMessageMetadata: Codable, Sendable {
     /// The subject of the email
     /// - Example: "Question about my order"
     public var subject: String?

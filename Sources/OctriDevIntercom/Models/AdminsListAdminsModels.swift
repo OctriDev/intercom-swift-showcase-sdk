@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Admins domain models
-
 /// A list of admins associated with a given workspace.
-public struct AdminList: Codable, SdkResource {
+public struct AdminList: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `admin.list`.
     /// - Example: "admin.list"
     public var type: String?

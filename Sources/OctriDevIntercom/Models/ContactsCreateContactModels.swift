@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// Payload to create a contact
-public struct CreateContactRequest: Codable {
+public struct CreateContactRequest: Codable, Sendable {
     /// The role of the contact.
     /// - Example: "user"
     public var role: String?
@@ -66,7 +64,7 @@ public struct CreateContactRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case emailVerified = "email_verified"
         case phone
         case name

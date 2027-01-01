@@ -3,9 +3,7 @@
 
 import Foundation
 
-// DataAttributes domain models
-
-public indirect enum CreateDataAttributeRequest {
+public indirect enum CreateDataAttributeRequest: Sendable {
     case createDataAttributeRequestListAttribute(CreateDataAttributeRequestListAttribute)
     case createDataAttributeRequestOtherType(CreateDataAttributeRequestOtherType)
 }
@@ -14,9 +12,10 @@ extension CreateDataAttributeRequest: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,16 +36,9 @@ extension CreateDataAttributeRequest: Codable {
 }
 
 extension CreateDataAttributeRequest {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(CreateDataAttributeRequestListAttribute.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .createDataAttributeRequestListAttribute(value)
-        }
-        if let value = try? container.decode(CreateDataAttributeRequestOtherType.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .createDataAttributeRequestOtherType(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(CreateDataAttributeRequestListAttribute.self, as: Self.createDataAttributeRequestListAttribute)
+        closest.offer(CreateDataAttributeRequestOtherType.self, as: Self.createDataAttributeRequestOtherType)
     }
 }
 
@@ -66,7 +58,7 @@ extension CreateDataAttributeRequest {
     }
 }
 
-public indirect enum UpdateDataAttributeRequest {
+public indirect enum UpdateDataAttributeRequest: Sendable {
     case updateDataAttributeRequestListAttribute(UpdateDataAttributeRequestListAttribute)
     case jsonValue(JSONValue)
 }
@@ -95,7 +87,7 @@ extension UpdateDataAttributeRequest: Codable {
     }
 }
 
-public struct UpdateDataAttributeRequestListAttribute: Codable {
+public struct UpdateDataAttributeRequestListAttribute: Codable, Sendable {
     /// Array of objects representing the options of the list, with `value` as the key and the option as the value.
     /// At least two options are required.
     /// - Example: [{"value":"1-10"},{"value":"11-50"}]
@@ -117,7 +109,7 @@ extension UpdateDataAttributeRequestListAttribute {
     }
 }
 
-public struct CreateDataAttributeRequestListAttribute: Codable {
+public struct CreateDataAttributeRequestListAttribute: Codable, Sendable {
     /// Array of objects representing the options of the list, with `value` as the key and the option as the value.
     /// At least two options are required.
     /// - Example: [{"value":"1-10"},{"value":"11-50"}]
@@ -146,7 +138,7 @@ extension CreateDataAttributeRequestListAttribute {
     }
 }
 
-public struct CreateDataAttributeRequestListAttributeOptionsItem: Codable {
+public struct CreateDataAttributeRequestListAttributeOptionsItem: Codable, Sendable {
     public var value: String?
 
     enum CodingKeys: String, CodingKey {
@@ -165,7 +157,7 @@ extension CreateDataAttributeRequestListAttributeOptionsItem {
     }
 }
 
-public struct CreateDataAttributeRequestOtherType: Codable {
+public struct CreateDataAttributeRequestOtherType: Codable, Sendable {
     public var dataType: CreateDataAttributeRequestOtherTypeDataType?
 
     enum CodingKeys: String, CodingKey {
@@ -184,7 +176,7 @@ extension CreateDataAttributeRequestOtherType {
     }
 }
 
-public struct UpdateDataAttributeRequestListAttributeOptionsItem: Codable {
+public struct UpdateDataAttributeRequestListAttributeOptionsItem: Codable, Sendable {
     public var value: String?
 
     enum CodingKeys: String, CodingKey {
@@ -204,7 +196,7 @@ extension UpdateDataAttributeRequestListAttributeOptionsItem {
 }
 
 /// A list of all data attributes belonging to a workspace for contacts or companies.
-public struct DataAttributeList: Codable, SdkResource {
+public struct DataAttributeList: Codable, Sendable, SdkResource {
     /// The type of the object
     /// - Example: "list"
     public var type: DataAttributeListType?

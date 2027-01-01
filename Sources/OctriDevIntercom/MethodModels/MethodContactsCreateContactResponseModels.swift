@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CreateContactResponse: Codable {
+public struct CreateContactResponse: Codable, Sendable {
     /// The type of object.
     /// - Example: "contact"
     public var type: String? = .none
@@ -133,7 +133,6 @@ public struct CreateContactResponse: Codable {
     public var iosLastSeenAt: Int? = .none
     /// The custom attributes which are set for the contact.
     public var customAttributes: [String: JSONValue]? = .none
-    /// Optional object value serialized in the `avatar` wire field.
     public var avatar: CreateContactResponseAvatar? = .none
     /// An object containing tags meta data about the tags that a contact has. Up to 10 will be displayed here. Use
     /// the url to get more.
@@ -371,7 +370,7 @@ extension CreateContactResponse {
     }
 }
 
-public indirect enum CreateContactRequestBody {
+public indirect enum CreateContactRequestBody: Sendable {
     case createContactRequest(CreateContactRequest)
 }
 
@@ -394,8 +393,7 @@ extension CreateContactRequestBody: Codable {
     }
 }
 
-/// Optional object value serialized in the `avatar` wire field.
-public struct MergeContactResponseAvatar: Codable {
+public struct MergeContactResponseAvatar: Codable, Sendable {
     /// The type of object
     /// - Example: "avatar"
     public var type: String?

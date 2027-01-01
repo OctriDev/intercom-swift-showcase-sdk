@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Articles domain models
-
 /// Optional body for publishing a staged article draft. On a single-language workspace the body can be omitted. On
 /// a multilingual workspace, `locales` is required and lists which locales' drafts to publish.
-public struct PublishArticleDraftRequest: Codable {
+public struct PublishArticleDraftRequest: Codable, Sendable {
     /// The locales whose staged drafts should be published. Required on multilingual workspaces; each locale must
     /// have a pending draft.
     /// - Example: ["en","fr"]

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class NotesNamespace {
+public final class NotesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists the notes associated with a specific company. Use the company identifier to retrieve its notes; the response
-/// includes cursor-based pagination metadata.
+    /// Lists the notes associated with a specific company. Use the company identifier to retrieve its notes; the
+    /// response includes cursor-based pagination metadata.
     ///
     /// You can fetch a list of notes that are associated to a company.
     public func list(
@@ -30,9 +30,9 @@ public class NotesNamespace {
         )
     }
 
-/// Creates a note attached to a company. Supply the note text in `body`; optionally set `admin_id` to choose the note's
-/// author, otherwise the admin associated with the access token is used. The response includes the created note and its
-/// author and company references.
+    /// Creates a note attached to a company. Supply the note text in `body`; optionally set `admin_id` to choose the
+    /// note's author, otherwise the admin associated with the access token is used. The response includes the created
+    /// note and its author and company references.
     ///
     /// You can add a note to a single company.
     public func create(
@@ -52,8 +52,8 @@ public class NotesNamespace {
         )
     }
 
-/// Lists notes associated with a contact. Use the `contact_id` path parameter to identify the contact; the response
-/// includes cursor-based pagination metadata and the total note count.
+    /// Lists notes associated with a contact. Use the `contact_id` path parameter to identify the contact; the response
+    /// includes cursor-based pagination metadata and the total note count.
     ///
     /// You can fetch a list of notes that are associated to a contact.
     public func listNotes(
@@ -69,8 +69,8 @@ public class NotesNamespace {
         )
     }
 
-/// Creates a note for a contact. Supply the required `body` text and optionally specify the `admin_id` of the admin
-/// associated with the note. The response includes the created note and its contact and author details.
+    /// Creates a note for a contact. Supply the required `body` text and optionally specify the `admin_id` of the admin
+    /// associated with the note. The response includes the created note and its contact and author details.
     ///
     /// You can add a note to a single contact.
     public func createNote(
@@ -90,9 +90,9 @@ public class NotesNamespace {
         )
     }
 
-/// Retrieves the details of a single note by its unique identifier. Use this operation to inspect the note body, its
-/// author, and whether it is attached to a contact or company. A note is attached to either a contact or a company,
-/// never both.
+    /// Retrieves the details of a single note by its unique identifier. Use this operation to inspect the note body,
+    /// its author, and whether it is attached to a contact or company. A note is attached to either a contact or a
+    /// company, never both.
     ///
     /// You can fetch the details of a single note.
     public func retrieve(
@@ -108,8 +108,8 @@ public class NotesNamespace {
         )
     }
 
-/// Deletes a single note attached to a contact or company. Use this operation to remove a note that is no longer
-/// needed. Notes of other kinds cannot be deleted through the API.
+    /// Deletes a single note attached to a contact or company. Use this operation to remove a note that is no longer
+    /// needed. Notes of other kinds cannot be deleted through the API.
     ///
     /// You can delete a single contact or company note. Notes of other kinds cannot be deleted through the API.
     public func delete(

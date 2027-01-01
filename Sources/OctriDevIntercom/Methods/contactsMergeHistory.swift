@@ -81,7 +81,7 @@ extension ContactsMethods {
         ) { $0.items }
     }
 
-    public struct ListContactMergeHistoryPage {
+    public struct ListContactMergeHistoryPage: Sendable {
         public let data: MergeHistoryList
         public let items: [MergeHistoryItem]
         public let hasMore: Bool

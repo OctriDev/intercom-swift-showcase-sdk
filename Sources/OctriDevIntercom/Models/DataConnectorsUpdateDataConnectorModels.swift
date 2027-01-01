@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DataConnectors domain models
-
-/// Required object value serialized in the `data_inputs[]` wire field.
-public struct UpdateDataConnectorRequestDataInputsItem: Codable {
+public struct UpdateDataConnectorRequestDataInputsItem: Codable, Sendable {
     /// The name of the input parameter.
     /// - Example: "order_id"
     public var name: String?
@@ -56,8 +53,7 @@ extension UpdateDataConnectorRequestDataInputsItem {
     }
 }
 
-/// Required object value serialized in the `headers[]` wire field.
-public struct UpdateDataConnectorRequestHeadersItem: Codable {
+public struct UpdateDataConnectorRequestHeadersItem: Codable, Sendable {
     /// The header name.
     /// - Example: "Content-Type"
     public var name: String?
@@ -86,7 +82,7 @@ extension UpdateDataConnectorRequestHeadersItem {
 
 /// Update an existing data connector. All fields are optional — only provided fields will be updated. Set `state`
 /// to `live` or `draft` to change the connector's state.
-public struct UpdateDataConnectorRequest: Codable {
+public struct UpdateDataConnectorRequest: Codable, Sendable {
     /// The name of the data connector.
     /// - Example: "Updated Connector Name"
     public var name: String?
@@ -211,7 +207,6 @@ public struct UpdateDataConnectorRequestState: SdkOpenEnum {
     public static let live: Self = "live"
 }
 
-/// Required enumerated value serialized in the `audiences[]` wire field.
 public struct UpdateDataConnectorRequestAudiencesItem: SdkOpenEnum {
     public let rawValue: String
 

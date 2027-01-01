@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsOfficeHours domain models
-
 /// An office hours schedule defines the recurring weekly hours during which the workspace is open.
-public struct OfficeHoursSchedule: Codable, SdkResource {
+public struct OfficeHoursSchedule: Codable, Sendable, SdkResource {
     /// The type of the object - always `office_hours_schedule`.
     /// - Example: "office_hours_schedule"
     public var type: String?
@@ -80,7 +78,7 @@ extension OfficeHoursSchedule {
 /// A single open interval. For schedules, `start_minute` and `end_minute` are minute offsets from the start of the
 /// week (Monday 00:00 = 0), in the range 0 to 10080. For exceptions, they are minute offsets from midnight on
 /// `exception_date`, in the range 0 to 1440.
-public struct OfficeHoursTimeInterval: Codable {
+public struct OfficeHoursTimeInterval: Codable, Sendable {
     /// Minute the interval starts. For schedules, offset from the start of the week (Monday 00:00 = 0); for
     /// exceptions, offset from midnight on `exception_date`.
     /// - Example: 540
@@ -118,7 +116,7 @@ extension OfficeHoursTimeInterval {
 /// A single open interval. For schedules, `start_minute` and `end_minute` are minute offsets from the start of the
 /// week (Monday 00:00 = 0), in the range 0 to 10080. For exceptions, they are minute offsets from midnight on
 /// `exception_date`, in the range 0 to 1440.
-public struct OfficeHoursTimeIntervalRequest: Codable {
+public struct OfficeHoursTimeIntervalRequest: Codable, Sendable {
     /// Minute the interval starts. For schedules, offset from the start of the week (Monday 00:00 = 0); for
     /// exceptions, offset from midnight on `exception_date`.
     /// - Example: 540
@@ -148,7 +146,7 @@ extension OfficeHoursTimeIntervalRequest {
 }
 
 /// An exception overrides a schedule's regular hours on a specific date, such as a public holiday.
-public struct OfficeHoursException: Codable, SdkResource {
+public struct OfficeHoursException: Codable, Sendable, SdkResource {
     /// The type of the object - always `office_hours_exception`.
     /// - Example: "office_hours_exception"
     public var type: String?

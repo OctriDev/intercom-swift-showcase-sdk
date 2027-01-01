@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Conversations domain models
-
 /// deleted conversation object
-public struct ConversationDeleted: Codable, SdkResource {
+public struct ConversationDeleted: Codable, Sendable, SdkResource {
     /// The unique identifier for the conversation.
     /// - Example: "5ba682d23d7cf92bef87bfd4"
     public var id: String?

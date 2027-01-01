@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum CreateTagRequestBody {
+public indirect enum CreateTagRequestBody: Sendable {
     case createOrUpdateTagRequest(CreateOrUpdateTagRequest)
     case tagCompanyRequest(TagCompanyRequest)
     case untagCompanyRequest(UntagCompanyRequest)
@@ -18,9 +18,10 @@ extension CreateTagRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -43,20 +44,11 @@ extension CreateTagRequestBody: Codable {
 }
 
 extension CreateTagRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(CreateOrUpdateTagRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .createOrUpdateTagRequest(value)
-        }
-        if let value = try? container.decode(TagCompanyRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .tagCompanyRequest(value)
-        }
-        if let value = try? container.decode(UntagCompanyRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .untagCompanyRequest(value)
-        }
-        if let value = try? container.decode(TagMultipleUsersRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .tagMultipleUsersRequest(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(CreateOrUpdateTagRequest.self, as: Self.createOrUpdateTagRequest)
+        closest.offer(TagCompanyRequest.self, as: Self.tagCompanyRequest)
+        closest.offer(UntagCompanyRequest.self, as: Self.untagCompanyRequest)
+        closest.offer(TagMultipleUsersRequest.self, as: Self.tagMultipleUsersRequest)
     }
 }
 

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsFinAgent domain models
-
 /// User-related attribute errors.
-public struct FinAgentAttributeErrorsUser: Codable {
+public struct FinAgentAttributeErrorsUser: Codable, Sendable {
     /// Map of user attribute names to error messages.
     /// - Example: {"invalid_attr":"User attribute 'invalid_attr' does not exist"}
     public var attributes: [String: String]?
@@ -28,7 +26,7 @@ extension FinAgentAttributeErrorsUser {
 }
 
 /// Conversation-related attribute errors.
-public struct FinAgentAttributeErrorsConversation: Codable {
+public struct FinAgentAttributeErrorsConversation: Codable, Sendable {
     /// Map of conversation attribute names to error messages.
     /// - Example: {"bad_attr":"Conversation attribute 'bad_attr' does not exist"}
     public var attributes: [String: String]?
@@ -51,7 +49,7 @@ extension FinAgentAttributeErrorsConversation {
 
 /// An attachment object representing a file or URL attachment included with a message. Attachments can be used to
 /// provide additional context to Fin. Maximum of 10 attachments per request.
-public struct FinAgentAttachment: Codable {
+public struct FinAgentAttachment: Codable, Sendable {
     /// The type of attachment.
     /// - Example: "url"
     public var type: FinAgentAttachmentType
@@ -111,7 +109,7 @@ extension FinAgentAttachment {
 /// Event fired when Fin replies to a user. Delivered via webhooks or SSE. The content of the response will be
 /// contained in the message object. Intermediate replies have status 'replying'; a separate fin_status_updated
 /// event with 'awaiting_user_reply' fires once Fin's reply is done.
-public struct FinAgentRepliedEvent: Codable {
+public struct FinAgentRepliedEvent: Codable, Sendable {
     /// The name of the event.
     /// - Example: "fin_replied"
     public var eventName: FinAgentRepliedEventEventName
@@ -185,7 +183,7 @@ extension FinAgentRepliedEvent {
 /// message — a rating survey is a set of options to choose from, not readable text. Over SSE this event arrives
 /// after Fin reaches 'complete'. Because a survey is expected, 'complete' does not close the stream: the connection
 /// is held open so this event can be…
-public struct FinAgentCsatRequestedEvent: Codable {
+public struct FinAgentCsatRequestedEvent: Codable, Sendable {
     /// The name of the event.
     /// - Example: "csat_requested"
     public var eventName: FinAgentCsatRequestedEventEventName
@@ -240,7 +238,7 @@ extension FinAgentCsatRequestedEvent {
 }
 
 /// Metadata about the conversation, including history and attributes.
-public struct FinAgentConversationMetadata: Codable {
+public struct FinAgentConversationMetadata: Codable, Sendable {
     /// An array of previous messages in the conversation before Fin is initialized. This data provides context to
     /// Fin and helps generate a better answer. Limit to the last 10 messages.
     public var history: [FinAgentMessage]?
@@ -274,8 +272,7 @@ extension FinAgentConversationMetadata {
     }
 }
 
-/// Required object value serialized in the `sources[]` wire field.
-public struct FinAgentRepliedEventMessageSourcesItem: Codable {
+public struct FinAgentRepliedEventMessageSourcesItem: Codable, Sendable {
     /// The title of the source.
     /// - Example: "Managing your account"
     public var title: String
@@ -309,7 +306,7 @@ extension FinAgentRepliedEventMessageSourcesItem {
 }
 
 /// A message exchanged within a Fin Agent conversation.
-public struct FinAgentMessage: Codable {
+public struct FinAgentMessage: Codable, Sendable {
     /// The author that created the message.
     /// - Example: "user"
     public var author: FinAgentMessageAuthor
@@ -363,7 +360,7 @@ extension FinAgentMessage {
 /// Fin's answer so far (cumulative, not a delta). Only delivered over SSE when streaming is enabled. Not available
 /// via webhooks. When the fin_replied event arrives with the same stream_id, replace streamed text with the final
 /// HTML body.
-public struct FinAgentReplyChunkEvent: Codable {
+public struct FinAgentReplyChunkEvent: Codable, Sendable {
     /// The name of the event.
     /// - Example: "fin_reply_chunk"
     public var eventName: FinAgentReplyChunkEventEventName
@@ -433,7 +430,7 @@ extension FinAgentReplyChunkEvent {
 }
 
 /// Fin's answer to the user's query.
-public struct FinAgentRepliedEventMessage: Codable {
+public struct FinAgentRepliedEventMessage: Codable, Sendable {
     /// The author of the message (always 'fin' for this event).
     /// - Example: "fin"
     public var author: FinAgentRepliedEventMessageAuthor
@@ -489,8 +486,7 @@ extension FinAgentRepliedEventMessage {
     }
 }
 
-/// Required object value serialized in the `options[]` wire field.
-public struct FinAgentCsatRequestedEventCsatOptionsItem: Codable {
+public struct FinAgentCsatRequestedEventCsatOptionsItem: Codable, Sendable {
     /// The stable key to send back as 'rating' on POST /fin/csat.
     /// - Example: "amazing"
     public var key: FinAgentCsatRequestedEventCsatOptionsItemKey
@@ -525,7 +521,7 @@ extension FinAgentCsatRequestedEventCsatOptionsItem {
 }
 
 /// The rating survey to present to the user.
-public struct FinAgentCsatRequestedEventCsat: Codable {
+public struct FinAgentCsatRequestedEventCsat: Codable, Sendable {
     /// The ordered rating options to show the user.
     /// - Example: [{"key":"good","emoji":"😃","label":"Great"},{"key":"amazing","emoji":"🤩","label":"Amazing"}]
     public var options: [FinAgentCsatRequestedEventCsatOptionsItem]
@@ -547,7 +543,7 @@ extension FinAgentCsatRequestedEventCsat {
 }
 
 /// A user object representing the user in a Fin Agent conversation.
-public struct FinAgentUser: Codable {
+public struct FinAgentUser: Codable, Sendable {
     /// The ID of the user. This value will be used to uniquely identify the user during a conversation with Fin.
     /// Maps to the user_id field on the Intercom User object.
     /// - Example: "123456"
@@ -595,7 +591,7 @@ extension FinAgentUser {
 }
 
 /// Contains error details if any user or conversation attribute updates failed.
-public struct FinAgentAttributeErrors: Codable {
+public struct FinAgentAttributeErrors: Codable, Sendable {
     /// User-related attribute errors.
     public var user: FinAgentAttributeErrorsUser?
     /// Conversation-related attribute errors.

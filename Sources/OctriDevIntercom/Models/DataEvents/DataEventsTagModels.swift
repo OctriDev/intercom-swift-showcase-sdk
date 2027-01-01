@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsDataEvents domain models
-
 /// Data events are used to notify Intercom of changes to your data.
-public struct DataEvent: Codable {
+public struct DataEvent: Codable, Sendable {
     /// The name of the event that occurred. This is presented to your App's admins when filtering and creating
     /// segments - a good event name is typically a past tense 'verb-noun' combination, to improve readability, for
     /// example `updated-plan`.

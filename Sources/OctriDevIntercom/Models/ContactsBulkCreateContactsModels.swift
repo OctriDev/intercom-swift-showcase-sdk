@@ -3,12 +3,10 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// Tags to add to the contact. Each tag is identified by its `id`, which must be a positive integer for a tag that
 /// already exists in your workspace. Tag application is best-effort: unknown tag IDs are skipped while the rest of
 /// the contact create still applies. Per-tag results are not yet returned in the job status.
-public struct BulkCreateContactsRequestContactsItemTags: Codable {
+public struct BulkCreateContactsRequestContactsItemTags: Codable, Sendable {
     /// Tags to add to the contact.
     public var add: [BulkCreateContactsRequestContactsItemTagsAddItem]?
 
@@ -28,8 +26,7 @@ extension BulkCreateContactsRequestContactsItemTags {
     }
 }
 
-/// Required object value serialized in the `companies[]` wire field.
-public struct BulkCreateContactsRequestContactsItemCompaniesItem: Codable {
+public struct BulkCreateContactsRequestContactsItemCompaniesItem: Codable, Sendable {
     /// The company ID you have defined for the company.
     /// - Example: "6"
     public var companyId: String
@@ -56,8 +53,7 @@ extension BulkCreateContactsRequestContactsItemCompaniesItem {
     }
 }
 
-/// Required object value serialized in the `add[]` wire field.
-public struct BulkCreateContactsRequestContactsItemTagsAddItem: Codable {
+public struct BulkCreateContactsRequestContactsItemTagsAddItem: Codable, Sendable {
     /// The ID of an existing tag to add to the contact.
     /// - Example: "123"
     public var id: String
@@ -79,7 +75,7 @@ extension BulkCreateContactsRequestContactsItemTagsAddItem {
 }
 
 /// Optional. Include to append tasks to an existing job.
-public struct BulkCreateContactsRequestJob: Codable {
+public struct BulkCreateContactsRequestJob: Codable, Sendable {
     /// The ID of an existing bulk job to append to.
     /// - Example: "job_v2_1"
     public var id: String?
@@ -101,7 +97,7 @@ extension BulkCreateContactsRequestJob {
 }
 
 /// Request body for bulk creating contacts.
-public struct BulkCreateContactsRequest: Codable {
+public struct BulkCreateContactsRequest: Codable, Sendable {
     /// An array of contact objects to create. Maximum 100 contacts per request.
     public var contacts: [BulkCreateContactsRequestContactsItem]
     /// Optional. Include to append tasks to an existing job.
@@ -128,8 +124,7 @@ extension BulkCreateContactsRequest {
     }
 }
 
-/// Required object value serialized in the `contacts[]` wire field.
-public struct BulkCreateContactsRequestContactsItem: Codable {
+public struct BulkCreateContactsRequestContactsItem: Codable, Sendable {
     /// A unique identifier for the contact which you have defined.
     /// - Example: "abc123"
     public var externalId: String?
@@ -198,7 +193,7 @@ public struct BulkCreateContactsRequestContactsItem: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case emailVerified = "email_verified"
     }
 

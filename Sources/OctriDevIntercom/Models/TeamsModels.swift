@@ -3,11 +3,8 @@
 
 import Foundation
 
-// Teams domain models
-
 /// Per-admin activity metrics within a team.
-public struct TeamMetric: Codable {
-    /// Optional `string` value serialized in the `type` wire field.
+public struct TeamMetric: Codable, Sendable {
     /// - Example: "team_metric"
     public var type: String?
     /// The unique identifier for the admin.
@@ -53,11 +50,9 @@ extension TeamMetric {
 }
 
 /// A list of team metrics.
-public struct TeamMetricList: Codable, SdkResource {
-    /// Optional `string` value serialized in the `type` wire field.
+public struct TeamMetricList: Codable, Sendable, SdkResource {
     /// - Example: "team_metric.list"
     public var type: String?
-    /// Optional array value serialized in the `data` wire field.
     public var data: [TeamMetric]?
     public var sdkResource = SdkResourceContext()
 
@@ -81,7 +76,7 @@ extension TeamMetricList {
 }
 
 /// This will return a list of team objects for the App.
-public struct TeamList: Codable, SdkResource {
+public struct TeamList: Codable, Sendable, SdkResource {
     /// The type of the object
     /// - Example: "team.list"
     public var type: TeamListType?
@@ -109,7 +104,7 @@ extension TeamList {
 }
 
 /// Admin priority levels for the team
-public struct AdminPriorityLevel: Codable {
+public struct AdminPriorityLevel: Codable, Sendable {
     /// The primary admin ids for the team
     /// - Example: [493881]
     public var primaryAdminIds: [Int]?

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsConversations domain models
-
 /// The outcome of a single evaluator within a scorecard.
-public struct ConversationScorecardEvaluatorResult: Codable {
+public struct ConversationScorecardEvaluatorResult: Codable, Sendable {
     /// The evaluator's selected value (typically a label such as `pass`, `fail`, or a category identifier).
     /// - Example: "pass"
     public var value: String?
@@ -75,7 +73,7 @@ extension ConversationScorecardEvaluatorResult {
 
 /// Who the review of this scorecard is assigned to. `ai` when it is assigned to Fin; `admin` when it is assigned to
 /// a teammate. Null when no review exists for this scorecard or the review is unassigned.
-public struct ConversationScorecardReviewer: Codable {
+public struct ConversationScorecardReviewer: Codable, Sendable {
     /// The kind of reviewer. `ai` if the review is assigned to Fin; `admin` if it is assigned to a teammate.
     /// - Example: "admin"
     public var type: ConversationScorecardReviewerType?
@@ -103,7 +101,7 @@ extension ConversationScorecardReviewer {
 }
 
 /// Who wrote the note. Null when the teammate who wrote it has since been deleted.
-public struct ConversationScorecardNoteAuthor: Codable {
+public struct ConversationScorecardNoteAuthor: Codable, Sendable {
     /// The kind of author. `admin` when a teammate wrote the note; `ai` when Fin did.
     /// - Example: "admin"
     public var type: ConversationScorecardNoteAuthorType?
@@ -133,7 +131,7 @@ extension ConversationScorecardNoteAuthor {
 /// Who last changed the review of this scorecard after it was submitted. `ai` when Fin made the change; `admin`
 /// when a teammate did. Null while the review is unreviewed, when it has not been changed since it was submitted,
 /// or when no review exists for this scorecard.
-public struct ConversationScorecardRevisedBy: Codable {
+public struct ConversationScorecardRevisedBy: Codable, Sendable {
     /// The kind of reviser. `ai` if Fin changed the review; `admin` if a teammate did.
     /// - Example: "admin"
     public var type: ConversationScorecardRevisedByType?
@@ -161,7 +159,7 @@ extension ConversationScorecardRevisedBy {
 }
 
 /// A note a teammate left on the QA review of this scorecard.
-public struct ConversationScorecardNote: Codable {
+public struct ConversationScorecardNote: Codable, Sendable {
     /// The id of the note.
     /// - Example: "9001"
     public var id: String?
@@ -213,7 +211,7 @@ extension ConversationScorecardNote {
 
 /// A QA scorecard result for this conversation. Returned in the `scorecards` array on conversation responses when
 /// `include_scorecards=true` is passed.
-public struct ConversationScorecard: Codable {
+public struct ConversationScorecard: Codable, Sendable {
     /// The unique identifier of the scorecard definition.
     /// - Example: "67890"
     public var scorecardId: String?
@@ -261,8 +259,8 @@ public struct ConversationScorecard: Codable {
     /// The notes teammates left on the QA review linked to this scorecard entry. Empty when the scorecard has no
     /// linked review.
     /// - Example:
-    /// [{"id":"9001","created_at":1734537900,"updated_at":1734537900,"author":{"type":"admin","admin_id":"884120017
-    /// "},"body":"Great empathy in the second reply."}]
+    /// [{"id":"9001","created_at":1734537900,"updated_at":1734537900,"author":{"type":"admin","admin_id":"884120017"},"body":"Great
+    /// empathy in the second reply."}]
     public var notes: [ConversationScorecardNote]?
     /// Per-evaluator results within this scorecard.
     public var evaluators: [ConversationScorecardEvaluator]?
@@ -342,7 +340,7 @@ extension ConversationScorecard {
 }
 
 /// The teammate (or AI agent) whose handling of the conversation was reviewed by this scorecard.
-public struct ConversationScorecardReviewedTeammate: Codable {
+public struct ConversationScorecardReviewedTeammate: Codable, Sendable {
     /// The kind of reviewee. `ai` if the conversation was handled by Fin or scored without a specific teammate;
     /// `admin` if a specific teammate was reviewed.
     /// - Example: "admin"
@@ -371,7 +369,7 @@ extension ConversationScorecardReviewedTeammate {
 }
 
 /// A single evaluator within a scorecard, including its result for this conversation.
-public struct ConversationScorecardEvaluator: Codable {
+public struct ConversationScorecardEvaluator: Codable, Sendable {
     /// The unique identifier of the evaluator (criterion) within the scorecard.
     /// - Example: "54321"
     public var evaluatorId: String?
@@ -404,7 +402,7 @@ extension ConversationScorecardEvaluator {
 }
 
 /// A single structured reason assigned to an evaluator's result.
-public struct ConversationScorecardEvaluatorReason: Codable {
+public struct ConversationScorecardEvaluatorReason: Codable, Sendable {
     /// The name of the reason. Null if the reason's name could not be resolved.
     /// - Example: "Clear and concise"
     public var name: String?
@@ -427,7 +425,7 @@ extension ConversationScorecardEvaluatorReason {
 
 /// A QA monitor evaluation that flagged this conversation. Returned in the `monitor_evaluations` array on
 /// conversation responses when `include_monitors=true` is passed.
-public struct ConversationMonitorEvaluation: Codable {
+public struct ConversationMonitorEvaluation: Codable, Sendable {
     /// The unique identifier of the monitor that produced this evaluation.
     /// - Example: "12345"
     public var monitorId: String?

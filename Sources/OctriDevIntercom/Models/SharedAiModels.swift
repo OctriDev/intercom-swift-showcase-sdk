@@ -3,12 +3,10 @@
 
 import Foundation
 
-// SharedAi domain models
-
 public typealias AiTopicSubtopicList = [AiTopicSubtopicListItem]
 
 /// Details of the failed verification
-public struct AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed: Codable {
+public struct AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed: Codable, Sendable {
     /// Why the one-time passcode email could not verify the contact. Treat this as a free-form string and fall back
     /// to value for a reason you do not recognise. no_email means the contact has no email address on record.
     /// - Example: "no_email"
@@ -31,7 +29,7 @@ extension AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFai
 }
 
 /// The event the part records
-public struct AiAgentEventOtpEmailVerificationFailedEvent: Codable {
+public struct AiAgentEventOtpEmailVerificationFailedEvent: Codable, Sendable {
     /// The event type
     /// - Example: "otp_email_verification_failed"
     public var type: String?
@@ -68,7 +66,7 @@ extension AiAgentEventOtpEmailVerificationFailedEvent {
     }
 }
 
-public struct AiTopicSubtopicListItem: Codable {
+public struct AiTopicSubtopicListItem: Codable, Sendable {
     /// The name of the topic.
     /// - Example: "Billing"
     public var topicName: String?
@@ -104,7 +102,7 @@ extension AiTopicSubtopicListItem {
 /// Contains the reason Fin could not verify a contact by one-time passcode email, for conversation part type
 /// ai_agent_event when the event type is otp_email_verification_failed . Other ai_agent_event event types are not
 /// described here.
-public struct AiAgentEventOtpEmailVerificationFailed: Codable {
+public struct AiAgentEventOtpEmailVerificationFailed: Codable, Sendable {
     /// The event the part records
     /// - Example: {"type":"otp_email_verification_failed","value":"OTP email verification
     /// failed","data":{"otp_email_verification_failed":{"reason":"no_email"}}}
@@ -127,7 +125,7 @@ extension AiAgentEventOtpEmailVerificationFailed {
 }
 
 /// Data recorded with the event. Empty when the failure was recorded without a reason.
-public struct AiAgentEventOtpEmailVerificationFailedEventData: Codable {
+public struct AiAgentEventOtpEmailVerificationFailedEventData: Codable, Sendable {
     /// Details of the failed verification
     /// - Example: {"reason":"no_email"}
     public var otpEmailVerificationFailed: AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed?

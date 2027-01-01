@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsTeams domain models
-
 /// Teams are groups of admins in Intercom.
-public struct Team: Codable, SdkResource {
+public struct Team: Codable, Sendable, SdkResource {
     /// Value is always "team"
     /// - Example: "team"
     public var type: String?

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Articles domain models
-
 /// You can Update an Article
-public struct UpdateArticleRequestRequest: Codable {
+public struct UpdateArticleRequestRequest: Codable, Sendable {
     /// The title of the article.For multilingual articles, this will be the title of the default language's
     /// content.
     /// - Example: "Thanks for everything"
@@ -103,7 +101,7 @@ public struct UpdateArticleRequestRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case translatedContent = "translated_content"
         case folderId = "folder_id"
         case audienceIds = "audience_ids"
@@ -208,7 +206,7 @@ extension UpdateArticleRequestRequest {
 }
 
 /// The statistics of an article.
-public struct ArticleStatistics: Codable {
+public struct ArticleStatistics: Codable, Sendable {
     /// The type of object - `article_statistics`.
     /// - Example: "article_statistics"
     public var type: ArticleStatisticsType?
@@ -297,7 +295,7 @@ extension ArticleStatistics {
 
 /// The Translated Content of an Article. The keys are the locale codes and the values are the translated content of
 /// the article.
-public struct ArticleTranslatedContent: Codable {
+public struct ArticleTranslatedContent: Codable, Sendable {
     /// The type of object - article_translated_content.
     /// - Example: "article_translated_content"
     public var type: ArticleTranslatedContentType?

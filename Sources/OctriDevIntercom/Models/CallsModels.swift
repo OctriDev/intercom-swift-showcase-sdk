@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Calls domain models
-
 /// A paginated list of calls.
-public struct CallList: Codable, SdkResource {
+public struct CallList: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `list`.
     /// - Example: "list"
     public var type: String?
@@ -46,7 +44,7 @@ extension CallList {
 }
 
 /// Response containing information about a Fin Voice call
-public struct AiCallResponse: Codable, SdkResource {
+public struct AiCallResponse: Codable, Sendable, SdkResource {
     /// The unique identifier for the external reference
     /// - Example: 12345
     public var id: Int?
@@ -142,7 +140,7 @@ extension AiCallResponse {
 }
 
 /// Register a Fin Voice call with Intercom
-public struct RegisterFinVoiceCallRequest: Codable {
+public struct RegisterFinVoiceCallRequest: Codable, Sendable {
     /// Phone number in E.164 format for the call
     /// - Example: "+1234567890"
     public var phoneNumber: String
@@ -166,7 +164,7 @@ public struct RegisterFinVoiceCallRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case data
     }
 

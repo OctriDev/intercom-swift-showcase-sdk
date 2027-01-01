@@ -3,11 +3,9 @@
 
 import Foundation
 
-// TaggedModelsArticles domain models
-
 /// A metadata summary of an article version, as returned by the version-history list endpoint. Omits the version's
 /// body content - fetch a single version to retrieve its `body` and `body_markdown`.
-public struct ArticleVersionSummary: Codable {
+public struct ArticleVersionSummary: Codable, Sendable {
     /// String representing the object's type. Always has the value `article_version`.
     /// - Example: "article_version"
     public var type: ArticleVersionSummaryType?

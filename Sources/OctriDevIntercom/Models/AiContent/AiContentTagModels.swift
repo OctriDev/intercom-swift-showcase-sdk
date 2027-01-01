@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsAiContent domain models
-
 /// This will return a list of external pages for the App.
-public struct ExternalPagesList: Codable, SdkResource {
+public struct ExternalPagesList: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: ExternalPagesListType?
@@ -53,7 +51,7 @@ extension ExternalPagesList {
 }
 
 /// External pages that you have added to your Fin Content Library.
-public struct ExternalPage: Codable, SdkResource {
+public struct ExternalPage: Codable, Sendable, SdkResource {
     /// Always external_page
     /// - Example: "external_page"
     public var type: ExternalPageType
@@ -187,7 +185,7 @@ extension ExternalPage {
 }
 
 /// This will return a list of the content import sources for the App.
-public struct ContentImportSourcesList: Codable, SdkResource {
+public struct ContentImportSourcesList: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: ContentImportSourcesListType?
@@ -234,7 +232,7 @@ extension ContentImportSourcesList {
 }
 
 /// An external source for External Pages that you add to your Fin Content Library.
-public struct ContentImportSource: Codable, SdkResource {
+public struct ContentImportSource: Codable, Sendable, SdkResource {
     /// Always external_page
     /// - Example: "content_import_source"
     public var type: ContentImportSourceType

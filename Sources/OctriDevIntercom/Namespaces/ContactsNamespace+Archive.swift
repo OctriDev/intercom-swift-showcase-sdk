@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Archives a single contact. Supply the `contact_id` of the contact to archive. The response includes the contact
-/// reference and an `archived` flag.
+    /// Archives a single contact. Supply the `contact_id` of the contact to archive. The response includes the contact
+    /// reference and an `archived` flag.
     ///
     /// You can archive a single contact.
     public func archive(

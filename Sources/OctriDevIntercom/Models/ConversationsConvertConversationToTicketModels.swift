@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Conversations domain models
-
 /// You can convert a Conversation to a Ticket
-public struct ConvertConversationToTicketRequest: Codable {
+public struct ConvertConversationToTicketRequest: Codable, Sendable {
     /// The ID of the type of ticket you want to convert the conversation to
     /// - Example: "1234"
     public var ticketTypeId: String

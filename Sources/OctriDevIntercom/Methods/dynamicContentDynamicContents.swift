@@ -66,7 +66,7 @@ extension DynamicContentMethods {
         ) { $0.items }
     }
 
-    public struct ListDynamicContentsPage {
+    public struct ListDynamicContentsPage: Sendable {
         public let data: DynamicContentList
         public let items: [DynamicContent]
         public let hasMore: Bool

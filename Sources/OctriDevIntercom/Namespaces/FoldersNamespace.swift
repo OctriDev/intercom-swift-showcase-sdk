@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class FoldersNamespace {
+public final class FoldersNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists folders used to organize content. Use `parent_folder_id` to list only the direct children of a specific
-/// folder, and use `page` and `per_page` to paginate the results.
+    /// Lists folders used to organize content. Use `parent_folder_id` to list only the direct children of a specific
+    /// folder, and use `page` and `per_page` to paginate the results.
     ///
     /// You can fetch a list of all folders for organizing content by making a GET request to
     /// `https://api.intercom.io/folders`.
@@ -35,8 +35,8 @@ public class FoldersNamespace {
         )
     }
 
-/// Creates a folder for organizing content. Supply a `folder` object with a `name`, and optionally include its
-/// description, emoji, or parent folder ID. The response includes the new folder's identifier and content count.
+    /// Creates a folder for organizing content. Supply a `folder` object with a `name`, and optionally include its
+    /// description, emoji, or parent folder ID. The response includes the new folder's identifier and content count.
     ///
     /// You can create a new folder for organizing content by making a POST request to
     /// `https://api.intercom.io/folders`.
@@ -53,8 +53,8 @@ public class FoldersNamespace {
         )
     }
 
-/// Retrieves the details of a folder used to organize content. Use the folder's unique `id` to identify the folder. The
-/// response includes its name, description, parent folder, content count, and timestamps.
+    /// Retrieves the details of a folder used to organize content. Use the folder's unique `id` to identify the folder.
+    /// The response includes its name, description, parent folder, content count, and timestamps.
     ///
     /// You can fetch the details of a single folder by making a GET request to `https://api.intercom.io/folders/<id>`.
     public func retrieve(
@@ -70,8 +70,8 @@ public class FoldersNamespace {
         )
     }
 
-/// Updates a folder's name, description, emoji, or parent folder. Supply the `folder` object with the properties you
-/// want to change; `company_id` is not applicable to folders. The response contains the updated folder details.
+    /// Updates a folder's name, description, emoji, or parent folder. Supply the `folder` object with the properties
+    /// you want to change; `company_id` is not applicable to folders. The response contains the updated folder details.
     ///
     /// You can update a folder by making a PUT request to `https://api.intercom.io/folders/<id>`.
     public func update(
@@ -89,8 +89,8 @@ public class FoldersNamespace {
         )
     }
 
-/// Deletes a folder that contains no content. Use the folder's unique `id` to identify the folder to remove. The
-/// response confirms whether deletion succeeded.
+    /// Deletes a folder that contains no content. Use the folder's unique `id` to identify the folder to remove. The
+    /// response confirms whether deletion succeeded.
     ///
     /// You can delete a folder (if it contains no content) by making a DELETE request to
     /// `https://api.intercom.io/folders/<id>`.

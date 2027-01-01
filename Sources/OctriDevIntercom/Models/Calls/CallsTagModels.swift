@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsCalls domain models
-
 /// Represents a phone call in Intercom
-public struct Call: Codable, SdkResource {
+public struct Call: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `call`.
     /// - Example: "call"
     public var type: String?
@@ -25,15 +23,10 @@ public struct Call: Codable, SdkResource {
     /// The current state of the call.
     /// - Example: "completed"
     public var state: String?
-    /// Optional API value serialized in the `initiated_at` wire field.
     public var initiatedAt: Datetime?
-    /// Optional API value serialized in the `answered_at` wire field.
     public var answeredAt: Datetime?
-    /// Optional API value serialized in the `ended_at` wire field.
     public var endedAt: Datetime?
-    /// Optional API value serialized in the `created_at` wire field.
     public var createdAt: Datetime?
-    /// Optional API value serialized in the `updated_at` wire field.
     public var updatedAt: Datetime?
     /// API URL to download or redirect to the call recording if available.
     /// - Example: "https://api.intercom.io/calls/123/recording"

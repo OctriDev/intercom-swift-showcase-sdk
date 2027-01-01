@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CreateConversationResponse: Codable {
+public struct CreateConversationResponse: Codable, Sendable {
     /// The type of the message
     /// - Example: "user_message"
     public var type: String
@@ -84,7 +84,7 @@ public struct CreateConversationResponseMessageType: SdkOpenEnum {
     public static let twitter: Self = "twitter"
 }
 
-public indirect enum ManageConversationRequestBody {
+public indirect enum ManageConversationRequestBody: Sendable {
     case closeConversationRequest(CloseConversationRequest)
     case snoozeConversationRequest(SnoozeConversationRequest)
     case openConversationRequest(OpenConversationRequest)

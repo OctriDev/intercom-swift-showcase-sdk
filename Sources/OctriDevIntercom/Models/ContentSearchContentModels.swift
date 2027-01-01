@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Content domain models
-
-public indirect enum ContentSearchResult {
+public indirect enum ContentSearchResult: Sendable {
     case contentSearchDefaultItem(ContentSearchDefaultItem)
     case contentSearchArticleItem(ContentSearchArticleItem)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -57,7 +55,7 @@ extension ContentSearchResult {
 
 /// The flat result shape returned from Knowledge Hub search for content snippets, external pages, uploaded files,
 /// and internal articles.
-public struct ContentSearchDefaultItem: Codable {
+public struct ContentSearchDefaultItem: Codable, Sendable {
     /// The kind of content item.
     /// - Example: "content_snippet"
     public var type: ContentSearchDefaultItemType
@@ -93,7 +91,7 @@ extension ContentSearchDefaultItem {
 }
 
 /// A single locale variant of a help center article returned from Knowledge Hub search.
-public struct ContentSearchArticleContentItem: Codable {
+public struct ContentSearchArticleContentItem: Codable, Sendable {
     /// Always `article_content`.
     /// - Example: "article_content"
     public var type: ContentSearchArticleContentItemType?
@@ -138,8 +136,7 @@ extension ContentSearchArticleContentItem {
 }
 
 /// Pagination metadata, including links to neighbouring pages.
-public struct ContentSearchResponsePages: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct ContentSearchResponsePages: Codable, Sendable {
     /// - Example: "pages"
     public var type: ContentSearchResponsePagesType?
     /// The current page number.
@@ -208,7 +205,7 @@ extension ContentSearchResponsePages {
 }
 
 /// A help center article result from Knowledge Hub search, with one nested `article_content` entry per locale.
-public struct ContentSearchArticleItem: Codable {
+public struct ContentSearchArticleItem: Codable, Sendable {
     /// Always `article`.
     /// - Example: "article"
     public var type: ContentSearchArticleItemType
@@ -254,7 +251,7 @@ extension ContentSearchArticleItem {
 }
 
 /// A paginated list of Knowledge Hub content results matching a search query.
-public struct ContentSearchResponse: Codable, SdkResource {
+public struct ContentSearchResponse: Codable, Sendable, SdkResource {
     /// Always `list`.
     /// - Example: "list"
     public var type: ContentSearchResponseType?
@@ -345,7 +342,7 @@ public struct SearchContentCopilotState: SdkOpenEnum {
 }
 
 /// The kind of content item.
-public enum ContentSearchDefaultItemType: String, CaseIterable, Codable {
+public enum ContentSearchDefaultItemType: String, CaseIterable, Codable, Sendable {
     case contentSnippet = "content_snippet"
     case externalContent = "external_content"
     case fileSourceContent = "file_source_content"
@@ -365,7 +362,6 @@ public enum ContentSearchDefaultItemType: String, CaseIterable, Codable {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct ContentSearchResponsePagesType: SdkOpenEnum {
     public let rawValue: String
 
@@ -402,7 +398,7 @@ public struct SearchContentTagOperator: SdkOpenEnum {
 }
 
 /// Always `article`.
-public enum ContentSearchArticleItemType: String, CaseIterable, Codable {
+public enum ContentSearchArticleItemType: String, CaseIterable, Codable, Sendable {
     case article
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Notes domain models
-
 /// A paginated list of notes associated with a contact or a company.
-public struct NoteList: Codable, SdkResource {
+public struct NoteList: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `list`.
     /// - Example: "list"
     public var type: String?
@@ -47,7 +45,7 @@ extension NoteList {
 }
 
 /// Response returned when an object is deleted
-public struct DeletedNoteObject: Codable, SdkResource {
+public struct DeletedNoteObject: Codable, Sendable, SdkResource {
     /// The unique identifier for the note which you provided in the URL.
     /// - Example: "34"
     public var id: String?

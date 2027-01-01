@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ConversationsAttributesMethods {
-    public struct UpdateConversationAttributeOptions: Codable {
+    public struct UpdateConversationAttributeOptions: Codable, Sendable {
         public var id: Int
         public var intercomVersion: IntercomVersion?
         public var name: String?

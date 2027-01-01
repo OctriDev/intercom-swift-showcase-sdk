@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct DeleteOfficeHoursScheduleResponse: Codable {
+public struct DeleteOfficeHoursScheduleResponse: Codable, Sendable {
     /// - Example: "123"
     public var id: String?
     /// - Example: "office_hours_schedule"
@@ -37,7 +37,7 @@ extension DeleteOfficeHoursScheduleResponse {
     }
 }
 
-public struct DeleteOfficeHoursExceptionResponse: Codable {
+public struct DeleteOfficeHoursExceptionResponse: Codable, Sendable {
     /// - Example: "456"
     public var id: String?
     /// - Example: "office_hours_exception"

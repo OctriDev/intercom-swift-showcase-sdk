@@ -92401,7 +92401,7 @@
           },
           {
             "name": "activity_type",
-            "description": "Optional enumerated value serialized in the `activity_type` wire field."
+            "description": null
           },
           {
             "name": "activity_description",
@@ -92677,11 +92677,11 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "body",
@@ -92725,7 +92725,7 @@
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "body",
@@ -92853,7 +92853,7 @@
           },
           {
             "name": "content_sources",
-            "description": "Optional object value serialized in the `content_sources` wire field."
+            "description": null
           }
         ]
       },
@@ -92940,7 +92940,7 @@
           },
           {
             "name": "request_id",
-            "description": "Optional `uuid`-formatted value serialized in the `request_id` wire field."
+            "description": null
           },
           {
             "name": "errors",
@@ -92956,7 +92956,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "id_code",
@@ -93964,11 +93964,11 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "admin_id",
@@ -94000,14 +94000,14 @@
           },
           {
             "name": "customer",
-            "description": "Optional object value serialized in the `customer` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "AttachContactToConversationRequestCustomer",
         "kind": "model",
-        "description": "Optional object value serialized in the `customer` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -94082,12 +94082,12 @@
       {
         "name": "AwayStatusReason",
         "kind": "model",
-        "description": "Typed representation of the `AwayStatusReason` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "type",
-            "description": "Optional `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "id",
@@ -94275,7 +94275,7 @@
           },
           {
             "name": "data",
-            "description": "Optional array value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
@@ -94359,23 +94359,23 @@
           },
           {
             "name": "initiated_at",
-            "description": "Optional API value serialized in the `initiated_at` wire field."
+            "description": null
           },
           {
             "name": "answered_at",
-            "description": "Optional API value serialized in the `answered_at` wire field."
+            "description": null
           },
           {
             "name": "ended_at",
-            "description": "Optional API value serialized in the `ended_at` wire field."
+            "description": null
           },
           {
             "name": "created_at",
-            "description": "Optional API value serialized in the `created_at` wire field."
+            "description": null
           },
           {
             "name": "updated_at",
-            "description": "Optional API value serialized in the `updated_at` wire field."
+            "description": null
           },
           {
             "name": "recording_url",
@@ -94475,11 +94475,11 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "admin_id",
@@ -94599,7 +94599,7 @@
           },
           {
             "name": "plan",
-            "description": "Optional object value serialized in the `plan` wire field."
+            "description": null
           },
           {
             "name": "company_id",
@@ -94791,7 +94791,7 @@
           },
           {
             "name": "data",
-            "description": "Optional array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "pages",
@@ -94815,11 +94815,11 @@
         "properties": [
           {
             "name": "query",
-            "description": "Required API value serialized in the `query` wire field."
+            "description": null
           },
           {
             "name": "pagination",
-            "description": "Optional object value serialized in the `pagination` wire field."
+            "description": null
           },
           {
             "name": "sort",
@@ -94830,7 +94830,7 @@
       {
         "name": "CompanySearchRequestQuery",
         "kind": "model",
-        "description": "Required API value serialized in the `query` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -95002,7 +95002,7 @@
           },
           {
             "name": "avatar",
-            "description": "Optional object value serialized in the `avatar` wire field."
+            "description": null
           },
           {
             "name": "tags",
@@ -95313,16 +95313,16 @@
       {
         "name": "ContactReplyBaseRequest",
         "kind": "model",
-        "description": "Typed representation of the `ContactReplyBaseRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "body",
@@ -95345,7 +95345,7 @@
       {
         "name": "ContactReplyConversationRequest",
         "kind": "model",
-        "description": "Typed representation of the `ContactReplyConversationRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -95357,11 +95357,11 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "body",
@@ -95397,11 +95397,11 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "body",
@@ -95437,11 +95437,11 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "body",
@@ -95473,11 +95473,11 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "body",
@@ -95504,7 +95504,7 @@
       {
         "name": "ContactReplyTicketRequest",
         "kind": "model",
-        "description": "Typed representation of the `ContactReplyTicketRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -95516,11 +95516,11 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "body",
@@ -95552,11 +95552,11 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "body",
@@ -95632,11 +95632,11 @@
         "properties": [
           {
             "name": "query",
-            "description": "Required API value serialized in the `query` wire field."
+            "description": null
           },
           {
             "name": "pagination",
-            "description": "Optional object value serialized in the `pagination` wire field."
+            "description": null
           },
           {
             "name": "sort",
@@ -95647,7 +95647,7 @@
       {
         "name": "ContactSearchRequestQuery",
         "kind": "model",
-        "description": "Required API value serialized in the `query` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -95754,7 +95754,7 @@
       {
         "name": "ContentBulkActionRequest",
         "kind": "model",
-        "description": "Typed representation of the `ContentBulkActionRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -95787,11 +95787,11 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Optional `string` value serialized in the `status` wire field."
+            "description": null
           }
         ]
       },
@@ -96074,7 +96074,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "data",
@@ -96165,12 +96165,12 @@
       {
         "name": "ContentSourcesList",
         "kind": "model",
-        "description": "Typed representation of the `ContentSourcesList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -96352,7 +96352,7 @@
       {
         "name": "ConversationAttributeBase",
         "kind": "model",
-        "description": "Typed representation of the `ConversationAttributeBase` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -96404,35 +96404,35 @@
       {
         "name": "ConversationAttributeBooleanType",
         "kind": "model",
-        "description": "Typed representation of the `ConversationAttributeBooleanType` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ConversationAttributeDatetimeType",
         "kind": "model",
-        "description": "Typed representation of the `ConversationAttributeDatetimeType` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ConversationAttributeDecimalType",
         "kind": "model",
-        "description": "Typed representation of the `ConversationAttributeDecimalType` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ConversationAttributeFilesType",
         "kind": "model",
-        "description": "Typed representation of the `ConversationAttributeFilesType` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ConversationAttributeIntegerType",
         "kind": "model",
-        "description": "Typed representation of the `ConversationAttributeIntegerType` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -96455,7 +96455,7 @@
       {
         "name": "ConversationAttributeListType",
         "kind": "model",
-        "description": "Typed representation of the `ConversationAttributeListType` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -96482,14 +96482,14 @@
       {
         "name": "ConversationAttributeRelationshipType",
         "kind": "model",
-        "description": "Typed representation of the `ConversationAttributeRelationshipType` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ConversationAttributeStringType",
         "kind": "model",
-        "description": "Typed representation of the `ConversationAttributeStringType` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -96501,11 +96501,11 @@
         "properties": [
           {
             "name": "attribute",
-            "description": "Optional object value serialized in the `attribute` wire field."
+            "description": null
           },
           {
             "name": "value",
-            "description": "Optional object value serialized in the `value` wire field."
+            "description": null
           }
         ]
       },
@@ -96517,11 +96517,11 @@
         "properties": [
           {
             "name": "attribute",
-            "description": "Optional object value serialized in the `attribute` wire field."
+            "description": null
           },
           {
             "name": "value",
-            "description": "Optional object value serialized in the `value` wire field."
+            "description": null
           }
         ]
       },
@@ -96533,15 +96533,15 @@
         "properties": [
           {
             "name": "workflow",
-            "description": "Optional object value serialized in the `workflow` wire field."
+            "description": null
           },
           {
             "name": "attribute",
-            "description": "Optional object value serialized in the `attribute` wire field."
+            "description": null
           },
           {
             "name": "value",
-            "description": "Optional object value serialized in the `value` wire field."
+            "description": null
           }
         ]
       },
@@ -96569,7 +96569,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "contacts",
@@ -96621,15 +96621,15 @@
         "properties": [
           {
             "name": "created_at",
-            "description": "Optional `date-time`-formatted value serialized in the `created_at` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Optional `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "url",
-            "description": "Optional `string` value serialized in the `url` wire field."
+            "description": null
           }
         ]
       },
@@ -96905,7 +96905,7 @@
           },
           {
             "name": "event_details",
-            "description": "Optional object value serialized in the `event_details` wire field."
+            "description": null
           },
           {
             "name": "app_package_code",
@@ -96985,7 +96985,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "conversation_parts",
@@ -96993,7 +96993,7 @@
           },
           {
             "name": "total_count",
-            "description": "Optional `integer` value serialized in the `total_count` wire field."
+            "description": null
           }
         ]
       },
@@ -97381,7 +97381,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "time_to_assignment",
@@ -97804,42 +97804,42 @@
       {
         "name": "CreateConversationAttributeBooleanRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateConversationAttributeBooleanRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateConversationAttributeDatetimeRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateConversationAttributeDatetimeRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateConversationAttributeDecimalRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateConversationAttributeDecimalRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateConversationAttributeFilesRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateConversationAttributeFilesRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateConversationAttributeIntegerRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateConversationAttributeIntegerRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateConversationAttributeListRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateConversationAttributeListRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -97858,7 +97858,7 @@
       {
         "name": "CreateConversationAttributeRelationshipRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateConversationAttributeRelationshipRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -97872,7 +97872,7 @@
       {
         "name": "CreateConversationAttributeRequestBase",
         "kind": "model",
-        "description": "Typed representation of the `CreateConversationAttributeRequestBase` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -97900,7 +97900,7 @@
       {
         "name": "CreateConversationAttributeStringRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateConversationAttributeStringRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -97912,7 +97912,7 @@
         "properties": [
           {
             "name": "from",
-            "description": "Required object value serialized in the `from` wire field."
+            "description": null
           },
           {
             "name": "body",
@@ -97939,7 +97939,7 @@
       {
         "name": "CreateDataAttributeRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateDataAttributeRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -98027,7 +98027,7 @@
       {
         "name": "CreateDataEventRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateDataEventRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -98232,15 +98232,15 @@
           },
           {
             "name": "to",
-            "description": "Optional API value serialized in the `to` wire field."
+            "description": null
           },
           {
             "name": "cc",
-            "description": "Optional API value serialized in the `cc` wire field."
+            "description": null
           },
           {
             "name": "bcc",
-            "description": "Optional API value serialized in the `bcc` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -98455,7 +98455,7 @@
       {
         "name": "CreateTicketReplyWithCommentRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateTicketReplyWithCommentRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -98491,7 +98491,7 @@
           },
           {
             "name": "assignment",
-            "description": "Optional object value serialized in the `assignment` wire field."
+            "description": null
           },
           {
             "name": "channel",
@@ -98502,7 +98502,7 @@
       {
         "name": "CreateTicketRequestContactsItem",
         "kind": "model",
-        "description": "Required object value serialized in the `contacts[]` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -98598,7 +98598,7 @@
           },
           {
             "name": "next",
-            "description": "Optional object value serialized in the `next` wire field."
+            "description": null
           },
           {
             "name": "per_page",
@@ -98618,7 +98618,7 @@
         "properties": [
           {
             "name": "action",
-            "description": "Optional object value serialized in the `action` wire field."
+            "description": null
           }
         ]
       },
@@ -98630,7 +98630,7 @@
         "properties": [
           {
             "name": "action",
-            "description": "Optional object value serialized in the `action` wire field."
+            "description": null
           }
         ]
       },
@@ -98651,7 +98651,7 @@
       {
         "name": "CustomerRequest",
         "kind": "model",
-        "description": "Typed representation of the `CustomerRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -98723,7 +98723,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "instances",
@@ -99457,7 +99457,7 @@
       {
         "name": "Datetime",
         "kind": "model",
-        "description": "Typed representation of the `Datetime` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -99756,7 +99756,7 @@
       {
         "name": "DetachContactFromConversationRequest",
         "kind": "model",
-        "description": "Typed representation of the `DetachContactFromConversationRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -99841,7 +99841,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "data",
@@ -99989,7 +99989,7 @@
           },
           {
             "name": "data",
-            "description": "Optional array value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
@@ -100064,7 +100064,7 @@
       {
         "name": "EventDetails",
         "kind": "model",
-        "description": "Typed representation of the `EventDetails` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -100172,7 +100172,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "name",
@@ -101592,7 +101592,7 @@
           },
           {
             "name": "value",
-            "description": "Optional API value serialized in the `value` wire field."
+            "description": null
           }
         ]
       },
@@ -101968,7 +101968,7 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "admin_id",
@@ -101984,11 +101984,11 @@
         "properties": [
           {
             "name": "workflow",
-            "description": "Optional object value serialized in the `workflow` wire field."
+            "description": null
           },
           {
             "name": "event",
-            "description": "Optional object value serialized in the `event` wire field."
+            "description": null
           }
         ]
       },
@@ -102000,11 +102000,11 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "page",
-            "description": "Optional `integer` value serialized in the `page` wire field."
+            "description": null
           },
           {
             "name": "next",
@@ -102012,11 +102012,11 @@
           },
           {
             "name": "per_page",
-            "description": "Optional `integer` value serialized in the `per_page` wire field."
+            "description": null
           },
           {
             "name": "total_pages",
-            "description": "Optional `integer` value serialized in the `total_pages` wire field."
+            "description": null
           }
         ]
       },
@@ -102047,7 +102047,7 @@
       {
         "name": "PaginatedResponseDataItem",
         "kind": "model",
-        "description": "Required API value serialized in the `data[]` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -102095,7 +102095,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "phone",
@@ -102142,7 +102142,7 @@
       {
         "name": "QuickReplyOption",
         "kind": "model",
-        "description": "Typed representation of the `QuickReplyOption` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -102174,7 +102174,7 @@
       {
         "name": "RedactConversationRequest",
         "kind": "model",
-        "description": "Typed representation of the `RedactConversationRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -102186,11 +102186,11 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Optional `string` value serialized in the `id` wire field."
+            "description": null
           }
         ]
       },
@@ -102221,7 +102221,7 @@
       {
         "name": "ReplyConversationRequest",
         "kind": "model",
-        "description": "Typed representation of the `ReplyConversationRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -102335,18 +102335,18 @@
         "properties": [
           {
             "name": "query",
-            "description": "Required API value serialized in the `query` wire field."
+            "description": null
           },
           {
             "name": "pagination",
-            "description": "Optional object value serialized in the `pagination` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SearchRequestQuery",
         "kind": "model",
-        "description": "Required API value serialized in the `query` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -102498,7 +102498,7 @@
         "properties": [
           {
             "name": "message_type",
-            "description": "Required enumerated value serialized in the `message_type` wire field."
+            "description": null
           },
           {
             "name": "admin_id",
@@ -102557,7 +102557,7 @@
       {
         "name": "StartingAfterPaging",
         "kind": "model",
-        "description": "Typed representation of the `StartingAfterPaging` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -102573,7 +102573,7 @@
       {
         "name": "SubmitFinCsatUnprocessableEntityError",
         "kind": "model",
-        "description": "Typed representation of the `SubmitFinCsatUnprocessableEntityError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -102733,7 +102733,7 @@
           },
           {
             "name": "users",
-            "description": "Required array value serialized in the `users` wire field."
+            "description": null
           }
         ]
       },
@@ -102837,7 +102837,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "admin_id",
@@ -102865,11 +102865,11 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "data",
-            "description": "Optional array value serialized in the `data` wire field."
+            "description": null
           }
         ]
       },
@@ -103152,7 +103152,7 @@
         "properties": [
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "ticket_parts",
@@ -103160,7 +103160,7 @@
           },
           {
             "name": "total_count",
-            "description": "Optional `integer` value serialized in the `total_count` wire field."
+            "description": null
           }
         ]
       },
@@ -103878,7 +103878,7 @@
       {
         "name": "UpdateDataAttributeRequest",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDataAttributeRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -104343,7 +104343,7 @@
           },
           {
             "name": "avatar",
-            "description": "Optional object value serialized in the `avatar` wire field."
+            "description": null
           },
           {
             "name": "app_id",
@@ -104351,11 +104351,11 @@
           },
           {
             "name": "companies",
-            "description": "Optional object value serialized in the `companies` wire field."
+            "description": null
           },
           {
             "name": "location_data",
-            "description": "Optional object value serialized in the `location_data` wire field."
+            "description": null
           },
           {
             "name": "las_request_at",
@@ -104383,7 +104383,7 @@
           },
           {
             "name": "social_profiles",
-            "description": "Optional object value serialized in the `social_profiles` wire field."
+            "description": null
           },
           {
             "name": "owner_id",
@@ -104403,11 +104403,11 @@
           },
           {
             "name": "tags",
-            "description": "Optional object value serialized in the `tags` wire field."
+            "description": null
           },
           {
             "name": "segments",
-            "description": "Optional object value serialized in the `segments` wire field."
+            "description": null
           },
           {
             "name": "custom_attributes",
@@ -104506,12 +104506,12 @@
       {
         "name": "WhatsappMessageStatusList",
         "kind": "model",
-        "description": "Typed representation of the `WhatsappMessageStatusList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "ruleset_id",
@@ -104519,7 +104519,7 @@
           },
           {
             "name": "pages",
-            "description": "Required object value serialized in the `pages` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -104527,7 +104527,7 @@
           },
           {
             "name": "events",
-            "description": "Required array value serialized in the `events` wire field."
+            "description": null
           }
         ]
       },

@@ -3,11 +3,9 @@
 
 import Foundation
 
-// TaggedModelsFinAgent domain models
-
 /// Event fired when Fin's status changes during a conversation. Delivered via webhooks or SSE. Fin will report its
 /// status to the client via this event.
-public struct FinAgentStatusUpdatedEvent: Codable {
+public struct FinAgentStatusUpdatedEvent: Codable, Sendable {
     /// The name of the event.
     /// - Example: "fin_status_updated"
     public var eventName: FinAgentStatusUpdatedEventEventName

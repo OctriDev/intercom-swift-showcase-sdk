@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Visitors domain models
-
 /// Update an existing visitor.
-public struct UpdateVisitorRequest: Codable {
+public struct UpdateVisitorRequest: Codable, Sendable {
     /// A unique identified for the visitor which is given by Intercom.
     /// - Example: "8a88a590-e"
     public var id: String?

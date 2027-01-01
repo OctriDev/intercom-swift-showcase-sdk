@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Articles domain models
-
 /// You can create an Article
-public struct CreateArticleRequestRequest: Codable {
+public struct CreateArticleRequestRequest: Codable, Sendable {
     /// The title of the article.For multilingual articles, this will be the title of the default language's
     /// content.
     /// - Example: "Thanks for everything"
@@ -99,7 +97,7 @@ public struct CreateArticleRequestRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case translatedContent = "translated_content"
         case folderId = "folder_id"
         case audienceIds = "audience_ids"

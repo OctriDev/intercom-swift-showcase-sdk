@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension InternalArticlesMethods {
-    public struct UpdateInternalArticleOptions: Codable {
+    public struct UpdateInternalArticleOptions: Codable, Sendable {
         public var internalArticleId: Int
         public var intercomVersion: IntercomVersion?
         public var title: String?

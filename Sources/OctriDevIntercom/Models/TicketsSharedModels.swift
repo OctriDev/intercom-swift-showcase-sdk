@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Tickets domain models
-
-public indirect enum CreateTicketRequestContactsItem {
+public indirect enum CreateTicketRequestContactsItem: Sendable {
     case createTicketRequestContactsItemId(CreateTicketRequestContactsItemId)
     case createTicketRequestContactsItemExternalId(CreateTicketRequestContactsItemExternalID)
     case createTicketRequestContactsItemEmail(CreateTicketRequestContactsItemEmail)
@@ -15,9 +13,10 @@ extension CreateTicketRequestContactsItem: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,19 +38,13 @@ extension CreateTicketRequestContactsItem: Codable {
 }
 
 extension CreateTicketRequestContactsItem {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(CreateTicketRequestContactsItemId.self), sdkKeepsEveryKey(value, of: raw) {
-            return .createTicketRequestContactsItemId(value)
-        }
-        if let value = try? container.decode(CreateTicketRequestContactsItemExternalID.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .createTicketRequestContactsItemExternalId(value)
-        }
-        if let value = try? container.decode(CreateTicketRequestContactsItemEmail.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .createTicketRequestContactsItemEmail(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(CreateTicketRequestContactsItemId.self, as: Self.createTicketRequestContactsItemId)
+        closest.offer(
+            CreateTicketRequestContactsItemExternalID.self,
+            as: Self.createTicketRequestContactsItemExternalId
+        )
+        closest.offer(CreateTicketRequestContactsItemEmail.self, as: Self.createTicketRequestContactsItemEmail)
     }
 }
 
@@ -74,8 +67,7 @@ extension CreateTicketRequestContactsItem {
     }
 }
 
-/// Required object value serialized in the `contacts[]` wire field.
-public struct CreateTicketRequestContactsItemId: Codable {
+public struct CreateTicketRequestContactsItemId: Codable, Sendable {
     /// The identifier for the contact as given by Intercom.
     public var id: String
 
@@ -95,8 +87,7 @@ extension CreateTicketRequestContactsItemId {
     }
 }
 
-/// Required object value serialized in the `contacts[]` wire field.
-public struct CreateTicketRequestContactsItemExternalID: Codable {
+public struct CreateTicketRequestContactsItemExternalID: Codable, Sendable {
     /// The external_id you have defined for the contact who is being added as a participant.
     public var externalId: String
 
@@ -116,8 +107,7 @@ extension CreateTicketRequestContactsItemExternalID {
     }
 }
 
-/// Required object value serialized in the `contacts[]` wire field.
-public struct CreateTicketRequestContactsItemEmail: Codable {
+public struct CreateTicketRequestContactsItemEmail: Codable, Sendable {
     /// The email you have defined for the contact who is being added as a participant. If a contact with this email
     /// does not exist, one will be created.
     public var email: String

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// TaggedModelsConversations domain models
-
 /// The priority level of the conversation. Returns one of none, low, medium, high, or urgent.
 public struct ConversationPriority: SdkOpenEnum {
     public let rawValue: String

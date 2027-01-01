@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// A list of segments objects attached to a specific contact.
-public struct ContactSegments: Codable, SdkResource {
+public struct ContactSegments: Codable, Sendable, SdkResource {
     /// The type of the object
     /// - Example: "list"
     public var type: ContactSegmentsType?

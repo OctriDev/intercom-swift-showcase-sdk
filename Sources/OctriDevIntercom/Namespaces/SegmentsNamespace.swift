@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class SegmentsNamespace {
+public final class SegmentsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists segments in the workspace, which group contacts according to configured rules. Set `include_count` to include
-/// the number of contacts in each segment. Use `page` and `per_page` to paginate the results.
+    /// Lists segments in the workspace, which group contacts according to configured rules. Set `include_count` to
+    /// include the number of contacts in each segment. Use `page` and `per_page` to paginate the results.
     ///
     /// You can fetch a list of all segments.
     public func list(
@@ -30,8 +30,8 @@ public class SegmentsNamespace {
         )
     }
 
-/// Retrieves the details of a single contact segment. Use the `segment_id` path parameter to identify the segment you
-/// want to inspect.
+    /// Retrieves the details of a single contact segment. Use the `segment_id` path parameter to identify the segment
+    /// you want to inspect.
     ///
     /// You can fetch the details of a single segment.
     public func retrieve(

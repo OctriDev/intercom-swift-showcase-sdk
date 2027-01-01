@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsTickets domain models
-
 /// The list of contacts affected by a ticket.
-public struct TicketContacts: Codable {
+public struct TicketContacts: Codable, Sendable {
     /// always contact.list
     /// - Example: "contact.list"
     public var type: TicketContactsType?
@@ -33,7 +31,7 @@ extension TicketContacts {
 }
 
 /// A ticket state, used to define the state of a ticket.
-public struct TicketState: Codable {
+public struct TicketState: Codable, Sendable {
     /// String representing the object's type. Always has the value `ticket_state`.
     /// - Example: "ticket_state"
     public var type: String?
@@ -86,7 +84,7 @@ extension TicketState {
 }
 
 /// The updated attribute data of the ticket part. Only present for attribute update parts.
-public struct TicketPartUpdatedAttributeData: Codable {
+public struct TicketPartUpdatedAttributeData: Codable, Sendable {
     /// Information about the attribute that was updated.
     public var attribute: TicketPartUpdatedAttributeDataAttribute
     /// The new value of the attribute.

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Conversations domain models
-
-/// Typed representation of the `DetachContactFromConversationRequest` API schema.
-public struct DetachContactFromConversationRequest: Codable {
+public struct DetachContactFromConversationRequest: Codable, Sendable {
     /// The `id` of the admin who is performing the action.
     /// - Example: "5017690"
     public var adminId: String

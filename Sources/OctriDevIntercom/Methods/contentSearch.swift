@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ContentMethods {
-    public struct SearchContentOptions: Codable {
+    public struct SearchContentOptions: Codable, Sendable {
         public var query: String?
         public var page: Int?
         public var perPage: Int?

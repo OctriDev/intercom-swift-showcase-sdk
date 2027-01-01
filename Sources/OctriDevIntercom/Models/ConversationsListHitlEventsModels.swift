@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Conversations domain models
-
 /// A single event in a Fin human-in-the-loop consultation on a conversation.
-public struct HitlEvent: Codable {
+public struct HitlEvent: Codable, Sendable {
     /// Identifies the consultation this event belongs to. The same on every event of one consultation, so it is not
     /// unique per event.
     /// - Example: "3f2a91c4-8e77-4d61-9a2b-0c5d7e1f4a80"
@@ -75,7 +73,7 @@ extension HitlEvent {
 
 /// Fields specific to this event. Which are present depends on `event_type` — see the endpoint description for the
 /// full mapping.
-public struct HitlEventData: Codable {
+public struct HitlEventData: Codable, Sendable {
     /// The channel the conversation was on when Fin consulted a teammate.
     /// - Example: "email"
     public var channel: HitlEventDataChannel?
@@ -235,7 +233,7 @@ extension HitlEventData {
 }
 
 /// A list of human-in-the-loop events for a conversation, oldest first.
-public struct HitlEventList: Codable, SdkResource {
+public struct HitlEventList: Codable, Sendable, SdkResource {
     /// The type of the object.
     /// - Example: "list"
     public var type: HitlEventListType?

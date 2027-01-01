@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsFolders domain models
-
 /// A folder for organizing content
-public struct Folder: Codable, SdkResource {
+public struct Folder: Codable, Sendable, SdkResource {
     /// The unique identifier for the folder
     /// - Example: 6
     public var id: Int?

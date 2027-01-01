@@ -3,9 +3,7 @@
 
 import Foundation
 
-// News domain models
-
-public indirect enum PaginatedResponseDataItem {
+public indirect enum PaginatedResponseDataItem: Sendable {
     case newsItem(NewsItem)
     case newsfeed(Newsfeed)
 }
@@ -14,9 +12,10 @@ extension PaginatedResponseDataItem: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension PaginatedResponseDataItem: Codable {
 }
 
 extension PaginatedResponseDataItem {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(NewsItem.self), sdkKeepsEveryKey(value, of: raw) {
-            return .newsItem(value)
-        }
-        if let value = try? container.decode(Newsfeed.self), sdkKeepsEveryKey(value, of: raw) {
-            return .newsfeed(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(NewsItem.self, as: Self.newsItem)
+        closest.offer(Newsfeed.self, as: Self.newsfeed)
     }
 }
 
@@ -58,7 +52,7 @@ extension PaginatedResponseDataItem {
 
 /// A News Item is a content type in Intercom enabling you to announce product updates, company news, promotions,
 /// events and more with your customers.
-public struct NewsItemRequest: Codable {
+public struct NewsItemRequest: Codable, Sendable {
     /// The title of the news item.
     /// - Example: "Halloween is here!"
     public var title: String
@@ -131,7 +125,7 @@ extension NewsItemRequest {
 }
 
 /// Paginated Response
-public struct PaginatedResponse: Codable, SdkResource {
+public struct PaginatedResponse: Codable, Sendable, SdkResource {
     /// The type of object
     /// - Example: "list"
     public var type: PaginatedResponseType?
@@ -177,7 +171,7 @@ extension PaginatedResponse {
 }
 
 /// Response returned when an object is deleted
-public struct DeletedObject: Codable, SdkResource {
+public struct DeletedObject: Codable, Sendable, SdkResource {
     /// The unique identifier for the news item which you provided in the URL.
     /// - Example: "6890762"
     public var id: String?

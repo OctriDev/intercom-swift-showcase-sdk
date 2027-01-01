@@ -3,11 +3,9 @@
 
 import Foundation
 
-// ContentSnippets domain models
-
 /// The request payload for updating a content snippet. All fields are optional — only provided fields will be
 /// updated. `json_blocks` and `body_markdown` are mutually exclusive.
-public struct ContentSnippetUpdateRequest: Codable {
+public struct ContentSnippetUpdateRequest: Codable, Sendable {
     /// The title of the content snippet.
     /// - Example: "How to reset your password"
     public var title: String?
@@ -50,7 +48,7 @@ public struct ContentSnippetUpdateRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case audienceIds = "audience_ids"
     }
 
@@ -114,7 +112,7 @@ extension ContentSnippetUpdateRequest {
 
 /// The request payload for creating a content snippet. You must provide either `json_blocks` or `body_markdown` for
 /// the snippet content — they are mutually exclusive.
-public struct ContentSnippetCreateRequest: Codable {
+public struct ContentSnippetCreateRequest: Codable, Sendable {
     /// The title of the content snippet.
     /// - Example: "How to reset your password"
     public var title: String
@@ -156,7 +154,7 @@ public struct ContentSnippetCreateRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case audienceIds = "audience_ids"
     }
 
@@ -215,8 +213,7 @@ extension ContentSnippetCreateRequest {
 }
 
 /// A paginated list of content snippets.
-public struct ContentSnippetList: Codable, SdkResource {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct ContentSnippetList: Codable, Sendable, SdkResource {
     /// - Example: "list"
     public var type: ContentSnippetListType?
     /// An array of content snippet objects.
@@ -273,7 +270,6 @@ extension ContentSnippetList {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct ContentSnippetListType: SdkOpenEnum {
     public let rawValue: String
 

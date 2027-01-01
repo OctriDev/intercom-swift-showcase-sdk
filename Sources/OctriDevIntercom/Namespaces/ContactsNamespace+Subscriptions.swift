@@ -8,8 +8,9 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Lists the subscription types whose preferences a contact has explicitly set. Use the `contact_id` path parameter to
-/// retrieve the contact's opt-in and opt-out subscriptions; subscriptions left in their default state are not included.
+    /// Lists the subscription types whose preferences a contact has explicitly set. Use the `contact_id` path parameter
+    /// to retrieve the contact's opt-in and opt-out subscriptions; subscriptions left in their default state are not
+    /// included.
     ///
     /// You can fetch a list of subscription types that are attached to a contact. These can be subscriptions that a
     /// user has 'opted-in' to or has 'opted-out' from, depending on the subscription type. This will return a list of

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsTickets domain models
-
 /// A ticket state, used to define the state of a ticket.
-public struct TicketStateDetailed: Codable {
+public struct TicketStateDetailed: Codable, Sendable {
     /// String representing the object's type. Always has the value `ticket_state`.
     /// - Example: "ticket_state"
     public var type: String?
@@ -71,7 +69,7 @@ extension TicketStateDetailed {
 }
 
 /// A list of ticket types associated with a given ticket state.
-public struct TicketStateDetailedTicketTypes: Codable {
+public struct TicketStateDetailedTicketTypes: Codable, Sendable {
     /// String representing the object's type. Always has the value `list`.
     /// - Example: "list"
     public var type: String?

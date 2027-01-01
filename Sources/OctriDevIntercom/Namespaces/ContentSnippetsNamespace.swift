@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ContentSnippetsNamespace {
+public final class ContentSnippetsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes snippet
-/// objects and pagination metadata.
+    /// Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes
+    /// snippet objects and pagination metadata.
     ///
     /// You can fetch a list of all content snippets for a workspace.
     public func list(
@@ -32,8 +32,8 @@ public class ContentSnippetsNamespace {
         )
     }
 
-/// Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes snippet
-/// objects and pagination metadata.
+    /// Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes
+    /// snippet objects and pagination metadata.
     ///
     /// You can fetch a list of all content snippets for a workspace.
     public func listPaginated(
@@ -51,9 +51,9 @@ public class ContentSnippetsNamespace {
         )
     }
 
-/// Creates a reusable content snippet for AI agents and Copilot. Provide a `title` and either `json_blocks` or
-/// `body_markdown` for the snippet content; those content fields are mutually exclusive. You can optionally set the
-/// snippet's locale, availability, and audience targeting.
+    /// Creates a reusable content snippet for AI agents and Copilot. Provide a `title` and either `json_blocks` or
+    /// `body_markdown` for the snippet content; those content fields are mutually exclusive. You can optionally set the
+    /// snippet's locale, availability, and audience targeting.
     ///
     /// You can create a new content snippet.
     public func create(
@@ -67,8 +67,8 @@ public class ContentSnippetsNamespace {
         )
     }
 
-/// Retrieves a content snippet by its unique identifier. Use this operation when you need the snippet's content,
-/// locale, availability settings, or audience targeting.
+    /// Retrieves a content snippet by its unique identifier. Use this operation when you need the snippet's content,
+    /// locale, availability settings, or audience targeting.
     ///
     /// You can fetch a single content snippet by its id.
     public func get(
@@ -84,8 +84,8 @@ public class ContentSnippetsNamespace {
         )
     }
 
-/// Replaces the specified fields on an existing content snippet. Send only the fields you want to change; omitted
-/// fields remain unchanged. Provide either `json_blocks` or `body_markdown` to change the content, but not both.
+    /// Replaces the specified fields on an existing content snippet. Send only the fields you want to change; omitted
+    /// fields remain unchanged. Provide either `json_blocks` or `body_markdown` to change the content, but not both.
     ///
     /// You can update an existing content snippet.
     public func update(
@@ -99,8 +99,8 @@ public class ContentSnippetsNamespace {
         )
     }
 
-/// Deletes a content snippet by its unique identifier. Use this operation when you no longer need the snippet; deletion
-/// is blocked if the snippet has procedure dependencies.
+    /// Deletes a content snippet by its unique identifier. Use this operation when you no longer need the snippet;
+    /// deletion is blocked if the snippet has procedure dependencies.
     ///
     /// You can delete a single content snippet by its id.
     @discardableResult
@@ -117,9 +117,9 @@ public class ContentSnippetsNamespace {
         )
     }
 
-/// Applies an existing tag to a content snippet and returns the tag. The tag must already exist in the workspace, and
-/// the authenticated user must have the `manage_knowledge_base_content` permission and `read_write_content_snippets`
-/// OAuth scope.
+    /// Applies an existing tag to a content snippet and returns the tag. The tag must already exist in the workspace,
+    /// and the authenticated user must have the `manage_knowledge_base_content` permission and
+    /// `read_write_content_snippets` OAuth scope.
     ///
     /// Apply an existing tag to a content snippet. Returns the tag that was applied. The tag must already exist in the
     /// workspace (create tags with the Tags API), and the authenticating teammate must have the
@@ -141,8 +141,8 @@ public class ContentSnippetsNamespace {
         )
     }
 
-/// Removes a tag from a content snippet and returns the removed tag. The authenticated user must have the
-/// `manage_knowledge_base_content` permission and `read_write_content_snippets` OAuth scope.
+    /// Removes a tag from a content snippet and returns the removed tag. The authenticated user must have the
+    /// `manage_knowledge_base_content` permission and `read_write_content_snippets` OAuth scope.
     ///
     /// Remove a tag from a content snippet. Returns the tag that was removed, with null `applied_at` and `applied_by`.
     /// The authenticating teammate must have the `manage_knowledge_base_content` permission. Requires the

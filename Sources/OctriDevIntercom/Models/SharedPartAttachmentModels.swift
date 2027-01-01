@@ -3,98 +3,8 @@
 
 import Foundation
 
-// Shared domain models
-
-/// The value describing a file upload set for a custom attribute
-public struct FileAttribute: Codable {
-    /// Optional `string` value serialized in the `type` wire field.
-    /// - Example: "upload"
-    public var type: String?
-    /// The name of the file
-    /// - Example: "Screenshot.png"
-    public var name: String?
-    /// The url of the file. This is a temporary URL and will expire after 30 minutes.
-    /// - Example: "https://intercom-attachments-1.com/.../Screenshot.png"
-    public var url: String?
-    /// The type of file
-    /// - Example: "image/png"
-    public var contentType: String?
-    /// The size of the file in bytes
-    /// - Example: 11308309
-    public var filesize: Int?
-    /// The width of the file in pixels, if applicable
-    /// - Example: 3024
-    public var width: Int?
-    /// The height of the file in pixels, if applicable
-    /// - Example: 1964
-    public var height: Int?
-
-    enum CodingKeys: String, CodingKey {
-        case type
-        case name
-        case url
-        case contentType = "content_type"
-        case filesize
-        case width
-        case height
-    }
-
-    public init(
-        type: String? = nil,
-        name: String? = nil,
-        url: String? = nil,
-        contentType: String? = nil,
-        filesize: Int? = nil,
-        width: Int? = nil,
-        height: Int? = nil
-    ) {
-        self.type = type
-        self.name = name
-        self.url = url
-        self.contentType = contentType
-        self.filesize = filesize
-        self.width = width
-        self.height = height
-    }
-}
-
-extension FileAttribute {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.filesize = try container.sdkDecodeIfPresent(.filesize)
-        self.width = try container.sdkDecodeIfPresent(.width)
-        self.height = try container.sdkDecodeIfPresent(.height)
-    }
-}
-
-/// Optional object value serialized in the `workflow` wire field.
-public struct OperatorWorkflowEventWorkflow: Codable {
-    /// The name of the workflow
-    /// - Example: "Custom Bot 1"
-    public var name: String?
-
-    enum CodingKeys: String, CodingKey {
-        case name
-    }
-
-    public init(name: String? = nil) {
-        self.name = name
-    }
-}
-
-extension OperatorWorkflowEventWorkflow {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-    }
-}
-
 /// The file attached to a part
-public struct PartAttachment: Codable {
+public struct PartAttachment: Codable, Sendable {
     /// The type of attachment
     /// - Example: "upload"
     public var type: String?
@@ -159,7 +69,7 @@ extension PartAttachment {
     }
 }
 
-public indirect enum MultipleFilterSearchRequestValue {
+public indirect enum MultipleFilterSearchRequestValue: Sendable {
     case multipleFilterSearchRequestList([MultipleFilterSearchRequest])
     case singleFilterSearchRequestList([SingleFilterSearchRequest])
 }
@@ -191,14 +101,14 @@ extension MultipleFilterSearchRequestValue: Codable {
 /// Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data. A
 /// "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
 /// the data in small chunks or "pages" as needed.
-public struct CursorPages: Codable {
+public struct CursorPages: Codable, Sendable {
     /// the type of object `pages`.
     /// - Example: "pages"
     public var type: CursorPagesType?
     /// The current page
     /// - Example: 1
     public var page: Int?
-    /// Optional object value serialized in the `next` wire field.
+    /// Pagination: Starting After
     public var next: StartingAfterPaging?
     /// Number of results per page
     /// - Example: 2
@@ -241,9 +151,7 @@ extension CursorPages {
     }
 }
 
-/// Typed representation of the `ContentSourcesList` API schema.
-public struct ContentSourcesList: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct ContentSourcesList: Codable, Sendable {
     /// - Example: "content_source.list"
     public var type: ContentSourcesListType?
     /// The total number of content sources used by AI Agent in the conversation.
@@ -275,7 +183,7 @@ extension ContentSourcesList {
 }
 
 /// A list of tags objects associated with a conversation
-public struct Tags: Codable {
+public struct Tags: Codable, Sendable {
     /// The type of the object
     /// - Example: "tag.list"
     public var type: TagsType?
@@ -301,7 +209,7 @@ extension Tags {
     }
 }
 
-public indirect enum SingleFilterSearchRequestValueItem {
+public indirect enum SingleFilterSearchRequestValueItem: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -351,7 +259,7 @@ extension SingleFilterSearchRequestValueItem: ExpressibleByStringLiteral {
 /// contain several calls, and therefore several call summaries, so this identifies which call each summary belongs
 /// to. The id matches the id returned by the Calls API and by the call.started , call.ended ,
 /// call.recording_available and call.transcription_available webhook topics.
-public struct CallSummary: Codable {
+public struct CallSummary: Codable, Sendable {
     /// The id of the call the summary describes
     /// - Example: "3822007689"
     public var callId: String?
@@ -373,13 +281,12 @@ extension CallSummary {
 }
 
 /// The API will return an Error List for a failed request, which will contain one or more Error objects.
-public struct ApiError: Codable {
+public struct ApiError: Codable, Sendable {
     /// The type is error.list
     /// - Example: "error.list"
     public var type: String
     /// An array of one or more error objects
     public var errors: [ApiErrorErrorsItem]
-    /// Optional `uuid`-formatted value serialized in the `request_id` wire field.
     /// - Example: "f93ecfa8-d08a-4325-8694-89aeb89c8f85"
     public var requestId: String?
 
@@ -412,11 +319,9 @@ extension ApiError {
 }
 
 /// reference to another object
-public struct Reference: Codable {
-    /// Optional `string` value serialized in the `type` wire field.
+public struct Reference: Codable, Sendable {
     /// - Example: "contact"
     public var type: String?
-    /// Optional `string` value serialized in the `id` wire field.
     /// - Example: "1a2b3c"
     public var id: String?
 
@@ -439,7 +344,7 @@ extension Reference {
     }
 }
 
-public struct CxScoreReasonListItem: Codable {
+public struct CxScoreReasonListItem: Codable, Sendable {
     /// The name of the reason.
     /// - Example: "Resolution speed"
     public var name: String?
@@ -467,11 +372,10 @@ extension CxScoreReasonListItem {
 }
 
 /// Search using Intercoms Search APIs with more than one filter.
-public struct MultipleFilterSearchRequest: Codable {
+public struct MultipleFilterSearchRequest: Codable, Sendable {
     /// An operator to allow boolean inspection between multiple fields.
     /// - Example: "AND"
     public var `operator`: MultipleFilterSearchRequestOperator?
-    /// Optional API value serialized in the `value` wire field.
     public var value: MultipleFilterSearchRequestValue?
 
     enum CodingKeys: String, CodingKey {
@@ -497,10 +401,8 @@ extension MultipleFilterSearchRequest {
 }
 
 /// Contains details about name of the workflow for conversation part type operator_workflow_event .
-public struct OperatorWorkflowEvent: Codable {
-    /// Optional object value serialized in the `workflow` wire field.
+public struct OperatorWorkflowEvent: Codable, Sendable {
     public var workflow: OperatorWorkflowEventWorkflow?
-    /// Optional object value serialized in the `event` wire field.
     public var event: OperatorWorkflowEventEvent?
 
     enum CodingKeys: String, CodingKey {
@@ -524,7 +426,7 @@ extension OperatorWorkflowEvent {
 
 /// A Social Profile allows you to label your contacts, companies, and conversations and list them using that Social
 /// Profile.
-public struct SocialProfile: Codable {
+public struct SocialProfile: Codable, Sendable {
     /// value is "social_profile"
     /// - Example: "social_profile"
     public var type: String?
@@ -564,7 +466,7 @@ extension SocialProfile {
 }
 
 /// A list of tags objects in the workspace.
-public struct TagList: Codable, SdkResource {
+public struct TagList: Codable, Sendable, SdkResource {
     /// The type of the object
     /// - Example: "list"
     public var type: TagListType?
@@ -592,7 +494,7 @@ extension TagList {
 }
 
 /// Admin priority levels for teams
-public struct TeamPriorityLevel: Codable {
+public struct TeamPriorityLevel: Codable, Sendable {
     /// The primary team ids for the team
     /// - Example: [814865]
     public var primaryTeamIds: [Int]?
@@ -616,5 +518,51 @@ extension TeamPriorityLevel {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.primaryTeamIds = try container.sdkDecodeIfPresent(.primaryTeamIds)
         self.secondaryTeamIds = try container.sdkDecodeIfPresent(.secondaryTeamIds)
+    }
+}
+
+/// A list used to access other resources from a parent model.
+public struct AddressableList: Codable, Sendable {
+    /// The addressable object type
+    /// - Example: "note"
+    public var type: String?
+    /// The id of the addressable object
+    /// - Example: "123"
+    public var id: String?
+    /// Url to get more company resources for this contact
+    /// - Example: "/contacts/5ba682d23d7cf92bef87bfd4/notes"
+    public var url: String?
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case id
+        case url
+    }
+
+    public init(type: String? = nil, id: String? = nil, url: String? = nil) throws {
+        self.type = type
+        self.id = id
+        self.url = url
+        if let value = self.type {
+            try sdkValidateUri("type", value)
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
+    }
+}
+
+extension AddressableList {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeIfPresent(.type)
+        self.id = try container.sdkDecodeIfPresent(.id)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        if let value = self.type {
+            try sdkValidateUri("type", value)
+        }
+        if let value = self.url {
+            try sdkValidateUri("url", value)
+        }
     }
 }

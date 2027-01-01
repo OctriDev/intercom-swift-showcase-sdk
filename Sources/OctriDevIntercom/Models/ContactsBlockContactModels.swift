@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// blocked contact object
-public struct ContactBlocked: Codable, SdkResource {
+public struct ContactBlocked: Codable, Sendable, SdkResource {
     /// always contact
     /// - Example: "contact"
     public var type: ContactBlockedType?

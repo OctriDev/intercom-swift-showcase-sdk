@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HelpCenter domain models
-
 /// Response returned when an object is deleted
-public struct DeletedCollectionObject: Codable, SdkResource {
+public struct DeletedCollectionObject: Codable, Sendable, SdkResource {
     /// The unique identifier for the collection which you provided in the URL.
     /// - Example: "6890762"
     public var id: String?

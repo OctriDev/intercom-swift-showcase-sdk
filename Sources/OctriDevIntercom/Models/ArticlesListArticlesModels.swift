@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Articles domain models
-
 /// This will return a list of articles for the App.
-public struct ArticleList: Codable, SdkResource {
+public struct ArticleList: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: ArticleListType?

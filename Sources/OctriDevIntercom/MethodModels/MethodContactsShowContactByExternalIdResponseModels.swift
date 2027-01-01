@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct ShowContactByExternalIdResponse: Codable {
+public struct ShowContactByExternalIdResponse: Codable, Sendable {
     /// The type of object.
     /// - Example: "contact"
     public var type: String? = .none
@@ -133,7 +133,6 @@ public struct ShowContactByExternalIdResponse: Codable {
     public var iosLastSeenAt: Int? = .none
     /// The custom attributes which are set for the contact.
     public var customAttributes: [String: JSONValue]? = .none
-    /// Optional object value serialized in the `avatar` wire field.
     public var avatar: ShowContactByExternalIdResponseAvatar? = .none
     /// An object containing tags meta data about the tags that a contact has. Up to 10 will be displayed here. Use
     /// the url to get more.

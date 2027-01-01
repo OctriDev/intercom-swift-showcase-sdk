@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsSegments domain models
-
 /// A segment is a group of your contacts defined by the rules that you set.
-public struct Segment: Codable, SdkResource {
+public struct Segment: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "segment"
     public var type: SegmentType?

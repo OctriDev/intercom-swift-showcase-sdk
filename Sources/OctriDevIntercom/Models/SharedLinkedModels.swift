@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedLinked domain models
-
 /// An object containing metadata about linked conversations and linked tickets. Up to 1000 can be returned.
-public struct LinkedObjectList: Codable {
+public struct LinkedObjectList: Codable, Sendable {
     /// Always list.
     /// - Example: "list"
     public var type: LinkedObjectListType?
@@ -49,7 +47,7 @@ extension LinkedObjectList {
 }
 
 /// A linked conversation or ticket.
-public struct LinkedObject: Codable {
+public struct LinkedObject: Codable, Sendable {
     /// ticket or conversation
     /// - Example: "ticket"
     public var type: LinkedObjectType?

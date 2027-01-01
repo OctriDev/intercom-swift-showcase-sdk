@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsTickets domain models
-
 /// Tickets are how you track requests from your users.
-public struct Ticket: Codable {
+public struct Ticket: Codable, Sendable {
     /// Always ticket
     /// - Example: "ticket"
     public var type: TicketTypeValue?
@@ -154,13 +152,11 @@ extension Ticket {
 }
 
 /// The new value of the attribute.
-public struct TicketPartUpdatedAttributeDataValue: Codable {
+public struct TicketPartUpdatedAttributeDataValue: Codable, Sendable {
     /// The type of the object. Always 'value'.
     /// - Example: "value"
     public var type: TicketPartUpdatedAttributeDataValueType
-    /// Required API value serialized in the `id` wire field.
     public var id: TicketPartUpdatedAttributeDataValueId?
-    /// Required API value serialized in the `label` wire field.
     public var label: TicketPartUpdatedAttributeDataValueLabel
 
     enum CodingKeys: String, CodingKey {
@@ -189,7 +185,7 @@ extension TicketPartUpdatedAttributeDataValue {
     }
 }
 
-public indirect enum TicketPartUpdatedAttributeDataValueLabel {
+public indirect enum TicketPartUpdatedAttributeDataValueLabel: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -227,7 +223,7 @@ extension TicketPartUpdatedAttributeDataValueLabel: ExpressibleByArrayLiteral {
 }
 
 /// A list of ticket states associated with a given ticket type.
-public struct TicketTypeTicketStates: Codable {
+public struct TicketTypeTicketStates: Codable, Sendable {
     /// String representing the object's type. Always has the value `list`.
     /// - Example: "list"
     public var type: String?
@@ -254,7 +250,7 @@ extension TicketTypeTicketStates {
 }
 
 /// A Ticket Part represents a message in the ticket.
-public struct TicketPart: Codable {
+public struct TicketPart: Codable, Sendable {
     /// Always ticket_part
     /// - Example: "ticket_part"
     public var type: String?
@@ -404,7 +400,7 @@ extension TicketPart {
 }
 
 /// Information about the attribute that was updated.
-public struct TicketPartUpdatedAttributeDataAttribute: Codable {
+public struct TicketPartUpdatedAttributeDataAttribute: Codable, Sendable {
     /// The type of the object. Always 'attribute'.
     /// - Example: "attribute"
     public var type: TicketPartUpdatedAttributeDataAttributeType
@@ -437,7 +433,7 @@ extension TicketPartUpdatedAttributeDataAttribute {
     }
 }
 
-public indirect enum TicketPartUpdatedAttributeDataValueId {
+public indirect enum TicketPartUpdatedAttributeDataValueId: Sendable {
     case stringValue(String)
     case intList([Int])
 }
@@ -471,7 +467,7 @@ extension TicketPartUpdatedAttributeDataValueId: ExpressibleByStringLiteral {
 }
 
 /// A ticket type, used to define the data fields to be captured in a ticket.
-public struct TicketType: Codable {
+public struct TicketType: Codable, Sendable {
     /// String representing the object's type. Always has the value `ticket_type`.
     /// - Example: "ticket_type"
     public var type: String?
@@ -569,7 +565,7 @@ extension TicketType {
 /// A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated` webhook topic.
 /// `original` holds the locale code the reply was written in; every other key holds the reply translated into that
 /// locale.
-public struct TicketPartTranslations: Codable {
+public struct TicketPartTranslations: Codable, Sendable {
     /// The locale code identifying the language the reply was originally written in.
     /// - Example: "en"
     public var original: String

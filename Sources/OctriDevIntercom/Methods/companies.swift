@@ -10,7 +10,7 @@ import Foundation
 public enum CompaniesMethods {}
 
 extension CompaniesMethods {
-    public struct CreateOrUpdateCompanyOptions: Codable {
+    public struct CreateOrUpdateCompanyOptions: Codable, Sendable {
         public var intercomVersion: IntercomVersion?
         public var name: String?
         public var companyId: String?

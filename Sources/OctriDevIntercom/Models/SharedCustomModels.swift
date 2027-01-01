@@ -3,13 +3,11 @@
 
 import Foundation
 
-// SharedCustom domain models
-
 public typealias CustomAttributes = [String: CustomAttributesValue]
 
 public typealias CustomAttributesRequest = [String: CustomAttributesRequestValue]
 
-public indirect enum CustomAttributesValue {
+public indirect enum CustomAttributesValue: Sendable {
     case stringValue(String)
     case intValue(Int)
     case doubleValue(Double)
@@ -24,9 +22,10 @@ extension CustomAttributesValue: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -53,20 +52,11 @@ extension CustomAttributesValue: Codable {
 }
 
 extension CustomAttributesValue {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(Datetime.self), sdkKeepsEveryKey(value, of: raw) {
-            return .datetime(value)
-        }
-        if let value = try? container.decode(CustomObjectInstanceList.self), sdkKeepsEveryKey(value, of: raw) {
-            return .customObjectInstanceList(value)
-        }
-        if let value = try? container.decode(AiTopicSubtopicList.self), sdkKeepsEveryKey(value, of: raw) {
-            return .aiTopicSubtopicList(value)
-        }
-        if let value = try? container.decode(CxScoreReasonList.self), sdkKeepsEveryKey(value, of: raw) {
-            return .cxScoreReasonList(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(Datetime.self, as: Self.datetime)
+        closest.offer(CustomObjectInstanceList.self, as: Self.customObjectInstanceList)
+        closest.offer(AiTopicSubtopicList.self, as: Self.aiTopicSubtopicList)
+        closest.offer(CxScoreReasonList.self, as: Self.cxScoreReasonList)
     }
 }
 
@@ -103,8 +93,7 @@ extension CustomAttributesValue: ExpressibleByStringLiteral {
 }
 
 /// Contains details about name of the action that was initiated for conversation part type custom_action_started .
-public struct CustomActionStarted: Codable {
-    /// Optional object value serialized in the `action` wire field.
+public struct CustomActionStarted: Codable, Sendable {
     public var action: CustomActionStartedAction?
 
     enum CodingKeys: String, CodingKey {
@@ -123,8 +112,7 @@ extension CustomActionStarted {
     }
 }
 
-/// Optional object value serialized in the `action` wire field.
-public struct CustomActionStartedAction: Codable {
+public struct CustomActionStartedAction: Codable, Sendable {
     /// Name of the action
     /// - Example: "Jira Create Issue"
     public var name: String?
@@ -146,8 +134,7 @@ extension CustomActionStartedAction {
 }
 
 /// Contains details about final status of the completed action for conversation part type custom_action_finished .
-public struct CustomActionFinished: Codable {
-    /// Optional object value serialized in the `action` wire field.
+public struct CustomActionFinished: Codable, Sendable {
     public var action: CustomActionFinishedAction?
 
     enum CodingKeys: String, CodingKey {
@@ -167,8 +154,7 @@ extension CustomActionFinished {
 }
 
 /// The list of associated custom object instances for a given reference attribute on the parent object.
-public struct CustomObjectInstanceList: Codable {
-    /// Optional `string` value serialized in the `type` wire field.
+public struct CustomObjectInstanceList: Codable, Sendable {
     /// - Example: "order.list"
     public var type: String?
     /// The list of associated custom object instances for a given reference attribute on the parent object.
@@ -193,8 +179,7 @@ extension CustomObjectInstanceList {
     }
 }
 
-/// Optional object value serialized in the `action` wire field.
-public struct CustomActionFinishedAction: Codable {
+public struct CustomActionFinishedAction: Codable, Sendable {
     /// Name of the action
     /// - Example: "Jira Create Issue"
     public var name: String?
@@ -221,7 +206,7 @@ extension CustomActionFinishedAction {
     }
 }
 
-public indirect enum CustomAttributesRequestValue {
+public indirect enum CustomAttributesRequestValue: Sendable {
     case stringValue(String)
     case intValue(Int)
     case doubleValue(Double)
@@ -234,9 +219,10 @@ extension CustomAttributesRequestValue: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -261,14 +247,9 @@ extension CustomAttributesRequestValue: Codable {
 }
 
 extension CustomAttributesRequestValue {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(Datetime.self), sdkKeepsEveryKey(value, of: raw) {
-            return .datetime(value)
-        }
-        if let value = try? container.decode(CustomObjectInstanceList.self), sdkKeepsEveryKey(value, of: raw) {
-            return .customObjectInstanceList(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(Datetime.self, as: Self.datetime)
+        closest.offer(CustomObjectInstanceList.self, as: Self.customObjectInstanceList)
     }
 }
 

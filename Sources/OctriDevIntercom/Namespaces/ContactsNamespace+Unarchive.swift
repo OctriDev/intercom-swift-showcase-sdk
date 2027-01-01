@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Unarchives a single contact. Supply the `contact_id` of the contact to restore from the archived state. The response
-/// includes the contact reference and an `archived` flag.
+    /// Unarchives a single contact. Supply the `contact_id` of the contact to restore from the archived state. The
+    /// response includes the contact reference and an `archived` flag.
     ///
     /// You can unarchive a single contact.
     public func unarchive(

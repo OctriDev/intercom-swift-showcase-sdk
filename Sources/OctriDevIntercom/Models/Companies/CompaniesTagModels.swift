@@ -3,11 +3,9 @@
 
 import Foundation
 
-// TaggedModelsCompanies domain models
-
 /// Companies allow you to represent organizations using your product. Each company will have its own description
 /// and be associated with contacts. You can fetch, create, update and list companies.
-public struct Company: Codable, SdkResource {
+public struct Company: Codable, Sendable, SdkResource {
     /// Value is `company`
     /// - Example: "company"
     public var type: CompanyType?
@@ -20,7 +18,6 @@ public struct Company: Codable, SdkResource {
     /// The Intercom defined code of the workspace the company is associated to.
     /// - Example: "ecahpwf5"
     public var appId: String?
-    /// Optional object value serialized in the `plan` wire field.
     public var plan: CompanyPlan?
     /// The company id you have defined for the company.
     /// - Example: "6"
@@ -161,10 +158,9 @@ extension Company {
 }
 
 /// The list of tags associated with the company
-public struct CompanyTags: Codable {
+public struct CompanyTags: Codable, Sendable {
     /// The type of the object
     public var type: CompanyTagsType?
-    /// Optional array value serialized in the `tags` wire field.
     public var tags: [TagBasic]?
 
     enum CodingKeys: String, CodingKey {
@@ -187,10 +183,9 @@ extension CompanyTags {
 }
 
 /// The list of notes associated with the company
-public struct CompanyNotes: Codable {
+public struct CompanyNotes: Codable, Sendable {
     /// The type of the object
     public var type: CompanyNotesType?
-    /// Optional array value serialized in the `notes` wire field.
     public var notes: [CompanyNote]?
 
     enum CodingKeys: String, CodingKey {
@@ -213,10 +208,9 @@ extension CompanyNotes {
 }
 
 /// The list of segments associated with the company
-public struct CompanySegments: Codable {
+public struct CompanySegments: Codable, Sendable {
     /// The type of the object
     public var type: CompanySegmentsType?
-    /// Optional array value serialized in the `segments` wire field.
     public var segments: [Segment]?
 
     enum CodingKeys: String, CodingKey {
@@ -238,8 +232,7 @@ extension CompanySegments {
     }
 }
 
-/// Optional object value serialized in the `plan` wire field.
-public struct CompanyPlan: Codable {
+public struct CompanyPlan: Codable, Sendable {
     /// Value is always "plan"
     /// - Example: "plan"
     public var type: String?

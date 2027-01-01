@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension DataConnectorsMethods {
-    public struct CreateDataConnectorOptions: Codable {
+    public struct CreateDataConnectorOptions: Codable, Sendable {
         public var name: String
         public var intercomVersion: IntercomVersion?
         public var description: String?

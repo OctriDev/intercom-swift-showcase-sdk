@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TicketTypeAttributes domain models
-
 /// You can create a Ticket Type Attribute
-public struct CreateTicketTypeAttributeRequest: Codable {
+public struct CreateTicketTypeAttributeRequest: Codable, Sendable {
     /// The name of the ticket type attribute
     /// - Example: "Bug Priority"
     public var name: String
@@ -89,7 +87,7 @@ extension CreateTicketTypeAttributeRequest {
 }
 
 /// You can update a Ticket Type Attribute
-public struct UpdateTicketTypeAttributeRequest: Codable {
+public struct UpdateTicketTypeAttributeRequest: Codable, Sendable {
     /// The name of the ticket type attribute
     /// - Example: "Bug Priority"
     public var name: String?

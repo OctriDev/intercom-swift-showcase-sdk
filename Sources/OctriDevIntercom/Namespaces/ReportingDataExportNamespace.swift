@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ReportingDataExportNamespace {
+public final class ReportingDataExportNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Enqueues a reporting data export job for a selected dataset and time range. Supply `dataset_id`, `attribute_ids`,
-/// `start_time`, and `end_time` to define the export. For the conversation dataset, this API version includes
-/// conversations that never received a user reply.
+    /// Enqueues a reporting data export job for a selected dataset and time range. Supply `dataset_id`,
+    /// `attribute_ids`, `start_time`, and `end_time` to define the export. For the conversation dataset, this API
+    /// version includes conversations that never received a user reply.
     ///
     /// For the conversation dataset, from this version onward this export returns all conversations, including those
     /// that never received a user reply. Earlier versions return only conversations that received at least one user
@@ -39,8 +39,8 @@ public class ReportingDataExportNamespace {
         )
     }
 
-/// Retrieves the status and download details for a reporting data export job. Supply `app_id` and `client_id` to
-/// identify the workspace context, and `job_identifier` to select the job.
+    /// Retrieves the status and download details for a reporting data export job. Supply `app_id` and `client_id` to
+    /// identify the workspace context, and `job_identifier` to select the job.
     public func getReportingData(
         jobIdentifier: String,
         appId: String,
@@ -58,8 +58,8 @@ public class ReportingDataExportNamespace {
         )
     }
 
-/// Lists the datasets and attributes available for reporting data exports. Use the returned dataset identifiers and
-/// attribute details to determine which data you can include in an export.
+    /// Lists the datasets and attributes available for reporting data exports. Use the returned dataset identifiers and
+    /// attribute details to determine which data you can include in an export.
     public func listGetDatasets(
         intercomVersion: IntercomVersion? = nil,
         requestOptions: RequestOptions? = nil
@@ -71,9 +71,9 @@ public class ReportingDataExportNamespace {
         )
     }
 
-/// Downloads the data file for a completed reporting data export job. Supply `app_id` and `job_identifier`, and send
-/// the required `Accept` header with the value `application/octet-stream`. Use the job status endpoint to check that
-/// the export is complete before downloading.
+    /// Downloads the data file for a completed reporting data export job. Supply `app_id` and `job_identifier`, and
+    /// send the required `Accept` header with the value `application/octet-stream`. Use the job status endpoint to
+    /// check that the export is complete before downloading.
     ///
     /// Download the data from a completed reporting data export job. > Octet header required > > You will have to
     /// specify the header Accept: `application/octet-stream` when hitting this endpoint.

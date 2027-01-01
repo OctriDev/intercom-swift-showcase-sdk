@@ -3,11 +3,8 @@
 
 import Foundation
 
-// SharedConversation domain models
-
 /// A Statistics object containing all information required for reporting, with timestamps and calculated metrics.
-public struct ConversationStatistics: Codable {
-    /// Optional `string` value serialized in the `type` wire field.
+public struct ConversationStatistics: Codable, Sendable {
     /// - Example: "conversation_statistics"
     public var type: String?
     /// Duration until last assignment before first admin reply. In seconds.
@@ -195,7 +192,6 @@ public struct ConversationPartState: SdkOpenEnum {
     public static let snoozed: Self = "snoozed"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct ConversationPartsType: SdkOpenEnum {
     public let rawValue: String
 
@@ -216,7 +212,6 @@ public struct ConversationRatingTeammateType: SdkOpenEnum {
     public static let workflow: Self = "workflow"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct ConversationContactsType: SdkOpenEnum {
     public let rawValue: String
 

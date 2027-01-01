@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TicketStates domain models
-
 /// A list of ticket states associated with a given ticket type.
-public struct TicketStateList: Codable, SdkResource {
+public struct TicketStateList: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `list`.
     /// - Example: "list"
     public var type: String?

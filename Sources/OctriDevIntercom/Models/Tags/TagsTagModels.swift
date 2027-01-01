@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsTags domain models
-
 /// A tag allows you to label your contacts, companies, and conversations and list them using that tag.
-public struct TagBasic: Codable, SdkResource {
+public struct TagBasic: Codable, Sendable, SdkResource {
     /// value is "tag"
     /// - Example: "tag"
     public var type: String?
@@ -41,7 +39,7 @@ extension TagBasic {
 }
 
 /// A tag allows you to label your contacts, companies, and conversations and list them using that tag.
-public struct Tag: Codable, SdkResource {
+public struct Tag: Codable, Sendable, SdkResource {
     /// value is "tag"
     /// - Example: "tag"
     public var type: String?

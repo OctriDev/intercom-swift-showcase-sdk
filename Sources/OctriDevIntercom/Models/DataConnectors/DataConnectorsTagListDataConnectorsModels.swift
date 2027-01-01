@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsDataConnectors domain models
-
 /// A data connector allows you to make HTTP requests to external APIs from Intercom workflows and AI agents.
-public struct DataConnector: Codable {
+public struct DataConnector: Codable, Sendable {
     /// The type of object - `data_connector`.
     /// - Example: "data_connector"
     public var type: DataConnectorType?

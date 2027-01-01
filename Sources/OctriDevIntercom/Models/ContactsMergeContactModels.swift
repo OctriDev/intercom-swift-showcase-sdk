@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// Merge contact data.
-public struct MergeContactsRequest: Codable {
+public struct MergeContactsRequest: Codable, Sendable {
     /// The unique identifier for the contact to merge away from. Must be a lead.
     /// - Example: "5d70dd30de4efd54f42fd526"
     public var from: String

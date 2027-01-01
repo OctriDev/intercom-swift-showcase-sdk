@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ConversationsAttributes domain models
-
-/// Typed representation of the `CreateConversationAttributeFilesRequest` API schema.
-public struct CreateConversationAttributeFilesRequest: Codable {
+public struct CreateConversationAttributeFilesRequest: Codable, Sendable {
     /// Name of the attribute.
     /// - Example: "api_test_attr"
     public var name: String
@@ -65,7 +62,7 @@ extension CreateConversationAttributeFilesRequest {
 }
 
 /// Reference configuration for related objects.
-public struct CreateConversationAttributeRelationshipRequestReference: Codable {
+public struct CreateConversationAttributeRelationshipRequestReference: Codable, Sendable {
     /// The cardinality of the relationship: `one` or `many`.
     public var type: CreateConversationAttributeRelationshipRequestReferenceType
     /// The ID of the related custom object type.
@@ -90,7 +87,7 @@ extension CreateConversationAttributeRelationshipRequestReference {
     }
 }
 
-public enum CreateConversationAttributeDatetimeRequestDataType: String, CaseIterable, Codable {
+public enum CreateConversationAttributeDatetimeRequestDataType: String, CaseIterable, Codable, Sendable {
     case datetime
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -107,7 +104,7 @@ public enum CreateConversationAttributeDatetimeRequestDataType: String, CaseIter
     }
 }
 
-public enum CreateConversationAttributeDecimalRequestDataType: String, CaseIterable, Codable {
+public enum CreateConversationAttributeDecimalRequestDataType: String, CaseIterable, Codable, Sendable {
     case decimal
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -134,7 +131,7 @@ public struct CreateConversationAttributeRelationshipRequestReferenceType: SdkOp
     public static let many: Self = "many"
 }
 
-public enum CreateConversationAttributeStringRequestDataType: String, CaseIterable, Codable {
+public enum CreateConversationAttributeStringRequestDataType: String, CaseIterable, Codable, Sendable {
     case string
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -151,7 +148,7 @@ public enum CreateConversationAttributeStringRequestDataType: String, CaseIterab
     }
 }
 
-public enum CreateConversationAttributeIntegerRequestDataType: String, CaseIterable, Codable {
+public enum CreateConversationAttributeIntegerRequestDataType: String, CaseIterable, Codable, Sendable {
     case integer
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -168,7 +165,7 @@ public enum CreateConversationAttributeIntegerRequestDataType: String, CaseItera
     }
 }
 
-public enum CreateConversationAttributeListRequestDataType: String, CaseIterable, Codable {
+public enum CreateConversationAttributeListRequestDataType: String, CaseIterable, Codable, Sendable {
     case list
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -187,7 +184,7 @@ public enum CreateConversationAttributeListRequestDataType: String, CaseIterable
 
 /// The data type of the attribute. Allowed types: string, integer, list, decimal, boolean, datetime,
 /// relationship, files.
-public enum CreateConversationAttributeRequestBaseDataType: String, CaseIterable, Codable {
+public enum CreateConversationAttributeRequestBaseDataType: String, CaseIterable, Codable, Sendable {
     case string
     case integer
     case list
@@ -211,7 +208,7 @@ public enum CreateConversationAttributeRequestBaseDataType: String, CaseIterable
     }
 }
 
-public enum CreateConversationAttributeBooleanRequestDataType: String, CaseIterable, Codable {
+public enum CreateConversationAttributeBooleanRequestDataType: String, CaseIterable, Codable, Sendable {
     case boolean
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -228,7 +225,7 @@ public enum CreateConversationAttributeBooleanRequestDataType: String, CaseItera
     }
 }
 
-public enum CreateConversationAttributeFilesRequestDataType: String, CaseIterable, Codable {
+public enum CreateConversationAttributeFilesRequestDataType: String, CaseIterable, Codable, Sendable {
     case files
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -245,7 +242,7 @@ public enum CreateConversationAttributeFilesRequestDataType: String, CaseIterabl
     }
 }
 
-public enum CreateConversationAttributeRelationshipRequestDataType: String, CaseIterable, Codable {
+public enum CreateConversationAttributeRelationshipRequestDataType: String, CaseIterable, Codable, Sendable {
     case relationship
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

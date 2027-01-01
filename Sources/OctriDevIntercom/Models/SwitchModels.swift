@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Switch domain models
-
 /// You can create an phone switch
-public struct CreatePhoneSwitchRequest: Codable {
+public struct CreatePhoneSwitchRequest: Codable, Sendable {
     /// Phone number in E.164 format, that will receive the SMS to continue the conversation in the Messenger.
     /// - Example: "+1 1234567890"
     public var phone: String
@@ -14,8 +12,7 @@ public struct CreatePhoneSwitchRequest: Codable {
     /// value should be a list of custom object instance models. Only attributes a caller may set are accepted here
     /// — attributes Intercom generates are returned in responses only.
     /// - Example:
-    /// {"paid_subscriber":true,"monthly_spend":155.5,"team_mates":9,"start_date_iso8601":"2023-03-04T09:46:14Z","en
-    /// d_date_timestamp":1677923174}
+    /// {"paid_subscriber":true,"monthly_spend":155.5,"team_mates":9,"start_date_iso8601":"2023-03-04T09:46:14Z","end_date_timestamp":1677923174}
     public var customAttributes: CustomAttributesRequest?
 
     enum CodingKeys: String, CodingKey {
@@ -38,8 +35,7 @@ extension CreatePhoneSwitchRequest {
 }
 
 /// Phone Switch Response
-public struct PhoneSwitch: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct PhoneSwitch: Codable, Sendable {
     /// - Example: "phone_call_redirect"
     public var type: PhoneSwitchType?
     /// Phone number in E.164 format, that has received the SMS to continue the conversation in the Messenger.
@@ -65,7 +61,6 @@ extension PhoneSwitch {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct PhoneSwitchType: SdkOpenEnum {
     public let rawValue: String
 

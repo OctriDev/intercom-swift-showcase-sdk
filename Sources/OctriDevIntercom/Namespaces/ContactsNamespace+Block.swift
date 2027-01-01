@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Blocks a single contact. Supply the `contact_id` of the contact to block. Blocking the contact also archives the
-/// contact's conversations.
+    /// Blocks a single contact. Supply the `contact_id` of the contact to block. Blocking the contact also archives the
+    /// contact's conversations.
     ///
     /// Block a single contact. **Note:** conversations of the contact will also be archived during the process. More
     /// details in [FAQ How do I block Inbox spam?](https://www.intercom.com/help/en/articles/8838656-inbox-faqs)

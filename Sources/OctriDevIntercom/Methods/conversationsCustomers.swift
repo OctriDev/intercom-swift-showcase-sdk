@@ -20,7 +20,6 @@ extension ConversationsMethods {
     /// - Parameters:
     ///   - conversationId: The identifier for the conversation as given by Intercom.
     ///   - adminId: The `id` of the admin who is adding the new participant.
-    ///   - customer: Optional object value serialized in the `customer` wire field.
     public static func attachConversationsContact(
         config: ClientConfig,
         conversationId: String,

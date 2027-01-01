@@ -3,11 +3,9 @@
 
 import Foundation
 
-// TicketTypes domain models
-
 /// The request payload for creating a ticket type. You can copy the `icon` property for your ticket type from
 /// Twemoji Cheatsheet
-public struct CreateTicketTypeRequest: Codable {
+public struct CreateTicketTypeRequest: Codable, Sendable {
     /// The name of the ticket type.
     /// - Example: "Bug"
     public var name: String
@@ -59,7 +57,7 @@ extension CreateTicketTypeRequest {
 }
 
 /// A list of ticket types associated with a given workspace.
-public struct TicketTypeList: Codable, SdkResource {
+public struct TicketTypeList: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `list`.
     /// - Example: "list"
     public var type: String?
@@ -88,7 +86,7 @@ extension TicketTypeList {
 
 /// The request payload for updating a ticket type. You can copy the `icon` property for your ticket type from
 /// Twemoji Cheatsheet
-public struct UpdateTicketTypeRequest: Codable {
+public struct UpdateTicketTypeRequest: Codable, Sendable {
     /// The name of the ticket type.
     /// - Example: "Bug"
     public var name: String?

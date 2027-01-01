@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class DataAttributesNamespace {
+public final class DataAttributesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists data attributes belonging to the workspace for contacts or companies. Use `model` to select one of those
-/// models and `include_archived` to include archived attributes. Conversation attributes are not returned here;
-/// retrieve them from `GET /conversations/attributes` instead.
+    /// Lists data attributes belonging to the workspace for contacts or companies. Use `model` to select one of those
+    /// models and `include_archived` to include archived attributes. Conversation attributes are not returned here;
+    /// retrieve them from `GET /conversations/attributes` instead.
     ///
     /// You can fetch a list of all data attributes belonging to a workspace for contacts or companies. {% admonition
     /// type="warning" %} Conversation attributes are no longer returned by this endpoint. Calling without a `model`
@@ -36,8 +36,8 @@ public class DataAttributesNamespace {
         )
     }
 
-/// Creates a data attribute for a contact or company model. Supply `name`, `model`, and `data_type`, and include
-/// `options` when creating a list attribute. List attributes require at least two options.
+    /// Creates a data attribute for a contact or company model. Supply `name`, `model`, and `data_type`, and include
+    /// `options` when creating a list attribute. List attributes require at least two options.
     ///
     /// You can create a data attributes for a `contact` or a `company`.
     public func create(
@@ -59,9 +59,9 @@ public class DataAttributesNamespace {
         )
     }
 
-/// Updates a data attribute's description, archive state, Messenger write access, or list options. Supply only the
-/// properties you want to change; list attributes require at least two options when options are provided. Changing an
-/// attribute's data type through this API is not supported; change it in the UI.
+    /// Updates a data attribute's description, archive state, Messenger write access, or list options. Supply only the
+    /// properties you want to change; list attributes require at least two options when options are provided. Changing
+    /// an attribute's data type through this API is not supported; change it in the UI.
     ///
     /// You can update a data attribute. > 🚧 Updating the data type is not possible > > It is currently a dangerous
     /// action to execute changing a data attribute's type via the API. You will need to update the type via the UI

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ConversationsNamespace {
+public final class ConversationsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists conversations with cursor-based pagination. Use `per_page` to set the page size and `starting_after` to
-/// continue from a cursor; you can also request QA monitor evaluations or scorecards for each conversation.
+    /// Lists conversations with cursor-based pagination. Use `per_page` to set the page size and `starting_after` to
+    /// continue from a cursor; you can also request QA monitor evaluations or scorecards for each conversation.
     ///
     /// You can fetch a list of all conversations. You can optionally request the result page size and the cursor to
     /// start after to fetch the result. {% admonition type="warning" name="Pagination" %} You can use pagination to
@@ -39,8 +39,9 @@ public class ConversationsNamespace {
         )
     }
 
-/// Creates a conversation initiated by a contact and returns the message created for it. Provide `from` and `body`; the
-/// message can be an in-app message, and using a visitor identifier in `from` converts that visitor to a lead contact.
+    /// Creates a conversation initiated by a contact and returns the message created for it. Provide `from` and `body`;
+    /// the message can be an in-app message, and using a visitor identifier in `from` converts that visitor to a lead
+    /// contact.
     ///
     /// You can create a conversation that has been initiated by a contact (ie. user or lead). The conversation can be
     /// an in-app message only. {% admonition type="info" name="Sending for visitors" %} You can also send a message
@@ -70,8 +71,8 @@ public class ConversationsNamespace {
         )
     }
 
-/// Retrieves a conversation and its conversation parts. The response includes at most the 500 most recent parts; use
-/// the optional query parameters to request plaintext, translations, QA monitor evaluations, or scorecards.
+    /// Retrieves a conversation and its conversation parts. The response includes at most the 500 most recent parts;
+    /// use the optional query parameters to request plaintext, translations, QA monitor evaluations, or scorecards.
     ///
     /// You can fetch the details of a single conversation. This will return a single Conversation model with all its
     /// conversation parts. {% admonition type="warning" name="Hard limit of 500 parts" %} The maximum number of
@@ -99,9 +100,10 @@ public class ConversationsNamespace {
         )
     }
 
-/// Updates an existing conversation, including its title, read state, company association, and writable custom
-/// attributes. Supply only the fields you want to change; set `company_id` to null to remove the company association.
-/// Use the reply or manage conversation endpoints to send messages or change assignment and conversation state.
+    /// Updates an existing conversation, including its title, read state, company association, and writable custom
+    /// attributes. Supply only the fields you want to change; set `company_id` to null to remove the company
+    /// association. Use the reply or manage conversation endpoints to send messages or change assignment and
+    /// conversation state.
     ///
     /// You can update an existing conversation. {% admonition type="info" name="Replying and other actions" %} If you
     /// want to reply to a coveration or take an action such as assign, unassign, open, close or snooze, take a look at
@@ -136,9 +138,9 @@ public class ConversationsNamespace {
         )
     }
 
-/// Deletes a conversation permanently, with reporting-data retention controlled by `retain_metrics`. When
-/// `retain_metrics` is `false`, the authenticated user must have the `delete_conversations_and_metrics` OAuth scope;
-/// this also deletes the conversation's associated reporting data.
+    /// Deletes a conversation permanently, with reporting-data retention controlled by `retain_metrics`. When
+    /// `retain_metrics` is `false`, the authenticated user must have the `delete_conversations_and_metrics` OAuth
+    /// scope; this also deletes the conversation's associated reporting data.
     ///
     /// {% admonition type="warning" name="Irreversible operation" %} Deleting a conversation is permanent and cannot be
     /// reversed. {% /admonition %} You can delete a single conversation. The behavior depends on the `retain_metrics`
@@ -163,9 +165,9 @@ public class ConversationsNamespace {
         )
     }
 
-/// Searches conversations using filters on searchable conversation attributes. Provide a `query` with a filter or a
-/// group of filters, and use `pagination` to control the result page. You can combine filters with AND and OR
-/// operators, nest up to two filter levels, and include up to 15 filters in each group.
+    /// Searches conversations using filters on searchable conversation attributes. Provide a `query` with a filter or a
+    /// group of filters, and use `pagination` to control the result page. You can combine filters with AND and OR
+    /// operators, nest up to two filter levels, and include up to 15 filters in each group.
     ///
     /// You can search for multiple conversations by the value of their attributes in order to fetch exactly which ones
     /// you want. To search for conversations, you need to send a `POST` request to
@@ -204,10 +206,10 @@ public class ConversationsNamespace {
         )
     }
 
-/// Submits a reply to a conversation as an admin or on behalf of a contact, or adds an admin note. Choose a contact
-/// identifier or provide the admin reply fields, including `message_type` and `admin_id` for an admin reply. Bot
-/// replies to inbound email conversations are not sent to customers by default; contact your accounts team to enable
-/// the email-reply feature.
+    /// Submits a reply to a conversation as an admin or on behalf of a contact, or adds an admin note. Choose a contact
+    /// identifier or provide the admin reply fields, including `message_type` and `admin_id` for an admin reply. Bot
+    /// replies to inbound email conversations are not sent to customers by default; contact your accounts team to
+    /// enable the email-reply feature.
     ///
     /// You can reply to a conversation with a message from an admin or on behalf of a contact, or with a note for
     /// admins. {% admonition type="warning" name="Bot replies to inbound email" %} By default, bot or Operator replies
@@ -231,9 +233,9 @@ public class ConversationsNamespace {
         )
     }
 
-/// Triggers an action to close, snooze, open, or assign a conversation. Provide the action-specific fields, including
-/// `admin_id` and the appropriate `message_type`; snoozing also requires `snoozed_until`. Use the reply endpoint to
-/// send a comment, note, or quick reply.
+    /// Triggers an action to close, snooze, open, or assign a conversation. Provide the action-specific fields,
+    /// including `admin_id` and the appropriate `message_type`; snoozing also requires `snoozed_until`. Use the reply
+    /// endpoint to send a comment, note, or quick reply.
     ///
     /// For managing conversations you can: - Close a conversation - Snooze a conversation to reopen on a future date -
     /// Open a conversation which is `snoozed` or `closed` - Assign a conversation to an admin and/or team. {%
@@ -256,9 +258,9 @@ public class ConversationsNamespace {
 }
 
 extension ConversationsNamespace {
-/// Adds a contact as a participant in a conversation on behalf of an admin or another contact. Provide a contact
-/// identifier in `customer` to select the participant; if you identify the contact by email and no matching user or
-/// lead exists, the API creates a lead. The response lists the conversation participants after the change.
+    /// Adds a contact as a participant in a conversation on behalf of an admin or another contact. Provide a contact
+    /// identifier in `customer` to select the participant; if you identify the contact by email and no matching user or
+    /// lead exists, the API creates a lead. The response lists the conversation participants after the change.
     ///
     /// You can add participants who are contacts to a conversation, on behalf of either another contact or an admin. {%
     /// admonition type="warning" name="Contacts without an email" %} If you add a contact via the email parameter and
@@ -281,8 +283,9 @@ extension ConversationsNamespace {
         )
     }
 
-/// Removes a contact from a group conversation on behalf of an admin. Provide the conversation and contact identifiers,
-/// along with the `admin_id` in the request body. You cannot remove the last remaining contact from a conversation.
+    /// Removes a contact from a group conversation on behalf of an admin. Provide the conversation and contact
+    /// identifiers, along with the `admin_id` in the request body. You cannot remove the last remaining contact from a
+    /// conversation.
     ///
     /// You can remove participants who are contacts from a group conversation, on behalf of an admin. {% admonition
     /// type="warning" name="Removing the last participant" %} You cannot remove the last remaining contact from a
@@ -304,9 +307,9 @@ extension ConversationsNamespace {
         )
     }
 
-/// Lists pause and resume events recorded for a conversation, showing when teammates paused or resumed handling it. Use
-/// this operation when you need the handling history for a conversation. Your access token must include the
-/// `read_conversations` OAuth scope.
+    /// Lists pause and resume events recorded for a conversation, showing when teammates paused or resumed handling it.
+    /// Use this operation when you need the handling history for a conversation. Your access token must include the
+    /// `read_conversations` OAuth scope.
     ///
     /// List all pause/resume events for a conversation. These events track when teammates paused or resumed handling a
     /// conversation. Requires the `read_conversations` OAuth scope.
@@ -323,10 +326,10 @@ extension ConversationsNamespace {
         )
     }
 
-/// Lists human-in-the-loop events from Fin consultations on a conversation, ordered from oldest to newest. Use the
-/// event type to interpret the fields in each event's `data`; consultations appear only after they have ended, and
-/// redacting a conversation removes or nulls this event data. Your access token must include the `read_conversations`
-/// OAuth scope, and you must be able to access the conversation.
+    /// Lists human-in-the-loop events from Fin consultations on a conversation, ordered from oldest to newest. Use the
+    /// event type to interpret the fields in each event's `data`; consultations appear only after they have ended, and
+    /// redacting a conversation removes or nulls this event data. Your access token must include the
+    /// `read_conversations` OAuth scope, and you must be able to access the conversation.
     ///
     /// List the human-in-the-loop (HITL) events for a conversation. When Fin is unsure of an answer it can consult a
     /// teammate before replying, proposing a draft that the teammate approves, steers with free-text feedback, or takes
@@ -360,9 +363,9 @@ extension ConversationsNamespace {
         )
     }
 
-/// Lists the internal side conversations created by teammates within a conversation, including their conversation
-/// parts. Use `page` and `per_page` to paginate the results. Your access token must include the `read_conversations`
-/// OAuth scope.
+    /// Lists the internal side conversations created by teammates within a conversation, including their conversation
+    /// parts. Use `page` and `per_page` to paginate the results. Your access token must include the
+    /// `read_conversations` OAuth scope.
     ///
     /// List side conversations for a given conversation. Side conversations are internal threads created by teammates
     /// from within a conversation. Each side conversation includes its conversation parts (messages). Results are
@@ -384,9 +387,9 @@ extension ConversationsNamespace {
         )
     }
 
-/// Redacts a conversation part or the source message of a conversation. Choose the resource with `type` and provide the
-/// corresponding conversation and resource identifiers. A conversation part must have a body to be redactable, and a
-/// source message must have been created by a contact.
+    /// Redacts a conversation part or the source message of a conversation. Choose the resource with `type` and provide
+    /// the corresponding conversation and resource identifiers. A conversation part must have a body to be redactable,
+    /// and a source message must have been created by a contact.
     ///
     /// You can redact a conversation part or the source message of a conversation (as seen in the source object). {%
     /// admonition type="info" name="Redacting parts and messages" %} If you are redacting a conversation part, it must
@@ -405,10 +408,10 @@ extension ConversationsNamespace {
         )
     }
 
-/// Merges a secondary conversation into a primary conversation, closing and linking the secondary while the primary
-/// remains the surviving thread. Supply `merge_into_conversation_id` to identify the primary conversation; the
-/// authenticated user needs the `write_conversations` OAuth scope, and also needs `write_tickets` when the secondary
-/// conversation is a ticket.
+    /// Merges a secondary conversation into a primary conversation, closing and linking the secondary while the primary
+    /// remains the surviving thread. Supply `merge_into_conversation_id` to identify the primary conversation; the
+    /// authenticated user needs the `write_conversations` OAuth scope, and also needs `write_tickets` when the
+    /// secondary conversation is a ticket.
     ///
     /// Merge a secondary (source) conversation into a primary (target) conversation. The secondary conversation is
     /// closed and linked to the primary, which becomes the surviving thread. Returns the primary conversation on
@@ -429,8 +432,8 @@ extension ConversationsNamespace {
         )
     }
 
-/// Converts a conversation into a ticket. Supply `ticket_type_id` to select the ticket type, and optionally provide
-/// ticket attributes or a ticket state.
+    /// Converts a conversation into a ticket. Supply `ticket_type_id` to select the ticket type, and optionally provide
+    /// ticket attributes or a ticket state.
     ///
     /// You can convert a conversation to a ticket.
     public func convertToTicket(
@@ -454,8 +457,8 @@ extension ConversationsNamespace {
 }
 
 extension ConversationsNamespace {
-/// Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained. Use `page` and
-/// `per_page` to paginate the results; `order` controls the sort direction and defaults to descending.
+    /// Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained. Use `page` and
+    /// `per_page` to paginate the results; `order` controls the sort direction and defaults to descending.
     ///
     /// List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can use pagination to
     /// limit the number of results returned. The default is `20` results per page. You can navigate to next pages using

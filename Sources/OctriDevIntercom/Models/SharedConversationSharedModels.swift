@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedConversation domain models
-
 /// The author who started the conversation. Can be a Contact, Admin, or Bot.
-public struct ConversationSourceAuthor: Codable {
+public struct ConversationSourceAuthor: Codable, Sendable {
     /// The type of the author.
     /// - Example: "admin"
     public var type: String?
@@ -51,8 +49,7 @@ extension ConversationSourceAuthor {
     }
 }
 
-/// Optional object value serialized in the `value` wire field.
-public struct ConversationAttributeUpdatedByAdminValue: Codable {
+public struct ConversationAttributeUpdatedByAdminValue: Codable, Sendable {
     /// Current value of the CDA updated
     /// - Example: "PROJ-007"
     public var name: String?
@@ -82,7 +79,7 @@ extension ConversationAttributeUpdatedByAdminValue {
 /// A map of the reply text keyed by locale code. Backs the `conversation.admin.replied.translated` webhook topic.
 /// `original` holds the locale code the reply was written in; every other key holds the reply translated into that
 /// locale.
-public struct ConversationPartTranslations: Codable {
+public struct ConversationPartTranslations: Codable, Sendable {
     /// The locale code identifying the language the reply was originally written in.
     /// - Example: "en"
     public var original: String
@@ -115,7 +112,7 @@ extension ConversationPartTranslations {
 }
 
 /// The teammate, bot or workflow the rating is attributed to.
-public struct ConversationRatingTeammate: Codable {
+public struct ConversationRatingTeammate: Codable, Sendable {
     /// The type of the rated actor. `workflow` when a workflow requested the rating and no teammate took part.
     /// - Example: "admin"
     public var type: ConversationRatingTeammateType?
@@ -142,8 +139,7 @@ extension ConversationRatingTeammate {
     }
 }
 
-/// Required object value serialized in the `recipients[]` wire field.
-public struct ConversationSourceRecipientsItem: Codable {
+public struct ConversationSourceRecipientsItem: Codable, Sendable {
     /// The recipient type. One of `to`, `cc`, or `bcc`.
     /// - Example: "to"
     public var type: String?
@@ -183,7 +179,7 @@ extension ConversationSourceRecipientsItem {
 
 /// The Conversation Rating object which contains information on the rating and/or remark added by a Contact and the
 /// Admin assigned to the conversation.
-public struct ConversationRating: Codable {
+public struct ConversationRating: Codable, Sendable {
     /// The rating, between 1 and 5, for the conversation.
     /// - Example: 5
     public var rating: Int?
@@ -240,12 +236,9 @@ extension ConversationRating {
 
 /// Contains details about the workflow that was triggered and any Custom Data Attributes (CDAs) that were modified
 /// during the workflow execution for conversation part type conversation_attribute_updated_by_workflow .
-public struct ConversationAttributeUpdatedByWorkflow: Codable {
-    /// Optional object value serialized in the `workflow` wire field.
+public struct ConversationAttributeUpdatedByWorkflow: Codable, Sendable {
     public var workflow: ConversationAttributeUpdatedByWorkflowWorkflow?
-    /// Optional object value serialized in the `attribute` wire field.
     public var attribute: ConversationAttributeUpdatedByWorkflowAttribute?
-    /// Optional object value serialized in the `value` wire field.
     public var value: ConversationAttributeUpdatedByWorkflowValue?
 
     enum CodingKeys: String, CodingKey {
@@ -275,7 +268,7 @@ extension ConversationAttributeUpdatedByWorkflow {
 }
 
 /// A Conversation Part represents a message in the conversation.
-public struct ConversationPart: Codable {
+public struct ConversationPart: Codable, Sendable {
     /// Always conversation_part
     /// - Example: "conversation_part"
     public var type: String?
@@ -334,7 +327,7 @@ public struct ConversationPart: Codable {
     public var state: ConversationPartState?
     /// A list of tags objects associated with the conversation part.
     public var tags: [TagBasic]?
-    /// Optional object value serialized in the `event_details` wire field.
+    /// Event details of Workflow & actions
     public var eventDetails: EventDetails?
     /// The app package code if this part was created via API. null if the part was not created via API.
     /// - Example: "test-integration"
@@ -443,8 +436,7 @@ extension ConversationPart {
     }
 }
 
-/// Optional object value serialized in the `attribute` wire field.
-public struct ConversationAttributeUpdatedByAdminAttribute: Codable {
+public struct ConversationAttributeUpdatedByAdminAttribute: Codable, Sendable {
     /// Name of the CDA updated
     /// - Example: "jira_issue_key"
     public var name: String?
@@ -467,10 +459,8 @@ extension ConversationAttributeUpdatedByAdminAttribute {
 
 /// Contains details about Custom Data Attributes (CDAs) that were modified by a user for conversation part type
 /// conversation_attribute_updated_by_user .
-public struct ConversationAttributeUpdatedByUser: Codable {
-    /// Optional object value serialized in the `attribute` wire field.
+public struct ConversationAttributeUpdatedByUser: Codable, Sendable {
     public var attribute: ConversationAttributeUpdatedByUserAttribute?
-    /// Optional object value serialized in the `value` wire field.
     public var value: ConversationAttributeUpdatedByUserValue?
 
     enum CodingKeys: String, CodingKey {
@@ -497,7 +487,7 @@ extension ConversationAttributeUpdatedByUser {
 
 /// The object who initiated the conversation, which can be a Contact, Admin or Team. Bots and campaigns send
 /// messages on behalf of Admins or Teams. For Twitter, this will be blank.
-public struct ConversationPartAuthor: Codable {
+public struct ConversationPartAuthor: Codable, Sendable {
     /// The type of the author
     /// - Example: "admin"
     public var type: String?
@@ -562,14 +552,11 @@ extension ConversationPartAuthor {
 
 /// An object containing information on the first users message. For a contact initiated message this will represent
 /// the users original message.
-public struct ConversationFirstContactReply: Codable {
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
+public struct ConversationFirstContactReply: Codable, Sendable {
     /// - Example: 1663597223
     public var createdAt: Int?
-    /// Optional `string` value serialized in the `type` wire field.
     /// - Example: "conversation"
     public var type: String?
-    /// Optional `string` value serialized in the `url` wire field.
     /// - Example: "https://developers.intercom.com/"
     public var url: String?
 
@@ -597,8 +584,7 @@ extension ConversationFirstContactReply {
 
 /// The list of contacts (users or leads) involved in this conversation. This will only contain one customer unless
 /// more were added via the group conversation feature.
-public struct ConversationContacts: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct ConversationContacts: Codable, Sendable {
     /// - Example: "contact.list"
     public var type: ConversationContactsType?
     /// The list of contacts (users or leads) involved in this conversation. This will only contain one customer

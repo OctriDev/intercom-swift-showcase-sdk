@@ -19,7 +19,6 @@ extension ConversationsMethods {
     /// is created. {% /admonition %} This will return the Message model that has been created.
     ///
     /// - Parameters:
-    ///   - from: Required object value serialized in the `from` wire field.
     ///   - body: The content of the message. HTML is not supported.
     ///   - subject: The title of the email. Only applicable if the message type is
     ///     email.

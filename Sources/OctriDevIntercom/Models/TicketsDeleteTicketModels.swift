@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Tickets domain models
-
 /// deleted ticket object
-public struct TicketDeleted: Codable, SdkResource {
+public struct TicketDeleted: Codable, Sendable, SdkResource {
     /// The unique identifier for the ticket.
     /// - Example: "5ba682d23d7cf92bef87bfd4"
     public var id: String?

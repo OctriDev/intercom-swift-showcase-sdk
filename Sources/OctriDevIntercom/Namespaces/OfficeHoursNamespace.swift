@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class OfficeHoursNamespace {
+public final class OfficeHoursNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves a specific office hours exception from an office hours schedule. Use `office_hours_schedule_id` and `id`
-/// to identify the schedule and exception. The response includes the exception date, type, and any replacement time
-/// intervals.
+    /// Retrieves a specific office hours exception from an office hours schedule. Use `office_hours_schedule_id` and
+    /// `id` to identify the schedule and exception. The response includes the exception date, type, and any replacement
+    /// time intervals.
     ///
     /// You can fetch the details of a single office hours exception.
     public func getException(
@@ -33,9 +33,9 @@ public class OfficeHoursNamespace {
         )
     }
 
-/// Updates an existing office hours exception for a schedule. Supply only the fields you want to change;
-/// `exception_type` must be `closed` or `custom_hours`, and `time_intervals` is required for `custom_hours` but omitted
-/// for `closed`. Use `exception_date` in `YYYY-MM-DD` format to set the date the exception applies to.
+    /// Updates an existing office hours exception for a schedule. Supply only the fields you want to change;
+    /// `exception_type` must be `closed` or `custom_hours`, and `time_intervals` is required for `custom_hours` but
+    /// omitted for `closed`. Use `exception_date` in `YYYY-MM-DD` format to set the date the exception applies to.
     ///
     /// You can update an existing office hours exception.
     public func updateException(
@@ -49,8 +49,8 @@ public class OfficeHoursNamespace {
         )
     }
 
-/// Deletes a specific office hours exception from an office hours schedule. Use `office_hours_schedule_id` and `id` to
-/// identify the schedule and exception to remove. The response confirms whether the exception was deleted.
+    /// Deletes a specific office hours exception from an office hours schedule. Use `office_hours_schedule_id` and `id`
+    /// to identify the schedule and exception to remove. The response confirms whether the exception was deleted.
     ///
     /// You can delete a single office hours exception.
     public func deleteException(
@@ -68,8 +68,9 @@ public class OfficeHoursNamespace {
         )
     }
 
-/// Lists the exceptions for an office hours schedule. Use this endpoint to retrieve the dates and exception settings
-/// that override the schedule's regular hours. The response includes the exception records in a `data` array.
+    /// Lists the exceptions for an office hours schedule. Use this endpoint to retrieve the dates and exception
+    /// settings that override the schedule's regular hours. The response includes the exception records in a `data`
+    /// array.
     ///
     /// You can fetch a list of all exceptions for an office hours schedule.
     public func listExceptions(
@@ -85,9 +86,9 @@ public class OfficeHoursNamespace {
         )
     }
 
-/// Creates an exception for an office hours schedule that overrides its regular hours on a specific date. Provide
-/// `exception_date` and choose `closed` or `custom_hours`; supply `time_intervals` for `custom_hours` and omit it for
-/// `closed`. Set `recurring_annually` to repeat the exception on the same date each year.
+    /// Creates an exception for an office hours schedule that overrides its regular hours on a specific date. Provide
+    /// `exception_date` and choose `closed` or `custom_hours`; supply `time_intervals` for `custom_hours` and omit it
+    /// for `closed`. Set `recurring_annually` to repeat the exception on the same date each year.
     ///
     /// You can create an exception for an office hours schedule. Use `closed` to mark the day closed (omit
     /// `time_intervals`) or `custom_hours` to supply replacement intervals.
@@ -114,8 +115,8 @@ public class OfficeHoursNamespace {
         )
     }
 
-/// Retrieves a single office hours schedule and its recurring weekly hours. Use this endpoint to inspect the schedule's
-/// name, time zone, and open intervals. The response also indicates whether the schedule is open 24/7.
+    /// Retrieves a single office hours schedule and its recurring weekly hours. Use this endpoint to inspect the
+    /// schedule's name, time zone, and open intervals. The response also indicates whether the schedule is open 24/7.
     ///
     /// You can fetch the details of a single office hours schedule.
     public func getSchedule(
@@ -131,9 +132,9 @@ public class OfficeHoursNamespace {
         )
     }
 
-/// Updates an existing office hours schedule. Provide only the schedule fields you want to change, such as its name,
-/// time zone, or weekly intervals. For each interval, `start_minute` and `end_minute` must fall on a 15-minute
-/// boundary.
+    /// Updates an existing office hours schedule. Provide only the schedule fields you want to change, such as its
+    /// name, time zone, or weekly intervals. For each interval, `start_minute` and `end_minute` must fall on a
+    /// 15-minute boundary.
     ///
     /// You can update an existing office hours schedule.
     public func updateSchedule(
@@ -155,8 +156,8 @@ public class OfficeHoursNamespace {
         )
     }
 
-/// Deletes an office hours schedule. Use this operation when the schedule is no longer needed for the workspace. The
-/// response indicates whether the schedule was deleted and identifies the deleted object.
+    /// Deletes an office hours schedule. Use this operation when the schedule is no longer needed for the workspace.
+    /// The response indicates whether the schedule was deleted and identifies the deleted object.
     ///
     /// You can delete a single office hours schedule.
     public func deleteSchedule(
@@ -174,8 +175,8 @@ public class OfficeHoursNamespace {
 }
 
 extension OfficeHoursNamespace {
-/// Lists the office hours schedules configured for the workspace. Use this endpoint to view the recurring schedules and
-/// their weekly hours.
+    /// Lists the office hours schedules configured for the workspace. Use this endpoint to view the recurring schedules
+    /// and their weekly hours.
     ///
     /// You can fetch a list of all office hours schedules for the workspace.
     public func listSchedules(
@@ -189,9 +190,9 @@ extension OfficeHoursNamespace {
         )
     }
 
-/// Creates a new office hours schedule for the workspace. Provide its `name`, `time_zone_name`, and weekly
-/// `time_intervals`; interval start and end values must fall on 15-minute boundaries. The response contains the created
-/// schedule and its generated identifier.
+    /// Creates a new office hours schedule for the workspace. Provide its `name`, `time_zone_name`, and weekly
+    /// `time_intervals`; interval start and end values must fall on 15-minute boundaries. The response contains the
+    /// created schedule and its generated identifier.
     ///
     /// You can create a new office hours schedule for the workspace.
     public func createSchedule(

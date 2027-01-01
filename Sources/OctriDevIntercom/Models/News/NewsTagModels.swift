@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsNews domain models
-
 /// Assigns a news item to a newsfeed.
-public struct NewsfeedAssignment: Codable {
+public struct NewsfeedAssignment: Codable, Sendable {
     /// The unique identifier for the newsfeed which is given by Intercom. Publish dates cannot be in the future, to
     /// schedule news items use the dedicated feature in app (see this article).
     /// - Example: 198313
@@ -38,7 +36,7 @@ extension NewsfeedAssignment {
 
 /// A newsfeed is a collection of news items, targeted to a specific audience. Newsfeeds currently cannot be edited
 /// through the API, please refer to this article to set up your newsfeeds in Intercom.
-public struct Newsfeed: Codable, SdkResource {
+public struct Newsfeed: Codable, Sendable, SdkResource {
     /// The unique identifier for the newsfeed which is given by Intercom.
     /// - Example: "12312"
     public var id: String?
@@ -98,7 +96,7 @@ extension Newsfeed {
 
 /// A News Item is a content type in Intercom enabling you to announce product updates, company news, promotions,
 /// events and more with your customers.
-public struct NewsItem: Codable, SdkResource {
+public struct NewsItem: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "news-item"
     public var type: NewsItemType?
@@ -224,7 +222,7 @@ extension NewsItem {
 }
 
 /// The type of object.
-public enum NewsfeedType: String, CaseIterable, Codable {
+public enum NewsfeedType: String, CaseIterable, Codable, Sendable {
     case newsfeed
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -242,7 +240,7 @@ public enum NewsfeedType: String, CaseIterable, Codable {
 }
 
 /// The type of object.
-public enum NewsItemType: String, CaseIterable, Codable {
+public enum NewsItemType: String, CaseIterable, Codable, Sendable {
     case newsItem = "news-item"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

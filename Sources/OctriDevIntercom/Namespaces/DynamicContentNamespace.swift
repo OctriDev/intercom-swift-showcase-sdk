@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class DynamicContentNamespace {
+public final class DynamicContentNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page` and
-/// `per_page` to paginate the results.
+    /// Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page`
+    /// and `per_page` to paginate the results.
     ///
     /// You can fetch a list of all dynamic content for a workspace, most recently updated first. Requires the
     /// `read_dynamic_content` scope.
@@ -33,8 +33,8 @@ public class DynamicContentNamespace {
         )
     }
 
-/// Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page` and
-/// `per_page` to paginate the results.
+    /// Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page`
+    /// and `per_page` to paginate the results.
     ///
     /// You can fetch a list of all dynamic content for a workspace, most recently updated first. Requires the
     /// `read_dynamic_content` scope.
@@ -53,9 +53,9 @@ public class DynamicContentNamespace {
         )
     }
 
-/// Creates reusable dynamic content that you can insert into Help Center articles. Provide a unique `name`, choose
-/// `inline` or `block` for `content_type`, and include at least one variation with a locale that matches
-/// `default_locale` and applies to all brands.
+    /// Creates reusable dynamic content that you can insert into Help Center articles. Provide a unique `name`, choose
+    /// `inline` or `block` for `content_type`, and include at least one variation with a locale that matches
+    /// `default_locale` and applies to all brands.
     ///
     /// You can create dynamic content. Requires the `read_write_dynamic_content` scope.
     public func create(
@@ -77,8 +77,8 @@ public class DynamicContentNamespace {
         )
     }
 
-/// Retrieves one dynamic content item by its identifier. Use this operation to inspect its name, content type, default
-/// locale, and locale- and brand-specific variations.
+    /// Retrieves one dynamic content item by its identifier. Use this operation to inspect its name, content type,
+    /// default locale, and locale- and brand-specific variations.
     ///
     /// You can fetch a single dynamic content by its id. Requires the `read_dynamic_content` scope.
     public func get(
@@ -94,9 +94,9 @@ public class DynamicContentNamespace {
         )
     }
 
-/// Updates an existing dynamic content item; only the fields you provide are changed. Supply `name`, `default_locale`,
-/// or the full set of `variations` to update, noting that omitted existing variations are deleted when you provide
-/// `variations`.
+    /// Updates an existing dynamic content item; only the fields you provide are changed. Supply `name`,
+    /// `default_locale`, or the full set of `variations` to update, noting that omitted existing variations are deleted
+    /// when you provide `variations`.
     ///
     /// You can update existing dynamic content. Only the fields you provide are changed. Requires the
     /// `read_write_dynamic_content` scope.
@@ -119,8 +119,8 @@ public class DynamicContentNamespace {
         )
     }
 
-/// Deletes one dynamic content item by its identifier. You cannot delete dynamic content that is still used in an
-/// article, and the operation requires the `read_write_dynamic_content` scope.
+    /// Deletes one dynamic content item by its identifier. You cannot delete dynamic content that is still used in an
+    /// article, and the operation requires the `read_write_dynamic_content` scope.
     ///
     /// You can delete a single dynamic content by its id. Dynamic content that is still used in an article can't be
     /// deleted. Requires the `read_write_dynamic_content` scope.

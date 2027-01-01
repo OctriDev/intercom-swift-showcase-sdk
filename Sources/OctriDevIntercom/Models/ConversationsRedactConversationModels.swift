@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Conversations domain models
-
-public indirect enum RedactConversationRequest {
+public indirect enum RedactConversationRequest: Sendable {
     case redactConversationRequestRedactConversationPartRequest(RedactConversationRequestRedactConversationPartRequest)
     case redactConversationRequestRedactConversationSourceRequest(
         RedactConversationRequestRedactConversationSourceRequest
@@ -16,9 +14,10 @@ extension RedactConversationRequest: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,16 +38,15 @@ extension RedactConversationRequest: Codable {
 }
 
 extension RedactConversationRequest {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(RedactConversationRequestRedactConversationPartRequest.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .redactConversationRequestRedactConversationPartRequest(value)
-        }
-        if let value = try? container.decode(RedactConversationRequestRedactConversationSourceRequest.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .redactConversationRequestRedactConversationSourceRequest(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            RedactConversationRequestRedactConversationPartRequest.self,
+            as: Self.redactConversationRequestRedactConversationPartRequest
+        )
+        closest.offer(
+            RedactConversationRequestRedactConversationSourceRequest.self,
+            as: Self.redactConversationRequestRedactConversationSourceRequest
+        )
     }
 }
 
@@ -69,7 +67,7 @@ extension RedactConversationRequest {
 }
 
 /// Payload of the request to redact a conversation part
-public struct RedactConversationRequestRedactConversationPartRequest: Codable {
+public struct RedactConversationRequestRedactConversationPartRequest: Codable, Sendable {
     /// The type of resource being redacted.
     /// - Example: "conversation_part"
     public var type: RedactConversationRequestRedactConversationPartRequestType
@@ -117,7 +115,7 @@ extension RedactConversationRequestRedactConversationPartRequest {
 }
 
 /// Payload of the request to redact a conversation source
-public struct RedactConversationRequestRedactConversationSourceRequest: Codable {
+public struct RedactConversationRequestRedactConversationSourceRequest: Codable, Sendable {
     /// The type of resource being redacted.
     /// - Example: "source"
     public var type: RedactConversationRequestRedactConversationSourceRequestType
@@ -165,7 +163,7 @@ extension RedactConversationRequestRedactConversationSourceRequest {
 }
 
 /// The type of resource being redacted.
-public enum RedactConversationRequestRedactConversationPartRequestType: String, CaseIterable, Codable {
+public enum RedactConversationRequestRedactConversationPartRequestType: String, CaseIterable, Codable, Sendable {
     case conversationPart = "conversation_part"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -183,7 +181,7 @@ public enum RedactConversationRequestRedactConversationPartRequestType: String, 
 }
 
 /// The type of resource being redacted.
-public enum RedactConversationRequestRedactConversationSourceRequestType: String, CaseIterable, Codable {
+public enum RedactConversationRequestRedactConversationSourceRequestType: String, CaseIterable, Codable, Sendable {
     case source
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

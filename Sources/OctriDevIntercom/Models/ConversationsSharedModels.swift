@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Conversations domain models
-
 /// Conversations are how you can communicate with users in Intercom. They are created when a contact replies to an
 /// outbound message, or when one admin directly sends a message to a single contact.
-public struct ConversationList: Codable, SdkResource {
+public struct ConversationList: Codable, Sendable, SdkResource {
     /// Always conversation.list
     /// - Example: "conversation.list"
     public var type: ConversationListType?
@@ -53,7 +51,7 @@ extension ConversationList {
 }
 
 /// The participants of the conversation, returned after attaching or detaching a contact
-public struct ConversationParticipantsResponse: Codable, SdkResource {
+public struct ConversationParticipantsResponse: Codable, Sendable, SdkResource {
     /// The conversation participants after the change
     /// - Example: [{"type":"user","id":"6762f1a61bb69f9f2193bbd8"}]
     public var customers: [ConversationParticipantsResponseCustomersItem]
@@ -75,8 +73,7 @@ extension ConversationParticipantsResponse {
     }
 }
 
-/// Required object value serialized in the `customers[]` wire field.
-public struct ConversationParticipantsResponseCustomersItem: Codable {
+public struct ConversationParticipantsResponseCustomersItem: Codable, Sendable {
     /// The role of the participant. Can be "user" or "lead"
     /// - Example: "user"
     public var type: String

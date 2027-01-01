@@ -3,12 +3,10 @@
 
 import Foundation
 
-// TaggedModelsDataAttributes domain models
-
 /// Data Attributes are metadata used to describe your contact and company models. These include standard and custom
 /// attributes. By using the data attributes endpoint, you can get the global list of attributes for your workspace,
 /// as well as create and archive custom attributes.
-public struct DataAttribute: Codable, SdkResource {
+public struct DataAttribute: Codable, Sendable, SdkResource {
     /// Value is `data_attribute`.
     /// - Example: "data_attribute"
     public var type: DataAttributeType?

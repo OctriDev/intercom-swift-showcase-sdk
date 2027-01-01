@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AiContentMethods {
-    public struct CreateExternalPageOptions: Codable {
+    public struct CreateExternalPageOptions: Codable, Sendable {
         public var title: String
         public var html: String
         public var locale: CreateExternalPageRequestLocale

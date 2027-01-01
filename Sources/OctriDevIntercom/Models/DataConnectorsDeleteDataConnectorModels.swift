@@ -3,10 +3,8 @@
 
 import Foundation
 
-// DataConnectors domain models
-
 /// Response returned when a data connector is deleted.
-public struct DeletedDataConnectorObject: Codable, SdkResource {
+public struct DeletedDataConnectorObject: Codable, Sendable, SdkResource {
     /// The unique identifier for the data connector.
     /// - Example: "125"
     public var id: String?

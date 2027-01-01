@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ConversationsAttributes domain models
-
-/// Typed representation of the `ConversationAttributeRelationshipType` API schema.
-public struct ConversationAttributeRelationshipType: Codable {
+public struct ConversationAttributeRelationshipType: Codable, Sendable {
     /// Value is `conversation_attribute`.
     /// - Example: "conversation_attribute"
     public var type: ConversationAttributeBaseType?
@@ -19,7 +16,6 @@ public struct ConversationAttributeRelationshipType: Codable {
     /// Readable description of the attribute.
     /// - Example: "Created via API test"
     public var description: String?
-    /// Optional enumerated value serialized in the `data_type` wire field.
     public var dataType: ConversationAttributeRelationshipTypeDataType?
     /// Whether this attribute is required.
     public var required: Bool?
@@ -117,7 +113,7 @@ extension ConversationAttributeRelationshipType {
 }
 
 /// Reference configuration for related objects.
-public struct ConversationAttributeRelationshipTypeReference: Codable {
+public struct ConversationAttributeRelationshipTypeReference: Codable, Sendable {
     /// The cardinality of the relationship: `one` or `many`.
     /// - Example: "many"
     public var type: ConversationAttributeRelationshipTypeReferenceType?
@@ -144,8 +140,7 @@ extension ConversationAttributeRelationshipTypeReference {
     }
 }
 
-/// Typed representation of the `ConversationAttributeDatetimeType` API schema.
-public struct ConversationAttributeDatetimeType: Codable {
+public struct ConversationAttributeDatetimeType: Codable, Sendable {
     /// Value is `conversation_attribute`.
     /// - Example: "conversation_attribute"
     public var type: ConversationAttributeBaseType?
@@ -158,7 +153,6 @@ public struct ConversationAttributeDatetimeType: Codable {
     /// Readable description of the attribute.
     /// - Example: "Created via API test"
     public var description: String?
-    /// Optional enumerated value serialized in the `data_type` wire field.
     public var dataType: ConversationAttributeDatetimeTypeDataType?
     /// Whether this attribute is required.
     public var required: Bool?
@@ -249,8 +243,7 @@ extension ConversationAttributeDatetimeType {
     }
 }
 
-/// Typed representation of the `ConversationAttributeListType` API schema.
-public struct ConversationAttributeListType: Codable {
+public struct ConversationAttributeListType: Codable, Sendable {
     /// Value is `conversation_attribute`.
     /// - Example: "conversation_attribute"
     public var type: ConversationAttributeBaseType?
@@ -263,7 +256,6 @@ public struct ConversationAttributeListType: Codable {
     /// Readable description of the attribute.
     /// - Example: "Created via API test"
     public var description: String?
-    /// Optional enumerated value serialized in the `data_type` wire field.
     public var dataType: ConversationAttributeListTypeDataType?
     /// Whether this attribute is required.
     public var required: Bool?
@@ -354,7 +346,7 @@ extension ConversationAttributeListType {
 }
 
 /// Payload for adding a new option to a list-type conversation attribute.
-public struct CreateConversationAttributeOptionRequest: Codable {
+public struct CreateConversationAttributeOptionRequest: Codable, Sendable {
     /// The label for the new option.
     /// - Example: "High"
     public var label: String
@@ -375,8 +367,7 @@ extension CreateConversationAttributeOptionRequest {
     }
 }
 
-/// Typed representation of the `ConversationAttributeFilesType` API schema.
-public struct ConversationAttributeFilesType: Codable {
+public struct ConversationAttributeFilesType: Codable, Sendable {
     /// Value is `conversation_attribute`.
     /// - Example: "conversation_attribute"
     public var type: ConversationAttributeBaseType?
@@ -389,7 +380,6 @@ public struct ConversationAttributeFilesType: Codable {
     /// Readable description of the attribute.
     /// - Example: "Created via API test"
     public var description: String?
-    /// Optional enumerated value serialized in the `data_type` wire field.
     public var dataType: ConversationAttributeFilesTypeDataType?
     /// Whether this attribute is required.
     public var required: Bool?
@@ -472,8 +462,7 @@ extension ConversationAttributeFilesType {
     }
 }
 
-/// Optional enumerated value serialized in the `data_type` wire field.
-public enum ConversationAttributeListTypeDataType: String, CaseIterable, Codable {
+public enum ConversationAttributeListTypeDataType: String, CaseIterable, Codable, Sendable {
     case list
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -492,7 +481,7 @@ public enum ConversationAttributeListTypeDataType: String, CaseIterable, Codable
 
 /// The data type of the attribute. Allowed types: string, integer, list, decimal, boolean, datetime,
 /// relationship, files.
-public enum ConversationAttributeBaseDataType: String, CaseIterable, Codable {
+public enum ConversationAttributeBaseDataType: String, CaseIterable, Codable, Sendable {
     case string
     case integer
     case list
@@ -516,8 +505,7 @@ public enum ConversationAttributeBaseDataType: String, CaseIterable, Codable {
     }
 }
 
-/// Optional enumerated value serialized in the `data_type` wire field.
-public enum ConversationAttributeBooleanTypeDataType: String, CaseIterable, Codable {
+public enum ConversationAttributeBooleanTypeDataType: String, CaseIterable, Codable, Sendable {
     case boolean
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -534,8 +522,7 @@ public enum ConversationAttributeBooleanTypeDataType: String, CaseIterable, Coda
     }
 }
 
-/// Optional enumerated value serialized in the `data_type` wire field.
-public enum ConversationAttributeStringTypeDataType: String, CaseIterable, Codable {
+public enum ConversationAttributeStringTypeDataType: String, CaseIterable, Codable, Sendable {
     case string
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -552,8 +539,7 @@ public enum ConversationAttributeStringTypeDataType: String, CaseIterable, Codab
     }
 }
 
-/// Optional enumerated value serialized in the `data_type` wire field.
-public enum ConversationAttributeFilesTypeDataType: String, CaseIterable, Codable {
+public enum ConversationAttributeFilesTypeDataType: String, CaseIterable, Codable, Sendable {
     case files
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -570,8 +556,7 @@ public enum ConversationAttributeFilesTypeDataType: String, CaseIterable, Codabl
     }
 }
 
-/// Optional enumerated value serialized in the `data_type` wire field.
-public enum ConversationAttributeDatetimeTypeDataType: String, CaseIterable, Codable {
+public enum ConversationAttributeDatetimeTypeDataType: String, CaseIterable, Codable, Sendable {
     case datetime
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -588,8 +573,7 @@ public enum ConversationAttributeDatetimeTypeDataType: String, CaseIterable, Cod
     }
 }
 
-/// Optional enumerated value serialized in the `data_type` wire field.
-public enum ConversationAttributeIntegerTypeDataType: String, CaseIterable, Codable {
+public enum ConversationAttributeIntegerTypeDataType: String, CaseIterable, Codable, Sendable {
     case integer
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -606,9 +590,25 @@ public enum ConversationAttributeIntegerTypeDataType: String, CaseIterable, Coda
     }
 }
 
-/// Optional enumerated value serialized in the `data_type` wire field.
-public enum ConversationAttributeDecimalTypeDataType: String, CaseIterable, Codable {
+public enum ConversationAttributeDecimalTypeDataType: String, CaseIterable, Codable, Sendable {
     case decimal
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
+    }
+}
+
+public enum ConversationAttributeRelationshipTypeDataType: String, CaseIterable, Codable, Sendable {
+    case relationship
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)

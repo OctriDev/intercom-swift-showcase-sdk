@@ -3,11 +3,9 @@
 
 import Foundation
 
-// OfficeHours domain models
-
 /// The request payload for creating an office hours exception. Omit `time_intervals` when `exception_type` is
 /// `closed`.
-public struct CreateOfficeHoursExceptionRequestRequest: Codable {
+public struct CreateOfficeHoursExceptionRequestRequest: Codable, Sendable {
     /// The date the exception applies to, in `YYYY-MM-DD` format.
     /// - Example: "2026-12-25"
     public var exceptionDate: String
@@ -34,7 +32,7 @@ public struct CreateOfficeHoursExceptionRequestRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case timeIntervals = "time_intervals"
     }
 
@@ -81,7 +79,7 @@ extension CreateOfficeHoursExceptionRequestRequest {
 }
 
 /// A list of office hours exceptions.
-public struct OfficeHoursExceptionList: Codable, SdkResource {
+public struct OfficeHoursExceptionList: Codable, Sendable, SdkResource {
     /// The type of the object - always `office_hours_exception.list`.
     /// - Example: "office_hours_exception.list"
     public var type: String?
@@ -109,7 +107,7 @@ extension OfficeHoursExceptionList {
 }
 
 /// The request payload for updating an office hours schedule. Only the provided fields are updated.
-public struct UpdateOfficeHoursScheduleRequestRequest: Codable {
+public struct UpdateOfficeHoursScheduleRequestRequest: Codable, Sendable {
     /// The name of the office hours schedule.
     /// - Example: "Extended Support Hours"
     public var name: String?
@@ -146,7 +144,7 @@ extension UpdateOfficeHoursScheduleRequestRequest {
 }
 
 /// The request payload for creating an office hours schedule.
-public struct CreateOfficeHoursScheduleRequestRequest: Codable {
+public struct CreateOfficeHoursScheduleRequestRequest: Codable, Sendable {
     /// The name of the office hours schedule.
     /// - Example: "Standard Support Hours"
     public var name: String
@@ -179,7 +177,7 @@ extension CreateOfficeHoursScheduleRequestRequest {
 }
 
 /// A list of office hours schedules.
-public struct OfficeHoursScheduleList: Codable, SdkResource {
+public struct OfficeHoursScheduleList: Codable, Sendable, SdkResource {
     /// The type of the object - always `office_hours_schedule.list`.
     /// - Example: "office_hours_schedule.list"
     public var type: String?
@@ -207,7 +205,7 @@ extension OfficeHoursScheduleList {
 }
 
 /// The request payload for updating an office hours exception. Only the provided fields are updated.
-public struct UpdateOfficeHoursExceptionRequestRequest: Codable {
+public struct UpdateOfficeHoursExceptionRequestRequest: Codable, Sendable {
     /// The date the exception applies to, in `YYYY-MM-DD` format.
     /// - Example: "2026-12-25"
     public var exceptionDate: String?
@@ -234,7 +232,7 @@ public struct UpdateOfficeHoursExceptionRequestRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case timeIntervals = "time_intervals"
     }
 

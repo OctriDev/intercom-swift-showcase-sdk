@@ -10,7 +10,7 @@ import Foundation
 public enum MessagesMethods {}
 
 extension MessagesMethods {
-    public struct CreateMessageOptions: Codable {
+    public struct CreateMessageOptions: Codable, Sendable {
         public var intercomVersion: IntercomVersion?
         public var messageType: CreateMessageRequestMessageType?
         public var subject: String?
@@ -74,9 +74,6 @@ extension MessagesMethods {
     ///     `personal`.
     ///   - from: The sender of the message. If not provided, the default sender will
     ///     be used.
-    ///   - to: Optional API value serialized in the `to` wire field.
-    ///   - cc: Optional API value serialized in the `cc` wire field.
-    ///   - bcc: Optional API value serialized in the `bcc` wire field.
     ///   - createdAt: The time the message was created. If not provided, the current
     ///     time will be used.
     ///   - createConversationWithoutContactReply: Whether a conversation should be

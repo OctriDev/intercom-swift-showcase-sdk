@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Merges a lead contact into a user contact. Supply the source contact in `from` and the destination contact in
-/// `into`; set `skip_duplicate_validation` to true only when merging contacts that do not share a matching email or
-/// phone. After the merge, use the target contact's identifier because the source contact is removed from the active
-/// contact list.
+    /// Merges a lead contact into a user contact. Supply the source contact in `from` and the destination contact in
+    /// `into`; set `skip_duplicate_validation` to true only when merging contacts that do not share a matching email or
+    /// phone. After the merge, use the target contact's identifier because the source contact is removed from the
+    /// active contact list.
     ///
     /// You can merge a contact with a `role` of `lead` into a contact with a `role` of `user`. {% admonition
     /// type="warning" name="Merged contacts are not retrievable via the API" %} Once a merge is completed, the source
@@ -40,9 +40,10 @@ extension ContactsNamespace {
         )
     }
 
-/// Previews a contact merge without changing any contact data. Supply the source and destination IDs in `from` and
-/// `into`, and optionally set `custom_attribute_names` to include selected custom attributes in the preview. The result
-/// reports whether the merge is allowed and provides either a summary of changes or reasons it is not allowed.
+    /// Previews a contact merge without changing any contact data. Supply the source and destination IDs in `from` and
+    /// `into`, and optionally set `custom_attribute_names` to include selected custom attributes in the preview. The
+    /// result reports whether the merge is allowed and provides either a summary of changes or reasons it is not
+    /// allowed.
     ///
     /// Preview the result of merging one contact into another without applying the merge. This is a read-only dry run:
     /// it reports whether the merge is allowed and, if so, exactly what would change, **without modifying any data**.

@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Lists contact activity events for the workspace, including contact creation, role updates, merges, and deletions.
-/// Results are ordered from oldest to newest. Use `starting_after` to continue from a previous page and `per_page` to
-/// control the page size, from 1 to 150.
+    /// Lists contact activity events for the workspace, including contact creation, role updates, merges, and
+    /// deletions. Results are ordered from oldest to newest. Use `starting_after` to continue from a previous page and
+    /// `per_page` to control the page size, from 1 to 150.
     ///
     /// You can fetch a list of contact activity events for your workspace, such as when contacts are created, role
     /// updated, merged, or deleted. Events are returned oldest first. {% admonition type="warning" name="Pagination" %}

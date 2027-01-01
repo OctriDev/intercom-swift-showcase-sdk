@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// Contacts are your users in Intercom.
-public struct ContactList: Codable, SdkResource {
+public struct ContactList: Codable, Sendable, SdkResource {
     /// Always list
     /// - Example: "list"
     public var type: ContactListType?

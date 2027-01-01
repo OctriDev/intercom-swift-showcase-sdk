@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ConversationsAttributes domain models
-
-/// Typed representation of the `ConversationAttributeBase` API schema.
-public struct ConversationAttributeBase: Codable {
+public struct ConversationAttributeBase: Codable, Sendable {
     /// Value is `conversation_attribute`.
     /// - Example: "conversation_attribute"
     public var type: ConversationAttributeBaseType?
@@ -105,7 +102,7 @@ extension ConversationAttributeBase {
 }
 
 /// A single option on a list-type conversation attribute.
-public struct ConversationAttributeOption: Codable {
+public struct ConversationAttributeOption: Codable, Sendable {
     /// The unique UUID identifier for this option. Use this value as `option_id` in the options management
     /// endpoints.
     /// - Example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
@@ -138,8 +135,7 @@ extension ConversationAttributeOption {
     }
 }
 
-/// Typed representation of the `ConversationAttributeBooleanType` API schema.
-public struct ConversationAttributeBooleanType: Codable {
+public struct ConversationAttributeBooleanType: Codable, Sendable {
     /// Value is `conversation_attribute`.
     /// - Example: "conversation_attribute"
     public var type: ConversationAttributeBaseType?
@@ -152,7 +148,6 @@ public struct ConversationAttributeBooleanType: Codable {
     /// Readable description of the attribute.
     /// - Example: "Created via API test"
     public var description: String?
-    /// Optional enumerated value serialized in the `data_type` wire field.
     public var dataType: ConversationAttributeBooleanTypeDataType?
     /// Whether this attribute is required.
     public var required: Bool?
@@ -243,8 +238,7 @@ extension ConversationAttributeBooleanType {
     }
 }
 
-/// Typed representation of the `ConversationAttributeStringType` API schema.
-public struct ConversationAttributeStringType: Codable {
+public struct ConversationAttributeStringType: Codable, Sendable {
     /// Value is `conversation_attribute`.
     /// - Example: "conversation_attribute"
     public var type: ConversationAttributeBaseType?
@@ -257,7 +251,6 @@ public struct ConversationAttributeStringType: Codable {
     /// Readable description of the attribute.
     /// - Example: "Created via API test"
     public var description: String?
-    /// Optional enumerated value serialized in the `data_type` wire field.
     public var dataType: ConversationAttributeStringTypeDataType?
     /// Whether this attribute is required.
     public var required: Bool?
@@ -346,8 +339,7 @@ extension ConversationAttributeStringType {
     }
 }
 
-/// Typed representation of the `ConversationAttributeDecimalType` API schema.
-public struct ConversationAttributeDecimalType: Codable {
+public struct ConversationAttributeDecimalType: Codable, Sendable {
     /// Value is `conversation_attribute`.
     /// - Example: "conversation_attribute"
     public var type: ConversationAttributeBaseType?
@@ -360,7 +352,6 @@ public struct ConversationAttributeDecimalType: Codable {
     /// Readable description of the attribute.
     /// - Example: "Created via API test"
     public var description: String?
-    /// Optional enumerated value serialized in the `data_type` wire field.
     public var dataType: ConversationAttributeDecimalTypeDataType?
     /// Whether this attribute is required.
     public var required: Bool?
@@ -451,8 +442,7 @@ extension ConversationAttributeDecimalType {
     }
 }
 
-/// Typed representation of the `ConversationAttributeIntegerType` API schema.
-public struct ConversationAttributeIntegerType: Codable {
+public struct ConversationAttributeIntegerType: Codable, Sendable {
     /// Value is `conversation_attribute`.
     /// - Example: "conversation_attribute"
     public var type: ConversationAttributeBaseType?
@@ -465,7 +455,6 @@ public struct ConversationAttributeIntegerType: Codable {
     /// Readable description of the attribute.
     /// - Example: "Created via API test"
     public var description: String?
-    /// Optional enumerated value serialized in the `data_type` wire field.
     public var dataType: ConversationAttributeIntegerTypeDataType?
     /// Whether this attribute is required.
     public var required: Bool?

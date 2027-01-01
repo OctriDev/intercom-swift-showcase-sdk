@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension NewsMethods {
-    public struct UpdateNewsItemOptions: Codable {
+    public struct UpdateNewsItemOptions: Codable, Sendable {
         public var newsItemId: Int
         public var title: String
         public var senderId: Int

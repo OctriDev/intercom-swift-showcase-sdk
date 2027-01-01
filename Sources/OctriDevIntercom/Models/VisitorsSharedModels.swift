@@ -3,12 +3,10 @@
 
 import Foundation
 
-// Visitors domain models
-
 /// Visitors are useful for representing anonymous people that have not yet been identified. They usually represent
 /// website visitors. Visitors are not visible in Intercom platform. The Visitors resource provides methods to
 /// fetch, update, convert and delete.
-public struct Visitor: Codable {
+public struct Visitor: Codable, Sendable {
     /// Value is 'visitor'
     /// - Example: "visitor"
     public var type: String?
@@ -32,14 +30,11 @@ public struct Visitor: Codable {
     /// The pseudonym of the visitor.
     /// - Example: "Red Duck from Dublin"
     public var pseudonym: String?
-    /// Optional object value serialized in the `avatar` wire field.
     public var avatar: VisitorAvatar?
     /// The id of the app the visitor is associated with.
     /// - Example: "hfi1bx4l"
     public var appId: String?
-    /// Optional object value serialized in the `companies` wire field.
     public var companies: VisitorCompanies?
-    /// Optional object value serialized in the `location_data` wire field.
     public var locationData: VisitorLocationData?
     /// The time the Lead last recorded making a request.
     /// - Example: 1663597260
@@ -59,7 +54,6 @@ public struct Visitor: Codable {
     /// The number of sessions the Visitor has had.
     /// - Example: 1
     public var sessionCount: Int?
-    /// Optional object value serialized in the `social_profiles` wire field.
     public var socialProfiles: VisitorSocialProfiles?
     /// The id of the admin that owns the Visitor.
     /// - Example: "5169261"
@@ -70,9 +64,7 @@ public struct Visitor: Codable {
     public var markedEmailAsSpam: Bool?
     /// Identifies if this visitor has had a hard bounce.
     public var hasHardBounced: Bool?
-    /// Optional object value serialized in the `tags` wire field.
     public var tags: VisitorTags?
-    /// Optional object value serialized in the `segments` wire field.
     public var segments: VisitorSegments?
     /// The custom attributes you have set on the Visitor.
     public var customAttributes: [String: String]?
@@ -249,8 +241,7 @@ extension Visitor {
     }
 }
 
-/// Required object value serialized in the `tags[]` wire field.
-public struct VisitorTagsTagsItem: Codable {
+public struct VisitorTagsTagsItem: Codable, Sendable {
     /// The type of the object
     /// - Example: "tag"
     public var type: VisitorTagsTagsItemType?
@@ -283,12 +274,10 @@ extension VisitorTagsTagsItem {
     }
 }
 
-/// Optional object value serialized in the `companies` wire field.
-public struct VisitorCompanies: Codable {
+public struct VisitorCompanies: Codable, Sendable {
     /// The type of the object
     /// - Example: "company.list"
     public var type: VisitorCompaniesType?
-    /// Optional array value serialized in the `companies` wire field.
     public var companies: [Company]?
 
     enum CodingKeys: String, CodingKey {
@@ -310,12 +299,10 @@ extension VisitorCompanies {
     }
 }
 
-/// Optional object value serialized in the `social_profiles` wire field.
-public struct VisitorSocialProfiles: Codable {
+public struct VisitorSocialProfiles: Codable, Sendable {
     /// The type of the object
     /// - Example: "social_profile.list"
     public var type: VisitorSocialProfilesType?
-    /// Optional array value serialized in the `social_profiles` wire field.
     public var socialProfiles: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -337,12 +324,10 @@ extension VisitorSocialProfiles {
     }
 }
 
-/// Optional object value serialized in the `segments` wire field.
-public struct VisitorSegments: Codable {
+public struct VisitorSegments: Codable, Sendable {
     /// The type of the object
     /// - Example: "segment.list"
     public var type: VisitorSegmentsType?
-    /// Optional array value serialized in the `segments` wire field.
     public var segments: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -364,9 +349,7 @@ extension VisitorSegments {
     }
 }
 
-/// Optional object value serialized in the `location_data` wire field.
-public struct VisitorLocationData: Codable {
-    /// Optional `string` value serialized in the `type` wire field.
+public struct VisitorLocationData: Codable, Sendable {
     /// - Example: "location_data"
     public var type: String?
     /// The city name of the visitor.
@@ -437,9 +420,7 @@ extension VisitorLocationData {
     }
 }
 
-/// Optional object value serialized in the `avatar` wire field.
-public struct VisitorAvatar: Codable {
-    /// Optional `string` value serialized in the `type` wire field.
+public struct VisitorAvatar: Codable, Sendable {
     /// - Example: "avatar"
     public var type: String?
     /// This object represents the avatar associated with the visitor.
@@ -471,12 +452,10 @@ extension VisitorAvatar {
     }
 }
 
-/// Optional object value serialized in the `tags` wire field.
-public struct VisitorTags: Codable {
+public struct VisitorTags: Codable, Sendable {
     /// The type of the object
     /// - Example: "tag.list"
     public var type: VisitorTagsType?
-    /// Optional array value serialized in the `tags` wire field.
     public var tags: [VisitorTagsTagsItem]?
 
     enum CodingKeys: String, CodingKey {

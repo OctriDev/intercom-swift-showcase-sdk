@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ConversationsAttributes domain models
-
 /// A list of all conversation attributes belonging to a workspace.
-public struct ConversationAttributeList: Codable, SdkResource {
+public struct ConversationAttributeList: Codable, Sendable, SdkResource {
     /// The type of the object.
     /// - Example: "list"
     public var type: ConversationAttributeListTypeValue?

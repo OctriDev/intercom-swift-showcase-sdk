@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class EmailsNamespace {
+public final class EmailsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists sender email address settings for the workspace. Use this operation to review configured sender addresses and
-/// their verification, domain, and forwarding details.
+    /// Lists sender email address settings for the workspace. Use this operation to review configured sender addresses
+    /// and their verification, domain, and forwarding details.
     ///
     /// Lists all sender email address settings for the workspace
     public func list(
@@ -28,8 +28,8 @@ public class EmailsNamespace {
         )
     }
 
-/// Retrieves a sender email setting by its unique identifier. Use the `id` path parameter to inspect its configured
-/// sender address, domain, verification state, forwarding settings, and associated brand.
+    /// Retrieves a sender email setting by its unique identifier. Use the `id` path parameter to inspect its configured
+    /// sender address, domain, verification state, forwarding settings, and associated brand.
     ///
     /// Fetches a specific email setting by its unique identifier
     public func retrieve(

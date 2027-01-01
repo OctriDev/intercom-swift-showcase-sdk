@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Conversations domain models
-
 /// A pause or resume event for a conversation
-public struct HandlingEvent: Codable {
+public struct HandlingEvent: Codable, Sendable {
     /// A reference to a teammate
     public var teammate: TeammateReference
     /// The type of handling event
@@ -47,7 +45,7 @@ extension HandlingEvent {
 }
 
 /// A reference to a teammate
-public struct TeammateReference: Codable {
+public struct TeammateReference: Codable, Sendable {
     /// The type of teammate
     /// - Example: "admin"
     public var type: TeammateReferenceType
@@ -93,7 +91,7 @@ extension TeammateReference {
 }
 
 /// A list of handling events for a conversation
-public struct HandlingEventList: Codable, SdkResource {
+public struct HandlingEventList: Codable, Sendable, SdkResource {
     /// Array of handling events
     public var handlingEvents: [HandlingEvent]?
     public var sdkResource = SdkResourceContext()

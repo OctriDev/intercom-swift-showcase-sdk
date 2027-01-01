@@ -3,8 +3,6 @@
 
 import Foundation
 
-// TaggedModelsDataConnectors domain models
-
 public typealias DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsList = [
     DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem
 ]
@@ -13,15 +11,10 @@ public typealias DataConnectorVersionDefinitionObjectMappingsItemReferenceMappin
     DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem
 ]
 
-/// Required object value serialized in the `object_mappings[]` wire field.
-public struct DataConnectorVersionDefinitionObjectMappingsItem: Codable {
-    /// Optional `string` value serialized in the `response_object_path` wire field.
+public struct DataConnectorVersionDefinitionObjectMappingsItem: Codable, Sendable {
     public var responseObjectPath: String?
-    /// Optional `string` value serialized in the `intercom_object_type` wire field.
     public var intercomObjectType: String?
-    /// Optional array value serialized in the `attribute_mappings` wire field.
     public var attributeMappings: DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsList?
-    /// Optional array value serialized in the `reference_mappings` wire field.
     public var referenceMappings: DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsList?
 
     enum CodingKeys: String, CodingKey {
@@ -54,13 +47,9 @@ extension DataConnectorVersionDefinitionObjectMappingsItem {
     }
 }
 
-/// Required object value serialized in the `attribute_mappings[]` wire field.
-public struct DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem: Codable {
-    /// Optional `string` value serialized in the `response_attribute_path` wire field.
+public struct DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem: Codable, Sendable {
     public var responseAttributePath: String?
-    /// Optional `string` value serialized in the `intercom_attribute_identifier` wire field.
     public var intercomAttributeIdentifier: String?
-    /// Optional `string` value serialized in the `mapping_type` wire field.
     public var mappingType: String?
 
     enum CodingKeys: String, CodingKey {
@@ -89,15 +78,10 @@ extension DataConnectorVersionDefinitionObjectMappingsItemAttributeMappingsItem 
     }
 }
 
-/// Required object value serialized in the `object_mappings[]` wire field.
-public struct DataConnectorDetailObjectMappingsItem: Codable {
-    /// Optional `string` value serialized in the `response_object_path` wire field.
+public struct DataConnectorDetailObjectMappingsItem: Codable, Sendable {
     public var responseObjectPath: String?
-    /// Optional enumerated value serialized in the `intercom_object_type` wire field.
     public var intercomObjectType: DataConnectorDetailObjectMappingsItemIntercomObjectType?
-    /// Optional array value serialized in the `attribute_mappings` wire field.
     public var attributeMappings: [DataConnectorDetailObjectMappingsItemAttributeMappingsItem]?
-    /// Optional array value serialized in the `reference_mappings` wire field.
     public var referenceMappings: [DataConnectorDetailObjectMappingsItemReferenceMappingsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -133,7 +117,7 @@ extension DataConnectorDetailObjectMappingsItem {
 /// The data connector's configuration at this version. `null` if the snapshot is no longer available. Mirrors the
 /// response of Retrieve a data connector, without `id`, `type`, `created_by_admin_id`, `updated_by_admin_id`,
 /// `created_at`, `updated_at`, `execution_results_url` and `transform_code_block`.
-public struct DataConnectorVersionDefinition: Codable {
+public struct DataConnectorVersionDefinition: Codable, Sendable {
     /// The name of the data connector.
     /// - Example: "Order Status Service"
     public var name: String?
@@ -290,11 +274,8 @@ extension DataConnectorVersionDefinition {
     }
 }
 
-/// Required object value serialized in the `reference_mappings[]` wire field.
-public struct DataConnectorDetailObjectMappingsItemReferenceMappingsItem: Codable {
-    /// Optional enumerated value serialized in the `intercom_object_type` wire field.
+public struct DataConnectorDetailObjectMappingsItemReferenceMappingsItem: Codable, Sendable {
     public var intercomObjectType: DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType?
-    /// Optional `string` value serialized in the `intercom_attribute_identifier` wire field.
     public var intercomAttributeIdentifier: String?
 
     enum CodingKeys: String, CodingKey {
@@ -319,15 +300,10 @@ extension DataConnectorDetailObjectMappingsItemReferenceMappingsItem {
     }
 }
 
-/// Required object value serialized in the `response_fields[]` wire field.
-public struct DataConnectorVersionDefinitionResponseFieldsItem: Codable {
-    /// Optional `string` value serialized in the `path` wire field.
+public struct DataConnectorVersionDefinitionResponseFieldsItem: Codable, Sendable {
     public var path: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional API value serialized in the `example_value` wire field.
     public var exampleValue: JSONValue?
-    /// Optional `boolean` value serialized in the `redacted` wire field.
     public var redacted: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -355,13 +331,9 @@ extension DataConnectorVersionDefinitionResponseFieldsItem {
     }
 }
 
-/// Required object value serialized in the `attribute_mappings[]` wire field.
-public struct DataConnectorDetailObjectMappingsItemAttributeMappingsItem: Codable {
-    /// Optional `string` value serialized in the `response_attribute_path` wire field.
+public struct DataConnectorDetailObjectMappingsItemAttributeMappingsItem: Codable, Sendable {
     public var responseAttributePath: String?
-    /// Optional `string` value serialized in the `intercom_attribute_identifier` wire field.
     public var intercomAttributeIdentifier: String?
-    /// Optional enumerated value serialized in the `mapping_type` wire field.
     public var mappingType: DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingType?
 
     enum CodingKeys: String, CodingKey {
@@ -390,9 +362,7 @@ extension DataConnectorDetailObjectMappingsItemAttributeMappingsItem {
     }
 }
 
-/// Required object value serialized in the `headers[]` wire field.
-public struct DataConnectorVersionDefinitionHeadersItem: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct DataConnectorVersionDefinitionHeadersItem: Codable, Sendable {
     /// - Example: "Authorization"
     public var name: String?
     /// Always `"****"` in responses.
@@ -418,8 +388,7 @@ extension DataConnectorVersionDefinitionHeadersItem {
     }
 }
 
-/// Required object value serialized in the `response_fields[]` wire field.
-public struct DataConnectorDetailResponseFieldsItem: Codable {
+public struct DataConnectorDetailResponseFieldsItem: Codable, Sendable {
     /// The JSON path of the response field.
     /// - Example: "status"
     public var path: String?
@@ -463,7 +432,7 @@ extension DataConnectorDetailResponseFieldsItem {
 }
 
 /// The teammate who created this version.
-public struct DataConnectorVersionAuthor: Codable {
+public struct DataConnectorVersionAuthor: Codable, Sendable {
     /// The unique identifier of the teammate.
     /// - Example: 456
     public var id: Int?
@@ -490,11 +459,8 @@ extension DataConnectorVersionAuthor {
     }
 }
 
-/// Required object value serialized in the `reference_mappings[]` wire field.
-public struct DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem: Codable {
-    /// Optional `string` value serialized in the `intercom_object_type` wire field.
+public struct DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem: Codable, Sendable {
     public var intercomObjectType: String?
-    /// Optional `string` value serialized in the `intercom_attribute_identifier` wire field.
     public var intercomAttributeIdentifier: String?
 
     enum CodingKeys: String, CodingKey {
@@ -516,8 +482,7 @@ extension DataConnectorVersionDefinitionObjectMappingsItemReferenceMappingsItem 
     }
 }
 
-/// Required object value serialized in the `headers[]` wire field.
-public struct DataConnectorDetailHeadersItem: Codable {
+public struct DataConnectorDetailHeadersItem: Codable, Sendable {
     /// The header name.
     /// - Example: "Authorization"
     public var name: String?
@@ -544,17 +509,11 @@ extension DataConnectorDetailHeadersItem {
     }
 }
 
-/// Required object value serialized in the `data_inputs[]` wire field.
-public struct DataConnectorVersionDefinitionDataInputsItem: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct DataConnectorVersionDefinitionDataInputsItem: Codable, Sendable {
     public var name: String?
-    /// Optional `string` value serialized in the `type` wire field.
     public var type: String?
-    /// Optional `string` value serialized in the `description` wire field.
     public var description: String?
-    /// Optional `boolean` value serialized in the `required` wire field.
     public var required: Bool?
-    /// Optional API value serialized in the `default_value` wire field.
     public var defaultValue: JSONValue?
 
     enum CodingKeys: String, CodingKey {
@@ -581,6 +540,55 @@ public struct DataConnectorVersionDefinitionDataInputsItem: Codable {
 }
 
 extension DataConnectorVersionDefinitionDataInputsItem {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.type = try container.sdkDecodeIfPresent(.type)
+        self.description = try container.sdkDecodeIfPresent(.description)
+        self.required = try container.sdkDecodeIfPresent(.required)
+        self.defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
+    }
+}
+
+public struct DataConnectorDetailDataInputsItem: Codable, Sendable {
+    /// The name of the input parameter.
+    /// - Example: "conversation_id"
+    public var name: String?
+    /// The data type of the input.
+    /// - Example: "string"
+    public var type: DataConnectorDetailDataInputsItemType?
+    /// A description of the input parameter.
+    public var description: String?
+    /// Whether this input is required.
+    /// - Example: true
+    public var required: Bool?
+    /// The default value for this input, if any.
+    public var defaultValue: String?
+
+    enum CodingKeys: String, CodingKey {
+        case name
+        case type
+        case description
+        case required
+        case defaultValue = "default_value"
+    }
+
+    public init(
+        name: String? = nil,
+        type: DataConnectorDetailDataInputsItemType? = nil,
+        description: String? = nil,
+        required: Bool? = nil,
+        defaultValue: String? = nil
+    ) {
+        self.name = name
+        self.type = type
+        self.description = description
+        self.required = required
+        self.defaultValue = defaultValue
+    }
+}
+
+extension DataConnectorDetailDataInputsItem {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.name = try container.sdkDecodeIfPresent(.name)

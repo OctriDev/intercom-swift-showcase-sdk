@@ -32,14 +32,11 @@ extension ConversationsMethods {
     /// not yield a result.…
     ///
     /// - Parameters:
-    ///   - query: Required API value serialized in the `query` wire field.
     ///   - includeMonitors: If set to true, the response will include a
     ///     `monitor_evaluations` array on each conversation with any QA monitor results
     ///     that flagged it.
     ///   - includeScorecards: If set to true, the response will include a
     ///     `scorecards` array on each conversation with any QA scorecard results.
-    ///   - pagination: Optional object value serialized in the `pagination` wire
-    ///     field.
     public static func searchConversations(
         config: ClientConfig,
         query: SearchRequestQuery,

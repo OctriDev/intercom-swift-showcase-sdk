@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsConversation domain models
-
 /// A deleted conversation record containing its ID, metrics retained status and deletion timestamp.
-public struct DeletedConversationItem: Codable {
+public struct DeletedConversationItem: Codable, Sendable {
     /// String representing the object's type. Always has the value `conversation`.
     /// - Example: "conversation"
     public var type: String?

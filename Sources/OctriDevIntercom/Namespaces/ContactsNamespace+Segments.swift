@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Lists the segments associated with a specific contact. Use the `contact_id` path parameter to identify the contact
-/// whose segments you want to retrieve.
+    /// Lists the segments associated with a specific contact. Use the `contact_id` path parameter to identify the
+    /// contact whose segments you want to retrieve.
     ///
     /// You can fetch a list of segments that are associated to a contact.
     public func listSegments(

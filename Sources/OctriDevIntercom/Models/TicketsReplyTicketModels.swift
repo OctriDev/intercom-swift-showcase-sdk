@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Tickets domain models
-
-public indirect enum ContactReplyTicketRequest {
+public indirect enum ContactReplyTicketRequest: Sendable {
     case contactReplyTicketIntercomUserIdRequest(ContactReplyTicketIntercomUserIdRequest)
     case contactReplyTicketUserIdRequest(ContactReplyTicketUserIdRequest)
     case contactReplyTicketEmailRequest(ContactReplyTicketEmailRequest)
@@ -15,9 +13,10 @@ extension ContactReplyTicketRequest: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,18 +38,10 @@ extension ContactReplyTicketRequest: Codable {
 }
 
 extension ContactReplyTicketRequest {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ContactReplyTicketIntercomUserIdRequest.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .contactReplyTicketIntercomUserIdRequest(value)
-        }
-        if let value = try? container.decode(ContactReplyTicketUserIdRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .contactReplyTicketUserIdRequest(value)
-        }
-        if let value = try? container.decode(ContactReplyTicketEmailRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .contactReplyTicketEmailRequest(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ContactReplyTicketIntercomUserIdRequest.self, as: Self.contactReplyTicketIntercomUserIdRequest)
+        closest.offer(ContactReplyTicketUserIdRequest.self, as: Self.contactReplyTicketUserIdRequest)
+        closest.offer(ContactReplyTicketEmailRequest.self, as: Self.contactReplyTicketEmailRequest)
     }
 }
 
@@ -72,10 +63,8 @@ extension ContactReplyTicketRequest {
 }
 
 /// Payload of the request to reply on behalf of a contact using their `user_id`
-public struct ContactReplyTicketUserIdRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct ContactReplyTicketUserIdRequest: Codable, Sendable {
     public var messageType: ContactReplyTicketUserIdRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     public var type: ContactReplyTicketUserIdRequestType
     /// The text body of the comment.
     public var body: String
@@ -139,10 +128,8 @@ extension ContactReplyTicketUserIdRequest {
 }
 
 /// Payload of the request to reply on behalf of a contact using their `intercom_user_id`
-public struct ContactReplyTicketIntercomUserIdRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct ContactReplyTicketIntercomUserIdRequest: Codable, Sendable {
     public var messageType: ContactReplyTicketIntercomUserIdRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     public var type: ContactReplyTicketIntercomUserIdRequestType
     /// The text body of the comment.
     public var body: String
@@ -205,8 +192,7 @@ extension ContactReplyTicketIntercomUserIdRequest {
     }
 }
 
-/// Required object value serialized in the `reply_options[]` wire field.
-public struct ContactReplyTicketIntercomUserIdRequestReplyOptionsItem: Codable {
+public struct ContactReplyTicketIntercomUserIdRequestReplyOptionsItem: Codable, Sendable {
     /// The text of the chosen reply option.
     public var text: String
     /// The unique identifier for the quick reply option selected.
@@ -233,8 +219,7 @@ extension ContactReplyTicketIntercomUserIdRequestReplyOptionsItem {
     }
 }
 
-/// Required object value serialized in the `reply_options[]` wire field.
-public struct ContactReplyTicketEmailRequestReplyOptionsItem: Codable {
+public struct ContactReplyTicketEmailRequestReplyOptionsItem: Codable, Sendable {
     /// The text of the chosen reply option.
     public var text: String
     /// The unique identifier for the quick reply option selected.
@@ -262,7 +247,7 @@ extension ContactReplyTicketEmailRequestReplyOptionsItem {
 }
 
 /// A Ticket Part representing a note, comment, or quick_reply on a ticket
-public struct TicketReply: Codable, SdkResource {
+public struct TicketReply: Codable, Sendable, SdkResource {
     /// Always ticket_part
     /// - Example: "ticket_part"
     public var type: TicketReplyType?
@@ -348,8 +333,7 @@ extension TicketReply {
     }
 }
 
-/// Required object value serialized in the `reply_options[]` wire field.
-public struct AdminReplyTicketRequestReplyOptionsItem: Codable {
+public struct AdminReplyTicketRequestReplyOptionsItem: Codable, Sendable {
     /// The text to display in this quick reply option.
     public var text: String
     /// A unique identifier for this quick reply option. This value will be available within the metadata of the
@@ -377,8 +361,7 @@ extension AdminReplyTicketRequestReplyOptionsItem {
     }
 }
 
-/// Required object value serialized in the `reply_options[]` wire field.
-public struct ContactReplyTicketUserIdRequestReplyOptionsItem: Codable {
+public struct ContactReplyTicketUserIdRequestReplyOptionsItem: Codable, Sendable {
     /// The text of the chosen reply option.
     public var text: String
     /// The unique identifier for the quick reply option selected.
@@ -406,12 +389,11 @@ extension ContactReplyTicketUserIdRequestReplyOptionsItem {
 }
 
 /// Payload of the request to reply on behalf of an admin
-public struct AdminReplyTicketRequest: Codable {
+public struct AdminReplyTicketRequest: Codable, Sendable {
     /// The type of reply. Tracker tickets and back-office tickets that are not shared with the customer do not
     /// support `comment`; use `note` instead.
     /// - Example: "comment"
     public var messageType: AdminReplyTicketRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     /// - Example: "admin"
     public var type: AdminReplyTicketRequestType
     /// The id of the admin who is authoring the comment.
@@ -499,10 +481,8 @@ extension AdminReplyTicketRequest {
 }
 
 /// Payload of the request to reply on behalf of a contact using their `email`
-public struct ContactReplyTicketEmailRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct ContactReplyTicketEmailRequest: Codable, Sendable {
     public var messageType: ContactReplyTicketEmailRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     public var type: ContactReplyTicketEmailRequestType
     /// The text body of the comment.
     public var body: String
@@ -568,7 +548,7 @@ extension ContactReplyTicketEmailRequest {
 /// A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated` webhook topic.
 /// `original` holds the locale code the reply was written in; every other key holds the reply translated into that
 /// locale.
-public struct TicketReplyTranslations: Codable {
+public struct TicketReplyTranslations: Codable, Sendable {
     /// The locale code identifying the language the reply was originally written in.
     /// - Example: "en"
     public var original: String
@@ -609,4 +589,20 @@ public struct TicketReplyPartType: SdkOpenEnum {
     public static let note: Self = "note"
     public static let comment: Self = "comment"
     public static let quickReply: Self = "quick_reply"
+}
+
+public struct ContactReplyTicketUserIdRequestType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let user: Self = "user"
+}
+
+public struct ContactReplyTicketIntercomUserIdRequestMessageType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let comment: Self = "comment"
 }

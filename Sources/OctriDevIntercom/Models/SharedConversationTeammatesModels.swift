@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedConversation domain models
-
 /// The list of teammates who participated in the conversation (wrote at least one conversation part).
-public struct ConversationTeammates: Codable {
+public struct ConversationTeammates: Codable, Sendable {
     /// The type of the object - `admin.list`.
     /// - Example: "admin.list"
     public var type: String?
@@ -32,8 +30,7 @@ extension ConversationTeammates {
     }
 }
 
-/// Optional object value serialized in the `value` wire field.
-public struct ConversationAttributeUpdatedByUserValue: Codable {
+public struct ConversationAttributeUpdatedByUserValue: Codable, Sendable {
     /// Current value of the CDA updated
     /// - Example: "High"
     public var name: String?
@@ -61,7 +58,7 @@ extension ConversationAttributeUpdatedByUserValue {
 }
 
 /// Properties of the attachment files in a conversation part
-public struct ConversationAttachmentFiles: Codable {
+public struct ConversationAttachmentFiles: Codable, Sendable {
     /// The content type of the file
     /// - Example: "application/json"
     public var contentType: String?
@@ -94,8 +91,7 @@ extension ConversationAttachmentFiles {
     }
 }
 
-/// Optional object value serialized in the `workflow` wire field.
-public struct ConversationAttributeUpdatedByWorkflowWorkflow: Codable {
+public struct ConversationAttributeUpdatedByWorkflowWorkflow: Codable, Sendable {
     /// Name of the workflow
     /// - Example: "Workflow 1"
     public var name: String?
@@ -118,7 +114,7 @@ extension ConversationAttributeUpdatedByWorkflowWorkflow {
 
 /// A reference linking a conversation to a record in an external helpdesk or CRM system, surfaced for Fin
 /// Standalone workspaces.
-public struct ConversationExternalReference: Codable {
+public struct ConversationExternalReference: Codable, Sendable {
     /// The type of external system the reference points to. Possible values include `zendesk_ticket`,
     /// `zendesk_sunshine_conversation`, `salesforce_case`, `salesforce_in_app_message_conversation`,
     /// `freshdesk_ticket`, `freshchat_conversation`, `hubspot_conversation`, `custom_helpdesk_conversation`,
@@ -149,8 +145,7 @@ extension ConversationExternalReference {
     }
 }
 
-/// Required object value serialized in the `quick_reply_options[]` wire field.
-public struct ConversationPartMetadataQuickReplyOptionsItem: Codable {
+public struct ConversationPartMetadataQuickReplyOptionsItem: Codable, Sendable {
     /// The text to display in this quick reply option.
     public var text: String
     /// A unique identifier for this quick reply option. This value will be available within the metadata of the
@@ -185,7 +180,7 @@ extension ConversationPartMetadataQuickReplyOptionsItem {
 }
 
 /// Metadata for a conversation part
-public struct ConversationPartMetadata: Codable {
+public struct ConversationPartMetadata: Codable, Sendable {
     /// The quick reply options sent by the Admin or bot, presented in this conversation part.
     public var quickReplyOptions: [ConversationPartMetadataQuickReplyOptionsItem]?
     /// The unique identifier for the quick reply option that was clicked by the end user.
@@ -220,8 +215,7 @@ extension ConversationPartMetadata {
     }
 }
 
-/// Optional object value serialized in the `attribute` wire field.
-public struct ConversationAttributeUpdatedByWorkflowAttribute: Codable {
+public struct ConversationAttributeUpdatedByWorkflowAttribute: Codable, Sendable {
     /// Name of the CDA updated
     /// - Example: "flight_category"
     public var name: String?
@@ -244,14 +238,12 @@ extension ConversationAttributeUpdatedByWorkflowAttribute {
 
 /// A list of Conversation Part objects for each part message in the conversation. This is only returned when
 /// Retrieving a Conversation, and ignored when Listing all Conversations. There is a limit of 500 parts.
-public struct ConversationParts: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct ConversationParts: Codable, Sendable {
     /// - Example: "conversation_part.list"
     public var type: ConversationPartsType?
     /// A list of Conversation Part objects for each part message in the conversation. This is only returned when
     /// Retrieving a Conversation, and ignored when Listing all Conversations. There is a limit of 500 parts.
     public var conversationParts: [ConversationPart]?
-    /// Optional `integer` value serialized in the `total_count` wire field.
     /// - Example: 1
     public var totalCount: Int?
 
@@ -282,7 +274,7 @@ extension ConversationParts {
 }
 
 /// Details of first response time of assigned team in seconds.
-public struct ConversationResponseTime: Codable {
+public struct ConversationResponseTime: Codable, Sendable {
     /// Id of the assigned team.
     /// - Example: 100
     public var teamId: Int?
@@ -315,8 +307,7 @@ extension ConversationResponseTime {
     }
 }
 
-/// Optional object value serialized in the `attribute` wire field.
-public struct ConversationAttributeUpdatedByUserAttribute: Codable {
+public struct ConversationAttributeUpdatedByUserAttribute: Codable, Sendable {
     /// Name of the CDA updated
     /// - Example: "Priority"
     public var name: String?
@@ -339,10 +330,8 @@ extension ConversationAttributeUpdatedByUserAttribute {
 
 /// Contains details about Custom Data Attributes (CDAs) that were modified by an admin (operator) for conversation
 /// part type conversation_attribute_updated_by_admin .
-public struct ConversationAttributeUpdatedByAdmin: Codable {
-    /// Optional object value serialized in the `attribute` wire field.
+public struct ConversationAttributeUpdatedByAdmin: Codable, Sendable {
     public var attribute: ConversationAttributeUpdatedByAdminAttribute?
-    /// Optional object value serialized in the `value` wire field.
     public var value: ConversationAttributeUpdatedByAdminValue?
 
     enum CodingKeys: String, CodingKey {
@@ -369,7 +358,7 @@ extension ConversationAttributeUpdatedByAdmin {
 
 /// The type of the conversation part that started this conversation. Can be Contact, Admin, Campaign, Automated or
 /// Operator initiated.
-public struct ConversationSource: Codable {
+public struct ConversationSource: Codable, Sendable {
     /// The origin of this conversation.
     /// - Example: "email"
     public var type: String?
@@ -464,8 +453,7 @@ extension ConversationSource {
     }
 }
 
-/// Optional object value serialized in the `value` wire field.
-public struct ConversationAttributeUpdatedByWorkflowValue: Codable {
+public struct ConversationAttributeUpdatedByWorkflowValue: Codable, Sendable {
     /// Value of the CDA updated
     /// - Example: "vip_status"
     public var name: String?
@@ -486,8 +474,7 @@ extension ConversationAttributeUpdatedByWorkflowValue {
     }
 }
 
-/// Required object value serialized in the `reply_to[]` wire field.
-public struct ConversationSourceReplyToItem: Codable {
+public struct ConversationSourceReplyToItem: Codable, Sendable {
     /// The Reply-To email address.
     /// - Example: "replies@example.com"
     public var email: String?
@@ -521,7 +508,7 @@ extension ConversationSourceReplyToItem {
 }
 
 /// The channel through which a conversation was originally initiated and its current channel.
-public struct ConversationChannel: Codable {
+public struct ConversationChannel: Codable, Sendable {
     /// The channel through which the conversation was originally initiated. Possible values include `messenger`,
     /// `zendesk_sunshine`, `zendesk_ticket`, `twitter`, `email`. Returns `null` if channel data is unavailable.
     /// - Example: "messenger"

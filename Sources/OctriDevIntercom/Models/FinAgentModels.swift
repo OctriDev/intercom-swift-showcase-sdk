@@ -3,10 +3,7 @@
 
 import Foundation
 
-// FinAgent domain models
-
-/// Typed representation of the `SubmitFinCsatUnprocessableEntityError` API schema.
-public struct SubmitFinCsatUnprocessableEntityError: Codable {
+public struct SubmitFinCsatUnprocessableEntityError: Codable, Sendable {
     /// Validation messages keyed by the field they apply to, or `base` for conversation-level failures.
     /// - Example: {"base":"The rating window for this conversation has closed"}
     public var errors: [String: String]?

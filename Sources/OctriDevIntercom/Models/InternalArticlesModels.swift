@@ -3,10 +3,8 @@
 
 import Foundation
 
-// InternalArticles domain models
-
 /// You can Update an Internal Article
-public struct UpdateInternalArticleRequest: Codable {
+public struct UpdateInternalArticleRequest: Codable, Sendable {
     /// The title of the article.
     /// - Example: "Thanks for everything"
     public var title: String?
@@ -56,7 +54,7 @@ public struct UpdateInternalArticleRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case folderId = "folder_id"
         case audienceIds = "audience_ids"
     }
@@ -122,7 +120,7 @@ extension UpdateInternalArticleRequest {
 }
 
 /// This will return a list of internal articles for the App.
-public struct InternalArticleList: Codable, SdkResource {
+public struct InternalArticleList: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: InternalArticleListType?
@@ -168,7 +166,7 @@ extension InternalArticleList {
 }
 
 /// You can create an Internal Article
-public struct CreateInternalArticleRequest: Codable {
+public struct CreateInternalArticleRequest: Codable, Sendable {
     /// The title of the article.
     /// - Example: "Thanks for everything"
     public var title: String
@@ -218,7 +216,7 @@ public struct CreateInternalArticleRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case folderId = "folder_id"
         case audienceIds = "audience_ids"
     }
@@ -284,7 +282,7 @@ extension CreateInternalArticleRequest {
 }
 
 /// Response returned when an object is deleted
-public struct DeletedInternalArticleObject: Codable, SdkResource {
+public struct DeletedInternalArticleObject: Codable, Sendable, SdkResource {
     /// The unique identifier for the internal article which you provided in the URL.
     /// - Example: "6890762"
     public var id: String?

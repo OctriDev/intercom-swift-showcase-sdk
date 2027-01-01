@@ -3,12 +3,10 @@
 
 import Foundation
 
-// TaggedModelsJobs domain models
-
 /// Jobs are tasks that are processed asynchronously by the Intercom system after being enqueued via the API. This
 /// allows for efficient handling of operations that may take time to complete, such as data imports or exports. You
 /// can check the status of your jobs to monitor their progress and ensure they are completed successfully.
-public struct Jobs: Codable, SdkResource {
+public struct Jobs: Codable, Sendable, SdkResource {
     /// The id of the job that's currently being processed or has completed.
     /// - Example: 20
     public var id: String

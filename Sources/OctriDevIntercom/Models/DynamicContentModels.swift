@@ -3,10 +3,8 @@
 
 import Foundation
 
-// DynamicContent domain models
-
 /// The request payload for creating dynamic content.
-public struct DynamicContentCreateRequest: Codable {
+public struct DynamicContentCreateRequest: Codable, Sendable {
     /// The name of the dynamic content. Must be unique in the workspace.
     /// - Example: "Support phone number"
     public var name: String
@@ -57,8 +55,7 @@ extension DynamicContentCreateRequest {
 }
 
 /// A paginated list of dynamic content.
-public struct DynamicContentList: Codable, SdkResource {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct DynamicContentList: Codable, Sendable, SdkResource {
     /// - Example: "list"
     public var type: DynamicContentListType?
     /// An array of dynamic content objects.
@@ -117,7 +114,7 @@ extension DynamicContentList {
 
 /// A variation of a dynamic content. Provide `text_content` for inline dynamic content, or `body` for block dynamic
 /// content.
-public struct DynamicContentVariationRequest: Codable {
+public struct DynamicContentVariationRequest: Codable, Sendable {
     /// The locale of the variation. Each locale can appear once per brand.
     /// - Example: "en"
     public var locale: String
@@ -146,7 +143,7 @@ public struct DynamicContentVariationRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case brandId = "brand_id"
     }
 
@@ -191,7 +188,7 @@ extension DynamicContentVariationRequest {
 }
 
 /// The request payload for updating dynamic content. All fields are optional — only provided fields are updated.
-public struct DynamicContentUpdateRequest: Codable {
+public struct DynamicContentUpdateRequest: Codable, Sendable {
     /// The name of the dynamic content. Must be unique in the workspace. Renaming doesn't change the `key`.
     /// - Example: "Support phone number"
     public var name: String?
@@ -240,7 +237,6 @@ extension DynamicContentUpdateRequest {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct DynamicContentListType: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsAiAgent domain models
-
 /// Data related to AI Agent involvement in the conversation.
-public struct AiAgent: Codable {
+public struct AiAgent: Codable, Sendable {
     /// The type of the source that triggered AI Agent involvement in the conversation.
     /// - Example: "workflow"
     public var sourceType: AiAgentSourceType?
@@ -32,7 +30,7 @@ public struct AiAgent: Codable {
     /// The time when the AI agent rating was last updated.
     /// - Example: 1663597260
     public var updatedAt: Int?
-    /// Optional object value serialized in the `content_sources` wire field.
+    /// Content Source List
     public var contentSources: ContentSourcesList?
 
     enum CodingKeys: String, CodingKey {

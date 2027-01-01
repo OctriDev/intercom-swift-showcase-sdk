@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Conversations domain models
-
-public indirect enum ContactReplyConversationRequest {
+public indirect enum ContactReplyConversationRequest: Sendable {
     case contactReplyIntercomUserIdRequest(ContactReplyIntercomUserIdRequest)
     case contactReplyEmailRequest(ContactReplyEmailRequest)
     case contactReplyUserIdRequest(ContactReplyUserIdRequest)
@@ -15,9 +13,10 @@ extension ContactReplyConversationRequest: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,17 +38,10 @@ extension ContactReplyConversationRequest: Codable {
 }
 
 extension ContactReplyConversationRequest {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ContactReplyIntercomUserIdRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .contactReplyIntercomUserIdRequest(value)
-        }
-        if let value = try? container.decode(ContactReplyEmailRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .contactReplyEmailRequest(value)
-        }
-        if let value = try? container.decode(ContactReplyUserIdRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .contactReplyUserIdRequest(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ContactReplyIntercomUserIdRequest.self, as: Self.contactReplyIntercomUserIdRequest)
+        closest.offer(ContactReplyEmailRequest.self, as: Self.contactReplyEmailRequest)
+        closest.offer(ContactReplyUserIdRequest.self, as: Self.contactReplyUserIdRequest)
     }
 }
 
@@ -66,7 +58,7 @@ extension ContactReplyConversationRequest {
     }
 }
 
-public indirect enum ReplyConversationRequest {
+public indirect enum ReplyConversationRequest: Sendable {
     case contactReplyConversationRequest(ContactReplyConversationRequest)
     case adminReplyConversationRequest(AdminReplyConversationRequest)
 }
@@ -75,9 +67,10 @@ extension ReplyConversationRequest: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -98,14 +91,9 @@ extension ReplyConversationRequest: Codable {
 }
 
 extension ReplyConversationRequest {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ContactReplyConversationRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .contactReplyConversationRequest(value)
-        }
-        if let value = try? container.decode(AdminReplyConversationRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .adminReplyConversationRequest(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ContactReplyConversationRequest.self, as: Self.contactReplyConversationRequest)
+        closest.offer(AdminReplyConversationRequest.self, as: Self.adminReplyConversationRequest)
     }
 }
 
@@ -121,8 +109,7 @@ extension ReplyConversationRequest {
     }
 }
 
-/// Required object value serialized in the `reply_options[]` wire field.
-public struct ContactReplyIntercomUserIdRequestReplyOptionsItem: Codable {
+public struct ContactReplyIntercomUserIdRequestReplyOptionsItem: Codable, Sendable {
     /// The text of the chosen reply option.
     public var text: String
     /// The unique identifier for the quick reply option selected.
@@ -149,8 +136,7 @@ extension ContactReplyIntercomUserIdRequestReplyOptionsItem {
     }
 }
 
-/// Required object value serialized in the `reply_options[]` wire field.
-public struct ContactReplyUserIdRequestReplyOptionsItem: Codable {
+public struct ContactReplyUserIdRequestReplyOptionsItem: Codable, Sendable {
     /// The text of the chosen reply option.
     public var text: String
     /// The unique identifier for the quick reply option selected.
@@ -178,11 +164,9 @@ extension ContactReplyUserIdRequestReplyOptionsItem {
 }
 
 /// Payload of the request to reply on behalf of an admin
-public struct AdminReplyConversationRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct AdminReplyConversationRequest: Codable, Sendable {
     /// - Example: "comment"
     public var messageType: AdminReplyConversationRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     /// - Example: "admin"
     public var type: AdminReplyConversationRequestType
     /// The id of the admin who is authoring the comment.
@@ -268,10 +252,8 @@ extension AdminReplyConversationRequest {
 }
 
 /// Payload of the request to reply on behalf of a contact using their `intercom_user_id`
-public struct ContactReplyIntercomUserIdRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct ContactReplyIntercomUserIdRequest: Codable, Sendable {
     public var messageType: ContactReplyIntercomUserIdRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     public var type: ContactReplyIntercomUserIdRequestType
     /// The text body of the comment.
     public var body: String
@@ -340,8 +322,7 @@ extension ContactReplyIntercomUserIdRequest {
     }
 }
 
-/// Required object value serialized in the `reply_options[]` wire field.
-public struct ContactReplyEmailRequestReplyOptionsItem: Codable {
+public struct ContactReplyEmailRequestReplyOptionsItem: Codable, Sendable {
     /// The text of the chosen reply option.
     public var text: String
     /// The unique identifier for the quick reply option selected.
@@ -369,10 +350,8 @@ extension ContactReplyEmailRequestReplyOptionsItem {
 }
 
 /// Payload of the request to reply on behalf of a contact using their `user_id`
-public struct ContactReplyUserIdRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct ContactReplyUserIdRequest: Codable, Sendable {
     public var messageType: ContactReplyUserIdRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     public var type: ContactReplyUserIdRequestType
     /// The text body of the comment.
     public var body: String
@@ -447,8 +426,7 @@ extension ContactReplyUserIdRequest {
     }
 }
 
-/// Typed representation of the `QuickReplyOption` API schema.
-public struct QuickReplyOption: Codable {
+public struct QuickReplyOption: Codable, Sendable {
     /// The text to display in this quick reply option.
     public var text: String
     /// A unique identifier for this quick reply option. This value will be available within the metadata of the
@@ -477,10 +455,8 @@ extension QuickReplyOption {
 }
 
 /// Payload of the request to reply on behalf of a contact using their `email`
-public struct ContactReplyEmailRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct ContactReplyEmailRequest: Codable, Sendable {
     public var messageType: ContactReplyEmailRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     public var type: ContactReplyEmailRequestType
     /// The text body of the comment.
     public var body: String
@@ -549,7 +525,6 @@ extension ContactReplyEmailRequest {
     }
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
 public struct ContactReplyIntercomUserIdRequestMessageType: SdkOpenEnum {
     public let rawValue: String
 
@@ -558,7 +533,6 @@ public struct ContactReplyIntercomUserIdRequestMessageType: SdkOpenEnum {
     public static let comment: Self = "comment"
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
 public struct AdminReplyConversationRequestMessageType: SdkOpenEnum {
     public let rawValue: String
 
@@ -569,7 +543,6 @@ public struct AdminReplyConversationRequestMessageType: SdkOpenEnum {
     public static let quickReply: Self = "quick_reply"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct ContactReplyUserIdRequestType: SdkOpenEnum {
     public let rawValue: String
 
@@ -578,7 +551,6 @@ public struct ContactReplyUserIdRequestType: SdkOpenEnum {
     public static let user: Self = "user"
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
 public struct ContactReplyUserIdRequestMessageType: SdkOpenEnum {
     public let rawValue: String
 
@@ -587,11 +559,34 @@ public struct ContactReplyUserIdRequestMessageType: SdkOpenEnum {
     public static let comment: Self = "comment"
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
 public struct ContactReplyEmailRequestMessageType: SdkOpenEnum {
     public let rawValue: String
 
     public init(rawValue: String) { self.rawValue = rawValue }
 
     public static let comment: Self = "comment"
+}
+
+public struct ContactReplyIntercomUserIdRequestType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let user: Self = "user"
+}
+
+public struct ContactReplyEmailRequestType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let user: Self = "user"
+}
+
+public struct AdminReplyConversationRequestType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let admin: Self = "admin"
 }

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsBanners domain models
-
 /// The result of dismissing a banner for a contact.
-public struct BannerDismiss: Codable, SdkResource {
+public struct BannerDismiss: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `banner_dismiss`.
     /// - Example: "banner_dismiss"
     public var type: String?
@@ -43,7 +41,7 @@ extension BannerDismiss {
 /// The action a contact can take on the banner, or `null` when the banner has no action. The fields present depend
 /// on `type`: `url` (`label`, `target`), `reaction` (`reaction_set`), `email_collector`, or `product_tour`
 /// (`tour_id`, `tour_url`).
-public struct BannerAction: Codable {
+public struct BannerAction: Codable, Sendable {
     /// The kind of action. One of `url`, `reaction`, `email_collector`, or `product_tour`.
     /// - Example: "url"
     public var type: String?
@@ -100,8 +98,7 @@ extension BannerAction {
     }
 }
 
-/// Required object value serialized in the `reaction_set[]` wire field.
-public struct BannerActionReactionSetItem: Codable {
+public struct BannerActionReactionSetItem: Codable, Sendable {
     /// The reaction's position in the set.
     public var index: Int?
     /// The reaction's unicode emoji.
@@ -128,7 +125,7 @@ extension BannerActionReactionSetItem {
 }
 
 /// A banner the contact currently matches, with the content and view identifier needed to display and dismiss it.
-public struct Banner: Codable {
+public struct Banner: Codable, Sendable {
     /// String representing the object's type. Always has the value `banner`.
     /// - Example: "banner"
     public var type: String?

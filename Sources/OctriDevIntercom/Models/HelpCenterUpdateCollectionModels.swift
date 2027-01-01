@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HelpCenter domain models
-
 /// You can update a collection
-public struct UpdateCollectionRequest: Codable {
+public struct UpdateCollectionRequest: Codable, Sendable {
     /// The name of the collection. For multilingual collections, this will be the name of the default language's
     /// content.
     /// - Example: "collection 51"
@@ -32,7 +30,7 @@ public struct UpdateCollectionRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case translatedContent = "translated_content"
         case parentId = "parent_id"
     }

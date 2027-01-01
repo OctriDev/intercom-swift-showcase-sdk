@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Visitors domain models
-
 /// The unique identifiers retained after converting or merging.
-public struct ConvertVisitorRequestUser: Codable {
+public struct ConvertVisitorRequestUser: Codable, Sendable {
     /// The unique identifier for the contact which is given by Intercom.
     /// - Example: "8a88a590-e1c3-41e2-a502-e0649dbf721c"
     public var id: String?
@@ -40,7 +38,7 @@ extension ConvertVisitorRequestUser {
 }
 
 /// You can merge a Visitor to a Contact of role type lead or user.
-public struct ConvertVisitorRequest: Codable {
+public struct ConvertVisitorRequest: Codable, Sendable {
     /// Represents the role of the Contact model. Accepts `lead` or `user`.
     /// - Example: "user"
     public var type: String
@@ -72,7 +70,7 @@ extension ConvertVisitorRequest {
 }
 
 /// The unique identifiers to convert a single Visitor.
-public struct ConvertVisitorRequestVisitor: Codable {
+public struct ConvertVisitorRequestVisitor: Codable, Sendable {
     /// The unique identifier for the contact which is given by Intercom.
     /// - Example: "8a88a590-e1c3-41e2-a502-e0649dbf721c"
     public var id: String?

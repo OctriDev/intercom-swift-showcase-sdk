@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsArticles domain models
-
 /// An instance of highlighted summary text.
-public struct ArticleSearchHighlightsHighlightedSummaryItemItem: Codable {
+public struct ArticleSearchHighlightsHighlightedSummaryItemItem: Codable, Sendable {
     /// The type of text - `highlight` or `plain`.
     /// - Example: "How to highlight "
     public var type: ArticleSearchHighlightsHighlightedSummaryItemItemType?
@@ -34,7 +32,7 @@ extension ArticleSearchHighlightsHighlightedSummaryItemItem {
 }
 
 /// The results of an Article search
-public struct ArticleSearchResponse: Codable, SdkResource {
+public struct ArticleSearchResponse: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: ArticleSearchResponseType?
@@ -80,7 +78,7 @@ extension ArticleSearchResponse {
 }
 
 /// A highlighted article title.
-public struct ArticleSearchHighlightsHighlightedTitleItem: Codable {
+public struct ArticleSearchHighlightsHighlightedTitleItem: Codable, Sendable {
     /// The type of text - `highlight` or `plain`.
     /// - Example: "The highlight is "
     public var type: ArticleSearchHighlightsHighlightedTitleItemType?
@@ -108,7 +106,7 @@ extension ArticleSearchHighlightsHighlightedTitleItem {
 }
 
 /// The highlighted results of an Article search. In the examples provided my search query is always "my query".
-public struct ArticleSearchHighlights: Codable {
+public struct ArticleSearchHighlights: Codable, Sendable {
     /// The ID of the corresponding article.
     /// - Example: "123"
     public var articleId: String?
@@ -144,7 +142,7 @@ extension ArticleSearchHighlights {
 }
 
 /// An object containing the results of the search.
-public struct ArticleSearchResponseData: Codable {
+public struct ArticleSearchResponseData: Codable, Sendable {
     /// An array of Article objects
     public var articles: [Article]?
     /// A corresponding array of highlighted Article content

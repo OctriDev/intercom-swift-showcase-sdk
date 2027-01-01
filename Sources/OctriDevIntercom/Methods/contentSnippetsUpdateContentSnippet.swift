@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ContentSnippetsMethods {
-    public struct UpdateContentSnippetOptions: Codable {
+    public struct UpdateContentSnippetOptions: Codable, Sendable {
         public var id: String
         public var intercomVersion: IntercomVersion?
         public var title: String?

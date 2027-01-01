@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsInternalArticles domain models
-
 /// The data returned about your internal articles when you list them.
-public struct InternalArticleListItem: Codable {
+public struct InternalArticleListItem: Codable, Sendable {
     /// The type of object - `internal_article`.
     /// - Example: "internal_article"
     public var type: InternalArticleListItemType?
@@ -127,7 +125,7 @@ extension InternalArticleListItem {
 }
 
 /// The results of an Internal Article search
-public struct InternalArticleSearchResponse: Codable, SdkResource {
+public struct InternalArticleSearchResponse: Codable, Sendable, SdkResource {
     /// The type of the object - `list`.
     /// - Example: "list"
     public var type: InternalArticleSearchResponseType?
@@ -173,7 +171,7 @@ extension InternalArticleSearchResponse {
 }
 
 /// An object containing the results of the search.
-public struct InternalArticleSearchResponseData: Codable {
+public struct InternalArticleSearchResponseData: Codable, Sendable {
     /// An array of Internal Article objects
     public var internalArticles: [InternalArticle]?
 

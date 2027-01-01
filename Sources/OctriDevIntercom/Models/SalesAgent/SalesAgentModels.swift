@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsSalesAgent domain models
-
 /// Data related to Sales Agent involvement in the conversation.
-public struct SalesAgent: Codable {
+public struct SalesAgent: Codable, Sendable {
     /// The fixed outcome of the sales agent interaction, used for billing and tracking.
     /// - Example: "qualified"
     public var outcome: SalesAgentOutcome?

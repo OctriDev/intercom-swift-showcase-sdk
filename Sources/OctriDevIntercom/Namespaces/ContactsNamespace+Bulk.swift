@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Creates multiple contacts without updating contacts that already exist. Submit up to 100 contact objects in
-/// `contacts`; duplicate `email` or `external_id` values cause those items to be rejected while other contacts in the
-/// batch can still be created. Poll `GET /contacts/bulk/{id}` with the returned job ID to check asynchronous
-/// processing; created contact IDs are not included in the job response.
+    /// Creates multiple contacts without updating contacts that already exist. Submit up to 100 contact objects in
+    /// `contacts`; duplicate `email` or `external_id` values cause those items to be rejected while other contacts in
+    /// the batch can still be created. Poll `GET /contacts/bulk/{id}` with the returned job ID to check asynchronous
+    /// processing; created contact IDs are not included in the job response.
     ///
     /// You can bulk create contacts by submitting an array of contact objects. This is a **strict create** and never
     /// updates an existing contact. The endpoint creates an async job that processes the items in the background. Use
@@ -40,9 +40,9 @@ extension ContactsNamespace {
         )
     }
 
-/// Updates multiple contacts in one asynchronous bulk job. Include each contact's `id` and the fields to change in
-/// `contacts`, with no more than 100 contacts per request; tag changes are best-effort, and unknown tag IDs are
-/// skipped. Poll `GET /contacts/bulk/{id}` with the returned job ID to check the job status.
+    /// Updates multiple contacts in one asynchronous bulk job. Include each contact's `id` and the fields to change in
+    /// `contacts`, with no more than 100 contacts per request; tag changes are best-effort, and unknown tag IDs are
+    /// skipped. Poll `GET /contacts/bulk/{id}` with the returned job ID to check the job status.
     ///
     /// You can bulk update contacts by submitting an array of contact objects with the fields to update. Each contact
     /// must include an `id` field identifying the contact to update. You can also add or remove tags on each contact by
@@ -67,10 +67,10 @@ extension ContactsNamespace {
         )
     }
 
-/// Deletes contacts permanently in a background bulk job. Include up to 100 contact IDs in `contacts`; an item for a
-/// contact that does not exist or cannot be deleted fails without stopping the rest of the batch. Poll `GET
-/// /contacts/bulk/{id}` with the returned job ID to check the job status. <Callout type="warning">Bulk deletion is
-/// permanent.</Callout>
+    /// Deletes contacts permanently in a background bulk job. Include up to 100 contact IDs in `contacts`; an item for
+    /// a contact that does not exist or cannot be deleted fails without stopping the rest of the batch. Poll `GET
+    /// /contacts/bulk/{id}` with the returned job ID to check the job status. <Callout type="warning">Bulk deletion is
+    /// permanent.</Callout>
     ///
     /// You can delete contacts in bulk by submitting an array of contact `id`s. The endpoint creates an async job that
     /// processes the deletes in the background. Use the returned job ID with `GET /contacts/bulk/{id}` to check the job
@@ -94,9 +94,9 @@ extension ContactsNamespace {
         )
     }
 
-/// Retrieves the status of an asynchronous bulk contact job. Supply the job's `id` to view its overall state, task
-/// details, and timestamps. Use the state to determine whether processing is pending, running, completed, or completed
-/// with errors.
+    /// Retrieves the status of an asynchronous bulk contact job. Supply the job's `id` to view its overall state, task
+    /// details, and timestamps. Use the state to determine whether processing is pending, running, completed, or
+    /// completed with errors.
     ///
     /// You can check the status of a bulk contact update job. The `state` field indicates the overall job progress:
     /// `pending`, `running`, `completed`, or `completed_with_errors`.

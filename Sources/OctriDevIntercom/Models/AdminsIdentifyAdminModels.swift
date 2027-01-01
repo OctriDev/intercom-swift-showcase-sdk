@@ -3,11 +3,8 @@
 
 import Foundation
 
-// Admins domain models
-
 /// App is a workspace on Intercom
-public struct App: Codable {
-    /// Optional `string` value serialized in the `type` wire field.
+public struct App: Codable, Sendable {
     /// - Example: "app"
     public var type: String?
     /// The id of the app.
@@ -71,7 +68,7 @@ extension App {
 }
 
 /// This object represents the avatar associated with the admin.
-public struct AdminWithAppAvatar: Codable {
+public struct AdminWithAppAvatar: Codable, Sendable {
     /// This is a string that identifies the type of the object. It will always have the value `avatar`.
     /// - Example: "avatar"
     public var type: String?
@@ -105,7 +102,7 @@ extension AdminWithAppAvatar {
 }
 
 /// Admins are the teammate accounts that have access to a workspace
-public struct AdminWithApp: Codable {
+public struct AdminWithApp: Codable, Sendable {
     /// String representing the object's type. Always has the value `admin`.
     /// - Example: "admin"
     public var type: String?

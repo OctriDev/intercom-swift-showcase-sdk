@@ -3,55 +3,7 @@
 
 import Foundation
 
-// Shared domain models
-
-/// A list used to access other resources from a parent model.
-public struct AddressableList: Codable {
-    /// The addressable object type
-    /// - Example: "note"
-    public var type: String?
-    /// The id of the addressable object
-    /// - Example: "123"
-    public var id: String?
-    /// Url to get more company resources for this contact
-    /// - Example: "/contacts/5ba682d23d7cf92bef87bfd4/notes"
-    public var url: String?
-
-    enum CodingKeys: String, CodingKey {
-        case type
-        case id
-        case url
-    }
-
-    public init(type: String? = nil, id: String? = nil, url: String? = nil) throws {
-        self.type = type
-        self.id = id
-        self.url = url
-        if let value = self.type {
-            try sdkValidateUri("type", value)
-        }
-        if let value = self.url {
-            try sdkValidateUri("url", value)
-        }
-    }
-}
-
-extension AddressableList {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.type {
-            try sdkValidateUri("type", value)
-        }
-        if let value = self.url {
-            try sdkValidateUri("url", value)
-        }
-    }
-}
-
-public indirect enum SingleFilterSearchRequestValue {
+public indirect enum SingleFilterSearchRequestValue: Sendable {
     case stringValue(String)
     case intValue(Int)
     case boolValue(Bool)
@@ -110,7 +62,7 @@ extension SingleFilterSearchRequestValue: ExpressibleByStringLiteral {
 }
 
 /// A translation object contains the localised details of a subscription type.
-public struct Translation: Codable {
+public struct Translation: Codable, Sendable {
     /// The localised name of the subscription type.
     /// - Example: "Announcements"
     public var name: String?
@@ -146,7 +98,7 @@ extension Translation {
 /// The SLA Applied object contains the details for which SLA has been applied to this conversation. Important: if
 /// there are any canceled sla_events for the conversation - meaning an SLA has been manually removed from a
 /// conversation, the sla_status will always be returned as null.
-public struct SlaApplied: Codable {
+public struct SlaApplied: Codable, Sendable {
     /// object type
     /// - Example: "conversation_sla_summary"
     public var type: String?
@@ -236,7 +188,6 @@ public struct TagListType: SdkOpenEnum {
     public static let list: Self = "list"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct ContentSourcesListType: SdkOpenEnum {
     public let rawValue: String
 
@@ -287,7 +238,6 @@ public struct SingleFilterSearchRequestOperator: SdkOpenEnum {
     public static let unknown10: Self = "$"
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct PagesLinkType: SdkOpenEnum {
     public let rawValue: String
 

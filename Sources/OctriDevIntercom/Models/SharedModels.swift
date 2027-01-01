@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Shared domain models
-
 public typealias CxScoreReasonList = [CxScoreReasonListItem]
 
-public indirect enum Datetime {
+public indirect enum Datetime: Sendable {
     case intValue(Int)
     case date(Date)
 }
@@ -49,7 +47,7 @@ extension Datetime: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public indirect enum EventDetails {
+public indirect enum EventDetails: Sendable {
     case conversationAttributeUpdatedByWorkflow(ConversationAttributeUpdatedByWorkflow)
     case conversationAttributeUpdatedByAdmin(ConversationAttributeUpdatedByAdmin)
     case conversationAttributeUpdatedByUser(ConversationAttributeUpdatedByUser)
@@ -64,9 +62,10 @@ extension EventDetails: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -93,36 +92,15 @@ extension EventDetails: Codable {
 }
 
 extension EventDetails {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ConversationAttributeUpdatedByWorkflow.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .conversationAttributeUpdatedByWorkflow(value)
-        }
-        if let value = try? container.decode(ConversationAttributeUpdatedByAdmin.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .conversationAttributeUpdatedByAdmin(value)
-        }
-        if let value = try? container.decode(ConversationAttributeUpdatedByUser.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .conversationAttributeUpdatedByUser(value)
-        }
-        if let value = try? container.decode(CustomActionStarted.self), sdkKeepsEveryKey(value, of: raw) {
-            return .customActionStarted(value)
-        }
-        if let value = try? container.decode(CustomActionFinished.self), sdkKeepsEveryKey(value, of: raw) {
-            return .customActionFinished(value)
-        }
-        if let value = try? container.decode(OperatorWorkflowEvent.self), sdkKeepsEveryKey(value, of: raw) {
-            return .operatorWorkflowEvent(value)
-        }
-        if let value = try? container.decode(CallSummary.self), sdkKeepsEveryKey(value, of: raw) {
-            return .callSummary(value)
-        }
-        if let value = try? container.decode(AiAgentEventOtpEmailVerificationFailed.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .aiAgentEventOtpEmailVerificationFailed(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ConversationAttributeUpdatedByWorkflow.self, as: Self.conversationAttributeUpdatedByWorkflow)
+        closest.offer(ConversationAttributeUpdatedByAdmin.self, as: Self.conversationAttributeUpdatedByAdmin)
+        closest.offer(ConversationAttributeUpdatedByUser.self, as: Self.conversationAttributeUpdatedByUser)
+        closest.offer(CustomActionStarted.self, as: Self.customActionStarted)
+        closest.offer(CustomActionFinished.self, as: Self.customActionFinished)
+        closest.offer(OperatorWorkflowEvent.self, as: Self.operatorWorkflowEvent)
+        closest.offer(CallSummary.self, as: Self.callSummary)
+        closest.offer(AiAgentEventOtpEmailVerificationFailed.self, as: Self.aiAgentEventOtpEmailVerificationFailed)
     }
 }
 
@@ -155,7 +133,7 @@ extension EventDetails {
 }
 
 /// Search using Intercoms Search APIs with a single filter.
-public struct SingleFilterSearchRequest: Codable {
+public struct SingleFilterSearchRequest: Codable, Sendable {
     /// The accepted field that you want to search on.
     /// - Example: "created_at"
     public var field: String?
@@ -179,7 +157,7 @@ public struct SingleFilterSearchRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case value
     }
 
@@ -215,8 +193,7 @@ extension SingleFilterSearchRequest {
     }
 }
 
-/// Typed representation of the `StartingAfterPaging` API schema.
-public struct StartingAfterPaging: Codable {
+public struct StartingAfterPaging: Codable, Sendable {
     /// The number of results to fetch per page.
     /// - Example: 2
     public var perPage: Int?
@@ -232,7 +209,7 @@ public struct StartingAfterPaging: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case startingAfter = "starting_after"
     }
 
@@ -261,7 +238,7 @@ extension StartingAfterPaging {
 }
 
 /// An object containing data about the companies that a contact is associated with.
-public struct CompanyData: Codable {
+public struct CompanyData: Codable, Sendable {
     /// The unique identifier for the company which is given by Intercom.
     /// - Example: "5ba682d23d7cf92bef87bfd4"
     public var id: String?
@@ -301,7 +278,7 @@ extension CompanyData {
 }
 
 /// A record of a contact that was merged into another contact.
-public struct MergeHistoryItem: Codable {
+public struct MergeHistoryItem: Codable, Sendable {
     /// The type of object.
     /// - Example: "merge_history"
     public var type: String?
@@ -349,20 +326,16 @@ extension MergeHistoryItem {
 /// requests. Their responses are likely to contain a pages object that hosts pagination links which a client can
 /// use to paginate through the data without having to construct a query. The link relations for the pages field are
 /// as follows.
-public struct PagesLink: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct PagesLink: Codable, Sendable {
     /// - Example: "pages"
     public var type: PagesLinkType?
-    /// Optional `integer` value serialized in the `page` wire field.
     /// - Example: 1
     public var page: Int?
     /// A link to the next page of results. A response that does not contain a next link does not have further data
     /// to fetch.
     public var next: String?
-    /// Optional `integer` value serialized in the `per_page` wire field.
     /// - Example: 50
     public var perPage: Int?
-    /// Optional `integer` value serialized in the `total_pages` wire field.
     /// - Example: 1
     public var totalPages: Int?
 
@@ -407,7 +380,7 @@ extension PagesLink {
 }
 
 /// A list of subscription type objects.
-public struct SubscriptionTypeList: Codable, SdkResource {
+public struct SubscriptionTypeList: Codable, Sendable, SdkResource {
     /// The type of the object
     /// - Example: "list"
     public var type: SubscriptionTypeListType?
@@ -435,7 +408,7 @@ extension SubscriptionTypeList {
 }
 
 /// Contains metadata if the message was sent as an email
-public struct SourceEmailMessageMetadata: Codable {
+public struct SourceEmailMessageMetadata: Codable, Sendable {
     /// The unique identifier for the email message as specified in the Message-ID header
     /// - Example: "<CADKw7xrXzqSn8v3mP8K8Q8yZ6K8Q8yZ6@mail.gmail.com>"
     public var messageId: String?
@@ -478,8 +451,7 @@ extension SourceEmailMessageMetadata {
     }
 }
 
-/// Optional object value serialized in the `event` wire field.
-public struct OperatorWorkflowEventEvent: Codable {
+public struct OperatorWorkflowEventEvent: Codable, Sendable {
     /// Type of the workflow event initiated
     /// - Example: "wait_finished"
     public var type: String?
@@ -506,8 +478,7 @@ extension OperatorWorkflowEventEvent {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct ApiErrorErrorsItem: Codable {
+public struct ApiErrorErrorsItem: Codable, Sendable {
     /// A string indicating the kind of error, used to further qualify the HTTP response code
     /// - Example: "unauthorized"
     public var code: String
@@ -537,5 +508,91 @@ extension ApiErrorErrorsItem {
         self.code = try container.sdkDecodeRequired(.code)
         self.message = try container.sdkDecodeIfPresent(.message)
         self.field = try container.sdkDecodeIfPresent(.field)
+    }
+}
+
+/// The value describing a file upload set for a custom attribute
+public struct FileAttribute: Codable, Sendable {
+    /// - Example: "upload"
+    public var type: String?
+    /// The name of the file
+    /// - Example: "Screenshot.png"
+    public var name: String?
+    /// The url of the file. This is a temporary URL and will expire after 30 minutes.
+    /// - Example: "https://intercom-attachments-1.com/.../Screenshot.png"
+    public var url: String?
+    /// The type of file
+    /// - Example: "image/png"
+    public var contentType: String?
+    /// The size of the file in bytes
+    /// - Example: 11308309
+    public var filesize: Int?
+    /// The width of the file in pixels, if applicable
+    /// - Example: 3024
+    public var width: Int?
+    /// The height of the file in pixels, if applicable
+    /// - Example: 1964
+    public var height: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case type
+        case name
+        case url
+        case contentType = "content_type"
+        case filesize
+        case width
+        case height
+    }
+
+    public init(
+        type: String? = nil,
+        name: String? = nil,
+        url: String? = nil,
+        contentType: String? = nil,
+        filesize: Int? = nil,
+        width: Int? = nil,
+        height: Int? = nil
+    ) {
+        self.type = type
+        self.name = name
+        self.url = url
+        self.contentType = contentType
+        self.filesize = filesize
+        self.width = width
+        self.height = height
+    }
+}
+
+extension FileAttribute {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.type = try container.sdkDecodeIfPresent(.type)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.url = try container.sdkDecodeIfPresent(.url)
+        self.contentType = try container.sdkDecodeIfPresent(.contentType)
+        self.filesize = try container.sdkDecodeIfPresent(.filesize)
+        self.width = try container.sdkDecodeIfPresent(.width)
+        self.height = try container.sdkDecodeIfPresent(.height)
+    }
+}
+
+public struct OperatorWorkflowEventWorkflow: Codable, Sendable {
+    /// The name of the workflow
+    /// - Example: "Custom Bot 1"
+    public var name: String?
+
+    enum CodingKeys: String, CodingKey {
+        case name
+    }
+
+    public init(name: String? = nil) {
+        self.name = name
+    }
+}
+
+extension OperatorWorkflowEventWorkflow {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.name = try container.sdkDecodeIfPresent(.name)
     }
 }

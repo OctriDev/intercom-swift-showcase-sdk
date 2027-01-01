@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedSearch domain models
-
-public indirect enum SearchRequestQuery {
+public indirect enum SearchRequestQuery: Sendable {
     case singleFilterSearchRequest(SingleFilterSearchRequest)
     case multipleFilterSearchRequest(MultipleFilterSearchRequest)
 }
@@ -14,9 +12,10 @@ extension SearchRequestQuery: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension SearchRequestQuery: Codable {
 }
 
 extension SearchRequestQuery {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SingleFilterSearchRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .singleFilterSearchRequest(value)
-        }
-        if let value = try? container.decode(MultipleFilterSearchRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .multipleFilterSearchRequest(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SingleFilterSearchRequest.self, as: Self.singleFilterSearchRequest)
+        closest.offer(MultipleFilterSearchRequest.self, as: Self.multipleFilterSearchRequest)
     }
 }
 
@@ -61,10 +55,9 @@ extension SearchRequestQuery {
 }
 
 /// Search using Intercoms Search APIs.
-public struct SearchRequest: Codable {
-    /// Required API value serialized in the `query` wire field.
+public struct SearchRequest: Codable, Sendable {
     public var query: SearchRequestQuery
-    /// Optional object value serialized in the `pagination` wire field.
+    /// Pagination: Starting After
     public var pagination: StartingAfterPaging?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -75,7 +68,7 @@ public struct SearchRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case pagination
     }
 

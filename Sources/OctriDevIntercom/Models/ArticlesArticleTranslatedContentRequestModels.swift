@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Articles domain models
-
 /// The Translated Content of an Article. The keys are the locale codes and the values are the translated content of
 /// the article.
-public struct ArticleTranslatedContentRequest: Codable {
+public struct ArticleTranslatedContentRequest: Codable, Sendable {
     /// The type of object - article_translated_content.
     /// - Example: "article_translated_content"
     public var type: ArticleTranslatedContentRequestType?
@@ -130,7 +128,7 @@ public struct ArticleTranslatedContentRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case type
         case ar
         case bg
@@ -344,7 +342,7 @@ extension ArticleTranslatedContentRequest {
 }
 
 /// The content of the article in Arabic
-public struct ArticleContentRequest: Codable {
+public struct ArticleContentRequest: Codable, Sendable {
     /// The type of object - `article_content` .
     /// - Example: "article_content"
     public var type: ArticleContentRequestType?
@@ -418,7 +416,7 @@ public struct ArticleContentRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case type
         case bodyMarkdown = "body_markdown"
         case draftUpdatedAt = "draft_updated_at"

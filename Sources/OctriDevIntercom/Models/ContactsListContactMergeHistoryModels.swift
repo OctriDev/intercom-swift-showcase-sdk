@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// A paginated list of merge history entries for a contact.
-public struct MergeHistoryList: Codable, SdkResource {
+public struct MergeHistoryList: Codable, Sendable, SdkResource {
     /// The type of object.
     /// - Example: "list"
     public var type: MergeHistoryListType?

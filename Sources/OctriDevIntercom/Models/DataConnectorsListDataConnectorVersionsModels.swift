@@ -3,10 +3,8 @@
 
 import Foundation
 
-// DataConnectors domain models
-
 /// Cursor for the next page of results.
-public struct DataConnectorVersionListPagesNext: Codable {
+public struct DataConnectorVersionListPagesNext: Codable, Sendable {
     /// The cursor value to use for the next page.
     /// - Example: "WzQ0MDksNDQwOSxudWxsXQ=="
     public var startingAfter: String?
@@ -28,7 +26,7 @@ extension DataConnectorVersionListPagesNext {
 }
 
 /// A paginated list of data connector versions, newest first.
-public struct DataConnectorVersionList: Codable, SdkResource {
+public struct DataConnectorVersionList: Codable, Sendable, SdkResource {
     /// The type of object - `list`.
     /// - Example: "list"
     public var type: DataConnectorVersionListType?
@@ -65,8 +63,7 @@ extension DataConnectorVersionList {
 }
 
 /// Pagination information. `next` is omitted on the last page.
-public struct DataConnectorVersionListPages: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct DataConnectorVersionListPages: Codable, Sendable {
     /// - Example: "pages"
     public var type: DataConnectorVersionListPagesType?
     /// The number of results per page.
@@ -101,7 +98,6 @@ extension DataConnectorVersionListPages {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct DataConnectorVersionListPagesType: SdkOpenEnum {
     public let rawValue: String
 

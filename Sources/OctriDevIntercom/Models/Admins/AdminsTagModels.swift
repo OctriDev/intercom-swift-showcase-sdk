@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsAdmins domain models
-
 /// The role assigned to this admin. Only present if the admin has a role assigned.
-public struct AdminRole: Codable {
+public struct AdminRole: Codable, Sendable {
     /// String representing the object's type. Always has the value `role`.
     /// - Example: "role"
     public var type: String?
@@ -40,7 +38,7 @@ extension AdminRole {
 }
 
 /// Admins are teammate accounts that have access to a workspace.
-public struct Admin: Codable {
+public struct Admin: Codable, Sendable {
     /// String representing the object's type. Always has the value `admin`.
     /// - Example: "admin"
     public var type: String?
@@ -150,7 +148,7 @@ extension Admin {
 }
 
 /// A list of all activity log event types.
-public struct ActivityLogEventTypeList: Codable, SdkResource {
+public struct ActivityLogEventTypeList: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `activity_log_event_type.list`.
     /// - Example: "activity_log_event_type.list"
     public var type: String?

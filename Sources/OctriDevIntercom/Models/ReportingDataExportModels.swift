@@ -3,8 +3,6 @@
 
 import Foundation
 
-// ReportingDataExport domain models
-
 public struct GetDownloadReportingDataAccept: SdkOpenEnum {
     public let rawValue: String
 

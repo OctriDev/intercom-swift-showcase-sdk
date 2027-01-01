@@ -3,10 +3,8 @@
 
 import Foundation
 
-// UpdateOfficeHours domain models
-
 /// The request payload for updating an office hours schedule. Only the provided fields are updated.
-public struct UpdateOfficeHoursScheduleRequest: Codable {
+public struct UpdateOfficeHoursScheduleRequest: Codable, Sendable {
     /// The name of the office hours schedule.
     /// - Example: "Extended Support Hours"
     public var name: String?
@@ -39,7 +37,7 @@ extension UpdateOfficeHoursScheduleRequest {
 }
 
 /// The request payload for updating an office hours exception. Only the provided fields are updated.
-public struct UpdateOfficeHoursExceptionRequest: Codable {
+public struct UpdateOfficeHoursExceptionRequest: Codable, Sendable {
     /// The date the exception applies to, in `YYYY-MM-DD` format.
     /// - Example: "2026-12-25"
     public var exceptionDate: String?

@@ -3,12 +3,9 @@
 
 import Foundation
 
-// Conversations domain models
-
 /// Conversations are how you can communicate with users in Intercom. They are created when a contact replies to an
 /// outbound message, or when one admin directly sends a message to a single contact.
-public struct CreateConversationRequest: Codable {
-    /// Required object value serialized in the `from` wire field.
+public struct CreateConversationRequest: Codable, Sendable {
     public var from: CreateConversationRequestFrom
     /// The content of the message. HTML is not supported.
     /// - Example: "Hello"
@@ -70,8 +67,7 @@ extension CreateConversationRequest {
     }
 }
 
-/// Required object value serialized in the `from` wire field.
-public struct CreateConversationRequestFrom: Codable {
+public struct CreateConversationRequestFrom: Codable, Sendable {
     /// The role associated to the contact - user or lead.
     /// - Example: "user"
     public var type: CreateConversationRequestFromType

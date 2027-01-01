@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension TicketTypesMethods {
-    public struct UpdateTicketTypeOptions: Codable {
+    public struct UpdateTicketTypeOptions: Codable, Sendable {
         public var ticketTypeId: String
         public var intercomVersion: IntercomVersion?
         public var name: String?

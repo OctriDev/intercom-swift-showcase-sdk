@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsArticles domain models
-
 /// A historical version of an article, including its content.
-public struct ArticleVersion: Codable, SdkResource {
+public struct ArticleVersion: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `article_version`.
     /// - Example: "article_version"
     public var type: ArticleVersionType?

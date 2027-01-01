@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Folders domain models
-
 /// Response returned when a folder is deleted
-public struct DeletedFolderObject: Codable, SdkResource {
+public struct DeletedFolderObject: Codable, Sendable, SdkResource {
     /// The unique identifier for the deleted folder
     /// - Example: "6"
     public var id: String?

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct ListFoldersResponse: Codable {
+public struct ListFoldersResponse: Codable, Sendable {
     /// - Example: "list"
     public var type: ListFoldersResponseType?
     public var data: [Folder]?
@@ -58,7 +58,7 @@ public struct ListFoldersResponseType: SdkOpenEnum {
     public static let list: Self = "list"
 }
 
-public struct UpdateFolderRequestBodyFolder: Codable {
+public struct UpdateFolderRequestBodyFolder: Codable, Sendable {
     /// The name of the folder
     /// - Example: "Updated Product Documentation"
     public var name: String?
@@ -81,7 +81,7 @@ public struct UpdateFolderRequestBodyFolder: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case parentFolderId = "parent_folder_id"
     }
 
@@ -121,7 +121,7 @@ extension UpdateFolderRequestBodyFolder {
     }
 }
 
-public struct CreateFolderRequestBodyFolder: Codable {
+public struct CreateFolderRequestBodyFolder: Codable, Sendable {
     /// The name of the folder
     /// - Example: "Product Documentation"
     public var name: String
@@ -144,7 +144,7 @@ public struct CreateFolderRequestBodyFolder: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case parentFolderId = "parent_folder_id"
     }
 

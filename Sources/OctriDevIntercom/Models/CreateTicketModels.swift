@@ -3,9 +3,7 @@
 
 import Foundation
 
-// CreateTicket domain models
-
-public indirect enum CreateTicketReplyWithCommentRequest {
+public indirect enum CreateTicketReplyWithCommentRequest: Sendable {
     case contactReplyTicketRequest(ContactReplyTicketRequest)
     case adminReplyTicketRequest(AdminReplyTicketRequest)
 }
@@ -14,9 +12,10 @@ extension CreateTicketReplyWithCommentRequest: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension CreateTicketReplyWithCommentRequest: Codable {
 }
 
 extension CreateTicketReplyWithCommentRequest {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ContactReplyTicketRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .contactReplyTicketRequest(value)
-        }
-        if let value = try? container.decode(AdminReplyTicketRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .adminReplyTicketRequest(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ContactReplyTicketRequest.self, as: Self.contactReplyTicketRequest)
+        closest.offer(AdminReplyTicketRequest.self, as: Self.adminReplyTicketRequest)
     }
 }
 
@@ -59,7 +53,7 @@ extension CreateTicketReplyWithCommentRequest {
 }
 
 /// You can create a Ticket
-public struct CreateTicketRequest: Codable {
+public struct CreateTicketRequest: Codable, Sendable {
     /// The ID of the type of ticket you want to create
     /// - Example: "1234"
     public var ticketTypeId: String
@@ -85,7 +79,6 @@ public struct CreateTicketRequest: Codable {
     /// the ticket type has an attribute called `priority` of…
     /// - Example: {"_default_title_":"Found a bug","_default_description_":"The button is not working"}
     public var ticketAttributes: TicketRequestCustomAttributes?
-    /// Optional object value serialized in the `assignment` wire field.
     public var assignment: CreateTicketRequestAssignment?
     /// The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if not provided.
     /// - Example: "email"
@@ -137,8 +130,7 @@ extension CreateTicketRequest {
     }
 }
 
-/// Optional object value serialized in the `assignment` wire field.
-public struct CreateTicketRequestAssignment: Codable {
+public struct CreateTicketRequestAssignment: Codable, Sendable {
     /// The ID of the admin to which the ticket is assigned. If not provided, the ticket will be unassigned.
     /// - Example: "123"
     public var adminAssigneeId: String?

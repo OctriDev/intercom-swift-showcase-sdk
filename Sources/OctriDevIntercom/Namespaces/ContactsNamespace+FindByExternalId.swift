@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Retrieves a user contact by its external identifier; this endpoint does not retrieve leads. Use
-/// `include_merge_history` to request merge history for the contact. If the user has been merged, the response includes
-/// a `Link` header pointing to the canonical contact.
+    /// Retrieves a user contact by its external identifier; this endpoint does not retrieve leads. Use
+    /// `include_merge_history` to request merge history for the contact. If the user has been merged, the response
+    /// includes a `Link` header pointing to the canonical contact.
     ///
     /// You can fetch the details of a single contact by external ID. Note that this endpoint only supports users and
     /// not leads. {% admonition type="info" name="Merged contacts return 410 Gone" %} If the contact with this external

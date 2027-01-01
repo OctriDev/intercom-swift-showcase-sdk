@@ -64,7 +64,7 @@ extension ContentSnippetsMethods {
         ) { $0.items }
     }
 
-    public struct ListContentSnippetsPage {
+    public struct ListContentSnippetsPage: Sendable {
         public let data: ContentSnippetList
         public let items: [ContentSnippet]
         public let hasMore: Bool

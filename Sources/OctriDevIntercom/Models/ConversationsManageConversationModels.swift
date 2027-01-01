@@ -3,11 +3,8 @@
 
 import Foundation
 
-// Conversations domain models
-
 /// Payload of the request to snooze a conversation
-public struct SnoozeConversationRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct SnoozeConversationRequest: Codable, Sendable {
     /// - Example: "snoozed"
     public var messageType: SnoozeConversationRequestMessageType
     /// The id of the admin who is performing the action.
@@ -50,8 +47,7 @@ extension SnoozeConversationRequest {
 }
 
 /// Payload of the request to open a conversation
-public struct OpenConversationRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct OpenConversationRequest: Codable, Sendable {
     /// - Example: "open"
     public var messageType: OpenConversationRequestMessageType
     /// The id of the admin who is performing the action.
@@ -88,11 +84,9 @@ extension OpenConversationRequest {
 }
 
 /// Payload of the request to assign a conversation
-public struct AssignConversationRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct AssignConversationRequest: Codable, Sendable {
     /// - Example: "assignment"
     public var messageType: AssignConversationRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     /// - Example: "admin"
     public var type: AssignConversationRequestType
     /// The id of the admin who is performing the action.
@@ -160,11 +154,9 @@ extension AssignConversationRequest {
 }
 
 /// Payload of the request to close a conversation
-public struct CloseConversationRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct CloseConversationRequest: Codable, Sendable {
     /// - Example: "close"
     public var messageType: CloseConversationRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     /// - Example: "admin"
     public var type: CloseConversationRequestType
     /// The id of the admin who is performing the action.
@@ -215,7 +207,6 @@ extension CloseConversationRequest {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct CloseConversationRequestType: SdkOpenEnum {
     public let rawValue: String
 
@@ -224,8 +215,7 @@ public struct CloseConversationRequestType: SdkOpenEnum {
     public static let admin: Self = "admin"
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
-public enum SnoozeConversationRequestMessageType: String, CaseIterable, Codable {
+public enum SnoozeConversationRequestMessageType: String, CaseIterable, Codable, Sendable {
     case snoozed
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -242,8 +232,7 @@ public enum SnoozeConversationRequestMessageType: String, CaseIterable, Codable 
     }
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
-public enum OpenConversationRequestMessageType: String, CaseIterable, Codable {
+public enum OpenConversationRequestMessageType: String, CaseIterable, Codable, Sendable {
     case open
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -260,7 +249,6 @@ public enum OpenConversationRequestMessageType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct AssignConversationRequestType: SdkOpenEnum {
     public let rawValue: String
 
@@ -270,8 +258,7 @@ public struct AssignConversationRequestType: SdkOpenEnum {
     public static let team: Self = "team"
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
-public enum CloseConversationRequestMessageType: String, CaseIterable, Codable {
+public enum CloseConversationRequestMessageType: String, CaseIterable, Codable, Sendable {
     case close
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -288,8 +275,7 @@ public enum CloseConversationRequestMessageType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
-public enum AssignConversationRequestMessageType: String, CaseIterable, Codable {
+public enum AssignConversationRequestMessageType: String, CaseIterable, Codable, Sendable {
     case assignment
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

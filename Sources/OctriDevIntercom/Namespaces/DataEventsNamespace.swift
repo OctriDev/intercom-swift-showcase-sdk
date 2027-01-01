@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class DataEventsNamespace {
+public final class DataEventsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Submits an event associated with a user, lead, or visitor for tracking. Include `event_name`, `created_at`, and one
-/// contact identifier: `id`, `user_id`, or `email`; event metadata supports up to 10 flat keys. Use an access token
-/// with write permissions and send the request as JSON.
+    /// Submits an event associated with a user, lead, or visitor for tracking. Include `event_name`, `created_at`, and
+    /// one contact identifier: `id`, `user_id`, or `email`; event metadata supports up to 10 flat keys. Use an access
+    /// token with write permissions and send the request as JSON.
     ///
     /// You will need an Access Token that has write permissions to send Events. Once you have a key you can submit
     /// events via POST to the Events resource, which is located at https://api.intercom.io/events, or you can send
@@ -58,9 +58,9 @@ public class DataEventsNamespace {
         )
     }
 
-/// Lists data events associated with a user or lead, identified by `user_id`, `email`, or `intercom_user_id`. Set
-/// `type` to `user` and use `summary` to request a summary response. You can list individual events only when they are
-/// less than 90 days old; summaries can include older events.
+    /// Lists data events associated with a user or lead, identified by `user_id`, `email`, or `intercom_user_id`. Set
+    /// `type` to `user` and use `summary` to request a summary response. You can list individual events only when they
+    /// are less than 90 days old; summaries can include older events.
     ///
     /// > 🚧 > > Please note that you can only 'list' events that are less than 90 days old. Event counts and summaries
     /// will still include your events older than 90 days but you cannot 'list' these events individually if they are
@@ -89,9 +89,9 @@ public class DataEventsNamespace {
         )
     }
 
-/// Creates event summaries that track how often an event occurred and when it first and last occurred for a user.
-/// Supply the user's `user_id` and an `event_summaries` object containing event names, counts, and timestamps. Use
-/// past-tense verb-noun event names, such as `updated-plan`.
+    /// Creates event summaries that track how often an event occurred and when it first and last occurred for a user.
+    /// Supply the user's `user_id` and an `event_summaries` object containing event names, counts, and timestamps. Use
+    /// past-tense verb-noun event names, such as `updated-plan`.
     ///
     /// Create event summaries for a user. Event summaries are used to track the number of times an event has occurred,
     /// the first time it occurred and the last time it occurred.

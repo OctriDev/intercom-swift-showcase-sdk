@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Audiences domain models
-
 /// The request payload for creating an audience.
-public struct CreateAudienceRequest: Codable {
+public struct CreateAudienceRequest: Codable, Sendable {
     /// The name of the audience.
     /// - Example: "VIP Customers"
     public var name: String
@@ -40,7 +38,7 @@ extension CreateAudienceRequest {
 }
 
 /// A paginated list of audience objects.
-public struct AudienceList: Codable, SdkResource {
+public struct AudienceList: Codable, Sendable, SdkResource {
     /// The type of the object.
     /// - Example: "list"
     public var type: AudienceListType?
@@ -99,7 +97,7 @@ extension AudienceList {
 }
 
 /// The request payload for updating an audience. All fields are optional — only provided fields will be updated.
-public struct UpdateAudienceRequest: Codable {
+public struct UpdateAudienceRequest: Codable, Sendable {
     /// The name of the audience.
     /// - Example: "Enterprise Accounts"
     public var name: String?
@@ -133,7 +131,7 @@ extension UpdateAudienceRequest {
 }
 
 /// A condition used to filter contacts in an audience.
-public struct Predicate: Codable {
+public struct Predicate: Codable, Sendable {
     /// The attribute to filter on.
     /// - Example: "company.name"
     public var attribute: String?

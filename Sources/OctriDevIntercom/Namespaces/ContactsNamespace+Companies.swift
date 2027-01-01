@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Lists the companies associated with a contact identified by `contact_id`. Use this endpoint to inspect the contact's
-/// company associations; the response includes company records and pagination metadata.
+    /// Lists the companies associated with a contact identified by `contact_id`. Use this endpoint to inspect the
+    /// contact's company associations; the response includes company records and pagination metadata.
     ///
     /// You can fetch a list of companies that are associated to a contact.
     public func listCompanies(

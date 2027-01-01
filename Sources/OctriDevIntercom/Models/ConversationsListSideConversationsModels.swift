@@ -3,11 +3,8 @@
 
 import Foundation
 
-// Conversations domain models
-
 /// Pagination metadata.
-public struct SideConversationListPages: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct SideConversationListPages: Codable, Sendable {
     /// - Example: "pages"
     public var type: SideConversationListPagesType?
     /// The current page number.
@@ -51,7 +48,7 @@ extension SideConversationListPages {
 }
 
 /// A paginated list of side conversations for a conversation.
-public struct SideConversationList: Codable, SdkResource {
+public struct SideConversationList: Codable, Sendable, SdkResource {
     /// The type of the response object.
     /// - Example: "side_conversation.list"
     public var type: SideConversationListType?
@@ -95,7 +92,7 @@ extension SideConversationList {
 }
 
 /// A side conversation with its conversation parts.
-public struct SideConversationSummary: Codable {
+public struct SideConversationSummary: Codable, Sendable {
     /// The unique identifier for the side conversation.
     /// - Example: "456"
     public var sideConversationId: String?
@@ -131,7 +128,6 @@ extension SideConversationSummary {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 public struct SideConversationListPagesType: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AIContent domain models
-
 /// You can add an Content Import Source to your Fin Content Library.
-public struct CreateContentImportSourceRequest: Codable {
+public struct CreateContentImportSourceRequest: Codable, Sendable {
     /// If you intend to create or update External Pages via the API, this should be set to `api`.
     /// - Example: "api"
     public var syncBehavior: CreateContentImportSourceRequestSyncBehavior
@@ -31,7 +29,7 @@ public struct CreateContentImportSourceRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case audienceIds = "audience_ids"
     }
 
@@ -72,7 +70,7 @@ extension CreateContentImportSourceRequest {
 }
 
 /// You can modify a Content Import Source of your Fin Content Library.
-public struct UpdateContentImportSourceRequest: Codable {
+public struct UpdateContentImportSourceRequest: Codable, Sendable {
     /// If you intend to create or update External Pages via the API, this should be set to `api`. You can not
     /// change the value to or from api.
     /// - Example: "api"
@@ -103,7 +101,7 @@ public struct UpdateContentImportSourceRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case audienceIds = "audience_ids"
     }
 
@@ -147,7 +145,7 @@ extension UpdateContentImportSourceRequest {
     }
 }
 
-public indirect enum CreateContentImportSourceRequestAudienceIds {
+public indirect enum CreateContentImportSourceRequestAudienceIds: Sendable {
     case intValue(Int)
     case intList([Int])
 }
@@ -189,7 +187,7 @@ extension CreateContentImportSourceRequestAudienceIds: ExpressibleByIntegerLiter
     public init(integerLiteral value: Int) { self = .intValue(value) }
 }
 
-public indirect enum UpdateContentImportSourceRequestAudienceIds {
+public indirect enum UpdateContentImportSourceRequestAudienceIds: Sendable {
     case intValue(Int)
     case intList([Int])
 }
@@ -232,7 +230,7 @@ extension UpdateContentImportSourceRequestAudienceIds: ExpressibleByIntegerLiter
 }
 
 /// You can add an External Page to your Fin Content Library.
-public struct CreateExternalPageRequest: Codable {
+public struct CreateExternalPageRequest: Codable, Sendable {
     /// The title of the external page.
     /// - Example: "Getting started with..."
     public var title: String
@@ -285,7 +283,7 @@ public struct CreateExternalPageRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case audienceIds = "audience_ids"
     }
 
@@ -346,7 +344,7 @@ extension CreateExternalPageRequest {
 }
 
 /// You can update an External Page in your Fin Content Library.
-public struct UpdateExternalPageRequest: Codable {
+public struct UpdateExternalPageRequest: Codable, Sendable {
     /// The title of the external page.
     /// - Example: "Getting started with..."
     public var title: String
@@ -391,7 +389,7 @@ public struct UpdateExternalPageRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case audienceIds = "audience_ids"
     }
 

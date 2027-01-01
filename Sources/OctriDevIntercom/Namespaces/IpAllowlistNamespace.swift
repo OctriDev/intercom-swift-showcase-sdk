@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class IpAllowlistNamespace {
+public final class IpAllowlistNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves the current IP allowlist configuration for the workspace. Use the returned `enabled` value and
-/// `ip_allowlist` entries to inspect whether the allowlist is active and which IP addresses or ranges are allowed.
+    /// Retrieves the current IP allowlist configuration for the workspace. Use the returned `enabled` value and
+    /// `ip_allowlist` entries to inspect whether the allowlist is active and which IP addresses or ranges are allowed.
     ///
     /// Retrieve the current IP allowlist configuration for the workspace.
     public func get(
@@ -28,9 +28,9 @@ public class IpAllowlistNamespace {
         )
     }
 
-/// Updates the workspace's IP allowlist configuration. Set `enabled` to control whether the allowlist is active and
-/// provide allowed addresses or ranges in `ip_allowlist` using CIDR notation where needed. Include the caller's current
-/// IP address before enabling the feature to avoid being locked out.
+    /// Updates the workspace's IP allowlist configuration. Set `enabled` to control whether the allowlist is active and
+    /// provide allowed addresses or ranges in `ip_allowlist` using CIDR notation where needed. Include the caller's
+    /// current IP address before enabling the feature to avoid being locked out.
     ///
     /// Update the IP allowlist configuration for the workspace. {% admonition type="warning" name="Lockout Protection"
     /// %} The API will reject updates that would lock out the caller's IP address. Ensure your current IP is included

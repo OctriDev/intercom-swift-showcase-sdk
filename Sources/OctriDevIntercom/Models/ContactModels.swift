@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contact domain models
-
 /// An object containing Subscription Types meta data about the SubscriptionTypes that a contact has.
-public struct ContactSubscriptionTypes: Codable {
+public struct ContactSubscriptionTypes: Codable, Sendable {
     /// This object represents the subscriptions attached to a contact.
     public var data: [AddressableList]?
     /// Url to get more subscription type resources for this contact
@@ -55,8 +53,7 @@ extension ContactSubscriptionTypes {
     }
 }
 
-/// Required object value serialized in the `reply_options[]` wire field.
-public struct ContactReplyBaseRequestReplyOptionsItem: Codable {
+public struct ContactReplyBaseRequestReplyOptionsItem: Codable, Sendable {
     /// The text of the chosen reply option.
     public var text: String
     /// The unique identifier for the quick reply option selected.
@@ -83,11 +80,8 @@ extension ContactReplyBaseRequestReplyOptionsItem {
     }
 }
 
-/// Typed representation of the `ContactReplyBaseRequest` API schema.
-public struct ContactReplyBaseRequest: Codable {
-    /// Required enumerated value serialized in the `message_type` wire field.
+public struct ContactReplyBaseRequest: Codable, Sendable {
     public var messageType: ContactReplyBaseRequestMessageType
-    /// Required enumerated value serialized in the `type` wire field.
     public var type: ContactReplyBaseRequestType
     /// The text body of the comment.
     public var body: String
@@ -144,7 +138,6 @@ extension ContactReplyBaseRequest {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct ContactReplyBaseRequestType: SdkOpenEnum {
     public let rawValue: String
 
@@ -153,7 +146,6 @@ public struct ContactReplyBaseRequestType: SdkOpenEnum {
     public static let user: Self = "user"
 }
 
-/// Required enumerated value serialized in the `message_type` wire field.
 public struct ContactReplyBaseRequestMessageType: SdkOpenEnum {
     public let rawValue: String
 

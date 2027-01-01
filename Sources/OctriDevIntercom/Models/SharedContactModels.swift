@@ -3,11 +3,9 @@
 
 import Foundation
 
-// SharedContact domain models
-
 /// An object containing notes meta data about the notes that a contact has. Up to 10 will be displayed here. Use
 /// the url to get more.
-public struct ContactNotes: Codable {
+public struct ContactNotes: Codable, Sendable {
     /// This object represents the notes attached to a contact.
     public var data: [AddressableList]?
     /// Url to get more company resources for this contact
@@ -58,7 +56,7 @@ extension ContactNotes {
 
 /// An object containing tags meta data about the tags that a contact has. Up to 10 will be displayed here. Use the
 /// url to get more.
-public struct ContactTags: Codable {
+public struct ContactTags: Codable, Sendable {
     /// This object represents the tags attached to a contact.
     public var data: [AddressableList]?
     /// url to get more tag resources for this contact
@@ -108,7 +106,7 @@ extension ContactTags {
 }
 
 /// reference to contact object
-public struct ContactReference: Codable {
+public struct ContactReference: Codable, Sendable {
     /// always contact
     /// - Example: "contact"
     public var type: ContactReferenceType?
@@ -142,7 +140,7 @@ extension ContactReference {
 }
 
 /// An object containing location meta data about a Intercom contact.
-public struct ContactLocation: Codable {
+public struct ContactLocation: Codable, Sendable {
     /// Always location
     /// - Example: "location"
     public var type: String?
@@ -183,7 +181,7 @@ extension ContactLocation {
 
 /// An object with metadata about companies attached to a contact . Up to 10 will be displayed here. Use the url to
 /// get more.
-public struct ContactCompanies: Codable {
+public struct ContactCompanies: Codable, Sendable {
     /// An array of company data objects attached to the contact.
     public var data: [CompanyData]?
     /// Url to get more company resources for this contact
@@ -228,7 +226,7 @@ extension ContactCompanies {
 }
 
 /// An object containing social profiles that a contact has.
-public struct ContactSocialProfiles: Codable {
+public struct ContactSocialProfiles: Codable, Sendable {
     /// A list of social profiles objects associated with the contact.
     public var data: [SocialProfile]?
 

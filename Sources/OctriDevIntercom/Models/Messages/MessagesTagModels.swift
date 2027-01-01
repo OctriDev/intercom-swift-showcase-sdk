@@ -3,11 +3,9 @@
 
 import Foundation
 
-// TaggedModelsMessages domain models
-
 /// Message are how you reach out to contacts in Intercom. They are created when an admin sends an outbound message
 /// to a contact.
-public struct Message: Codable, SdkResource {
+public struct Message: Codable, Sendable, SdkResource {
     /// The type of the message
     /// - Example: "user_message"
     public var type: String

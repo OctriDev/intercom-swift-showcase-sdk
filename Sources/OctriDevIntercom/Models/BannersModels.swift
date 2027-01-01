@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Banners domain models
-
 /// A list of banners a contact currently matches.
-public struct BannerList: Codable, SdkResource {
+public struct BannerList: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `list`.
     /// - Example: "list"
     public var type: String?

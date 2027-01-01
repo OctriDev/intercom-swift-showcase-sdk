@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Articles domain models
-
 /// The Content of an Article.
-public struct ArticleContent: Codable {
+public struct ArticleContent: Codable, Sendable {
     /// The type of object - `article_content` .
     /// - Example: "article_content"
     public var type: ArticleContentType?
@@ -88,7 +86,7 @@ public struct ArticleContent: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case type
         case bodyMarkdown = "body_markdown"
         case draftUpdatedAt = "draft_updated_at"

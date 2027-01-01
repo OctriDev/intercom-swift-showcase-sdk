@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Lists the tags attached to a specific contact. Use the `contact_id` path parameter to retrieve the tags associated
-/// with that contact.
+    /// Lists the tags attached to a specific contact. Use the `contact_id` path parameter to retrieve the tags
+    /// associated with that contact.
     ///
     /// You can fetch a list of all tags that are attached to a specific contact.
     public func listTags(

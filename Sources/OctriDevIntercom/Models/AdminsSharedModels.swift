@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Admins domain models
-
 /// Details about the team whose assignment limit was changed.
-public struct ActivityLogMetadataTeam: Codable {
+public struct ActivityLogMetadataTeam: Codable, Sendable {
     /// The ID of the team.
     /// - Example: 123
     public var id: Int?
@@ -34,7 +32,7 @@ extension ActivityLogMetadataTeam {
 }
 
 /// Details about the Admin involved in the activity.
-public struct ActivityLogPerformedBy: Codable {
+public struct ActivityLogPerformedBy: Codable, Sendable {
     /// String representing the object's type. Always has the value `admin`.
     /// - Example: "admin"
     public var type: String?
@@ -73,7 +71,7 @@ extension ActivityLogPerformedBy {
     }
 }
 
-public struct ActivityLogMetadataChangesValue: Codable {
+public struct ActivityLogMetadataChangesValue: Codable, Sendable {
     /// The value before the change.
     public var before: JSONValue?
     /// The value after the change.
@@ -99,7 +97,7 @@ extension ActivityLogMetadataChangesValue {
 }
 
 /// Activities performed by Admins.
-public struct ActivityLog: Codable {
+public struct ActivityLog: Codable, Sendable {
     /// The id representing the activity.
     /// - Example: "6"
     public var id: String?
@@ -110,7 +108,6 @@ public struct ActivityLog: Codable {
     /// The time the activity was created.
     /// - Example: 1671028894
     public var createdAt: Int?
-    /// Optional enumerated value serialized in the `activity_type` wire field.
     /// - Example: "app_name_change"
     public var activityType: ActivityLogActivityType?
     /// A sentence or two describing the activity.
@@ -156,7 +153,7 @@ extension ActivityLog {
 }
 
 /// A paginated list of activity logs.
-public struct ActivityLogList: Codable, SdkResource {
+public struct ActivityLogList: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `activity_log.list`.
     /// - Example: "activity_log.list"
     public var type: String?
@@ -191,7 +188,7 @@ extension ActivityLogList {
 }
 
 /// Additional data provided about Admin activity.
-public struct ActivityLogMetadata: Codable {
+public struct ActivityLogMetadata: Codable, Sendable {
     /// The way the admin signed in.
     /// - Example: "email_password"
     public var signInMethod: String?
@@ -394,7 +391,6 @@ extension ActivityLogMetadata {
     }
 }
 
-/// Optional enumerated value serialized in the `activity_type` wire field.
 public struct ActivityLogActivityType: SdkOpenEnum {
     public let rawValue: String
 

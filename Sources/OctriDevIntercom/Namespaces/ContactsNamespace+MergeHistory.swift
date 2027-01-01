@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ContactsNamespace {
-/// Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
-/// subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
+    /// Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
+    /// subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
     ///
     /// Retrieve the paginated list of contacts that have been merged into a given contact. Only available for contacts
     /// with a `user` role. Returns a `404` if the contact is not found or has a `lead` role.
@@ -32,8 +32,8 @@ extension ContactsNamespace {
         )
     }
 
-/// Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
-/// subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
+    /// Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
+    /// subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
     ///
     /// Retrieve the paginated list of contacts that have been merged into a given contact. Only available for contacts
     /// with a `user` role. Returns a `404` if the contact is not found or has a `lead` role.

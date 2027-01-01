@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Contacts domain models
-
 /// You can update a contact
-public struct UpdateContactRequest: Codable {
+public struct UpdateContactRequest: Codable, Sendable {
     /// The role of the contact.
     public var role: String?
     /// A unique identifier for the contact which is given to Intercom
@@ -63,7 +61,7 @@ public struct UpdateContactRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case emailVerified = "email_verified"
         case phone
         case name

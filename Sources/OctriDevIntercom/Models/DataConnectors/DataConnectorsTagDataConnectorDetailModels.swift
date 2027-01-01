@@ -3,61 +3,9 @@
 
 import Foundation
 
-// TaggedModelsDataConnectors domain models
-
-/// Required object value serialized in the `data_inputs[]` wire field.
-public struct DataConnectorDetailDataInputsItem: Codable {
-    /// The name of the input parameter.
-    /// - Example: "conversation_id"
-    public var name: String?
-    /// The data type of the input.
-    /// - Example: "string"
-    public var type: DataConnectorDetailDataInputsItemType?
-    /// A description of the input parameter.
-    public var description: String?
-    /// Whether this input is required.
-    /// - Example: true
-    public var required: Bool?
-    /// The default value for this input, if any.
-    public var defaultValue: String?
-
-    enum CodingKeys: String, CodingKey {
-        case name
-        case type
-        case description
-        case required
-        case defaultValue = "default_value"
-    }
-
-    public init(
-        name: String? = nil,
-        type: DataConnectorDetailDataInputsItemType? = nil,
-        description: String? = nil,
-        required: Bool? = nil,
-        defaultValue: String? = nil
-    ) {
-        self.name = name
-        self.type = type
-        self.description = description
-        self.required = required
-        self.defaultValue = defaultValue
-    }
-}
-
-extension DataConnectorDetailDataInputsItem {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
-    }
-}
-
 /// Full detail view of a data connector, returned by `GET /data_connectors/{id}`. Includes configuration, data
 /// inputs, response fields, and object mappings.
-public struct DataConnectorDetail: Codable, SdkResource {
+public struct DataConnectorDetail: Codable, Sendable, SdkResource {
     /// The type of object - `data_connector`.
     /// - Example: "data_connector"
     public var type: DataConnectorDetailType?
@@ -273,7 +221,7 @@ extension DataConnectorDetail {
 }
 
 /// An execution result from a data connector HTTP request.
-public struct DataConnectorExecutionResult: Codable, SdkResource {
+public struct DataConnectorExecutionResult: Codable, Sendable, SdkResource {
     /// The type of object - `data_connector.execution`.
     /// - Example: "data_connector.execution"
     public var type: DataConnectorExecutionResultType?
@@ -416,7 +364,7 @@ extension DataConnectorExecutionResult {
 }
 
 /// A point-in-time snapshot of a data connector's configuration, with the version's status and an optional note.
-public struct DataConnectorVersion: Codable, SdkResource {
+public struct DataConnectorVersion: Codable, Sendable, SdkResource {
     /// The type of object - `data_connector_version`.
     /// - Example: "data_connector_version"
     public var type: DataConnectorVersionType?
@@ -502,7 +450,6 @@ public struct DataConnectorDetailResponseFieldsItemType: SdkOpenEnum {
     public static let boolean: Self = "boolean"
 }
 
-/// Optional enumerated value serialized in the `intercom_object_type` wire field.
 public struct DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectType: SdkOpenEnum {
     public let rawValue: String
 
@@ -532,7 +479,6 @@ public struct DataConnectorExecutionResultType: SdkOpenEnum {
     public static let dataConnectorExecution: Self = "data_connector.execution"
 }
 
-/// Required enumerated value serialized in the `audiences[]` wire field.
 public struct DataConnectorDetailAudiencesItem: SdkOpenEnum {
     public let rawValue: String
 
@@ -591,4 +537,50 @@ public struct DataConnectorVersionStatus: SdkOpenEnum {
     public static let paused: Self = "paused"
     public static let draft: Self = "draft"
     public static let previouslyLive: Self = "previously_live"
+}
+
+/// The type of error that occurred, if any.
+public struct DataConnectorExecutionResultErrorType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let requestConfigurationError: Self = "request_configuration_error"
+    public static let faradayError: Self = "faraday_error"
+    public static let value3rdPartyError: Self = "3rd_party_error"
+    public static let responseMappingError: Self = "response_mapping_error"
+    public static let tokenRefreshError: Self = "token_refresh_error"
+    public static let finActionResponseFormattingError: Self = "fin_action_response_formatting_error"
+    public static let finActionIdentityVerificationError: Self = "fin_action_identity_verification_error"
+    public static let emailVerificationError: Self = "email_verification_error"
+    public static let nonFinStandaloneActionIdentityVerificationError: Self =
+        "non_fin_standalone_action_identity_verification_error"
+    public static let requestValidationError: Self = "request_validation_error"
+    public static let clientSideActionError: Self = "client_side_action_error"
+}
+
+/// The type of source that triggered this execution.
+public struct DataConnectorExecutionResultSourceType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let customBot: Self = "custom_bot"
+    public static let inboundCustomBot: Self = "inbound_custom_bot"
+    public static let buttonCustomBot: Self = "button_custom_bot"
+    public static let answer: Self = "answer"
+    public static let workflow: Self = "workflow"
+    public static let savedReply: Self = "saved_reply"
+    public static let triggerableCustomBot: Self = "triggerable_custom_bot"
+    public static let inbox: Self = "inbox"
+    public static let fin: Self = "fin"
+}
+
+public struct DataConnectorDetailObjectMappingsItemIntercomObjectType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let conversation: Self = "conversation"
+    public static let user: Self = "user"
 }

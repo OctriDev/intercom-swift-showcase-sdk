@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsNotes domain models
-
 /// Represents the contact that the note was created about.
-public struct NoteContact: Codable {
+public struct NoteContact: Codable, Sendable {
     /// String representing the object's type. Always has the value `contact`.
     public var type: String?
     /// The id of the contact.
@@ -33,7 +31,7 @@ extension NoteContact {
 }
 
 /// Represents the company that the note was created about.
-public struct CompanyNoteCompany: Codable {
+public struct CompanyNoteCompany: Codable, Sendable {
     /// String representing the object's type. Always has the value `company`.
     /// - Example: "company"
     public var type: String?
@@ -62,7 +60,7 @@ extension CompanyNoteCompany {
 
 /// Notes allow you to annotate and comment on your contacts and companies. A note is attached to either a contact
 /// or a company, never both.
-public struct Note: Codable, SdkResource {
+public struct Note: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `note`.
     /// - Example: "note"
     public var type: String?
@@ -126,7 +124,7 @@ extension Note {
 }
 
 /// Notes allow you to annotate and comment on companies.
-public struct CompanyNote: Codable {
+public struct CompanyNote: Codable, Sendable {
     /// String representing the object's type. Always has the value `note`.
     /// - Example: "note"
     public var type: String?
@@ -183,7 +181,7 @@ extension CompanyNote {
 }
 
 /// Represents the company that the note was created about.
-public struct NoteCompany: Codable {
+public struct NoteCompany: Codable, Sendable {
     /// String representing the object's type. Always has the value `company`.
     public var type: String?
     /// The id of the company.

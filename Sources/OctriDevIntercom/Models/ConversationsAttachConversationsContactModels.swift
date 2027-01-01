@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Conversations domain models
-
-public indirect enum AttachContactToConversationRequestCustomer {
+public indirect enum AttachContactToConversationRequestCustomer: Sendable {
     case attachContactToConversationRequestCustomerIntercomUserId(
         AttachContactToConversationRequestCustomerIntercomUserID
     )
@@ -17,9 +15,10 @@ extension AttachContactToConversationRequestCustomer: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -41,20 +40,19 @@ extension AttachContactToConversationRequestCustomer: Codable {
 }
 
 extension AttachContactToConversationRequestCustomer {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(AttachContactToConversationRequestCustomerIntercomUserID.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .attachContactToConversationRequestCustomerIntercomUserId(value)
-        }
-        if let value = try? container.decode(AttachContactToConversationRequestCustomerUserID.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .attachContactToConversationRequestCustomerUserId(value)
-        }
-        if let value = try? container.decode(AttachContactToConversationRequestCustomerEmail.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .attachContactToConversationRequestCustomerEmail(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            AttachContactToConversationRequestCustomerIntercomUserID.self,
+            as: Self.attachContactToConversationRequestCustomerIntercomUserId
+        )
+        closest.offer(
+            AttachContactToConversationRequestCustomerUserID.self,
+            as: Self.attachContactToConversationRequestCustomerUserId
+        )
+        closest.offer(
+            AttachContactToConversationRequestCustomerEmail.self,
+            as: Self.attachContactToConversationRequestCustomerEmail
+        )
     }
 }
 
@@ -79,7 +77,7 @@ extension AttachContactToConversationRequestCustomer {
     }
 }
 
-public indirect enum CustomerRequest {
+public indirect enum CustomerRequest: Sendable {
     case customerRequestIntercomUserId(CustomerRequestIntercomUserID)
     case customerRequestUserId(CustomerRequestUserID)
     case customerRequestEmail(CustomerRequestEmail)
@@ -89,9 +87,10 @@ extension CustomerRequest: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -113,17 +112,10 @@ extension CustomerRequest: Codable {
 }
 
 extension CustomerRequest {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(CustomerRequestIntercomUserID.self), sdkKeepsEveryKey(value, of: raw) {
-            return .customerRequestIntercomUserId(value)
-        }
-        if let value = try? container.decode(CustomerRequestUserID.self), sdkKeepsEveryKey(value, of: raw) {
-            return .customerRequestUserId(value)
-        }
-        if let value = try? container.decode(CustomerRequestEmail.self), sdkKeepsEveryKey(value, of: raw) {
-            return .customerRequestEmail(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(CustomerRequestIntercomUserID.self, as: Self.customerRequestIntercomUserId)
+        closest.offer(CustomerRequestUserID.self, as: Self.customerRequestUserId)
+        closest.offer(CustomerRequestEmail.self, as: Self.customerRequestEmail)
     }
 }
 
@@ -138,8 +130,7 @@ extension CustomerRequest {
     }
 }
 
-/// Optional object value serialized in the `customer` wire field.
-public struct CustomerRequestIntercomUserID: Codable {
+public struct CustomerRequestIntercomUserID: Codable, Sendable {
     /// The identifier for the contact as given by Intercom.
     /// - Example: "6329bd9ffe4e2e91dac76188"
     public var intercomUserId: String
@@ -160,12 +151,10 @@ extension CustomerRequestIntercomUserID {
     }
 }
 
-/// Optional object value serialized in the `customer` wire field.
-public struct AttachContactToConversationRequestCustomerIntercomUserID: Codable {
+public struct AttachContactToConversationRequestCustomerIntercomUserID: Codable, Sendable {
     /// The identifier for the contact as given by Intercom.
     /// - Example: "6329bd9ffe4e2e91dac76188"
     public var intercomUserId: String
-    /// Optional object value serialized in the `customer` wire field.
     public var customer: CustomerRequest?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -176,7 +165,7 @@ public struct AttachContactToConversationRequestCustomerIntercomUserID: Codable 
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case customer
     }
 
@@ -204,8 +193,7 @@ extension AttachContactToConversationRequestCustomerIntercomUserID {
     }
 }
 
-/// Optional object value serialized in the `customer` wire field.
-public struct CustomerRequestEmail: Codable {
+public struct CustomerRequestEmail: Codable, Sendable {
     /// The email you have defined for the contact who is being added as a participant.
     /// - Example: "sam.sung@example.com"
     public var email: String
@@ -226,12 +214,10 @@ extension CustomerRequestEmail {
     }
 }
 
-/// Optional object value serialized in the `customer` wire field.
-public struct AttachContactToConversationRequestCustomerEmail: Codable {
+public struct AttachContactToConversationRequestCustomerEmail: Codable, Sendable {
     /// The email you have defined for the contact who is being added as a participant.
     /// - Example: "winstonsmith@truth.org"
     public var email: String
-    /// Optional object value serialized in the `customer` wire field.
     public var customer: CustomerRequest?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -242,7 +228,7 @@ public struct AttachContactToConversationRequestCustomerEmail: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case customer
     }
 
@@ -270,12 +256,10 @@ extension AttachContactToConversationRequestCustomerEmail {
     }
 }
 
-/// Optional object value serialized in the `customer` wire field.
-public struct AttachContactToConversationRequestCustomerUserID: Codable {
+public struct AttachContactToConversationRequestCustomerUserID: Codable, Sendable {
     /// The external_id you have defined for the contact who is being added as a participant.
     /// - Example: "6329bd9ffe4e2e91dac76188"
     public var userId: String
-    /// Optional object value serialized in the `customer` wire field.
     public var customer: CustomerRequest?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -286,7 +270,7 @@ public struct AttachContactToConversationRequestCustomerUserID: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case customer
     }
 
@@ -315,11 +299,10 @@ extension AttachContactToConversationRequestCustomerUserID {
 }
 
 /// Payload of the request to assign a conversation
-public struct AttachContactToConversationRequest: Codable {
+public struct AttachContactToConversationRequest: Codable, Sendable {
     /// The `id` of the admin who is adding the new participant.
     /// - Example: "12345"
     public var adminId: String?
-    /// Optional object value serialized in the `customer` wire field.
     public var customer: AttachContactToConversationRequestCustomer?
 
     enum CodingKeys: String, CodingKey {
@@ -341,8 +324,7 @@ extension AttachContactToConversationRequest {
     }
 }
 
-/// Optional object value serialized in the `customer` wire field.
-public struct CustomerRequestUserID: Codable {
+public struct CustomerRequestUserID: Codable, Sendable {
     /// The external_id you have defined for the contact who is being added as a participant.
     /// - Example: "2e91dac761886329bd9ffe4e"
     public var userId: String

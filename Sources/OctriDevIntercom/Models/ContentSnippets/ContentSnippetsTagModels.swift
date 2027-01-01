@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsContentSnippets domain models
-
 /// A content snippet is a reusable piece of content for your AI agent and Copilot.
-public struct ContentSnippet: Codable, SdkResource {
+public struct ContentSnippet: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always has the value `content_snippet`.
     /// - Example: "content_snippet"
     public var type: String?

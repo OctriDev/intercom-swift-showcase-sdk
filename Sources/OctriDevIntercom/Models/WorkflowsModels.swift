@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Workflows domain models
-
 /// A workflow export containing the complete workflow configuration.
-public struct WorkflowExport: Codable, SdkResource {
+public struct WorkflowExport: Codable, Sendable, SdkResource {
     /// The version of the export format.
     /// - Example: "1.0"
     public var exportVersion: String?
@@ -57,7 +55,7 @@ extension WorkflowExport {
 }
 
 /// The workflow configuration.
-public struct WorkflowExportWorkflow: Codable {
+public struct WorkflowExportWorkflow: Codable, Sendable {
     /// The unique identifier for the workflow.
     /// - Example: "67890"
     public var id: String?

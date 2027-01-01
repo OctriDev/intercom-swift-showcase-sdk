@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsConversations domain models
-
 /// The data returned about your conversations when you list or search them.
-public struct ConversationListItem: Codable {
+public struct ConversationListItem: Codable, Sendable {
     /// Always conversation.
     /// - Example: "conversation"
     public var type: String?
@@ -68,11 +66,10 @@ public struct ConversationListItem: Codable {
     /// reasons" — may also be included. Two of them, "AI Topic and Subtopic" and "CX Score reasons", carry lists of
     /// objects as their values, and are returned in…
     /// - Example:
-    /// {"paid_subscriber":true,"monthly_spend":155.5,"team_mates":9,"start_date_iso8601":"2023-03-04T09:46:14Z","en
-    /// d_date_timestamp":1677923174,"CX Score rating":4,"CX Score explanation":"The conversation was resolved
-    /// quickly and the customer expressed satisfaction with the outcome.","AI Topic and
-    /// Subtopic":[{"topic_name":"Billing","subtopic_name":"Refund request","id":12345}],"CX Score
-    /// reasons":[{"name":"Resolution speed","value":"Fast"}]}
+    /// {"paid_subscriber":true,"monthly_spend":155.5,"team_mates":9,"start_date_iso8601":"2023-03-04T09:46:14Z","end_date_timestamp":1677923174,"CX
+    /// Score rating":4,"CX Score explanation":"The conversation was resolved quickly and the customer expressed
+    /// satisfaction with the outcome.","AI Topic and Subtopic":[{"topic_name":"Billing","subtopic_name":"Refund
+    /// request","id":12345}],"CX Score reasons":[{"name":"Resolution speed","value":"Fast"}]}
     public var customAttributes: CustomAttributes?
     /// An object containing information on the first users message. For a contact initiated message this will
     /// represent the users original message.
@@ -255,7 +252,7 @@ extension ConversationListItem {
 /// Who last submitted the review of this scorecard, which can differ from the `reviewer` it is assigned to. `ai`
 /// when Fin submitted it; `admin` when a teammate did. Null while the review is unreviewed or when no review exists
 /// for this scorecard.
-public struct ConversationScorecardSubmittedBy: Codable {
+public struct ConversationScorecardSubmittedBy: Codable, Sendable {
     /// The kind of submitter. `ai` if Fin submitted the review; `admin` if a teammate did.
     /// - Example: "admin"
     public var type: ConversationScorecardSubmittedByType?
@@ -284,7 +281,7 @@ extension ConversationScorecardSubmittedBy {
 
 /// Conversations are how you can communicate with users in Intercom. They are created when a contact replies to an
 /// outbound message, or when one admin directly sends a message to a single contact.
-public struct Conversation: Codable, SdkResource {
+public struct Conversation: Codable, Sendable, SdkResource {
     /// Always conversation.
     /// - Example: "conversation"
     public var type: String?
@@ -346,11 +343,10 @@ public struct Conversation: Codable, SdkResource {
     /// reasons" — may also be included. Two of them, "AI Topic and Subtopic" and "CX Score reasons", carry lists of
     /// objects as their values, and are returned in…
     /// - Example:
-    /// {"paid_subscriber":true,"monthly_spend":155.5,"team_mates":9,"start_date_iso8601":"2023-03-04T09:46:14Z","en
-    /// d_date_timestamp":1677923174,"CX Score rating":4,"CX Score explanation":"The conversation was resolved
-    /// quickly and the customer expressed satisfaction with the outcome.","AI Topic and
-    /// Subtopic":[{"topic_name":"Billing","subtopic_name":"Refund request","id":12345}],"CX Score
-    /// reasons":[{"name":"Resolution speed","value":"Fast"}]}
+    /// {"paid_subscriber":true,"monthly_spend":155.5,"team_mates":9,"start_date_iso8601":"2023-03-04T09:46:14Z","end_date_timestamp":1677923174,"CX
+    /// Score rating":4,"CX Score explanation":"The conversation was resolved quickly and the customer expressed
+    /// satisfaction with the outcome.","AI Topic and Subtopic":[{"topic_name":"Billing","subtopic_name":"Refund
+    /// request","id":12345}],"CX Score reasons":[{"name":"Resolution speed","value":"Fast"}]}
     public var customAttributes: CustomAttributes?
     /// An object containing information on the first users message. For a contact initiated message this will
     /// represent the users original message.

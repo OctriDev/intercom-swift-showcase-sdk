@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AwayStatusReasonsNamespace {
+public final class AwayStatusReasonsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists the away status reasons configured for the workspace, including reasons marked as deleted. Use this endpoint
-/// to retrieve reason labels and their associated identifiers, ordering, and status information.
+    /// Lists the away status reasons configured for the workspace, including reasons marked as deleted. Use this
+    /// endpoint to retrieve reason labels and their associated identifiers, ordering, and status information.
     ///
     /// Returns a list of all away status reasons configured for the workspace, including deleted ones.
     public func list(

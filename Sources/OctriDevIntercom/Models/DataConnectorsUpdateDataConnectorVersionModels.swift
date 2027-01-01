@@ -3,10 +3,8 @@
 
 import Foundation
 
-// DataConnectors domain models
-
 /// Payload for updating a data connector version.
-public struct UpdateDataConnectorVersionRequest: Codable {
+public struct UpdateDataConnectorVersionRequest: Codable, Sendable {
     /// The new note for the version. Sending `null`, an empty string, or a whitespace-only string clears the note.
     /// - Example: "Switched to the v2 orders endpoint"
     public var note: String?
